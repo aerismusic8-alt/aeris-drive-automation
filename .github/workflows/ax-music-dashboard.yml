@@ -1,0 +1,162 @@
+name: AX Music Daily Dashboard
+
+# Writes the NEO VINCI dashboard once a day and commits it, so progress is
+# visible without a sandbox and without a signed-in browser.
+#
+# Why here and not the OpenHands "AX Music Marketing Daily" automation: that one
+# needs a provisioned sandbox, and provisioning is its failure mode (see
+# ax-music-release.yml). This job needs only the YouTube Data API and a git push,
+# so it runs forever for free.
+#
+# Scope note: the YouTube refresh token carries only `.../auth/youtube`, which
+# covers channel + video statistics (subs, views, likes, comments). It does NOT
+# cover the YouTube Analytics API, so watch-hours and per-video retention are not
+# here — those need Studio or an Analytics-scope token. This is the statistics
+# dashboard; the promo brief it writes is what the weekly strategy pass reads.
+
+on:
+  schedule:
+    # 08:30 UTC: the release job spends most of the day's 10,000 Data API units
+    # at 07:00, and the quota resets at 08:00 Pacific-midnight (07:00 UTC in
+    # winter). Running before that reset made channels.list return quotaExceeded.
+    #
+    # Three ticks so a single dropped GitHub tick does not lose the day. The job
+    # is idempotent: it commits only when a number changed and re-pushes the same
+    # headline, so a repeat run costs one API read and nothing else.
+    - cron: '30 8,14,20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ax-music-dashboard
+  cancel-in-progress: false
+
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Playwright + Chromium
+        # The four-surface report reads Facebook/TikTok/Shopee through a browser
+        # (social_stats.py). Best effort: a failure here must not stop the
+        # YouTube numbers, which are the rail's main job.
+        run: |
+          set -euo pipefail
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium || true
+
+      - name: Audit the live channel against intent
+        # The product check: read every live upload and diff it against intent,
+        # not the code. This is what was missing when 1555 green tests coexisted
+        # with a top video that carried no revenue ask for weeks. It repairs the
+        # deterministic miss (the description ask) and alerts only on a new
+        # failure. It runs FIRST, in its own step, so a later measurement failure
+        # can never skip it.
+        # The script exits 0 for a spent quota (it reports that itself); a
+        # non-zero exit means a real bug in the audit, so let it turn the rail
+        # red — a `|| echo` here once hid a broken audit for days.
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CH3_REFRESH_TOKEN: ${{ secrets.YT_CH3_REFRESH_TOKEN }}
+          # The audit's repair loop is the largest consumer of the shared quota
+          # pool, so it records its spend in the same ledger the release reserves
+          # against. The commit needs a token; the job token can write here.
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 aeris938-2/scripts/live_audit.py --repair --no-push
+
+      - name: Load the freshest session from the durable vault
+        # Prefer the vault's live cookie set over the frozen secret (see
+        # ax-music-crosspost.yml). Non-fatal; the secret remains the fallback.
+        env:
+          OPENHANDS_API_KEY: ${{ secrets.OPENHANDS_API_KEY }}
+          AERIS_STORAGE_STATE: /tmp/aeris-storage-state.json
+        run: |
+          set -uo pipefail
+          if [ -z "${OPENHANDS_API_KEY:-}" ]; then
+            echo "::notice::no OPENHANDS_API_KEY — using the AERIS_STORAGE_STATE_B64 secret"
+            exit 0
+          fi
+          python3 ops/vault_session.py write-state "$AERIS_STORAGE_STATE" \
+            || echo "::notice::vault has no session yet — using the AERIS_STORAGE_STATE_B64 secret"
+          echo "AERIS_STORAGE_STATE=$AERIS_STORAGE_STATE" >> "$GITHUB_ENV"
+
+      - name: Write the dashboard
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CH3_REFRESH_TOKEN: ${{ secrets.YT_CH3_REFRESH_TOKEN }}
+          AERIS_STORAGE_STATE_B64: ${{ secrets.AERIS_STORAGE_STATE_B64 }}
+        run: |
+          set -euo pipefail
+          # A spent Data API quota must not fail the job: PROGRESS.md still has
+          # the last known numbers, and the ntfy push below is the point.
+          python3 music938-1/scripts/market.py --root "$GITHUB_WORKSPACE" --channel ch3 \
+            || echo "::warning::market.py skipped (quota or transient API error)"
+          python3 music938-1/scripts/progress.py --root "$GITHUB_WORKSPACE"
+          # The four-surface report (YouTube + FB + TikTok + Shopee). Shopee's
+          # dashboard answers a fresh browser with a captcha, so it usually falls
+          # back to the last reading the desktop captured — labelled, not blank.
+          # No `|| echo`: a measurement that fails must be visible, not swallowed.
+          # A missing desktop now leaves the newest history row blank, which the
+          # freshness gate below turns red instead of a lying-green pass.
+          python3 aeris938-2/scripts/report.py
+          # The daily judge: reads the history report.py just wrote and names the
+          # one constraint blocking revenue. It exits 0 on bad news by design,
+          # and names "data" (not a guess) when the newest reading is missing.
+          python3 aeris938-2/scripts/goal_watch.py --no-push
+          # The daily review loop: on a flat day, pick ONE new experiment that
+          # matches the constraint and has not been tried, and remember it. It
+          # never repeats a loser and never switches away from a running test
+          # before its window. A flat day is the trigger; the ledger is why it
+          # cannot "forget". K, 2026-11-09.
+          python3 aeris938-2/scripts/experiment_loop.py --run --no-push
+
+      - name: Freshness gate — fail if the newest reading is blind or stale
+        # The panel's rule (2026-11-12, duck + pollinations, quorum PASS): a
+        # green run must mean the numbers were actually read, and recently. If
+        # the newest history row is missing the reach number (a desktop/API
+        # outage wrote an all-null row) or is older than the freshness window,
+        # this exits non-zero so a lying-green dashboard cannot pass for healthy.
+        run: |
+          set -euo pipefail
+          python3 aeris938-2/scripts/goal_watch.py --no-push --assert-fresh
+
+      - name: Commit the dashboard
+        run: |
+          set -euo pipefail
+          git config user.name  "ax-music-dashboard"
+          git config user.email "ax-music-dashboard@users.noreply.github.com"
+          git add music938-1/work/market-report.md music938-1/work/market-snapshot.json \
+                  music938-1/channel/PROGRESS.md \
+                  aeris938-2/work/growth-report.md aeris938-2/work/history.jsonl \
+                  aeris938-2/work/goal-watch.md \
+                  aeris938-2/work/experiments.jsonl aeris938-2/work/experiment-state.json \
+                  aeris938-2/work/live-audit.md aeris938-2/work/live-audit-state.json
+          if git diff --cached --quiet; then
+            echo "no change to record"
+            exit 0
+          fi
+          git commit -m "data(music): daily dashboard $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push
+
+      # Push the goal headline to K's phone so progress toward $500 is seen
+      # without opening the repo. goal_watch.py owns the message: it carries the
+      # commission, both gate counts and the named constraint. ntfy is free and
+      # needs no account; the topic is the same AX_NTFY_TOPIC the watchdog uses.
+      - name: Notify K on ntfy
+        if: always()
+        env:
+          TOPIC: ${{ vars.AX_NTFY_TOPIC }}
+        run: |
+          set -euo pipefail
+          [ -n "${TOPIC:-}" ] || { echo "no AX_NTFY_TOPIC set"; exit 0; }
+          AX_NTFY_TOPIC="$TOPIC" python3 aeris938-2/scripts/goal_watch.py \
+            || echo "goal_watch push failed (non-fatal)"

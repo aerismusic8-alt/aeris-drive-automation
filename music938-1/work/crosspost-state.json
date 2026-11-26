@@ -1,0 +1,551 @@
+{
+  "posted": {
+    "facebook-page:short-song-h1-01-khon-di-thi-chak-pai": {
+      "at": "2026-11-04T06:19:27Z",
+      "url": "https://www.facebook.com/reel/2259907477912094/?notif_id=1793511850399087&notif_t=feedback_reaction_generic&ref=notif"
+    },
+    "facebook-page:short-song-h1-02-rak-thi-mai-mi-wan-chop": {
+      "at": "2026-11-04T20:40:06Z",
+      "url": "https://www.facebook.com/reel/1136570975587735/?notif_id=1793802522480476&notif_t=feedback_reaction_generic&ref=notif"
+    },
+    "facebook:short-song-h1-01-khon-di-thi-chak-pai": {
+      "at": "2026-11-01T03:01:49Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-02-rak-thi-mai-mi-wan-chop": {
+      "at": "2026-11-01T03:14:59Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-03-khit-thueng-thoe-thuk-khuen": {
+      "at": "2026-11-01T03:15:42Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-04-saeng-chao-wan-mai": {
+      "at": "2026-11-01T03:16:26Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-05-fon-tok-nai-chai": {
+      "at": "2026-11-01T03:17:09Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-06-doen-khon-diao": {
+      "at": "2026-11-01T03:17:57Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-07-huachai-si-thao": {
+      "at": "2026-11-01T03:18:41Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-08-klap-ban-rao": {
+      "at": "2026-11-01T03:19:24Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-09-phleng-khong-khon-nueai": {
+      "at": "2026-11-01T03:20:08Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-10-dok-mai-rim-thang": {
+      "at": "2026-11-01T03:27:15Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-11-sanya-chak-chai": {
+      "at": "2026-11-01T03:27:59Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-12-khuen-thi-mai-mi-dao": {
+      "at": "2026-11-01T03:28:42Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-13-rak-thi-chak-pai": {
+      "at": "2026-11-01T03:29:25Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-14-phleng-klom-khong-mae": {
+      "at": "2026-11-01T03:30:09Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-15-thanon-sai-kao": {
+      "at": "2026-11-01T03:30:52Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-16-khwam-fan-thi-yang-mai-tai": {
+      "at": "2026-11-01T03:31:35Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-17-wan-thi-fa-pen-chai": {
+      "at": "2026-11-01T03:32:19Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-18-khon-thi-chan-khoei-rak": {
+      "at": "2026-11-01T03:39:34Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-19-lom-nao-kap-khwam-khit-thueng": {
+      "at": "2026-11-01T03:40:17Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h1-20-khop-khun-thi-yang-hai-chai": {
+      "at": "2026-11-01T03:41:01Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-01-khon-di-thi-chak-pai": {
+      "at": "2026-11-01T03:41:44Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-02-rak-thi-mai-mi-wan-chop": {
+      "at": "2026-11-01T03:42:27Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-03-khit-thueng-thoe-thuk-khuen": {
+      "at": "2026-11-01T03:43:11Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-04-saeng-chao-wan-mai": {
+      "at": "2026-11-01T03:43:54Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-05-fon-tok-nai-chai": {
+      "at": "2026-11-01T03:44:37Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-06-doen-khon-diao": {
+      "at": "2026-11-01T03:51:55Z",
+      "url": "https://www.facebook.com/reel/1473921134834017"
+    },
+    "facebook:short-song-h2-07-huachai-si-thao": {
+      "at": "2026-11-01T03:52:38Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-08-klap-ban-rao": {
+      "at": "2026-11-01T03:53:22Z",
+      "url": "https://www.facebook.com/reel/2027260917803971"
+    },
+    "facebook:short-song-h2-09-phleng-khong-khon-nueai": {
+      "at": "2026-11-01T03:54:06Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-10-dok-mai-rim-thang": {
+      "at": "2026-11-01T03:54:49Z",
+      "url": "https://www.facebook.com/reel/1400504588863140"
+    },
+    "facebook:short-song-h2-11-sanya-chak-chai": {
+      "at": "2026-11-01T03:55:33Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-12-khuen-thi-mai-mi-dao": {
+      "at": "2026-11-01T03:56:16Z",
+      "url": "https://www.facebook.com/reel/2521565488250242"
+    },
+    "facebook:short-song-h2-13-rak-thi-chak-pai": {
+      "at": "2026-11-01T03:56:59Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-14-phleng-klom-khong-mae": {
+      "at": "2026-11-01T04:04:14Z",
+      "url": "https://www.facebook.com/reel/1383066347235417"
+    },
+    "facebook:short-song-h2-15-thanon-sai-kao": {
+      "at": "2026-11-01T04:04:58Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-16-khwam-fan-thi-yang-mai-tai": {
+      "at": "2026-11-01T04:05:42Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-17-wan-thi-fa-pen-chai": {
+      "at": "2026-11-01T04:06:25Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-18-khon-thi-chan-khoei-rak": {
+      "at": "2026-11-01T04:07:08Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-19-lom-nao-kap-khwam-khit-thueng": {
+      "at": "2026-11-01T04:07:51Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h2-20-khop-khun-thi-yang-hai-chai": {
+      "at": "2026-11-01T04:08:35Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-01-khon-di-thi-chak-pai": {
+      "at": "2026-11-01T04:09:18Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-02-rak-thi-mai-mi-wan-chop": {
+      "at": "2026-11-01T04:16:34Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-03-khit-thueng-thoe-thuk-khuen": {
+      "at": "2026-11-01T04:17:18Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-04-saeng-chao-wan-mai": {
+      "at": "2026-11-01T04:18:01Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-05-fon-tok-nai-chai": {
+      "at": "2026-11-01T04:18:44Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-06-doen-khon-diao": {
+      "at": "2026-11-01T04:19:28Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-07-huachai-si-thao": {
+      "at": "2026-11-01T04:20:11Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-08-klap-ban-rao": {
+      "at": "2026-11-01T04:20:54Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-09-phleng-khong-khon-nueai": {
+      "at": "2026-11-01T04:21:37Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-10-dok-mai-rim-thang": {
+      "at": "2026-11-01T04:28:54Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-11-sanya-chak-chai": {
+      "at": "2026-11-01T04:29:37Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-12-khuen-thi-mai-mi-dao": {
+      "at": "2026-11-01T04:30:21Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-13-rak-thi-chak-pai": {
+      "at": "2026-11-01T04:31:04Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-14-phleng-klom-khong-mae": {
+      "at": "2026-11-01T04:31:47Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-15-thanon-sai-kao": {
+      "at": "2026-11-01T04:32:30Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-16-khwam-fan-thi-yang-mai-tai": {
+      "at": "2026-11-01T04:33:13Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-17-wan-thi-fa-pen-chai": {
+      "at": "2026-11-01T04:33:56Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-18-khon-thi-chan-khoei-rak": {
+      "at": "2026-11-01T04:43:32Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-19-lom-nao-kap-khwam-khit-thueng": {
+      "at": "2026-11-01T04:44:15Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "facebook:short-song-h3-20-khop-khun-thi-yang-hai-chai": {
+      "at": "2026-11-01T04:45:02Z",
+      "url": "https://www.facebook.com/reel/"
+    },
+    "tiktok:short-song-h1-01-khon-di-thi-chak-pai": {
+      "at": "2026-11-04T06:19:56Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7704197112057122069"
+    },
+    "tiktok:short-song-h1-02-rak-thi-mai-mi-wan-chop": {
+      "at": "2026-11-04T14:12:47Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7704318981749951764"
+    },
+    "tiktok:short-song-h1-03-khit-thueng-thoe-thuk-khuen": {
+      "at": "2026-11-04T15:07:22Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7704333041665166612"
+    },
+    "tiktok:short-song-h1-04-saeng-chao-wan-mai": {
+      "at": "2026-11-04T20:40:38Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7704418914217757973"
+    },
+    "facebook-page:short-song-h1-03-khit-thueng-thoe-thuk-khuen": {
+      "at": "2026-11-04T22:16:10Z",
+      "url": "https://www.facebook.com/reel/1136570975587735/?notif_id=1793802522480476&notif_t=feedback_reaction_generic&ref=notif"
+    },
+    "facebook-page:short-aff-desk-setup-04": {
+      "at": "2026-11-04T23:24:44Z",
+      "url": "https://www.facebook.com/reel/1783158076273914/"
+    },
+    "tiktok:short-aff-desk-setup-04": {
+      "at": "2026-11-05T08:59:59Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7704609450857860370"
+    },
+    "facebook-page:short-song-h1-04-saeng-chao-wan-mai": {
+      "at": "2026-11-05T10:08:21Z",
+      "url": "https://www.facebook.com/reel/979948088519080/?notif_id=1793842272373970&notif_t=feedback_reaction_generic&ref=notif"
+    },
+    "facebook-page:short-song-h1-05-fon-tok-nai-chai": {
+      "at": "2026-11-06T01:27:42Z",
+      "url": "https://www.facebook.com/reel/1133278552736477/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:short-song-h1-05-fon-tok-nai-chai": {
+      "at": "2026-11-06T01:28:12Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7704864109740772660"
+    },
+    "facebook-page:short-song-h1-06-doen-khon-diao": {
+      "at": "2026-11-06T04:44:04Z",
+      "url": "https://www.facebook.com/reel/1644382197089870/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:short-song-h1-06-doen-khon-diao": {
+      "at": "2026-11-06T04:44:34Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7704914158147423494"
+    },
+    "tiktok:short-aff-hp-anc-02": {
+      "at": "2026-11-07T00:28:46Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7705218065805364501",
+      "note": "posted by run 42317640960; state commit failed on the gitignore bug"
+    },
+    "facebook-page:short-aff-hp-anc-02": {
+      "at": "2026-11-07T01:32:03Z",
+      "url": "https://www.facebook.com/reel/1875086770148159/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:short-song-h1-07-huachai-si-thao": {
+      "at": "2026-11-07T01:32:34Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7705236314550979848"
+    },
+    "tiktok:short-song-h1-08-klap-ban-rao": {
+      "at": "2026-11-07T08:09:00Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7705338983789759750"
+    },
+    "tiktok:short-song-h1-09-phleng-khong-khon-nueai": {
+      "at": "2026-11-07T12:52:06Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7705411421084896513"
+    },
+    "tiktok:short-aff-hp-budget-01": {
+      "at": "2026-11-08T01:01:11Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7705599309630246165"
+    },
+    "facebook-page:short-song-h1-07-huachai-si-thao": {
+      "at": "2026-11-08T06:09:47Z",
+      "url": "https://www.facebook.com/reel/1634569521552276"
+    },
+    "facebook-page:photo-01-khon-di-thi-chak-pai": {
+      "at": "2026-11-08T07:11:33Z",
+      "url": "https://www.facebook.com/122106501111529696"
+    },
+    "facebook-page:photo-02-rak-thi-mai-mi-wan-chop": {
+      "at": "2026-11-08T08:28:22Z",
+      "url": "https://www.facebook.com/1349201551618019/posts/122106527151529696"
+    },
+    "tiktok:short-song-h1-10-dok-mai-rim-thang": {
+      "at": "2026-11-08T08:28:54Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7705714676948143380"
+    },
+    "tiktok:short-song-h1-29-takorn-kong-fa": {
+      "at": "2026-11-08T12:41:10Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7705154189038718226"
+    },
+    "tiktok:short-song-h2-29-takorn-kong-fa": {
+      "at": "2026-11-08T16:29:39Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7705838559160372488"
+    },
+    "tiktok:short-song-h3-29-takorn-kong-fa": {
+      "at": "2026-11-09T01:23:02Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7705976015822097685"
+    },
+    "tiktok:short-song-h1-11-sanya-chak-chai": {
+      "at": "2026-11-09T08:58:07Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7706093294127828231"
+    },
+    "tiktok:short-song-h1-12-khuen-thi-mai-mi-dao": {
+      "at": "2026-11-09T20:22:49Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7706269731287747860"
+    },
+    "tiktok:short-aff-sleep-listen-05": {
+      "at": "2026-11-09T21:52:13Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7706291559037259014"
+    },
+    "tiktok:surreal-08-klap-ban-rao": {
+      "at": "2026-11-10T00:05:31Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7706327119562853653"
+    },
+    "facebook-page:short-song-h1-29-takorn-kong-fa": {
+      "at": "2026-11-10T06:49:26Z",
+      "url": "https://www.facebook.com/reel/1818953006112120/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:surreal-01-khon-di-thi-chak-pai": {
+      "at": "2026-11-10T07:26:14Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7706440697670389013"
+    },
+    "facebook-page:surreal-01-khon-di-thi-chak-pai": {
+      "at": "2026-11-10T15:26:58Z",
+      "url": "https://www.facebook.com/reel/1117772431123956/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:surreal-02-rak-thi-mai-mi-wan-chop": {
+      "at": "2026-11-10T21:38:46Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7706660386703019284"
+    },
+    "facebook-page:surreal-02-rak-thi-mai-mi-wan-chop": {
+      "at": "2026-11-11T00:38:07Z",
+      "url": "https://www.facebook.com/reel/1599916384690300/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:surreal-03-khit-thueng-thoe-thuk-khuen": {
+      "at": "2026-11-11T00:38:39Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7706706757833248020"
+    },
+    "tiktok:surreal-04-saeng-chao-wan-mai": {
+      "at": "2026-11-11T08:40:26Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7706830925010701576"
+    },
+    "facebook-page:surreal-03-khit-thueng-thoe-thuk-khuen": {
+      "at": "2026-11-11T11:40:10Z",
+      "url": "https://www.facebook.com/reel/1818815976028171/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "facebook-page:surreal-04-saeng-chao-wan-mai": {
+      "at": "2026-11-11T16:55:35Z",
+      "url": "https://www.facebook.com/reel/2260129774552707/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:surreal-05-fon-tok-nai-chai": {
+      "at": "2026-11-11T16:56:08Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7706958667593059591"
+    },
+    "facebook-page:surreal-05-fon-tok-nai-chai": {
+      "at": "2026-11-11T23:15:42Z",
+      "url": "https://www.facebook.com/reel/1923046381999231/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:surreal-06-doen-khon-diao": {
+      "at": "2026-11-11T23:16:14Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7707055722361785606"
+    },
+    "facebook-page:concert-01-khon-di-thi-chak-pai": {
+      "at": "2026-11-12T04:59:33Z",
+      "url": "https://www.facebook.com/reel/2321137885302874/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:concert-01-khon-di-thi-chak-pai": {
+      "at": "2026-11-12T05:00:02Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7707145189823057172"
+    },
+    "tiktok:concert-02-rak-thi-mai-mi-wan-chop": {
+      "at": "2026-11-12T13:33:32Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7707277546760785172"
+    },
+    "facebook-page:concert-02-rak-thi-mai-mi-wan-chop": {
+      "at": "2026-11-12T14:20:12Z",
+      "url": "https://www.facebook.com/reel/1773469567470509/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "facebook-page:concert-03-khit-thueng-thoe-thuk-khuen": {
+      "at": "2026-11-12T21:16:42Z",
+      "url": "https://www.facebook.com/reel/1702555431509201/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:concert-03-khit-thueng-thoe-thuk-khuen": {
+      "at": "2026-11-12T21:17:11Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7707397014165736724"
+    },
+    "facebook-page:concert-04-saeng-chao-wan-mai": {
+      "at": "2026-11-13T02:19:41Z",
+      "url": "https://www.facebook.com/reel/1104839248856158/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:concert-04-saeng-chao-wan-mai": {
+      "at": "2026-11-13T02:20:11Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7707475098529271061"
+    },
+    "facebook-page:short-song-h1-24-yut-mai-yom": {
+      "at": "2026-11-13T07:03:53Z",
+      "url": "https://www.facebook.com/reel/1679391310420585/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:short-song-h1-24-yut-mai-yom": {
+      "at": "2026-11-13T07:04:40Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7707547829236944129"
+    },
+    "tiktok:concert-05-fon-tok-nai-chai": {
+      "at": "2026-11-13T16:11:14Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7707689253370662164"
+    },
+    "facebook-page:concert-05-fon-tok-nai-chai": {
+      "at": "2026-11-13T16:24:50Z",
+      "url": "https://www.facebook.com/reel/3609011502594676/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:surreal-07-huachai-si-thao": {
+      "at": "2026-11-13T22:22:28Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7707784893077409042"
+    },
+    "facebook-page:surreal-06-doen-khon-diao": {
+      "at": "2026-11-14T02:53:28Z",
+      "url": "https://www.facebook.com/reel/1523163129863640/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "facebook-page:surreal-07-huachai-si-thao": {
+      "at": "2026-11-14T09:46:18Z",
+      "url": "https://www.facebook.com/reel/2006524496681961/?s=fb_shorts_profile&stack_idx=0"
+    },
+    "tiktok:surreal-09-phleng-khong-khon-nueai": {
+      "at": "2026-11-14T09:46:50Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7707961280887377172"
+    },
+    "tiktok:concert-06-doen-khon-diao": {
+      "at": "2026-11-14T16:21:00Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7708062853118364935"
+    },
+    "tiktok:concert-07-huachai-si-thao": {
+      "at": "2026-11-15T12:49:27Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7708379442183163157"
+    },
+    "tiktok:concert-08-klap-ban-rao": {
+      "at": "2026-11-15T19:14:19Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7708477276064861492"
+    },
+    "tiktok:concert-09-phleng-khong-khon-nueai": {
+      "at": "2026-11-16T04:24:50Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7708620461810126088"
+    },
+    "tiktok:surreal-10-dok-mai-rim-thang": {
+      "at": "2026-11-16T13:19:39Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7708758303538482453"
+    },
+    "tiktok:concert-10-dok-mai-rim-thang": {
+      "at": "2026-11-16T23:11:40Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7708910856800570644"
+    },
+    "tiktok:concert-11-sanya-chak-chai": {
+      "at": "2026-11-17T06:09:41Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7709018544070987009"
+    },
+    "facebook-page:photo-03-khit-thueng-thoe-thuk-khuen": {
+      "at": "2026-11-18T07:34:33Z",
+      "url": "https://www.facebook.com/1349201551618019/posts/122110173129529696"
+    },
+    "tiktok:surreal-11-sanya-chak-chai": {
+      "at": "2026-11-18T14:59:38Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7709526214230281490"
+    },
+    "facebook-page:photo-49-luai-mai-yut-v49": {
+      "at": "2026-11-18T22:55:20Z",
+      "url": "https://www.facebook.com/1349201551618019/posts/122110413375529696"
+    },
+    "tiktok:short-karaoke-28-khuen-thi-yang-mai-lap-v28": {
+      "at": "2026-11-18T22:55:57Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7709648961648282932"
+    },
+    "facebook-page:photo-48-luai-mai-yut-v48": {
+      "at": "2026-11-19T12:31:43Z",
+      "url": "https://www.facebook.com/1349201551618019/posts/122110597047529696"
+    },
+    "tiktok:short-karaoke-30-wan-tham-mada-thi-phi-set": {
+      "at": "2026-11-19T12:32:26Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7709859384909679880"
+    },
+    "facebook-page:surreal-09-phleng-khong-khon-nueai": {
+      "at": "2026-11-20T18:57:42Z",
+      "url": "https://www.facebook.com/reel/2318397809004268"
+    },
+    "tiktok:surreal-12-khuen-thi-mai-mi-dao": {
+      "at": "2026-11-20T18:58:20Z",
+      "url": "https://www.tiktok.com/@aeris.music4/video/7710329874786815233"
+    }
+  },
+  "refused": {
+    "facebook-page:short-song-h2-29-takorn-kong-fa": {
+      "at": "2026-11-20T15:13:37Z",
+      "reason": "clip below the standard: loudness normalised; no clipping; picture is not frozen"
+    },
+    "facebook-page:short-song-h3-29-takorn-kong-fa": {
+      "at": "2026-11-20T15:13:44Z",
+      "reason": "clip below the standard: loudness normalised; no clipping; picture is not frozen"
+    }
+  }
+}

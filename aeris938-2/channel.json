@@ -1,0 +1,34 @@
+{
+  "_comment": "aeris938-2 — the four surfaces only. This is the single source of truth for which accounts AR grows. Anything not listed here is out of scope.",
+  "youtube": {
+    "handle": "@aerismusicth",
+    "url": "https://www.youtube.com/@aerismusicth",
+    "token": "ch3",
+    "only_channel": true,
+    "_only_channel_comment": "K, 2026-11-02: build ONE YouTube channel only. Do not grow ch1/ch2/ch4 here."
+  },
+  "facebook": {
+    "name": "เพลงส้นทีนไรเนี่ย",
+    "page_id": "61595890900382",
+    "url": "https://www.facebook.com/sontinkwai",
+    "username": "sontinkwai",
+    "status": "api-only",
+    "_status_comment": "K, 2026-11-17: the Meta System User token is live and never expires, so the safe Graph API route revives the Page (K: 'ไปปั้นเพจต่อ'). Status is `api-only`, NOT `active`: the Graph API posts (Reels, cover photos, Shopee link posts) and reads insights, but a browser session must NEVER drive the Page — that cron-cadence browser touch is the automation signature Meta caught (K, 2026-11-15). Every browser-facing consumer (session_guard, admin, social_stats) reads `api-only` and stays away; crosspost posts through fb_graph. To halt the Page entirely, set status back to 'paused'."
+  },
+  "tiktok": {
+    "handle": "@aeris.music4",
+    "url": "https://www.tiktok.com/@aeris.music4"
+  },
+  "shopee_affiliate": {
+    "short": "https://th.shp.ee/6hv2uk89",
+    "dashboard": "https://affiliate.shopee.co.th/",
+    "account": "navintas",
+    "onboarded": true,
+    "links": {
+      "youtube": "https://s.shopee.co.th/8pn3G4alfI",
+      "tiktok": "https://s.shopee.co.th/60SrsstoP6",
+      "facebook": "https://s.shopee.co.th/2qVq75ACtW"
+    },
+    "_comment": "Onboarded 2026-11-02 (AR read the live dashboard; account navintas). Per-surface s.shopee.co.th links re-minted 2026-11-03 via the Custom Link tool with Sub_id youtube/tiktok/facebook, targeting a music-lifestyle product search (หูฟังบลูทูธ) so a tap lands on something buyable rather than the homepage that gave 0 clicks. th.shp.ee strips sub_id, so use these for attribution. Source of truth for the description footer is music938-1/channel/monetization.json."
+  }
+}

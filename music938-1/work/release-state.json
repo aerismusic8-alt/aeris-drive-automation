@@ -1,0 +1,920 @@
+{
+ "released": [
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h1-01-khon-di-thi-chak-pai",
+   "video_id": "ANwgi7J_ras",
+   "at": "2026-10-30T16:03:21+00:00",
+   "public": true,
+   "made_public_at": "2026-10-30T16:06:00+00:00",
+   "retired_at": "2026-11-01T09:09:48+00:00"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h2-01-khon-di-thi-chak-pai",
+   "video_id": "JId5J48t4a4",
+   "at": "2026-10-30T16:03:50+00:00",
+   "public": true,
+   "made_public_at": "2026-10-30T16:06:00+00:00",
+   "retired_at": "2026-11-01T09:09:56+00:00"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h3-01-khon-di-thi-chak-pai",
+   "video_id": "CXRH7sW6Gcw",
+   "at": "2026-10-30T16:03:57+00:00",
+   "public": true,
+   "made_public_at": "2026-10-30T16:06:00+00:00",
+   "retired_at": "2026-11-01T09:10:03+00:00"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "ASuxGEvJBlw",
+   "at": "2026-10-30T16:57:04+00:00",
+   "public": true,
+   "replaces": "oliw1meKfcQ",
+   "retired_at": "2026-11-04T07:54:25+00:00",
+   "replaced_at": "2026-10-30T16:57:06+00:00",
+   "replaced_from": "oliw1meKfcQ"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "karaoke",
+   "variant": "",
+   "video_id": "SWS1vJJgkow",
+   "at": "2026-10-30T16:11:47+00:00",
+   "public": true,
+   "retired_at": "2026-11-01T09:09:40+00:00"
+  },
+  {
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "kind": "short",
+   "variant": "short-song-h1-02-rak-thi-mai-mi-wan-chop",
+   "video_id": "l7vR7B9nYxY",
+   "at": "2026-10-31T07:01:29+00:00",
+   "public": true,
+   "retired_at": "2026-11-05T15:05:00+00:00"
+  },
+  {
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "kind": "short",
+   "variant": "short-song-h2-02-rak-thi-mai-mi-wan-chop",
+   "video_id": "ROXXhBitMpA",
+   "at": "2026-10-31T07:01:34+00:00",
+   "public": true,
+   "retired_at": "2026-11-05T15:05:17+00:00"
+  },
+  {
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "kind": "short",
+   "variant": "short-song-h3-02-rak-thi-mai-mi-wan-chop",
+   "video_id": "rmlCjP4wvUI",
+   "at": "2026-10-31T07:01:39+00:00",
+   "public": true,
+   "retired_at": "2026-11-05T15:05:36+00:00"
+  },
+  {
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "kind": "song",
+   "variant": "",
+   "video_id": "SZO66B-RIIQ",
+   "at": "2026-10-31T07:01:43+00:00",
+   "public": true,
+   "retired_at": "2026-11-04T07:54:38+00:00"
+  },
+  {
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "kind": "karaoke",
+   "variant": "",
+   "video_id": "ohmKsjI5Sq8",
+   "at": "2026-10-31T07:01:47+00:00",
+   "public": true,
+   "retired_at": "2026-11-08T09:30:00+00:00"
+  },
+  {
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "kind": "short",
+   "variant": "short-song-h1-03-khit-thueng-thoe-thuk-khuen",
+   "video_id": "51EuOXD3HPA",
+   "at": "2026-10-31T07:01:53+00:00",
+   "public": true,
+   "retired_at": "2026-11-05T15:05:57+00:00"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "karaoke",
+   "variant": "",
+   "video_id": "4xcbYYhFP3A",
+   "at": "2026-11-01T09:09:40+00:00",
+   "public": true,
+   "replaces": "SWS1vJJgkow",
+   "retired_at": "2026-11-08T09:30:00+00:00"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h1-01-khon-di-thi-chak-pai",
+   "video_id": "",
+   "at": "2026-11-01T09:09:48+00:00",
+   "public": true,
+   "replaces": "ANwgi7J_ras",
+   "retired_at": "2026-11-04T07:55:12+00:00"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h2-01-khon-di-thi-chak-pai",
+   "video_id": "hy_0sr-uHGI",
+   "at": "2026-11-01T09:09:56+00:00",
+   "public": true,
+   "replaces": "JId5J48t4a4",
+   "retired_at": "2026-11-05T15:04:34+00:00"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h3-01-khon-di-thi-chak-pai",
+   "video_id": "zkESEHVZ7A4",
+   "at": "2026-11-01T09:10:03+00:00",
+   "public": true,
+   "replaces": "CXRH7sW6Gcw",
+   "retired_at": "2026-11-05T15:04:47+00:00"
+  },
+  {
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "kind": "short",
+   "variant": "short-song-h2-03-khit-thueng-thoe-thuk-khuen",
+   "video_id": "",
+   "at": "2026-11-01T09:10:19+00:00",
+   "public": true,
+   "retired_at": "2026-11-06T14:43:33+00:00"
+  },
+  {
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "kind": "short",
+   "variant": "short-song-h3-03-khit-thueng-thoe-thuk-khuen",
+   "video_id": "",
+   "at": "2026-11-01T09:10:27+00:00",
+   "public": true,
+   "retired_at": "2026-11-06T14:43:51+00:00"
+  },
+  {
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "kind": "song",
+   "variant": "",
+   "video_id": "448XiIvWgRA",
+   "at": "2026-11-02T07:06:16+00:00",
+   "public": true,
+   "retired_at": "2026-11-04T07:54:48+00:00"
+  },
+  {
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "kind": "karaoke",
+   "variant": "",
+   "video_id": "MEwzH-g07kA",
+   "at": "2026-11-02T07:06:22+00:00",
+   "public": true,
+   "retired_at": "2026-11-08T09:30:00+00:00"
+  },
+  {
+   "slug": "04-saeng-chao-wan-mai",
+   "kind": "short",
+   "variant": "short-song-h1-04-saeng-chao-wan-mai",
+   "video_id": "",
+   "at": "2026-11-02T07:06:28+00:00",
+   "public": true,
+   "retired_at": "2026-11-06T14:44:01+00:00"
+  },
+  {
+   "slug": "04-saeng-chao-wan-mai",
+   "kind": "short",
+   "variant": "short-song-h2-04-saeng-chao-wan-mai",
+   "video_id": "",
+   "at": "2026-11-02T07:06:35+00:00",
+   "public": true,
+   "retired_at": "2026-11-06T14:44:19+00:00"
+  },
+  {
+   "slug": "04-saeng-chao-wan-mai",
+   "kind": "short",
+   "variant": "short-song-h3-04-saeng-chao-wan-mai",
+   "video_id": "",
+   "at": "2026-11-02T07:06:41+00:00",
+   "public": true
+  },
+  {
+   "slug": "04-saeng-chao-wan-mai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "vSLWJYCihTI",
+   "at": "2026-11-02T07:06:48+00:00",
+   "public": true,
+   "retired_at": "2026-11-04T07:54:58+00:00"
+  },
+  {
+   "slug": "04-saeng-chao-wan-mai",
+   "kind": "karaoke",
+   "variant": "",
+   "video_id": "jgBTOGWyBp8",
+   "at": "2026-11-03T09:57:45+00:00",
+   "public": true,
+   "retired_at": "2026-11-08T09:30:00+00:00"
+  },
+  {
+   "slug": "05-fon-tok-nai-chai",
+   "kind": "short",
+   "variant": "short-song-h1-05-fon-tok-nai-chai",
+   "video_id": "",
+   "at": "2026-11-03T09:57:53+00:00",
+   "public": true
+  },
+  {
+   "slug": "05-fon-tok-nai-chai",
+   "kind": "short",
+   "variant": "short-song-h2-05-fon-tok-nai-chai",
+   "video_id": "",
+   "at": "2026-11-03T09:57:58+00:00",
+   "public": true
+  },
+  {
+   "slug": "05-fon-tok-nai-chai",
+   "kind": "short",
+   "variant": "short-song-h3-05-fon-tok-nai-chai",
+   "video_id": "",
+   "at": "2026-11-03T09:58:03+00:00",
+   "public": true
+  },
+  {
+   "slug": "05-fon-tok-nai-chai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "koYPpT4PnCc",
+   "at": "2026-11-03T09:58:08+00:00",
+   "public": true,
+   "retired_at": "2026-11-04T07:55:05+00:00"
+  },
+  {
+   "slug": "05-fon-tok-nai-chai",
+   "kind": "karaoke",
+   "variant": "",
+   "video_id": "t6NIvNjJtEQ",
+   "at": "2026-11-03T09:58:14+00:00",
+   "public": true,
+   "retired_at": "2026-11-08T09:30:00+00:00"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "",
+   "at": "2026-11-04T07:54:25+00:00",
+   "public": true,
+   "replaces": "ASuxGEvJBlw"
+  },
+  {
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "kind": "song",
+   "variant": "",
+   "video_id": "msgz1QSlw6s",
+   "at": "2026-11-04T07:54:38+00:00",
+   "public": true,
+   "replaces": "SZO66B-RIIQ"
+  },
+  {
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "kind": "song",
+   "variant": "",
+   "video_id": "",
+   "at": "2026-11-04T07:54:48+00:00",
+   "public": true,
+   "replaces": "448XiIvWgRA"
+  },
+  {
+   "slug": "04-saeng-chao-wan-mai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "5jkqF21D5i4",
+   "at": "2026-11-04T07:54:58+00:00",
+   "public": true,
+   "replaces": "vSLWJYCihTI"
+  },
+  {
+   "slug": "05-fon-tok-nai-chai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "QDe4sBEGjwU",
+   "at": "2026-11-04T07:55:05+00:00",
+   "public": true,
+   "replaces": "koYPpT4PnCc"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h1-01-khon-di-thi-chak-pai",
+   "video_id": "zNqUTtCaYxY",
+   "at": "2026-11-04T07:55:12+00:00",
+   "public": true,
+   "replaces": "",
+   "retired_at": "2026-11-08T09:30:00+00:00"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h2-01-khon-di-thi-chak-pai",
+   "video_id": "",
+   "at": "2026-11-05T15:04:34+00:00",
+   "public": true,
+   "replaces": "hy_0sr-uHGI"
+  },
+  {
+   "slug": "01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h3-01-khon-di-thi-chak-pai",
+   "video_id": "",
+   "at": "2026-11-05T15:04:47+00:00",
+   "public": true,
+   "replaces": "zkESEHVZ7A4"
+  },
+  {
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "kind": "short",
+   "variant": "short-song-h1-02-rak-thi-mai-mi-wan-chop",
+   "video_id": "",
+   "at": "2026-11-05T15:05:00+00:00",
+   "public": true,
+   "replaces": "l7vR7B9nYxY"
+  },
+  {
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "kind": "short",
+   "variant": "short-song-h2-02-rak-thi-mai-mi-wan-chop",
+   "video_id": "",
+   "at": "2026-11-05T15:05:17+00:00",
+   "public": true,
+   "replaces": "ROXXhBitMpA"
+  },
+  {
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "kind": "short",
+   "variant": "short-song-h3-02-rak-thi-mai-mi-wan-chop",
+   "video_id": "",
+   "at": "2026-11-05T15:05:36+00:00",
+   "public": true,
+   "replaces": "rmlCjP4wvUI"
+  },
+  {
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "kind": "short",
+   "variant": "short-song-h1-03-khit-thueng-thoe-thuk-khuen",
+   "video_id": "",
+   "at": "2026-11-05T15:05:57+00:00",
+   "public": true,
+   "replaces": "51EuOXD3HPA"
+  },
+  {
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "kind": "short",
+   "variant": "short-song-h2-03-khit-thueng-thoe-thuk-khuen",
+   "video_id": "",
+   "at": "2026-11-06T14:43:33+00:00",
+   "public": true,
+   "replaces": "",
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "kind": "short",
+   "variant": "short-song-h3-03-khit-thueng-thoe-thuk-khuen",
+   "video_id": "",
+   "at": "2026-11-06T14:43:51+00:00",
+   "public": true,
+   "replaces": "",
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "04-saeng-chao-wan-mai",
+   "kind": "short",
+   "variant": "short-song-h1-04-saeng-chao-wan-mai",
+   "video_id": "",
+   "at": "2026-11-06T14:44:01+00:00",
+   "public": true,
+   "replaces": "",
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "04-saeng-chao-wan-mai",
+   "kind": "short",
+   "variant": "short-song-h2-04-saeng-chao-wan-mai",
+   "video_id": "",
+   "at": "2026-11-06T14:44:19+00:00",
+   "public": true,
+   "replaces": "",
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "06-doen-khon-diao",
+   "kind": "song",
+   "variant": "",
+   "video_id": "",
+   "at": "2026-11-06T18:39:59+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "hp-budget-01",
+   "kind": "affiliate",
+   "variant": "short-aff-hp-budget-01",
+   "video_id": "X3A5PMMNgfU",
+   "at": "2026-11-07T15:20:36+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "hp-anc-02",
+   "kind": "affiliate",
+   "variant": "short-aff-hp-anc-02",
+   "video_id": "y-Y2DNmopHk",
+   "at": "2026-11-07T15:20:36+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "06-doen-khon-diao",
+   "kind": "short",
+   "variant": "short-song-h1-06-doen-khon-diao",
+   "video_id": "",
+   "at": "2026-11-08T09:40:10+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "07-huachai-si-thao",
+   "kind": "short",
+   "variant": "short-song-h1-07-huachai-si-thao",
+   "video_id": "",
+   "at": "2026-11-08T09:41:08+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "08-klap-ban-rao",
+   "kind": "short",
+   "variant": "short-song-h1-08-klap-ban-rao",
+   "video_id": "",
+   "at": "2026-11-08T09:42:03+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "spk-bedroom-03",
+   "kind": "affiliate",
+   "variant": "short-aff-spk-bedroom-03",
+   "video_id": "XMbDw6ggVe4",
+   "at": "2026-11-08T09:51:25+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "29-takorn-kong-fa",
+   "kind": "song",
+   "variant": "",
+   "video_id": "eozvJ2kwqIc",
+   "at": "2026-11-08T14:59:10+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "29-takorn-kong-fa",
+   "kind": "short",
+   "variant": "short-song-h1-29-takorn-kong-fa",
+   "video_id": "",
+   "at": "2026-11-08T14:59:14+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "desk-setup-04",
+   "kind": "affiliate",
+   "variant": "short-aff-desk-setup-04",
+   "video_id": "n8At2UBF5Aw",
+   "at": "2026-11-09T18:39:40+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "sleep-listen-05",
+   "kind": "affiliate",
+   "variant": "short-aff-sleep-listen-05",
+   "video_id": "cxATfEGoD0Q",
+   "at": "2026-11-09T18:39:43+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "09-phleng-khong-khon-nueai",
+   "kind": "short",
+   "variant": "short-song-h1-09-phleng-khong-khon-nueai",
+   "video_id": "",
+   "at": "2026-11-09T18:39:47+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "10-dok-mai-rim-thang",
+   "kind": "short",
+   "variant": "short-song-h1-10-dok-mai-rim-thang",
+   "video_id": "",
+   "at": "2026-11-09T18:39:51+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "11-sanya-chak-chai",
+   "kind": "short",
+   "variant": "short-song-h1-11-sanya-chak-chai",
+   "video_id": "",
+   "at": "2026-11-09T18:39:55+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "12-khuen-thi-mai-mi-dao",
+   "kind": "short",
+   "variant": "short-song-h1-12-khuen-thi-mai-mi-dao",
+   "video_id": "",
+   "at": "2026-11-09T18:39:59+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "13-rak-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h1-13-rak-thi-chak-pai",
+   "video_id": "",
+   "at": "2026-11-10T16:23:08+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "14-phleng-klom-khong-mae",
+   "kind": "short",
+   "variant": "short-song-h1-14-phleng-klom-khong-mae",
+   "video_id": "",
+   "at": "2026-11-10T16:23:13+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "15-thanon-sai-kao",
+   "kind": "short",
+   "variant": "short-song-h1-15-thanon-sai-kao",
+   "video_id": "",
+   "at": "2026-11-11T00:32:54+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "16-khwam-fan-thi-yang-mai-tai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "i0f6B26luaw",
+   "at": "2026-11-11T00:32:58+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "17-wan-thi-fa-pen-chai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "d0LS47XbbQo",
+   "at": "2026-11-11T00:33:02+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "18-khon-thi-chan-khoei-rak",
+   "kind": "song",
+   "variant": "",
+   "video_id": "MGg7ngnaff0",
+   "at": "2026-11-11T00:33:06+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "19-lom-nao-kap-khwam-khit-thueng",
+   "kind": "song",
+   "variant": "",
+   "video_id": "",
+   "at": "2026-11-11T16:03:11+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "20-khop-khun-thi-yang-hai-chai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "",
+   "at": "2026-11-11T16:03:14+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "21-sao-na-khoi-phi",
+   "kind": "song",
+   "variant": "",
+   "video_id": "2pte2hsHtGg",
+   "at": "2026-11-11T16:03:16+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "24-yut-mai-yom",
+   "kind": "song",
+   "variant": "",
+   "video_id": "",
+   "at": "2026-11-11T16:03:19+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "06-doen-khon-diao",
+   "kind": "short",
+   "variant": "short-song-h2-06-doen-khon-diao",
+   "video_id": "",
+   "at": "2026-11-11T16:03:22+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "07-huachai-si-thao",
+   "kind": "short",
+   "variant": "short-song-h2-07-huachai-si-thao",
+   "video_id": "",
+   "at": "2026-11-11T16:03:26+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "08-klap-ban-rao",
+   "kind": "short",
+   "variant": "short-song-h2-08-klap-ban-rao",
+   "video_id": "",
+   "at": "2026-11-12T16:44:22+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "09-phleng-khong-khon-nueai",
+   "kind": "short",
+   "variant": "short-song-h2-09-phleng-khong-khon-nueai",
+   "video_id": "",
+   "at": "2026-11-12T16:44:26+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "10-dok-mai-rim-thang",
+   "kind": "short",
+   "variant": "short-song-h2-10-dok-mai-rim-thang",
+   "video_id": "",
+   "at": "2026-11-12T16:44:29+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "11-sanya-chak-chai",
+   "kind": "short",
+   "variant": "short-song-h2-11-sanya-chak-chai",
+   "video_id": "",
+   "at": "2026-11-12T16:44:33+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "12-khuen-thi-mai-mi-dao",
+   "kind": "short",
+   "variant": "short-song-h2-12-khuen-thi-mai-mi-dao",
+   "video_id": "",
+   "at": "2026-11-12T16:44:37+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "13-rak-thi-chak-pai",
+   "kind": "short",
+   "variant": "short-song-h2-13-rak-thi-chak-pai",
+   "video_id": "",
+   "at": "2026-11-12T16:44:41+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "07-huachai-si-thao",
+   "kind": "song",
+   "variant": "",
+   "video_id": "",
+   "at": "2026-11-14T00:51:39+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "08-klap-ban-rao",
+   "kind": "song",
+   "variant": "",
+   "video_id": "SlvZsEx7wsM",
+   "at": "2026-11-14T00:51:43+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "09-phleng-khong-khon-nueai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "p1pYKxfyoUA",
+   "at": "2026-11-14T23:50:31+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "10-dok-mai-rim-thang",
+   "kind": "song",
+   "variant": "",
+   "video_id": "LfXEhBO7sPM",
+   "at": "2026-11-14T23:50:34+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "11-sanya-chak-chai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "b8-SUnuTudU",
+   "at": "2026-11-15T16:46:41+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "12-khuen-thi-mai-mi-dao",
+   "kind": "song",
+   "variant": "",
+   "video_id": "zdKXATDrDW8",
+   "at": "2026-11-15T16:46:43+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "26-ban-lang-lek-khong-rao",
+   "kind": "song",
+   "variant": "",
+   "video_id": "BD8RW22qe00",
+   "at": "2026-11-16T17:14:54+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "13-rak-thi-chak-pai",
+   "kind": "song",
+   "variant": "",
+   "video_id": "mNR4FpPt81s",
+   "at": "2026-11-16T18:21:41+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "24-yut-mai-yom",
+   "kind": "short",
+   "variant": "short-song-h1-24-yut-mai-yom",
+   "video_id": "",
+   "at": "2026-11-18T17:11:35+00:00",
+   "public": true,
+   "thumb_ok": false,
+   "playlist_ok": true
+  },
+  {
+   "slug": "14-phleng-klom-khong-mae",
+   "kind": "song",
+   "variant": "",
+   "video_id": "rZRcsC2-tOA",
+   "at": "2026-11-18T18:48:04+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "49-luai-mai-yut-v49",
+   "kind": "song",
+   "variant": "",
+   "video_id": "-OafPEPrAS0",
+   "at": "2026-11-23T11:39:12+00:00",
+   "public": true,
+   "thumb_ok": null,
+   "playlist_ok": true
+  },
+  {
+   "slug": "34-wan-tham-mada-thi-phi-set-v34",
+   "kind": "song",
+   "variant": "",
+   "video_id": "HXvjCSx0WtQ",
+   "at": "2026-11-23T11:45:52+00:00",
+   "public": true,
+   "thumb_ok": null,
+   "playlist_ok": true
+  },
+  {
+   "slug": "51-wan-di-thi-dai-choe",
+   "kind": "song",
+   "variant": "",
+   "video_id": "AfWVHZQLKoU",
+   "at": "2026-11-24T19:29:59+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "53-mai-mi-wan-yom",
+   "kind": "song",
+   "variant": "",
+   "video_id": "8eJo3rKmm78",
+   "at": "2026-11-24T19:33:23+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "54-khae-thoe-yim",
+   "kind": "song",
+   "variant": "",
+   "video_id": "wyzqBYgtWNc",
+   "at": "2026-11-25T18:41:45+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "15-thanon-sai-kao",
+   "kind": "song",
+   "variant": "",
+   "video_id": "hN_V36vMqlM",
+   "at": "2026-11-25T18:47:00+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  }
+ ],
+ "playlists": {
+  "ch3:short": "PLKlARHtRpKkI",
+  "ch3:song": "PLeA2Vf8N8O5c",
+  "ch3:karaoke": "PLYqvExU9-SLE",
+  "ch3:affiliate": "PLJGMe_36qsS8"
+ }
+}

@@ -1,0 +1,349 @@
+name: AX Music Crosspost (FB Reels + TikTok)
+
+# The one rail that used to need a person: posting Shorts to the Facebook Page
+# and TikTok needs a signed-in browser, and the cloud desktop that holds that
+# login only exists inside a build pod. So the backlog only moved when a pod
+# happened to be up (34 Reels sat unposted). This runs the same rail on GitHub
+# Actions — always on, free for a public repo, no sandbox quota — restoring a
+# saved session from a secret.
+#
+# The session is a credential: `AERIS_STORAGE_STATE_B64` (see
+# `ops/save_storage_state.py`). Refresh it when it dies by signing in on the
+# cloud desktop and re-running the exporter; a dead session makes the run fail
+# loudly and push a phone alert, so it never fails silently.
+#
+# The browser is now the *fallback*, not the only route. When an API token is
+# present the rail posts through the Meta Graph API / TikTok Content Posting API
+# with no browser at all, so K is out of the loop:
+#   FB_PAGE_TOKEN + FB_APP_ID + FB_APP_SECRET   -> Facebook (never-expiring System User token)
+#   TT_CLIENT_KEY + TT_CLIENT_SECRET + TT_REFRESH_TOKEN -> TikTok
+# Both are optional. With neither, everything below behaves exactly as before.
+#
+# Pacing lives in `crosspost.py` (~2 h gap; up to 12 posts/day per surface,
+# at most 1 link post/day). A run posts at most one per platform because the
+# second is inside the gap; run hourly and the gap is what limits throughput,
+# not the schedule.
+#
+# The Facebook rail posts a mix, not only Reels: the queue interleaves cover-art
+# photos and Shopee link posts among the Reels, and `crosspost.py` dispatches by
+# the item's `kind` (see docs/k-free-runbook.md).
+
+on:
+  schedule:
+    # Hourly, so the ~2 h humanised gap between posts (see crosspost.pace_ok) can
+    # land at varied times of day instead of on an exact 2-hourly beat. The gap
+    # itself is what paces the feed; this only gives it the chance to fire
+    # off-beat, and it is also the tick that runs the read-then-retune step.
+    - cron: '0 * * * *'
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: facebook | tiktok | all
+        default: all
+      limit:
+        description: max posts per platform this run
+        default: '1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ax-music-crosspost
+  cancel-in-progress: false
+
+jobs:
+  crosspost:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Playwright + Chromium
+        run: |
+          set -euo pipefail
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Install the clip/thumbnail gate deps
+        # Every posting route — the browser composer (`post_tiktok`,
+        # `post_facebook`) and the API posters (`fb_graph.post_reel`,
+        # `tiktok_api.post_video`) — calls `clip_standard.assert_ok` first, which
+        # measures the file with ffprobe + imageio-ffmpeg + numpy (+ Pillow for the
+        # thumbnail floor). Without them the gate cannot read the clip and refuses
+        # every post. Install them here so a missing dependency can never look like
+        # a quality rejection.
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          python3 -m pip install --quiet --disable-pip-version-check \
+            imageio-ffmpeg numpy Pillow
+
+      - name: Load the freshest session from the durable vault
+        # The Actions secret is a *snapshot*: nothing refreshes it on its own, so
+        # the cookies inside it die every few weeks and the rail then pages K to
+        # sign in again. The durable vault already holds the live cookie set
+        # (written whenever a pod signs in) and has no size cap, so prefer it and
+        # fall back to the secret. Non-fatal: an empty vault must not stop a run
+        # that the secret can still carry.
+        env:
+          OPENHANDS_API_KEY: ${{ secrets.OPENHANDS_API_KEY }}
+          AERIS_STORAGE_STATE: /tmp/aeris-storage-state.json
+        run: |
+          set -uo pipefail
+          if [ -z "${OPENHANDS_API_KEY:-}" ]; then
+            echo "::notice::no OPENHANDS_API_KEY — using the AERIS_STORAGE_STATE_B64 secret"
+            exit 0
+          fi
+          python3 ops/vault_session.py write-state "$AERIS_STORAGE_STATE" \
+            || echo "::notice::vault has no session yet — using the AERIS_STORAGE_STATE_B64 secret"
+          # Keep the path exported for the later steps, whether or not it exists
+          # (browser.connect falls back to the secret when the file is absent).
+          echo "AERIS_STORAGE_STATE=$AERIS_STORAGE_STATE" >> "$GITHUB_ENV"
+
+      - name: Is the saved session still signed in?
+        # Report per surface and never fail here. Facebook and TikTok are
+        # independent logins, and gating the whole run on "all signed in" meant
+        # one expired login stopped the other surface posting for days — run 7
+        # (2026-11-04) failed at this step and skipped 44 pending TikTok Shorts
+        # because Facebook's cookie had died. The next step posts to whichever
+        # surfaces answer; this step only says which.
+        id: probe
+        env:
+          AERIS_STORAGE_STATE_B64: ${{ secrets.AERIS_STORAGE_STATE_B64 }}
+          # API tokens make the browser unnecessary; the probe reports those
+          # surfaces as signed in without launching Chromium.
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_APP_ID: ${{ secrets.FB_APP_ID }}
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+        run: |
+          set -uo pipefail
+          # A credential is the secret blob, the vault file (written by the step
+          # above), or an API token. Any one is enough to post.
+          if [ -z "${AERIS_STORAGE_STATE_B64:-}" ] \
+             && [ ! -s "${AERIS_STORAGE_STATE:-}" ] \
+             && [ -z "${FB_PAGE_TOKEN:-}${TT_REFRESH_TOKEN:-}" ]; then
+            echo "::error::no posting credential at all: set AERIS_STORAGE_STATE_B64 or an API token"
+            exit 1
+          fi
+          for p in facebook tiktok; do
+            # GitHub runs this under `bash -e`, so a bare probe that returns 3
+            # (a parked API-only surface) aborts the step before the case below
+            # can read it — and this step is documented as one that never fails.
+            # `|| rc=$?` keeps the exit code without tripping `-e`.
+            rc=0
+            python3 music938-1/scripts/crosspost.py --probe --platform "$p" || rc=$?
+            # rc 0 = signed in; rc 3 = an API-only surface with no token, which is
+            # parked on purpose and must NOT count as blocked (a red run would make
+            # ntfy ask K to sign in — the exact loop we removed); anything else is
+            # a dead browser session.
+            case "$rc" in
+              0) echo "$p=SIGNED_IN" >> "$GITHUB_OUTPUT" ;;
+              3) echo "$p=PARKED" >> "$GITHUB_OUTPUT"
+                 echo "::notice::$p is API-only and has no token yet — parked, no K needed" ;;
+              4) echo "$p=PAUSED" >> "$GITHUB_OUTPUT"
+                 echo "::notice::$p is paused in channel.json — not posted, not probed" ;;
+              *) echo "$p=SIGNED_OUT" >> "$GITHUB_OUTPUT"
+                 echo "::warning::$p session is dead — posting will skip it" ;;
+            esac
+          done
+
+      - name: Apply the Page description (API only, no browser)
+        # The Page description is the one Page-info field the Graph API can write
+        # (`about`). Doing it here — never by driving a signed-in browser — keeps
+        # the change inside Meta's rules: their terms forbid automated access to
+        # the Products "regardless of whether ... undertaken while logged-in", and
+        # the Graph API is the access Meta granted in advance.
+        #
+        # It is idempotent and skipped while there is no token (parked), so it
+        # costs nothing until the API route is live. `|| rc=$?` keeps the step
+        # green on a parked surface (rc 3) and only a real API rejection (rc 1)
+        # is left to be seen in the log — it must never fail the revenue step
+        # below.
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          set -uo pipefail
+          rc=0
+          python3 ops/apply_fb_brand.py || rc=$?
+          case "$rc" in
+            0) echo "fb page: description current" ;;
+            3) echo "::notice::fb page description skipped — no token (parked)" ;;
+            *) echo "::warning::fb page description not applied (rc $rc; see log)" ;;
+          esac
+
+      - name: Keep the queue augmented and the captions current
+        # The committed queue is what actually posts, so a newly added lane (the
+        # text statuses, 2026-11-18) and any caption fix have to be applied to the
+        # file, not only to the code. `--augment-formats` is add-only, so it can
+        # never drop a pending item whose media is absent on the runner; a
+        # `--rebuild-queue` would. Both are idempotent and touch only unposted
+        # items, and the commit step below records the result.
+        run: |
+          set -uo pipefail
+          python3 music938-1/scripts/crosspost.py --augment-formats \
+            || echo "::warning::queue augment failed (see log) — queue left as-is"
+          python3 music938-1/scripts/crosspost.py --refresh-captions \
+            || echo "::warning::caption refresh failed (see log) — captions left as-is"
+
+      - name: Read how the last posts are doing and retune the queue
+        # K (2026-11-09): before posting the next job, check how the last ones did;
+        # change a format that is not getting a response; keep looping until one
+        # responds, then repeat it. `engagement.py` reads the one free per-post
+        # number the FB/TK surfaces expose (the public TikTok play count), and only
+        # retunes when a format leads on a real sample. With no signal it changes
+        # nothing, so this step is safe to run every hour.
+        run: |
+          set -uo pipefail
+          # `engagement.py` exits 0 when there is simply no readable signal yet —
+          # that is normal and it retunes nothing. A NON-zero exit is a real bug,
+          # so it is surfaced as a visible annotation instead of a silent "skipped".
+          # It is kept non-fatal on purpose: a flaky TikTok page read must never
+          # block the posting step below, which is the revenue action.
+          python3 music938-1/scripts/engagement.py --apply \
+            || echo "::warning::engagement read failed (see log) — queue not retuned this run"
+
+      - name: Post the pending Shorts
+        env:
+          AERIS_STORAGE_STATE_B64: ${{ secrets.AERIS_STORAGE_STATE_B64 }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_APP_ID: ${{ secrets.FB_APP_ID }}
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+          # The job token, as in ax-music-release.yml: fetch_media reads the
+          # public media release with it. No personal PAT is stored.
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FB_STATE: ${{ steps.probe.outputs.facebook }}
+          TK_STATE: ${{ steps.probe.outputs.tiktok }}
+        run: |
+          set -uo pipefail
+          PLAT="${{ github.event.inputs.platform || 'all' }}"
+          LIMIT="${{ github.event.inputs.limit || '1' }}"
+          python3 music938-1/scripts/crosspost.py --status
+          # Post only to the surfaces whose session answered the probe. A manual
+          # dispatch naming one platform still forces it.
+          for p in facebook tiktok; do
+            if [ "$PLAT" != "all" ] && [ "$PLAT" != "$p" ]; then continue; fi
+            case "$p" in
+              facebook) state="${FB_STATE:-}" ;;
+              tiktok)   state="${TK_STATE:-}" ;;
+            esac
+            if [ "$state" = "PARKED" ]; then
+              # API-only surface with no token. Parked, not broken: stay quiet and
+              # green. It resumes by itself the moment the one-time token exists.
+              n=$(python3 music938-1/scripts/crosspost.py --pending-count --platform "$p" | tail -1)
+              echo "--- $p: parked (API-only, no token; $n pending) — no K needed ---"
+              continue
+            fi
+            if [ "$state" = "PAUSED" ]; then
+              # channel.json status=paused: a deliberate halt. Not posted and not
+              # counted as blocked, so the run stays green and K is not paged —
+              # and, crucially, the live surface still posts in the same run.
+              n=$(python3 music938-1/scripts/crosspost.py --pending-count --platform "$p" | tail -1)
+              echo "--- $p: paused (channel.json status=paused; $n pending) — not posted ---"
+              continue
+            fi
+            if [ "$PLAT" = "all" ] && [ "$state" != "SIGNED_IN" ]; then
+              # Blocked, not empty: there is work waiting and the session cannot
+              # carry it. Record the count so the final gate can fail the run.
+              n=$(python3 music938-1/scripts/crosspost.py --pending-count --platform "$p" | tail -1)
+              echo "--- $p: skipped (session not signed in; $n pending) ---"
+              echo "$n" >> /tmp/blocked-pending.txt
+              continue
+            fi
+            echo "--- $p ---"
+            # A gate refusal (clip floor / Gemini verdict) is not "nothing to
+            # post". The two looked identical here because `|| echo` swallowed
+            # both, so every run was green while the surface posted nothing for
+            # days. Capture the log, surface refusals as an annotation, and keep
+            # the run green (a refusal is a content fix, not a broken rail).
+            postlog=$(mktemp)
+            python3 music938-1/scripts/crosspost.py --post --platform "$p" --limit "$LIMIT" \
+              2>&1 | tee "$postlog" \
+              || echo "$p: nothing posted this run (cadence hold or signed out)"
+            refused=$(grep -c "REFUSED by a gate" "$postlog" || true)
+            if [ "${refused:-0}" -gt 0 ]; then
+              echo "::warning::$p: $refused clip(s) refused by the QC gate — see the reason in the log below"
+              grep "REFUSED by a gate" "$postlog" | head -5
+            fi
+            rm -f "$postlog"
+          done
+
+      - name: Commit the crosspost state
+        # `if: always()` because this must run even when a surface is blocked.
+        # The posting loop writes the ledger as it goes, so a run that posts to
+        # TikTok and is then blocked on Facebook has real state to save. With the
+        # old order — gate first, commit second — the gate's non-zero exit skipped
+        # this step, the successful TikTok post was never recorded, and the next
+        # run posted it a second time.
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name  "ax-music-crosspost"
+          git config user.email "ax-music-crosspost@users.noreply.github.com"
+          # Add each file on its own: `git add a b c` adds nothing if any path is
+          # missing, and the engagement files do not exist until the loop has run.
+          for f in crosspost-state.json crosspost-queue.json \
+                   engagement-cache.json engagement.json; do
+            git add "music938-1/work/$f" 2>/dev/null || true
+          done
+          git add music938-1/work/crosspost-state.json
+          if git diff --cached --quiet; then
+            echo "no change to record"
+            exit 0
+          fi
+          git commit -m "data(music): crosspost state $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push
+
+      - name: Fail if a surface was blocked with work waiting
+        # A run that posts nothing because the queue is empty is a normal no-op
+        # and must stay green. A run that posts nothing because the session is
+        # dead, while posts are pending, is a real outage — and for weeks it
+        # looked identical (green) to the healthy case, so K was never told.
+        # This turns that outage red so the ntfy step below fires.
+        #
+        # It runs *after* the commit step on purpose: failing here must not
+        # discard the ledger of whatever did post.
+        run: |
+          set -uo pipefail
+          if [ ! -f /tmp/blocked-pending.txt ]; then
+            echo "no blocked surface with pending work"
+            exit 0
+          fi
+          total=$(awk '{s+=$1} END{print s+0}' /tmp/blocked-pending.txt)
+          if [ "${total:-0}" -gt 0 ]; then
+            echo "::error::$total post(s) pending but the session is signed out; nothing was posted"
+            exit 1
+          fi
+          echo "blocked surfaces had no pending work; nothing lost"
+
+      - name: Notify K on ntfy
+        if: failure()
+        env:
+          TOPIC: ${{ vars.AX_NTFY_TOPIC }}
+        run: |
+          set -euo pipefail
+          [ -n "${TOPIC:-}" ] || { echo "no AX_NTFY_TOPIC set"; exit 0; }
+          # A "sign in on the cloud desktop" alert with no address is not
+          # actionable: the desktop is only reachable at the session's work-2
+          # host, and typing a URL on a phone is the hard part. Point at the
+          # tap-first page, which opens the surface in the signed-in desktop.
+          LINK="${{ vars.AX_LOGIN_URL }}"
+          [ -n "$LINK" ] || LINK="(set the AX_LOGIN_URL repo variable to the work-2 host)"
+          curl -sS --max-time 20 -H "Title: AERIS — session ที่ต้องล็อกอินใหม่" \
+            -H "Tags: warning" -H "Priority: high" \
+            -d "session ของ surface ที่ยังใช้ browser หมดอายุ มีโพสต์ค้างอยู่. แตะปุ่มเดียวจบที่ ${LINK} — ล็อกอินเฉพาะ surface ที่แจ้ง (ปกติคือ TikTok @aeris.music4). Facebook ไม่ใช่ surface ที่ล็อกอินผ่าน browser (status=api-only, โพสต์และวัดผ่าน Graph API) — ถ้าโพสต์ FB หยุด ให้ออก Meta System User token ใหม่ตาม docs/k-free-runbook.md ไม่ใช่ล็อกอิน browser. ถ้าเพิ่งล็อกอิน TikTok แล้วยังแดง ให้รัน ops/login_vault.py save และ ops/save_storage_state.py แล้วตั้ง secret AERIS_STORAGE_STATE_B64 ใหม่" \
+            "https://ntfy.sh/${TOPIC}" || echo "ntfy push failed (non-fatal)"

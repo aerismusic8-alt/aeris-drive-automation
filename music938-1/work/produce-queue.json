@@ -1,0 +1,541 @@
+{
+  "made": 23,
+  "log": [
+    {
+      "slug": "25-thai-5bcb50c5",
+      "title": "คืนที่ยังไม่หลับ",
+      "genre": "lofi",
+      "mood": "calm",
+      "result": "lyric",
+      "flow": false,
+      "offline_rc": 0,
+      "audio": "synth-bed",
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "26-ban-lang-lek-khong-rao",
+      "title": "บ้านหลังเล็กของเรา",
+      "genre": "acoustic",
+      "mood": "warm",
+      "result": "lyric",
+      "flow": false,
+      "offline_rc": 0,
+      "instrumental": true,
+      "audio": "synth-bed",
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "27-fai-nion-kap-chai-thi-la",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: HTTPError: HTTP Error 400: Bad Request"
+      ]
+    },
+    {
+      "slug": "27-khuen-thi-yang-mai-lap-v27",
+      "title": "คืนที่ยังไม่หลับอีกครั้ง",
+      "genre": "lofi",
+      "mood": "calm",
+      "result": "lyric",
+      "flow": true,
+      "audio": "flow",
+      "flow_rc": 0,
+      "instrumental": true
+    },
+    {
+      "slug": "28-khuen-thi-yang-mai-lap-v28",
+      "title": "คืนที่ยังไม่หลับในฝัน",
+      "genre": "lofi",
+      "mood": "calm",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "30-khuen-thi-yang-mai-lap-v30",
+      "result": "no-draft",
+      "problems": [
+        "[verse] line is 39 Thai chars: 'ฟุ้งกรามเสียงกระตุ้นกล้ามเนื้อพยายามวัน'",
+        "[verse] line is 36 Thai chars: 'จอแสงสร้างให้เห็นฝันควบคู่อิโลโอเดย์'"
+      ]
+    },
+    {
+      "slug": "30-khuen-thi-yang-mai-lap-v30",
+      "result": "no-draft",
+      "problems": [
+        "[verse] line is 39 Thai chars: 'ฟุ้งกรามเสียงกระตุ้นกล้ามเนื้อพยายามวัน'",
+        "[verse] line is 36 Thai chars: 'จอแสงสร้างให้เห็นฝันควบคู่อิโลโอเดย์'"
+      ]
+    },
+    {
+      "slug": "30-khuen-thi-yang-mai-lap-v30",
+      "result": "no-draft",
+      "problems": [
+        "[verse] line is 39 Thai chars: 'ฟุ้งกรามเสียงกระตุ้นกล้ามเนื้อพยายามวัน'",
+        "[verse] line is 36 Thai chars: 'จอแสงสร้างให้เห็นฝันควบคู่อิโลโอเดย์'"
+      ]
+    },
+    {
+      "slug": "30-khuen-thi-yang-mai-lap-v30",
+      "result": "no-draft",
+      "problems": [
+        "[verse] line is 39 Thai chars: 'ฟุ้งกรามเสียงกระตุ้นกล้ามเนื้อพยายามวัน'",
+        "[verse] line is 36 Thai chars: 'จอแสงสร้างให้เห็นฝันควบคู่อิโลโอเดย์'"
+      ]
+    },
+    {
+      "slug": "30-khuen-thi-yang-mai-lap-v30",
+      "result": "no-draft",
+      "problems": [
+        "[verse] line is 39 Thai chars: 'ฟุ้งกรามเสียงกระตุ้นกล้ามเนื้อพยายามวัน'",
+        "[verse] line is 36 Thai chars: 'จอแสงสร้างให้เห็นฝันควบคู่อิโลโอเดย์'"
+      ]
+    },
+    {
+      "slug": "30-khuen-thi-yang-mai-lap-v30",
+      "result": "no-draft",
+      "problems": [
+        "[verse] line is 39 Thai chars: 'ฟุ้งกรามเสียงกระตุ้นกล้ามเนื้อพยายามวัน'",
+        "[verse] line is 36 Thai chars: 'จอแสงสร้างให้เห็นฝันควบคู่อิโลโอเดย์'"
+      ]
+    },
+    {
+      "slug": "30-khuen-thi-yang-mai-lap-v30",
+      "result": "no-draft",
+      "problems": [
+        "[verse] line is 39 Thai chars: 'ฟุ้งกรามเสียงกระตุ้นกล้ามเนื้อพยายามวัน'",
+        "[verse] line is 36 Thai chars: 'จอแสงสร้างให้เห็นฝันควบคู่อิโลโอเดย์'"
+      ]
+    },
+    {
+      "slug": "30-khuen-thi-yang-mai-lap-v30",
+      "result": "no-draft",
+      "problems": [
+        "[verse] line is 39 Thai chars: 'ฟุ้งกรามเสียงกระตุ้นกล้ามเนื้อพยายามวัน'",
+        "[verse] line is 36 Thai chars: 'จอแสงสร้างให้เห็นฝันควบคู่อิโลโอเดย์'"
+      ]
+    },
+    {
+      "slug": "30-wan-tham-mada-thi-phi-set",
+      "title": "วันธรรมดาที่พิเศษ",
+      "genre": "pop",
+      "mood": "warm",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "31-wan-tham-mada-thi-phi-set-v31",
+      "title": "วันธรรมดาที่พิเศษอีกครั้ง",
+      "genre": "pop",
+      "mood": "warm",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "32-wan-tham-mada-thi-phi-set-v32",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: HTTPError: HTTP Error 400: Bad Request"
+      ]
+    },
+    {
+      "slug": "32-wan-tham-mada-thi-phi-set-v32",
+      "title": "วันธรรมดาที่พิเศษในฝัน",
+      "genre": "pop",
+      "mood": "warm",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true
+    },
+    {
+      "slug": "33-wan-tham-mada-thi-phi-set-v33",
+      "title": "วันธรรมดาที่พิเศษยามเช้า",
+      "genre": "pop",
+      "mood": "warm",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true
+    },
+    {
+      "slug": "34-wan-tham-mada-thi-phi-set-v34",
+      "title": "วันธรรมดาที่พิเศษยามค่ำ",
+      "genre": "pop",
+      "mood": "warm",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "35-fai-thi-yang-mai-dap",
+      "title": "ไฟที่ยังไม่ดับ",
+      "genre": "rock",
+      "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "36-fai-thi-yang-mai-dap-v36",
+      "title": "ไฟที่ยังไม่ดับอีกครั้ง",
+      "genre": "rock",
+      "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "37-fai-thi-yang-mai-dap-v37",
+      "title": "ไฟที่ยังไม่ดับในฝัน",
+      "genre": "rock",
+      "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "38-luk-khuen-laeo-pai",
+      "title": "ลุกขึ้นแล้วไป",
+      "genre": "edm",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "only 5/6 sections",
+        "ends with [bridge], not [chorus]"
+      ]
+    },
+    {
+      "slug": "38-luk-khuen-laeo-pai",
+      "title": "ลุกขึ้นแล้วไป",
+      "genre": "edm",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "only 5/6 sections",
+        "ends with [bridge], not [chorus]"
+      ]
+    },
+    {
+      "slug": "38-luk-khuen-laeo-pai",
+      "title": "ลุกขึ้นแล้วไป",
+      "genre": "edm",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "only 5/6 sections",
+        "ends with [bridge], not [chorus]"
+      ]
+    },
+    {
+      "slug": "38-luk-khuen-laeo-pai-v38",
+      "title": "ลุกขึ้นแล้วไปอีกครั้ง",
+      "genre": "edm",
+      "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "39-luk-khuen-laeo-pai-v39",
+      "title": "ลุกขึ้นแล้วไปในฝัน",
+      "genre": "edm",
+      "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "40-luk-khuen-laeo-pai-v40",
+      "title": "ลุกขึ้นแล้วไปยามเช้า",
+      "genre": "edm",
+      "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "41-luk-khuen-laeo-pai-v41",
+      "title": "ลุกขึ้นแล้วไปยามค่ำ",
+      "genre": "edm",
+      "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 from the pulled beds (produce rail fixed)"
+    },
+    {
+      "slug": "42-khuen-ni-mai-tong-khit-arai",
+      "title": "คืนนี้ไม่ต้องคิดอะไร",
+      "genre": "edm",
+      "mood": "hopeful",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 after the produce rail was fixed to pull the beds first"
+    },
+    {
+      "slug": "43-khuen-ni-mai-tong-khit-arai-v43",
+      "title": "คืนนี้ไม่ต้องคิดอะไรอีกครั้ง",
+      "genre": "edm",
+      "mood": "hopeful",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "re-rendered 2026-11-18 after the produce rail was fixed to pull the beds first"
+    },
+    {
+      "slug": "44-party-khuen-ni-mai-yut",
+      "title": "คืนนี้มันส์สุด",
+      "genre": "hiphop",
+      "mood": "hopeful",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: HTTPError: HTTP Error 400: Bad Request"
+      ]
+    },
+    {
+      "slug": "44-party-khuen-ni-mai-yut",
+      "title": "คืนนี้มันส์สุด",
+      "genre": "hiphop",
+      "mood": "hopeful",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: HTTPError: HTTP Error 400: Bad Request"
+      ]
+    },
+    {
+      "slug": "44-party-khuen-ni-mai-yut",
+      "title": "คืนนี้มันส์สุด",
+      "genre": "hiphop",
+      "mood": "hopeful",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: HTTPError: HTTP Error 400: Bad Request"
+      ]
+    },
+    {
+      "slug": "44-party-khuen-ni-mai-yut-v44",
+      "title": "คืนนี้มันส์สุดอีกครั้ง",
+      "genre": "hiphop",
+      "mood": "hopeful",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: HTTPError: HTTP Error 400: Bad Request"
+      ]
+    },
+    {
+      "slug": "44-party-khuen-ni-mai-yut-v44",
+      "title": "คืนนี้มันส์สุดอีกครั้ง",
+      "genre": "hiphop",
+      "mood": "hopeful",
+      "result": "no-draft",
+      "problems": [
+        "[chorus] has Latin text: 'อะ๊พ ซโอเอ หรือ ทาง<|reserved_200303|>'"
+      ]
+    },
+    {
+      "slug": "44-party-khuen-ni-mai-yut-v44",
+      "title": "คืนนี้มันส์สุดอีกครั้ง",
+      "genre": "hiphop",
+      "mood": "hopeful",
+      "result": "no-draft",
+      "problems": [
+        "[chorus] has Latin text: 'อะ๊พ ซโอเอ หรือ ทาง<|reserved_200303|>'"
+      ]
+    },
+    {
+      "slug": "44-party-khuen-ni-mai-yut-v44",
+      "title": "คืนนี้มันส์สุดในฝัน",
+      "genre": "hiphop",
+      "mood": "hopeful",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "rendered 2026-11-18 (numpy was missing from the pod)"
+    },
+    {
+      "slug": "45-party-khuen-ni-mai-yut-v45",
+      "title": "คืนนี้มันส์สุดยามเช้า",
+      "genre": "hiphop",
+      "mood": "hopeful",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true,
+      "note": "rendered 2026-11-18 (numpy was missing from the pod)"
+    },
+    {
+      "slug": "46-party-khuen-ni-mai-yut-v46",
+      "title": "คืนนี้มันส์สุดยามค่ำ",
+      "genre": "hiphop",
+      "mood": "hopeful",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "instrumental": true
+    },
+    {
+      "slug": "47-luai-mai-yut",
+      "title": "จัดเต็มทุกบาร์",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: HTTPError: HTTP Error 400: Bad Request"
+      ]
+    },
+    {
+      "slug": "47-luai-mai-yut",
+      "title": "จัดเต็มทุกบาร์",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "remaster_rc": 0,
+      "instrumental": true
+    },
+    {
+      "slug": "48-luai-mai-yut-v48",
+      "title": "จัดเต็มทุกบาร์อีกครั้ง",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "only 0/6 sections"
+      ]
+    },
+    {
+      "slug": "48-luai-mai-yut-v48",
+      "title": "จัดเต็มทุกบาร์อีกครั้ง",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "only 0/6 sections"
+      ]
+    },
+    {
+      "slug": "48-luai-mai-yut-v48",
+      "title": "จัดเต็มทุกบาร์อีกครั้ง",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "remaster_rc": 0,
+      "instrumental": true
+    },
+    {
+      "slug": "49-luai-mai-yut-v49",
+      "title": "จัดเต็มทุกบาร์ในฝัน",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "remaster_rc": 0,
+      "instrumental": true
+    },
+    {
+      "slug": "51-luai-mai-yut-v51",
+      "title": "จัดเต็มทุกบาร์ยามเช้า",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: RuntimeError: no reader available: api=GEMINI_API_KEY is not set; web=<urlopen error [Errno 111] Connection refused>"
+      ]
+    },
+    {
+      "slug": "51-luai-mai-yut-v51",
+      "title": "จัดเต็มทุกบาร์ยามเช้า",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: RuntimeError: no reader available: api=GEMINI_API_KEY is not set; web=<urlopen error [Errno 111] Connection refused>"
+      ]
+    },
+    {
+      "slug": "51-luai-mai-yut-v51",
+      "title": "จัดเต็มทุกบาร์ยามเช้า",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: RuntimeError: no reader available: api=GEMINI_API_KEY is not set; web=<urlopen error [Errno 111] Connection refused>"
+      ]
+    },
+    {
+      "slug": "51-luai-mai-yut-v51",
+      "title": "จัดเต็มทุกบาร์ยามค่ำ",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: RuntimeError: no reader available: api=GEMINI_API_KEY is not set; web=<urlopen error [Errno 111] Connection refused>"
+      ]
+    },
+    {
+      "slug": "51-luai-mai-yut-v51",
+      "title": "จัดเต็มทุกบาร์ยามค่ำ",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "no-draft",
+      "problems": [
+        "pollinations: RuntimeError: no reader available: api=GEMINI_API_KEY is not set; web=<urlopen error [Errno 111] Connection refused>"
+      ]
+    }
+  ],
+  "total_made": 22
+}

@@ -1,0 +1,220 @@
+name: AX Music Produce (continuous raw material)
+
+# Keeps making new songs as raw material for other AIs to build clips from.
+#
+# K: "งานเพลงต้องสร้างต่อเนื่องไว้เป็นวัตถุดิบให้ ai เอาไปสร้างคลิปด้วยแล้วล่ะ".
+#
+# Why GitHub Actions and not the OpenHands sandbox: the lyric channel that needs
+# no login (Duck.ai) is driven over the cloud desktop's CDP port, so on a bare
+# runner it is unreachable — but pollinations is plain HTTP, and the master is
+# synthesised with ffmpeg and the cover drawn with PIL, none of which need a
+# browser or a credential. So a runner can produce a song on its own. It runs on
+# ubuntu-latest (free minutes on a public repo), not the self-hosted Windows box.
+#
+# This lane is beds, not songs. A Flow Music vocal render needs the signed-in
+# desktop, which lives in the sandbox, so it is passed --no-flow and its output is
+# labelled `audio: synth-bed` in the catalogue. Before 2026-11-07 the runner ran
+# the same command as the sandbox and the two were indistinguishable in the pack,
+# so a bed could be shipped as a "song" (K caught it). Real songs come from the
+# sandbox loop; this keeps raw material flowing when the desktop is unavailable.
+#
+# Each run: draft one lyric -> synthesise the bed -> draw the cover -> upload
+# the media to the public `media-938` release -> commit the refreshed share
+# catalog. No secret beyond the job's own GITHUB_TOKEN, which is why this can
+# never be blocked by an expired PAT.
+
+on:
+  schedule:
+    # Every 4 hours. One item per run is ~6/day, which is more than the release
+    # rail consumes, so the material always leads demand — but not so fast that
+    # the theme pool (12 themes x 5 variants) empties in a fortnight. GitHub drops
+    # a scheduled run when the queue is busy, so a missed tick costs one bed.
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Songs to produce this run"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ax-music-produce
+  # Gemini's advice (2026-11-18), after a run hung 15+ min in the install step
+  # and 4 more queued behind it. cancel-in-progress kills a stuck run so the next
+  # one starts on a fresh runner instead of waiting out the 360-minute default.
+  # Safe here: a run is one song, and next_number() derives from the committed
+  # slugs, so a cancelled run leaves no numbering hole.
+  cancel-in-progress: true
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    # Gemini's advice (2026-11-18): the GitHub default is 360 minutes, so a hung
+    # step holds the concurrency slot for 6 hours. A produce run is a couple of
+    # minutes; 20 is a generous ceiling that turns a hang into a fast failure.
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg, the SoundFont sampler, and Pillow
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fluidsynth \
+            fluid-soundfont-gm musescore-general-soundfont
+          # fluidsynth is the General-MIDI path K rejected; the beds are pulled
+          # pre-rendered through real instruments instead (see the pull step) and
+          # AX_REQUIRE_REAL_INSTRUMENTS makes a GM render fail the run.
+          python3 -m pip install --quiet --disable-pip-version-check Pillow mido numpy imageio-ffmpeg websocket-client
+          # imageio-ffmpeg is the ffmpeg `ops/remaster_songs.py` resolves; without
+          # it the new master's remaster step fails and the song ships at -23.9
+          # LUFS, under the floor (measured 2026-11-18).
+
+      # The beds must be on disk *before* the produce step: `soundfont.pulled_bed`
+      # looks for a shipped WAV and, with AX_REQUIRE_REAL_INSTRUMENTS set, raises
+      # when it finds none rather than falling back to General-MIDI. With the pull
+      # below the produce step every song shipped lyric-only (`audio: none`, #42-43,
+      # found 2026-11-18) and the step's continue-on-error kept the run green.
+      - name: Pull the real-instrument beds already on the release
+        # The beds are rendered through the sfizz sampler on a pod that has the
+        # gigabyte banks and shipped on the media release. A runner cannot build
+        # the sampler, so it pulls the beds and only tiles them; without this pull
+        # the song bed falls to the General-MIDI path K rejected.
+        env:
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 music938-1/scripts/pull_media.py --only ambient
+
+      - name: Produce the next bed (no Flow, no login)
+        working-directory: music938-1
+        env:
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The drafter of record is the Gemini API free tier (Gemini's own
+          # advice, 2026-11-18): the keyless channels cannot run headless AND
+          # stopped answering the Thai rap prompt. Without this secret the step
+          # falls through to duck/pollinations; add it under repo secrets.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # The song bed must be a real instrument, not the General-MIDI timbre K
+          # rejected. With the beds pulled above this renders from a shipped WAV;
+          # if neither the sampler nor a pulled bed is present the step fails
+          # instead of quietly shipping GM.
+          AX_REQUIRE_REAL_INSTRUMENTS: "1"
+        # A rejected lyric draft exits 1, which used to skip every step below —
+        # the mood render, the publish and the queue merge all live *after* this
+        # one, so a bad draft also froze the mood clips (found 2026-11-09: two
+        # produce runs failed and the approved clips never reached the release).
+        # The draft is raw material, not a gate: let it fail without taking the
+        # rest of the run with it.
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          # --pack-only rebuilds the share catalog from the release union; the
+          # upload step below then pushes the media. Without it the catalog is
+          # never refreshed in CI and a new song never reaches the share pack.
+          python3 scripts/produce_loop.py --no-flow \
+            --count "${{ github.event.inputs.count || '1' }}" --pack-only
+
+      # The six real-instrument mood clips K approved (2026-11-09). They are
+      # deterministic and cost nothing, but re-rendering all six every 4 hours is
+      # wasted runner time, so `--once` records what it built in a committed state
+      # file and only fills the gaps. Bump STATE_VERSION in the script (or delete
+      # the state file) to force a re-render after a renderer change.
+      - name: Pull the mood clips already on the release
+        # `--once` keys off the clip being on disk, and a fresh checkout has an
+        # empty library/, so without this pull every run re-renders all six and
+        # re-uploads them. With it, `--once` skips and the run stays cheap.
+        env:
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 music938-1/scripts/pull_media.py --only moods
+
+      - name: Render the mood clips (once)
+        working-directory: music938-1
+        env:
+          # The mood clips are bedded on the same real-instrument beds; require
+          # them so a missing pull fails rather than shipping the GM timbre.
+          AX_REQUIRE_REAL_INSTRUMENTS: "1"
+        run: |
+          set -euo pipefail
+          python3 scripts/make_mood_short.py --all --once || \
+            echo "mood clips: render skipped or failed; will retry next run"
+
+      # The produce step is continue-on-error (a rejected lyric draft is raw
+      # material, not a gate), so a render that produced no audio would ride a
+      # green run — exactly how #42-43 shipped lyric-only on 2026-11-18. This
+      # step is the gate, scoped to the records *this* run appended: the queue
+      # already carries old `audio: none` rows and re-checking them would pin the
+      # rail red forever.
+      - name: Verify the new song has audio
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+
+          def log_of(text):
+              try:
+                  return json.loads(text).get("log", [])
+              except Exception:
+                  return []
+
+          path = "music938-1/work/produce-queue.json"
+          now = log_of(Path(path).read_text())
+          try:
+              head = log_of(subprocess.run(
+                  ["git", "show", f"HEAD:{path}"], capture_output=True, text=True,
+                  check=True).stdout)
+          except Exception:
+              head = []
+          new = now[len(head):]
+          bad = [r["slug"] for r in new
+                 if r.get("result") == "lyric" and r.get("audio") in (None, "none")]
+          if bad:
+              print(f"::error::produced with no audio (a script, not a song): {bad}")
+              sys.exit(1)
+          # A draft failure is raw material, not a gate (the produce step is
+          # continue-on-error on purpose), but "every drafter failed" must not be
+          # silent: on 2026-11-18 the rail went green while producing nothing.
+          # Warn so the operator sees it; the mood and publish steps still run.
+          if not [r for r in new if r.get("result") == "lyric"]:
+              print("::warning::no song drafted this run — every drafter failed "
+                    "(read the per-channel lines in the produce step)")
+          print(f"{len(new)} new record(s), all with audio")
+          PY
+
+      - name: Upload the media to the public release
+        env:
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 music938-1/scripts/publish_media.py
+
+      - name: Add the mood clips to the crosspost queue
+        run: |
+          set -euo pipefail
+          # --merge-queue appends only new (platform, video) ids, so the pending
+          # backlog is never dropped when a new format joins the rotation.
+          python3 music938-1/scripts/crosspost.py --merge-queue
+
+      - name: Commit the refreshed share catalog
+        run: |
+          set -euo pipefail
+          git config user.name  "aeris-music-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f share/aeris-music/catalog.json share/aeris-music/catalog.csv
+          git add -A music938-1/lyrics music938-1/work/produce-queue.json \
+                     music938-1/work/mood-clips-state.json \
+                     music938-1/work/crosspost-queue.json \
+                     music938-1/library/covers 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+          else
+            git commit -m "produce: new song + refreshed share catalog"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push
+          fi

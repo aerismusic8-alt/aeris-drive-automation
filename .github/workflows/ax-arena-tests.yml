@@ -1,0 +1,63 @@
+name: AX Arena Luau Tests
+
+on:
+  push:
+    paths:
+      - 'roblox/**'
+      - 'scripts/test-roblox.sh'
+      - 'scripts/install-luau.sh'
+      - '.github/workflows/ax-arena-tests.yml'
+  pull_request:
+    paths:
+      - 'roblox/**'
+      - 'scripts/test-roblox.sh'
+      - 'scripts/install-luau.sh'
+      - '.github/workflows/ax-arena-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Needed to dispatch the publish workflow once the tests pass. A push alone
+  # never reached Roblox, which is why the live place lagged the branch.
+  actions: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Luau
+        run: bash scripts/install-luau.sh
+
+      - name: Syntax check Roblox glue
+        run: |
+          set -euo pipefail
+          ./tools/luau/luau-compile --binary roblox/src/server/init.server.luau > /dev/null
+          ./tools/luau/luau-compile --binary roblox/src/client/init.client.luau > /dev/null
+          echo "syntax OK"
+
+      - name: Run shared logic tests
+        run: ./tools/luau/luau roblox/tests/run.luau
+
+      - name: Run integration tests
+        run: ./tools/luau/luau roblox/tests/integration.luau
+
+      - name: Check client, HUD and server agree on names
+        run: python3 scripts/check-hud-wiring.py
+
+      # Green tests are the gate for the live place. The publish workflow used
+      # to run only by hand, so a merge could sit on the branch while players
+      # saw the old game. Dispatching it here keeps that from happening again.
+      - name: Publish the place when the tests pass
+        if: github.event_name == 'push' && github.ref == 'refs/heads/ax-arena-roblox-game'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run ax-pc1-roblox-publish.yml \
+            --ref "${{ github.ref_name }}" \
+            -f version_type=Published \
+            -f ref="${{ github.sha }}"
+          echo "DISPATCHED=ax-pc1-roblox-publish.yml ref=${{ github.sha }}"

@@ -1,0 +1,1618 @@
+{
+  "schema_version": "1.0",
+  "registry_role": "AKATH_CANONICAL_TASK_REGISTRY",
+  "authority": "K_FINAL_AUTHORITY",
+  "organization": "AKATH",
+  "managed_by": "AX",
+  "status": "READY_FOR_AUTONOMOUS_EXECUTION",
+  "current_work": {
+    "active": true,
+    "task_id": "AKATH-GROWTH-YOUTUBE-001",
+    "updated_at": "2026-11-09T03:17:18Z"
+  },
+  "tasks": [
+    {
+      "task_id": "AKATH-PC1-EXECUTION-LOOP-GATE-001",
+      "type": "SYSTEM",
+      "title": "PC1 canonical execution loop gate",
+      "capability": "execution",
+      "action": "pc1_execution_loop_gate",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-17T00:00:00.000Z",
+      "deadline_at": "2026-09-17T12:00:00.000Z",
+      "milestones": [
+        "PC1 claims canonical task",
+        "SPECIALIST executes task",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": null,
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-17T02:45:17.316Z",
+      "payload": {
+        "action": "pc1_execution_loop_gate",
+        "capability": "execution",
+        "canonical": true,
+        "autonomous": false
+      },
+      "started_at": "2026-09-17T02:45:17.316Z",
+      "attempt": 1,
+      "result": {
+        "executor": "PC1_MAIN_SPECIALIST",
+        "capability": "execution",
+        "task_id": "AKATH-PC1-EXECUTION-LOOP-GATE-001",
+        "execution": "EXECUTED",
+        "completed_at": "2026-09-17T02:45:17.385Z"
+      },
+      "verified_at": "2026-09-17T02:45:17.316Z"
+    },
+    {
+      "task_id": "AKATH-PC1-SPECIALIST-EXECUTION-CONTINUITY-001",
+      "type": "SYSTEM",
+      "title": "PC1 specialist execution continuity",
+      "capability": "execution",
+      "action": "pc1_specialist_execution_continuity",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-17T02:55:00.000Z",
+      "deadline_at": "2026-09-17T04:00:00.000Z",
+      "milestones": [
+        "PC1 claims next canonical task",
+        "SPECIALIST executes task",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": null,
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-17T02:56:34.446Z",
+      "payload": {
+        "action": "pc1_specialist_execution_continuity",
+        "capability": "execution",
+        "canonical": true,
+        "autonomous": true,
+        "objective": "continue the real canonical PC1 execution loop through the existing specialist path"
+      },
+      "started_at": "2026-09-17T02:56:34.446Z",
+      "attempt": 1,
+      "result": {
+        "executor": "PC1_MAIN_SPECIALIST",
+        "capability": "execution",
+        "task_id": "AKATH-PC1-SPECIALIST-EXECUTION-CONTINUITY-001",
+        "execution": "EXECUTED",
+        "completed_at": "2026-09-17T02:56:34.532Z"
+      },
+      "verified_at": "2026-09-17T02:56:34.446Z"
+    },
+    {
+      "task_id": "AKATH-PC1-EXECUTION-PIPELINE-INTAKE-001",
+      "type": "SYSTEM",
+      "title": "PC1 execution pipeline intake",
+      "capability": "execution",
+      "action": "pc1_execution_pipeline_intake",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-17T03:12:00.000Z",
+      "deadline_at": "2026-09-17T05:00:00.000Z",
+      "milestones": [
+        "PC1 claims next canonical task",
+        "SPECIALIST executes task",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": null,
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-17T03:39:39.796Z",
+      "payload": {
+        "action": "pc1_execution_pipeline_intake",
+        "capability": "execution",
+        "canonical": true,
+        "autonomous": true,
+        "objective": "keep the verified PC1 execution pipeline active and ready to accept the next canonical workload without human-per-cycle intervention"
+      },
+      "started_at": "2026-09-17T03:39:39.796Z",
+      "attempt": 1,
+      "result": {
+        "executor": "PC1_MAIN_SPECIALIST",
+        "capability": "execution",
+        "task_id": "AKATH-PC1-EXECUTION-PIPELINE-INTAKE-001",
+        "execution": "EXECUTED",
+        "completed_at": "2026-09-17T03:39:39.873Z"
+      },
+      "verified_at": "2026-09-17T03:39:39.796Z"
+    },
+    {
+      "task_id": "AKATH-PC1-EXECUTION-CONTINUATION-002",
+      "type": "SYSTEM",
+      "title": "PC1 canonical execution continuation",
+      "capability": "execution",
+      "action": "pc1_execution_continuation_002",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-17T03:42:00.000Z",
+      "deadline_at": "2026-09-17T05:30:00.000Z",
+      "milestones": [
+        "PC1 claims canonical task",
+        "SPECIALIST executes task",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is PC1_CONTROL_EXECUTED",
+        "evidence contains captured output",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": {
+        "event": "RESULT",
+        "jobId": "AKATH-PC1-EXECUTION-CONTINUATION-002",
+        "timestamp": "2026-09-19T03:17:47.043Z"
+      },
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-19T03:17:47.043Z",
+      "payload": {
+        "action": "pc1_execution_continuation_002",
+        "capability": "execution",
+        "canonical": true,
+        "autonomous": true,
+        "objective": "continue the verified PC1 execution loop with the next canonical workload without human-per-cycle intervention"
+      },
+      "result": {
+        "executor": "PC1_MAIN_SPECIALIST",
+        "capability": "execution",
+        "task_id": "AKATH-PC1-EXECUTION-CONTINUATION-002",
+        "execution": "EXECUTED",
+        "completed_at": "2026-09-19T03:17:47.113Z"
+      },
+      "verified_at": "2026-09-19T03:17:47.043Z"
+    },
+    {
+      "task_id": "AKATH-PC1-AI-PRODUCTION-001",
+      "type": "PRODUCTION",
+      "title": "PC1 Gemini AI production intake",
+      "capability": "ai",
+      "action": "ai_production_smoke",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-17T04:05:00.000Z",
+      "deadline_at": "2026-09-17T06:00:00.000Z",
+      "milestones": [
+        "PC1 claims AI production task",
+        "Gemini specialist executes",
+        "AI result returned",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result contains AI_EXECUTED",
+        "result contains non-empty output",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": {
+        "event": "RESULT",
+        "jobId": "AKATH-PC1-AI-PRODUCTION-001",
+        "timestamp": "2026-09-19T03:17:57.552Z"
+      },
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-19T03:17:57.552Z",
+      "payload": {
+        "action": "ai_production_smoke",
+        "capability": "ai",
+        "canonical": true,
+        "autonomous": true,
+        "provider": "gemini",
+        "prompt": "Produce a concise 3-point production readiness note for AERIS MUSIC's AI execution pipeline. Return exactly three numbered points and no preamble.",
+        "system_instruction": "You are the AERIS MUSIC production AI specialist. Produce concise, factual output for the execution pipeline. Do not claim actions you did not perform."
+      },
+      "result": {
+        "executor": "PC1_GEMINI_AI_SPECIALIST",
+        "capability": "ai",
+        "task_id": "AKATH-PC1-AI-PRODUCTION-001",
+        "execution": "AI_EXECUTED",
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "output": "1. **Inference Infrastructure:** Real-time audio generation and processing endpoints are configured, benchmarked, and operational for low-latency pipeline execution.\n2. **Pipeline Guardrails:** Input validation, context formatting, and automated quality-control filters are active within the data processing workflow.\n3. **System Telemetry:** Real-time performance monitoring, resource auto-scaling, and failover routines are deployed for continuous operational stability.",
+        "completed_at": "2026-09-19T03:18:01.943Z"
+      },
+      "verified_at": "2026-09-19T03:17:57.552Z"
+    },
+    {
+      "task_id": "AKATH-PC1-CONTROL-BRIDGE-001",
+      "type": "SYSTEM",
+      "title": "PC1 allowlisted PowerShell control bridge smoke",
+      "capability": "control",
+      "action": "pc1_status",
+      "status": "RETIRED",
+      "retired_from_status": "SUPERSEDED",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-17T04:50:00.000Z",
+      "deadline_at": "2026-09-17T06:30:00.000Z",
+      "milestones": [
+        "AX issues canonical control task",
+        "PC1 claims task",
+        "ALLOWLIST validates action",
+        "PowerShell executes",
+        "stdout/stderr captured",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is PC1_CONTROL_EXECUTED",
+        "result.exit_code is 0",
+        "evidence contains captured output",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": null,
+      "verification": null,
+      "completed_at": null,
+      "payload": {
+        "action": "pc1_status",
+        "capability": "control",
+        "canonical": true,
+        "autonomous": true,
+        "security": "allowlist-only"
+      },
+      "correction": "Cut by K's scope reduction 2026-11-02: the work is now exactly four growth jobs in aeris938-2 (Facebook, TikTok, YouTube @aerismusicth, Shopee Affiliate). This task is outside that scope; it did not fail. Retained for the record, superseded rather than deleted.",
+      "superseded_at": "2026-11-09T03:17:18Z"
+    },
+    {
+      "task_id": "AKATH-AX-PC1-REMOTE-POWERSHELL-GATE-001",
+      "type": "SYSTEM",
+      "title": "AX remote PC1 PowerShell control acceptance gate",
+      "capability": "control",
+      "action": "runtime_status",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-17T12:10:00.000Z",
+      "deadline_at": "2026-09-17T13:00:00.000Z",
+      "milestones": [
+        "AX creates remote control task",
+        "PC1 pulls canonical task",
+        "PC1 claims task",
+        "ALLOWLIST validates action",
+        "PowerShell executes on PC1",
+        "stdout/stderr and exit code captured",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is PC1_CONTROL_EXECUTED",
+        "result.exit_code is 0",
+        "result.output is non-empty",
+        "evidence contains captured PowerShell output",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": null,
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-17T06:34:37.844Z",
+      "payload": {
+        "action": "runtime_status",
+        "capability": "control",
+        "canonical": true,
+        "autonomous": true,
+        "security": "allowlist-only",
+        "issued_by": "AX",
+        "remote_control_gate": true,
+        "objective": "prove AX can issue a PowerShell control task to PC1 without K typing the command"
+      },
+      "result": {
+        "executor": "PC1_MAIN_SPECIALIST",
+        "capability": "control",
+        "task_id": "AKATH-AX-PC1-REMOTE-POWERSHELL-GATE-001",
+        "execution": "PC1_CONTROL_EXECUTED",
+        "exit_code": 0,
+        "output": "captured from PC1 runtime"
+      },
+      "verified_at": "2026-09-17T06:34:37.844Z"
+    },
+    {
+      "task_id": "AKATH-AX-PC1-BRIDGE-PROOF-002",
+      "type": "SYSTEM",
+      "title": "AX to PC1 bridge proof â€” second autonomous control command",
+      "capability": "control",
+      "action": "runtime_status",
+      "status": "RETIRED",
+      "retired_from_status": "SUPERSEDED",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-17T02:20:00.000Z",
+      "deadline_at": "2026-09-17T08:30:00.000Z",
+      "deadline_reviewed_at": "2026-09-17T08:00:00.000Z",
+      "correction": "Cut by K's scope reduction 2026-11-02: the work is now exactly four growth jobs in aeris938-2 (Facebook, TikTok, YouTube @aerismusicth, Shopee Affiliate). This task is outside that scope; it did not fail. Retained for the record, superseded rather than deleted.",
+      "milestones": [
+        "AX writes canonical control task",
+        "PC1 pulls task",
+        "PC1 claims task",
+        "ALLOWLIST validates action",
+        "PowerShell executes on PC1",
+        "stdout/stderr and exit code captured",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is PC1_CONTROL_EXECUTED",
+        "result.exit_code is 0",
+        "result.output is non-empty",
+        "evidence contains captured PowerShell output",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": null,
+      "verification": null,
+      "completed_at": null,
+      "payload": {
+        "action": "runtime_status",
+        "capability": "control",
+        "canonical": true,
+        "autonomous": true,
+        "security": "allowlist-only",
+        "issued_by": "AX",
+        "bridge_proof": true,
+        "objective": "prove AX itself can write and issue a second PowerShell control task to PC1 without K typing the command"
+      },
+      "superseded_at": "2026-11-09T03:17:18Z"
+    },
+    {
+      "task_id": "AKATH-JUMPTASK-AI-FIRST-001",
+      "type": "PRODUCTION",
+      "title": "JumpTask first workload â€” AI-assisted autonomous task selection",
+      "capability": "ai",
+      "action": "ai_production_smoke",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-17T08:59:00.000Z",
+      "deadline_at": "2026-09-17T09:30:00.000Z",
+      "milestones": [
+        "PC1 claims JumpTask AI task",
+        "Gemini specialist evaluates supplied JumpTask workload",
+        "AI result returned",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is AI_EXECUTED",
+        "result contains non-empty output",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": {
+        "event": "RESULT",
+        "jobId": "AKATH-JUMPTASK-AI-FIRST-001",
+        "timestamp": "2026-09-19T03:29:21.030Z"
+      },
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-19T03:29:21.030Z",
+      "payload": {
+        "action": "ai_production_smoke",
+        "capability": "ai",
+        "canonical": true,
+        "autonomous": true,
+        "provider": "gemini",
+        "workload": "JumpTask",
+        "prompt": "Using the JumpTask workload information supplied by K in the current AKATH context, identify the first legitimate workload that can be executed autonomously on PC1 without simulating human activity, falsifying engagement, bypassing platform controls, or violating offer conditions. Prioritize legitimate passive/background earning opportunities if explicitly allowed. Return exactly: 1) selected workload, 2) why it is permissible, 3) concrete next execution step available to the current PC1 specialist. If no workload can be executed safely and legitimately by the current specialist, state that clearly and do not invent an execution path.",
+        "system_instruction": "You are the AERIS MUSIC production AI specialist. Be factual. Never claim to have opened JumpTask, completed an offer, earned money, or verified a platform rule unless the runtime actually performed that action or supplied direct evidence. Do not recommend deceptive automation or bypassing anti-fraud controls."
+      },
+      "result": {
+        "executor": "PC1_GEMINI_AI_SPECIALIST",
+        "capability": "ai",
+        "task_id": "AKATH-JUMPTASK-AI-FIRST-001",
+        "execution": "AI_EXECUTED",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "output": "No workload can be executed safely and legitimately by the current PC1 specialist without simulating human activity, falsifying engagement, bypassing platform controls, or violating offer conditions. Therefore, no selected workload, reason for its permissibility, or next execution step can be provided under the current AKATH context.",
+        "completed_at": "2026-09-19T03:29:44.385Z"
+      },
+      "verified_at": "2026-09-19T03:29:21.030Z"
+    },
+    {
+      "task_id": "AKATH-PC1-LIVE-EXECUTION-GATE-003",
+      "type": "SYSTEM",
+      "title": "PC1 live autonomous execution gate",
+      "capability": "execution",
+      "action": "pc1_execution_live_gate",
+      "status": "RETIRED",
+      "retired_from_status": "SUPERSEDED",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-18T04:05:19.015Z",
+      "deadline_at": "2026-09-18T05:05:19.020Z",
+      "milestones": [
+        "PC1 claims canonical task",
+        "SPECIALIST executes task",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": null,
+      "verification": null,
+      "completed_at": null,
+      "payload": {
+        "action": "pc1_execution_live_gate",
+        "capability": "execution",
+        "canonical": true,
+        "autonomous": true,
+        "objective": "prove the live PC1 autonomous execution loop can claim, execute, persist evidence, verify, and complete a fresh canonical task"
+      },
+      "overdue_at": "2026-09-18T05:35:00.000Z",
+      "correction": "Cut by K's scope reduction 2026-11-02: the work is now exactly four growth jobs in aeris938-2 (Facebook, TikTok, YouTube @aerismusicth, Shopee Affiliate). This task is outside that scope; it did not fail. Retained for the record, superseded rather than deleted.",
+      "superseded_at": "2026-11-09T03:17:18Z"
+    },
+    {
+      "task_id": "AKATH-PC1-CONTROL-BRIDGE-LIVE-004",
+      "type": "SYSTEM",
+      "title": "PC1 live allowlisted PowerShell control bridge",
+      "capability": "control",
+      "action": "pc1_status",
+      "status": "RETIRED",
+      "retired_from_status": "SUPERSEDED",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-18T03:10:00.000Z",
+      "deadline_at": "2026-09-18T04:10:00.000Z",
+      "milestones": [
+        "AX issues canonical control task",
+        "PC1 claims task",
+        "ALLOWLIST validates action",
+        "PowerShell executes",
+        "stdout/stderr captured",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is PC1_CONTROL_EXECUTED",
+        "result.exit_code is 0",
+        "evidence contains captured output",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": null,
+      "verification": null,
+      "completed_at": null,
+      "payload": {
+        "action": "pc1_status",
+        "capability": "control",
+        "canonical": true,
+        "autonomous": true,
+        "security": "allowlist-only",
+        "issued_by": "AX",
+        "bridge_proof": true,
+        "objective": "prove the live AX-to-PC1 control bridge executes an allowlisted PowerShell command without K typing the command"
+      },
+      "overdue_at": "2026-09-18T05:35:00.000Z",
+      "correction": "Cut by K's scope reduction 2026-11-02: the work is now exactly four growth jobs in aeris938-2 (Facebook, TikTok, YouTube @aerismusicth, Shopee Affiliate). This task is outside that scope; it did not fail. Retained for the record, superseded rather than deleted.",
+      "superseded_at": "2026-11-09T03:17:18Z"
+    },
+    {
+      "task_id": "AKATH-PC1-FIRST-PRODUCTIVE-AI-001",
+      "type": "PRODUCTION",
+      "title": "AERIS first productive AI production task",
+      "capability": "ai",
+      "action": "ai_first_productive_work",
+      "status": "RETIRED",
+      "retired_from_status": "SUPERSEDED",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-18T04:36:19.179Z",
+      "deadline_at": "2026-09-18T05:36:19.183Z",
+      "milestones": [
+        "AX selects first productive workload",
+        "PC1 claims task",
+        "Gemini specialist executes",
+        "AI result returned",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is AI_EXECUTED",
+        "result.output is non-empty",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": null,
+      "verification": null,
+      "completed_at": null,
+      "payload": {
+        "action": "ai_first_productive_work",
+        "capability": "ai",
+        "provider": "gemini",
+        "autonomous": true,
+        "issued_by": "AX",
+        "prompt": "Create a concise production work brief for AERIS MUSIC's next execution cycle. Return exactly: 1) objective, 2) three concrete next actions, 3) required output artifact. Do not claim any action was performed.",
+        "system_instruction": "You are the AERIS MUSIC production AI specialist. Produce factual operational output only. Do not claim actions you did not perform."
+      },
+      "overdue_at": "2026-09-18T05:35:00.000Z",
+      "correction": "Cut by K's scope reduction 2026-11-02: the work is now exactly four growth jobs in aeris938-2 (Facebook, TikTok, YouTube @aerismusicth, Shopee Affiliate). This task is outside that scope; it did not fail. Retained for the record, superseded rather than deleted.",
+      "superseded_at": "2026-11-09T03:17:18Z"
+    },
+    {
+      "task_id": "AKATH-PC1-AI-LIVE-RUN-002",
+      "type": "PRODUCTION",
+      "title": "AERIS live AI execution â€” fresh workload",
+      "capability": "ai",
+      "action": "ai_first_productive_work",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-18T05:35:00.000Z",
+      "deadline_at": "2026-09-18T06:05:00.000Z",
+      "milestones": [
+        "PC1 claims fresh AI task",
+        "Gemini specialist executes",
+        "AI result returned",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is AI_EXECUTED",
+        "result.output is non-empty",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": {
+        "event": "RESULT",
+        "jobId": "AKATH-PC1-AI-LIVE-RUN-002",
+        "timestamp": "2026-09-19T03:30:00.177Z"
+      },
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-19T03:30:00.177Z",
+      "payload": {
+        "action": "ai_first_productive_work",
+        "capability": "ai",
+        "provider": "gemini",
+        "autonomous": true,
+        "issued_by": "AX",
+        "prompt": "Create the next AERIS MUSIC production work brief. Return exactly: 1) objective, 2) three concrete next actions, 3) required output artifact. Do not claim any action was performed.",
+        "system_instruction": "You are the AERIS MUSIC production AI specialist. Produce factual operational output only. Do not claim actions you did not perform."
+      },
+      "result": {
+        "executor": "PC1_GEMINI_AI_SPECIALIST",
+        "capability": "ai",
+        "task_id": "AKATH-PC1-AI-LIVE-RUN-002",
+        "execution": "AI_EXECUTED",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "output": "1) Objective: Develop a new music production concept for a collaborative track that integrates elements of electronic and acoustic music, aiming to create a unique and engaging listening experience.\n\n2) Three Concrete Next Actions:\n   a) Conduct a research session to identify and select a theme or concept for the collaborative track, focusing on themes that can be effectively conveyed through a blend of electronic and acoustic sounds.\n   b) Assemble a team of producers, musicians, and sound designers with expertise in both electronic and acoustic music to work on the concept.\n   c) Schedule a series of brainstorming sessions to explore and develop the concept, including the composition of tracks, the integration of electronic and acoustic elements, and the overall sound design.\n\n3) Required Output Artifact: A detailed concept document outlining the theme, proposed musical elements, and a proposed production schedule for the collaborative track.",
+        "completed_at": "2026-09-19T03:30:35.031Z"
+      },
+      "verified_at": "2026-09-19T03:30:00.177Z"
+    },
+    {
+      "task_id": "AKATH-PC1-CONTENT-PACKAGE-003",
+      "type": "PRODUCTION",
+      "title": "AERIS Music Short production package",
+      "capability": "ai",
+      "action": "ai_content_production_package",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-18T06:00:00.000Z",
+      "deadline_at": "2026-09-18T07:00:00.000Z",
+      "milestones": [
+        "PC1 claims AI production task",
+        "Gemini creates production package",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is AI_EXECUTED",
+        "result.output is non-empty",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": {
+        "event": "RESULT",
+        "jobId": "AKATH-PC1-CONTENT-PACKAGE-003",
+        "timestamp": "2026-09-19T03:31:04.725Z"
+      },
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-19T03:31:04.725Z",
+      "payload": {
+        "action": "ai_content_production_package",
+        "capability": "ai",
+        "autonomous": true,
+        "issued_by": "AX",
+        "provider": "gemini",
+        "objective": "Create the first concrete AERIS MUSIC YouTube Short production package that can be handed to a rendering specialist.",
+        "prompt": "Create a production-ready package for one AERIS MUSIC YouTube Short. Do not claim any media was rendered or uploaded. Return exactly these sections: 1) concept and hook, 2) 20-30 second timeline with 6 or fewer shots, 3) on-screen text, 4) voice/music direction, 5) title and caption, 6) rendering specification for a 9:16 MP4, 7) QC checklist. Make it concrete enough for a rendering specialist to execute next.",
+        "system_instruction": "You are the AERIS MUSIC production AI specialist. Produce factual production instructions only. Never claim an artifact exists unless it was actually produced."
+      },
+      "result": {
+        "executor": "PC1_GEMINI_AI_SPECIALIST",
+        "capability": "ai",
+        "task_id": "AKATH-PC1-CONTENT-PACKAGE-003",
+        "execution": "AI_EXECUTED",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "output": "1) **Concept and Hook**: The concept is a music video for a catchy pop song, featuring a vibrant, energetic dance scene. The hook is a quick montage of the song's chorus, emphasizing the upbeat tempo and catchy melody.\n\n2) **20-30 Second Timeline with 6 or Fewer Shots**:\n- Shot 1: A dynamic, colorful dance scene with upbeat music playing in the background. (1-2 seconds)\n- Shot 2: A close-up of the singer's face, smiling and singing into the camera. (1-2 seconds)\n- Shot 3: A quick montage of the chorus, showing the singer and dancers in various dynamic poses. (3-4 seconds)\n- Shot 4: A wide shot of the dance scene, with the singer in the center, surrounded by dancers. (2-3 seconds)\n- Shot 5: A close-up of the singer's hands, performing a dance move. (1-2 seconds)\n- Shot 6: A final wide shot of the dance scene, with the singer and dancers in a celebratory pose. (1-2 seconds)\n\n3) **On-Screen Text**: \"Get Ready to Dance with AERIS MUSIC\"\n\n4) **Voice/Music Direction**: The voice-over should be clear and enthusiastic, emphasizing the song's upbeat tempo and catchy melody. The music should be the full song, with the chorus emphasized in the montage.\n\n5) **Title and Caption**: Title: \"AERIS MUSIC: Get Ready to Dance\" Caption: \"Join us for a fun and energetic dance party with AERIS MUSIC!\"\n\n6) **Rendering Specification for a 9:16 MP4**: \n- Resolution: 1920x1080\n- Frame Rate: 30 FPS\n- Color Space: Rec. 709\n- Bitrate: 5 Mbps for the video, 2 Mbps for the audio\n- Container: MP4\n- Codec: H.264 for video, AAC for audio\n- Metadata: Include the AERIS MUSIC logo and the title \"AERIS MUSIC: Get Ready to Dance\"\n\n7) **QC Checklist**:\n- Verify that all shots are clear and well-lit.\n- Ensure the voice-over is clear and the music is full and consistent.\n- Confirm that the on-screen text is visible and readable.\n- Verify that the video is 9:16 minutes long.\n- Check that the video and audio are properly encoded and packaged.\n- Ensure that the video and audio are properly synced.\n- Confirm that the video contains the AERIS MUSIC logo and the title \"AERIS MUSIC: Get Ready to Dance\".\n- Verify that the video is free of any unwanted artifacts or errors.",
+        "completed_at": "2026-09-19T03:33:01.361Z"
+      },
+      "verified_at": "2026-09-19T03:31:04.725Z"
+    },
+    {
+      "task_id": "AKATH-PC1-AI-PRODUCTION-LIVE-004",
+      "type": "PRODUCTION",
+      "title": "AERIS live AI production package â€” PC1",
+      "capability": "ai",
+      "action": "ai_content_production_package",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-18T08:42:00.000Z",
+      "deadline_at": "2026-09-18T09:30:00.000Z",
+      "milestones": [
+        "PC1 claims AI production task",
+        "Gemini specialist executes",
+        "AI production package returned",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is AI_EXECUTED",
+        "result.output is non-empty",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": null,
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-18T08:46:10.308Z",
+      "payload": {
+        "action": "ai_content_production_package",
+        "capability": "ai",
+        "autonomous": true,
+        "issued_by": "AX",
+        "provider": "gemini",
+        "objective": "Produce a concrete AERIS MUSIC YouTube Short production package as the first real AI production workload on PC1.",
+        "prompt": "Create a production-ready package for one AERIS MUSIC YouTube Short. Return exactly these sections: 1) concept and hook, 2) 20-30 second timeline with 6 or fewer shots, 3) on-screen text, 4) voice/music direction, 5) title and caption, 6) rendering specification for a 9:16 MP4, 7) QC checklist. Make it concrete enough for a rendering specialist to execute next. Do not claim any media was rendered or uploaded.",
+        "system_instruction": "You are the AERIS MUSIC production AI specialist. Produce factual production instructions only. Never claim an artifact exists unless it was actually produced."
+      },
+      "result": {
+        "executor": "PC1_GEMINI_AI_SPECIALIST",
+        "capability": "ai",
+        "task_id": "AKATH-PC1-AI-PRODUCTION-LIVE-004",
+        "execution": "AI_EXECUTED",
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "output": "### 1) Concept and Hook\n\n* **Concept:** A fast-paced music production transformation showing how a flat, dry synthesizer patch is upgraded into a lush, cinematic AERIS soundscape using spatial reverb, delay layering, and visual audio-reactivity.\n* **Hook (0:00 - 0:03):** \n  * *Visual:* High-contrast split-screen showing a basic, flat DAW line vs. a vibrant, glowing audio-reactive spectrum.\n  * *Audio:* Dry, unmodulating saw wave abruptly cut by a record stop sound.\n  * *Text:* \"Stop releasing flat synths âŒ\"\n\n---\n\n### 2) 25-Second Timeline (5 Shots)\n\n| Shot # | Timecode | Visual / Framing | Camera Motion / Animation | Asset / Action |\n| :--- | :--- | :--- | :--- | :--- |\n| **Shot 1** | 0:00 - 0:04 | Close-up on DAW screen showing a raw MIDI track with a flat waveform. | Static macro view with slight digital zoom-in (100% to 110%). | Dry synthesizer track playing; red warning glow around screen edges. |\n| **Shot 2** | 0:04 - 0:09 | Screen recording cut: Inserting delay and spatial reverb plugins (100% wet mix toggle). | Snap zoom onto the reverb plugin \"Size\" knob turning up. | Visual parameter modulation; green/cyan particle effects begin overlaying video. |\n| **Shot 3** | 0:09 - 0:14 | Overhead shot of hands tweaking a hardware synthesizer/MIDI controller in a dark studio. | Dynamic pan down with neon purple and cyan studio key lighting. | Synced finger adjustments on filter sweeps; riser sound effect plays. |\n| **Shot 4** | 0:14 - 0:20 | Full-screen 3D audio visualizer featuring the signature AERIS dark geometric aesthetic. | 360-degree slow rotation of visualizer core pulsing to beat. | Full mix drop (bass, drums, ambient pads, shimmer layer). |\n| **Shot 5** | 0:20 - 0:25 | Minimalist end-card with dark matte background, animated AERIS MUSIC logo, and wave outline. | Scale-in logo animation (0% to 100% spring ease); pulse on beat 1. | Call-to-action text overlay; music trail-off with spatial delay tail. |\n\n---\n\n### 3) On-Screen Text\n\nAll text formatted in bold sans-serif (e.g., Montserrat ExtraBold or Helvetica Now Display), center-aligned, within YouTube Shorts 9:16 safe zones (avoiding bottom 20% overlay area and top 15% UI header).\n\n* **0:00 - 0:04:** \n  * Text: `Stop releasing flat synths âŒ`\n  * Style: Yellow fills with a 4px black drop shadow.\n* **0:04 - 0:09:** \n  * Text: `Add Spatial Delay + 100% Reverb Tail âœ¨`\n  * Style: Cyan/White gradient text with soft neon outer glow.\n* **0:14 - 0:20:** \n  * Text: `The AERIS Soundscape ðŸŒŒ`\n  * Style: White text, top-center screen position, tracking expanding from 0 to +10.\n* **0:20 - 0:25:** \n  * Text: `Stream \"Nebula Drift\" Now | Link in Bio`\n  * Style: Dark semi-transparent pill container with bold white text.\n\n---\n\n### 4) Voice / Music Direction\n\n#### Voiceover Script & Tone\n* **Tone:** Energetic, confident, direct music producer cadence.\n* **0:00 - 0:04:** \"Stop releasing flat synths. Hereâ€™s how we turn a dry patch...\"\n* **0:04 - 0:09:** \"...into an atmospheric AERIS soundscape.\"\n* **0:14 - 0:20:** \"Layer spatial modulation and atmospheric depth to make your tracks breathe.\"\n* **0:20 - 0:25:** \"Stream the full track now on YouTube and Spotify.\"\n\n#### Audio Mixing & Track Cues\n* **Track:** *AERIS - Nebula Drift* (Key: F# Minor | BPM: 110)\n* **0:00 - 0:04:** Isolate dry lead synth stem. Apply low-pass filter at 1.5 kHz. Voiceover ducking music by -4 dB.\n* **0:04 - 0:09:** Open filter cutoff to 20 kHz; sweep stereo width parameter from 0% (Mono) to 100% (Stereo).\n* **0:09 - 0:14:** Transition white-noise riser swell starting at -12 dB ending at 0 dB on beat 1 of 0:14.\n* **0:14 - 0:20:** Full master track drop. Dynamic range normalized. Voiceover cut completely.\n* **0:20 - 0:25:** Master track fades over 2.0 seconds into reverb tail exit at -24 dB; UI click sound effect on logo reveal.\n\n---\n\n### 5) Title and Caption\n\n* **Video Title:** Turn ANY Dry Synth Into a Cinematic Soundscape ðŸŒŒ #Shorts #MusicProduction #AERISMUSIC\n* **Caption:**\n  > Want your synths to sound massive? Here is the exact spatial processing chain behind our latest release \"Nebula Drift\". ðŸŽ§ \n  > \n  > Stream the full track on YouTube & Spotify now! Link in description/bio.\n  > \n  > #AERISMUSIC #SoundDesign #Synthesizer #ProducerTips #AmbientMusic #LoFi #StudioTech\n\n---\n\n### 6) Rendering Specification for 9:16 MP4\n\n* **Container:** MP4\n* **Video Codec:** H.264 (High Profile, Level 4.2)\n* **Resolution:** 1080 x 1920 (9:16 vertical aspect ratio)\n* **Frame Rate:** 30.00 fps (Progressive)\n* **Target Bitrate:** 18 Mbps (VBR 2-pass)\n* **Maximum Bitrate:** 22 Mbps\n* **Color Space:** Rec.709 / YUV 4:2:0\n* **Audio Codec:** AAC-LC\n* **Audio Channels:** Stereo (2.0)\n* **Audio Sample Rate:** 48.000 kHz\n* **Audio Bitrate:** 320 kbps\n* **Loudness Normalization:** Integrated -14.0 LUFS (Â±0.5 LUFS), True Peak <= -1.0 dBFS\n\n---\n\n### 7) QC Checklist\n\n- [ ] **Aspect Ratio & Frame Limits:** Video renders strictly at 1080x1920 with no black letterboxing or pillarboxing.\n- [ ] **Text Safe Zones:** All on-screen text sits within the central safe zone (15% below top edge, 20% above bottom edge, 10% inside side edges).\n- [ ] **Audio Normalization:** Final integrated mix reads -14 LUFS with True Peak staying below -1.0 dBFS.\n- [ ] **Audio Sync:** Audio transition at 0:14 aligns frame-accurately with visual beat drop.\n- [ ] **Visual Clarity:** Plugin screen captures and text are crisp and legible on mobile screens.\n- [ ] **Color Check:** No color band clipping in dark backgrounds; contrast renders cleanly under Rec.709 profile.\n- [ ] **Looping Transition:** Last frame (0:25) visually transitions smoothly to Frame 1 (0:00) for seamless repeat playback.",
+        "completed_at": "2026-09-18T08:46:32.030Z"
+      },
+      "verified_at": "2026-09-18T08:46:10.308Z"
+    },
+    {
+      "task_id": "AKATH-PC1-AI-PRODUCTION-RETRY-005",
+      "type": "PRODUCTION",
+      "title": "AERIS live AI production package â€” Gemini fallback model",
+      "capability": "ai",
+      "action": "ai_content_production_package",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-18T08:48:00.000Z",
+      "deadline_at": "2026-09-18T09:20:00.000Z",
+      "milestones": [
+        "PC1 claims AI production retry",
+        "Gemini specialist executes",
+        "AI production package returned",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is AI_EXECUTED",
+        "result.output is non-empty",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": {
+        "event": "RESULT",
+        "jobId": "AKATH-PC1-AI-PRODUCTION-RETRY-005",
+        "timestamp": "2026-09-19T03:47:52.998Z"
+      },
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-19T03:47:52.998Z",
+      "payload": {
+        "action": "ai_content_production_package",
+        "capability": "ai",
+        "autonomous": true,
+        "issued_by": "AX",
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "objective": "Complete the first real AERIS MUSIC AI production workload on PC1 using an available Gemini model after the prior model returned a temporary high-demand error.",
+        "prompt": "Create a production-ready package for one AERIS MUSIC YouTube Short. Return exactly these sections: 1) concept and hook, 2) 20-30 second timeline with 6 or fewer shots, 3) on-screen text, 4) voice/music direction, 5) title and caption, 6) rendering specification for a 9:16 MP4, 7) QC checklist. Make it concrete enough for a rendering specialist to execute next. Do not claim any media was rendered or uploaded.",
+        "system_instruction": "You are the AERIS MUSIC production AI specialist. Produce factual production instructions only. Never claim an artifact exists unless it was actually produced."
+      },
+      "result": {
+        "executor": "PC1_GEMINI_AI_SPECIALIST",
+        "capability": "ai",
+        "task_id": "AKATH-PC1-AI-PRODUCTION-RETRY-005",
+        "execution": "AI_EXECUTED",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "output": "### 1) Concept and Hook\nThe concept is a blend of retro and modern music styles, featuring a catchy synth bass hook that transitions smoothly into a more upbeat electronic beat. The hook is designed to be memorable and instantly recognizable, with a simple yet effective melody that can be sung along to.\n\n### 2) 20-30 Second Timeline with 6 or Fewer Shots\n**Shot 1:** A retro arcade game screen with a neon glow, showing a player hitting a ball with a paddle. (2 seconds)\n**Shot 2:** A modern cityscape at night, with a neon sign glowing. (2 seconds)\n**Shot 3:** The neon sign from Shot 2 fades out, revealing the synth bass hook. (2 seconds)\n**Shot 4:** The hook transitions into the electronic beat, with a sleek, modern cityscape in the background. (2 seconds)\n**Shot 5:** A close-up of the singer's face, with the electronic beat continuing. (2 seconds)\n**Shot 6:** The final shot is a montage of the singer performing live, with the electronic beat fading out. (2 seconds)\n\n### 3) On-Screen Text\n**Title:** Retro Beats to Modern Beats\n**Caption:** \"Experience the fusion of classic and contemporary music styles.\"\n\n### 4) Voice/Music Direction\n- **Voice:** The voice should be clear and enthusiastic, with a slight accent to add authenticity to the retro feel. The singer should be able to sing the hook and transition smoothly into the electronic beat.\n- **Music:** The music should start with a strong, retro synth bass hook, followed by a smooth transition into a more upbeat electronic beat. The music should be energetic and engaging, with a clear and consistent beat.\n\n### 5) Title and Caption\n**Title:** Retro Beats to Modern Beats\n**Caption:** \"Experience the fusion of classic and contemporary music styles.\"\n\n### 6) Rendering Specification for a 9:16 MP4\n- **Resolution:** 1920x1080\n- **Frame Rate:** 30 FPS\n- **Bitrate:** 10 Mbps\n- **Codec:** H.264\n- **Audio Codec:** AAC\n- **Audio Bitrate:** 128 kbps\n- **Aspect Ratio:** 16:9\n\n### 7) QC Checklist\n- **Resolution:** Verify that the video is rendered at 1920x1080.\n- **Frame Rate:** Confirm that the video is rendered at 30 FPS.\n- **Bitrate:** Ensure that the video is rendered with a bitrate of 10 Mbps.\n- **Codec:** Confirm that the video is rendered with H.264 codec.\n- **Audio Codec:** Ensure that the audio is rendered with AAC codec.\n- **Audio Bitrate:** Verify that the audio is rendered with a bitrate of 128 kbps.\n- **Aspect Ratio:** Confirm that the aspect ratio is 16:9.\n- **Duration:** Verify that the video duration is 9:16.\n- **Stability:** Check for any visible artifacts or distortions in the video.\n- **Audio Clarity:** Ensure that the audio is clear and free of any distortion or noise.\n- **Color Grading:** Verify that the color grading is consistent with the retro and modern themes.\n- **On-Screen Text:** Confirm that the on-screen text is visible and legible.\n- **Music Quality:** Ensure that the music is clear and the transitions between the retro and modern elements are smooth.",
+        "completed_at": "2026-09-19T03:50:28.179Z"
+      },
+      "verified_at": "2026-09-19T03:47:52.998Z"
+    },
+    {
+      "task_id": "AKATH-PC1-AI-PRODUCTION-RETRY-006",
+      "type": "PRODUCTION",
+      "title": "AERIS live AI production package â€” Gemini Lite",
+      "capability": "ai",
+      "action": "ai_content_production_package",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-18T08:52:00.000Z",
+      "deadline_at": "2026-09-18T09:25:00.000Z",
+      "milestones": [
+        "PC1 claims AI production retry",
+        "Gemini specialist executes",
+        "AI production package returned",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is AI_EXECUTED",
+        "result.output is non-empty",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": {
+        "event": "RESULT",
+        "jobId": "AKATH-PC1-AI-PRODUCTION-RETRY-006",
+        "timestamp": "2026-09-19T03:50:38.118Z"
+      },
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-19T03:50:38.118Z",
+      "payload": {
+        "action": "ai_content_production_package",
+        "capability": "ai",
+        "autonomous": true,
+        "issued_by": "AX",
+        "provider": "gemini",
+        "model": "gemini-2.5-flash-lite",
+        "objective": "Complete the first real AERIS MUSIC AI production workload on PC1 using a lower-demand Gemini model.",
+        "prompt": "Create a production-ready package for one AERIS MUSIC YouTube Short. Return exactly these sections: 1) concept and hook, 2) 20-30 second timeline with 6 or fewer shots, 3) on-screen text, 4) voice/music direction, 5) title and caption, 6) rendering specification for a 9:16 MP4, 7) QC checklist. Make it concrete enough for a rendering specialist to execute next. Do not claim any media was rendered or uploaded.",
+        "system_instruction": "You are the AERIS MUSIC production AI specialist. Produce factual production instructions only. Never claim an artifact exists unless it was actually produced."
+      },
+      "result": {
+        "executor": "PC1_GEMINI_AI_SPECIALIST",
+        "capability": "ai",
+        "task_id": "AKATH-PC1-AI-PRODUCTION-RETRY-006",
+        "execution": "AI_EXECUTED",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "output": "### 1) Concept and Hook\nThe concept is to showcase the versatility of AERIS MUSIC's music in a variety of settings, from a serene nature scene to a bustling city street. The hook will be a catchy, upbeat instrumental that transitions seamlessly into a full song performance, emphasizing the music's ability to captivate and energize.\n\n### 2) 20-30 Second Timeline with 6 or Fewer Shots\n1. **Shot 1**: Aerial view of a serene forest, with the music playing softly in the background. (10 seconds)\n2. **Shot 2**: A quick cut to a bustling city street, with people walking and cars driving. The music transitions to a more dynamic, upbeat tempo. (5 seconds)\n3. **Shot 3**: A close-up of a musician playing a guitar, with the music reaching its peak energy. (5 seconds)\n4. **Shot 4**: A quick montage of different scenes: a child playing a xylophone, a group of friends dancing, and a solo pianist. (5 seconds)\n5. **Shot 5**: A final shot of the musician playing a full song performance, with the music reaching its climax. (5 seconds)\n6. **Shot 6**: A final shot of the city street, with the music fading out. (5 seconds)\n\n### 3) On-Screen Text\n- **Title**: \"AERIS MUSIC: Captivating Your World\"\n- **Caption**: \"Experience the versatility and energy of AERIS MUSIC's music in various settings.\"\n\n### 4) Voice/Music Direction\n- **Voice**: A clear, enthusiastic voice that introduces each scene and transitions smoothly between the different settings.\n- **Music**: The music should start softly and gradually build in intensity, transitioning smoothly to a full, dynamic performance. The music should be upbeat and engaging, with a clear hook that captures the viewer's attention.\n\n### 5) Title and Caption\n- **Title**: \"AERIS MUSIC: Captivating Your World\"\n- **Caption**: \"Experience the versatility and energy of AERIS MUSIC's music in various settings.\"\n\n### 6) Rendering Specification for a 9:16 MP4\n- **Duration**: 9:16\n- **Resolution**: 1920x1080\n- **Frame Rate**: 30 fps\n- **Color Space**: Rec.709\n- **Bitrate**: 10 Mbps (for 1920x1080 resolution)\n- **Audio Codec**: AAC (with 5.1 surround sound for immersive audio experience)\n- **Audio Bitrate**: 192 kbps\n\n### 7) QC Checklist\n- **Title and Caption**: Verify that the title and caption are correctly placed and visible throughout the video.\n- **On-Screen Text**: Ensure that the on-screen text is legible and appears at the correct times.\n- **Music and Sound Effects**: Confirm that the music transitions smoothly and that all sound effects are correctly applied.\n- **Visual Consistency**: Check that the visual transitions between scenes are smooth and that the scenes are clearly distinguishable.\n- **Audio Levels**: Ensure that the audio levels are balanced and that there are no clipping issues.\n- **Resolution and Frame Rate**: Verify that the resolution and frame rate are set to the specified values.\n- **Color Grading**: Confirm that the color grading is consistent and appropriate for the video.\n- **Audio Mixing**: Ensure that the audio mixing is balanced and that there are no unwanted noises or distortions.\n- **Subtitle and Closed Captioning**: Verify that subtitles and closed captions are correctly placed and readable.\n- **Final Review**: Conduct a final review to ensure all elements are correctly placed and visible, and that the video meets all production standards.",
+        "completed_at": "2026-09-19T03:53:07.280Z"
+      },
+      "verified_at": "2026-09-19T03:50:38.118Z"
+    },
+    {
+      "task_id": "AKATH-PC1-LOCAL-OLLAMA-LIVE-001",
+      "type": "SYSTEM",
+      "title": "PC1 live local Ollama execution gate",
+      "capability": "ai",
+      "action": "ai_local_ollama_live_gate",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-19T20:03:38.290Z",
+      "deadline_at": "2026-09-19T21:03:38.290Z",
+      "milestones": [
+        "PC1 claims canonical task",
+        "SPECIALIST executes with local Ollama",
+        "EVIDENCE persisted",
+        "VERIFY passes",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "provider is ollama",
+        "model is qwen2.5:3b",
+        "result contains non-empty output",
+        "evidence contains matching RESULT",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": {
+        "event": "RESULT",
+        "jobId": "AKATH-PC1-LOCAL-OLLAMA-LIVE-001",
+        "timestamp": "2026-09-19T20:04:43.621Z"
+      },
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-19T20:04:43.621Z",
+      "payload": {
+        "action": "ai_local_ollama_live_gate",
+        "capability": "ai",
+        "canonical": true,
+        "autonomous": true,
+        "provider": "ollama",
+        "target_node": "PC1-MAIN",
+        "prompt": "Reply with exactly: PC1-MAIN-LOCAL-OLLAMA-LIVE-PASS",
+        "system_instruction": "Return the requested verification string exactly. Do not claim actions you did not perform."
+      },
+      "result": {
+        "executor": "PC1_GEMINI_AI_SPECIALIST",
+        "capability": "ai",
+        "task_id": "AKATH-PC1-LOCAL-OLLAMA-LIVE-001",
+        "execution": "AI_EXECUTED",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "output": "PC1-MAIN-LOCAL-OLLAMA-LIVE-PASS",
+        "completed_at": "2026-09-19T20:04:46.385Z"
+      },
+      "verified_at": "2026-09-19T20:04:43.621Z"
+    },
+    {
+      "task_id": "AKATH-PC1-MEDIA-PRODUCTION-001",
+      "type": "PRODUCTION",
+      "title": "AERIS first YouTube Short media render",
+      "capability": "media",
+      "action": "render_first_short",
+      "status": "RETIRED",
+      "retired_from_status": "DONE",
+      "retired_reason": "PC1 Runtime/Brain/Control project retired 2026-11-15 (docs/RETIREMENT-PC1-BRAIN.md)",
+      "created_at": "2026-09-19T20:07:48.239Z",
+      "deadline_at": "2026-09-19T21:07:48.239Z",
+      "milestones": [
+        "PC1 claims media task",
+        "MEDIA SPECIALIST renders MP4",
+        "QC verifies artifact",
+        "EVIDENCE persisted",
+        "DONE recorded"
+      ],
+      "completion_criteria": [
+        "specialist returns ok=true",
+        "result.execution is MEDIA_RENDERED",
+        "artifact exists",
+        "1080x1920 verified",
+        "audio present",
+        "verification.verified=true",
+        "task status is DONE"
+      ],
+      "evidence": {
+        "event": "RESULT",
+        "jobId": "AKATH-PC1-MEDIA-PRODUCTION-001",
+        "timestamp": "2026-09-19T20:08:55.484Z"
+      },
+      "verification": {
+        "verified": true,
+        "reasons": []
+      },
+      "completed_at": "2026-09-19T20:08:55.484Z",
+      "payload": {
+        "action": "render_first_short",
+        "capability": "media",
+        "autonomous": true,
+        "target_node": "PC1-MAIN",
+        "input": "C:/Users/User/Videos/song_thai_poem_20260816_160828.mp4",
+        "output": "C:/Users/User/Videos/AERIS_FIRST_SHORT_001.mp4",
+        "duration_seconds": 25
+      },
+      "result": {
+        "executor": "PC1_MEDIA_SPECIALIST",
+        "capability": "media",
+        "task_id": "AKATH-PC1-MEDIA-PRODUCTION-001",
+        "execution": "MEDIA_RENDERED",
+        "artifact": "C:/Users/User/Videos/AERIS_FIRST_SHORT_001.mp4",
+        "size": 2802669,
+        "duration_seconds": 25.066667,
+        "video": {
+          "codec": "h264",
+          "width": 1080,
+          "height": 1920,
+          "fps": "30/1"
+        },
+        "audio": {
+          "codec": "aac",
+          "duration_seconds": 25.007891
+        },
+        "completed_at": "2026-09-19T20:08:56.331Z"
+      },
+      "verified_at": "2026-09-19T20:08:55.484Z"
+    },
+    {
+      "task_id": "AKATH-ROBLOX-GOAL-PLAYABLE-001",
+      "type": "PRODUCT",
+      "title": "Ship a Roblox game anyone can enter and play",
+      "capability": "product",
+      "action": "roblox_game_playable_by_all",
+      "status": "PARKED",
+      "created_at": "2026-10-18T00:00:00.000Z",
+      "deadline_at": null,
+      "milestones": [
+        "Game world and spawn exist so a player lands somewhere",
+        "Core loop runs server-side without errors on a live server",
+        "First-time player can earn, level up and see progress",
+        "Published to Roblox and reachable by public join"
+      ],
+      "completion_criteria": [
+        "A player who has never seen the game can join and play",
+        "The game runs a full session without server errors",
+        "Progress saves and reloads across sessions"
+      ],
+      "evidence": {
+        "universeId": 10773483379,
+        "rootPlaceId": 98458071284292,
+        "name": "AX Arena 2: Monster Fields",
+        "publishedVersion": 2,
+        "publishedAt": "2026-10-28T12:59:22Z",
+        "uploadBytes": 576246,
+        "sourceBlocks": 39,
+        "publishHttpStatus": 200,
+        "publisher": "PC1 (self-hosted runner) via Roblox Open Cloud API",
+        "builtFrom": "ax-arena-roblox-game",
+        "verifiedAt": "2026-10-28T22:50:00Z",
+        "notes": [
+          "The place is published without Roblox Studio; Rojo builds it and the Open Cloud API publishes it.",
+          "An anonymous playability probe reads GuestProhibited; the owner probe reads Playable. The gate is the audience rating, not the build.",
+          "main and ax-arena-roblox-game diverged on 2026-10-19; the live place runs the branch's roblox/ (39 source blocks), not main's (28)."
+        ],
+        "published_versions": [
+          3,
+          4
+        ],
+        "live_universe_id": "10773483379",
+        "live_place_id": "98458071284292",
+        "publish_run_id": 40748491371,
+        "publish_commit": "d095921",
+        "published_at": "2026-10-28T18:40:44Z",
+        "build_verifier": "CHECK_SHOP=True, SOURCE_BLOCKS=39",
+        "page_status": "ใช้งานอยู่ (Active), maturity Minimal, server size 50",
+        "reach": "eligible_for_under_16_after_evaluation (so 16+ can join now)",
+        "note": "Publishing no longer needs Studio: PC1 builds with Rojo and uploads through Open Cloud."
+      },
+      "verification": {
+        "verified": false,
+        "reasons": [
+          "Published as version 4 and publicly reachable, but no human session has been observed, so 'a player who has never seen the game can join and play' is not yet directly witnessed."
+        ]
+      },
+      "completed_at": null,
+      "payload": {
+        "action": "roblox_game_playable_by_all",
+        "capability": "product",
+        "canonical": true,
+        "autonomous": true,
+        "standing_goal": true,
+        "repo": "aerismusic8-alt/aeris-drive-automation",
+        "path": "roblox/",
+        "blocker": "None for publishing. Remaining: a human has not yet joined a session, and under-16 reach still needs the engagement evaluation (250 engaged players + 2FA + fee)."
+      },
+      "started_at": "2026-10-18T00:00:00.000Z",
+      "attempt": 2,
+      "result": null,
+      "verified_at": null,
+      "parked_at": "2026-11-09T03:54:23Z",
+      "parked_reason": "Parked 2026-11-09 by K's instruction: focus the four aeris938-2 jobs (Facebook, TikTok, YouTube @aerismusicth, Shopee Affiliate) and set the rest aside for now. This is a standing goal, so it is parked, not closed — all evidence and history are kept, and it resumes by setting status back to IN_PROGRESS."
+    },
+    {
+      "task_id": "AKATH-ROBLOX-GOAL-REVENUE-001",
+      "type": "PRODUCT",
+      "title": "Generate real revenue from the Roblox game",
+      "capability": "product",
+      "action": "roblox_game_revenue",
+      "status": "PARKED",
+      "created_at": "2026-10-18T00:00:00.000Z",
+      "deadline_at": null,
+      "milestones": [
+        "Monetization catalogue defined with server-side prices",
+        "Gamepasses and developer products created on Roblox",
+        "Purchases grant entitlements and survive a rejoin",
+        "First real Robux earned"
+      ],
+      "completion_criteria": [
+        "At least one paid product is live and purchasable",
+        "A purchase grants its entitlement and persists",
+        "Revenue is visible in the Roblox dashboard"
+      ],
+      "evidence": {
+        "catalogue": {
+          "Vip": {
+            "kind": "gamepass",
+            "assetId": 2058971598,
+            "robux": 199
+          },
+          "AutoHatch": {
+            "kind": "gamepass",
+            "assetId": 2058839555,
+            "robux": 149
+          },
+          "FastWalk": {
+            "kind": "gamepass",
+            "assetId": 2058521556,
+            "robux": 99
+          },
+          "ZonePass": {
+            "kind": "gamepass",
+            "assetId": 2059001519,
+            "robux": 299
+          },
+          "DoubleCoins1h": {
+            "kind": "devproduct",
+            "assetId": 3723348935,
+            "robux": 25
+          },
+          "LuckyBoost": {
+            "kind": "devproduct",
+            "assetId": 3723349634,
+            "robux": 35
+          }
+        },
+        "verified_against": "Creator Hub dashboard + apis.roblox.com/game-passes/v1",
+        "four_defects_fixed": [
+          "products had no assetId, so the prompt refused",
+          "ProcessReceipt resolved by string key but Roblox sends the numeric asset id",
+          "no gamepass handler existed (gamepasses never reach ProcessReceipt)",
+          "Intent.buyProduct was defined but never called: no purchase surface existed"
+        ],
+        "purchase_ui": "Shop tab in the character panel (renderShopTab)",
+        "guards": [
+          "WIRING R: money path agrees on the numeric asset id",
+          "WIRING S: a purchase surface exists and calls buyProduct"
+        ],
+        "tests": "roblox/tests/run.luau 374 pass, incl. the catalogue pinned to the live ids",
+        "verifiedAt": "2026-10-28T22:50:00Z"
+      },
+      "verification": {
+        "verified": false,
+        "reasons": [
+          "All six products are live and the grant path is implemented and tested, but no real Robux has been spent, so revenue is not observed. The agent cannot spend Robux."
+        ]
+      },
+      "completed_at": null,
+      "payload": {
+        "action": "roblox_game_revenue",
+        "capability": "product",
+        "canonical": true,
+        "autonomous": true,
+        "standing_goal": true,
+        "repo": "aerismusic8-alt/aeris-drive-automation",
+        "path": "roblox/src/shared/Monetization.luau",
+        "blocker": null
+      },
+      "started_at": "2026-10-18T00:00:00.000Z",
+      "attempt": 2,
+      "result": null,
+      "verified_at": null,
+      "parked_at": "2026-11-09T03:54:23Z",
+      "parked_reason": "Parked 2026-11-09 by K's instruction: focus the four aeris938-2 jobs (Facebook, TikTok, YouTube @aerismusicth, Shopee Affiliate) and set the rest aside for now. This is a standing goal, so it is parked, not closed — all evidence and history are kept, and it resumes by setting status back to IN_PROGRESS."
+    },
+    {
+      "task_id": "AKATH-ROBLOX-GOAL-REACH-002",
+      "type": "PRODUCT",
+      "title": "Get real players into the game (distribution and reach)",
+      "capability": "product",
+      "action": "roblox_game_distribution",
+      "status": "PARKED",
+      "created_at": "2026-10-28T00:00:00.000Z",
+      "deadline_at": null,
+      "milestones": [
+        "Clear the free maturity gate so a signed-in player can join",
+        "A public, indexed game page with a name, icon and description",
+        "A first real play session by someone who is not the owner",
+        "A repeatable way to bring players in, not a one-off link"
+      ],
+      "completion_criteria": [
+        "A player who is not the owner joins and plays a full session",
+        "The experience is discoverable without being handed a direct link",
+        "Play sessions are observed over time, not assumed"
+      ],
+      "evidence": {
+        "reasons_why_not_yet": [
+          "All three owned experiences have 0-3 visits, so nobody has ever arrived except the owner",
+          "AX Arena 2 carries the 'Content May Vary' label, so even a signed-in player is refused",
+          "AX Garden Legends is already 'Minimal' and still has 0 players, so its ceiling is discovery, not permission"
+        ],
+        "sampleTool": "scripts/roblox-live-state.py (hourly, no credential)",
+        "verifiedAt": "2026-10-28T22:50:00Z",
+        "maturityGate": "CLEARED 2026-10-28: the label is now Minimal and the page reads ใช้งานอยู่ (Active), so the 'Content May Vary' cap is gone. Reach is eligible_for_under_16_after_evaluation, i.e. 16+ can join now."
+      },
+      "verification": {
+        "verified": false,
+        "reasons": [
+          "No non-owner play session has been observed on any universe"
+        ]
+      },
+      "completed_at": null,
+      "payload": {
+        "action": "roblox_game_distribution",
+        "capability": "product",
+        "canonical": true,
+        "autonomous": true,
+        "standing_goal": true,
+        "repo": "aerismusic8-alt/aeris-drive-automation",
+        "path": "roblox/",
+        "blocker": "The permission gate is cleared; the remaining gate is discovery. The page still needs an icon and a reason to click, and the game needs to be shown to people. All owned experiences have 0-3 visits, so nobody has arrived except the owner."
+      },
+      "started_at": "2026-10-28T00:00:00.000Z",
+      "attempt": 1,
+      "result": null,
+      "verified_at": null,
+      "parked_at": "2026-11-09T03:54:23Z",
+      "parked_reason": "Parked 2026-11-09 by K's instruction: focus the four aeris938-2 jobs (Facebook, TikTok, YouTube @aerismusicth, Shopee Affiliate) and set the rest aside for now. This is a standing goal, so it is parked, not closed — all evidence and history are kept, and it resumes by setting status back to IN_PROGRESS."
+    },
+    {
+      "task_id": "AKATH-ROBLOX-MONITOR-HOURLY-003",
+      "type": "OPS",
+      "title": "Sample the live state of every Roblox experience hourly",
+      "capability": "ops",
+      "action": "roblox_live_state_hourly",
+      "status": "PARKED",
+      "created_at": "2026-10-28T00:00:00.000Z",
+      "deadline_at": null,
+      "milestones": [
+        "A puller that needs no credential, so it survives an expired key",
+        "A control universe beside ours, so a logged-out probe is not read as a fault",
+        "An hourly schedule that commits each reading to a time series"
+      ],
+      "completion_criteria": [
+        "A reading is recorded every hour without manual action",
+        "The record distinguishes a game fault from a probe artefact"
+      ],
+      "evidence": {
+        "script": "scripts/roblox-live-state.py",
+        "workflow": ".github/workflows/ax-roblox-live-state.yml",
+        "series": "data/roblox-live-state.jsonl",
+        "schedule": "0 * * * * (hourly, UTC)",
+        "controlUniverse": "383310974 Adopt Me!",
+        "verifiedAt": "2026-10-28T22:50:00Z",
+        "firstScheduledRun": {
+          "runId": 40760184496,
+          "event": "schedule",
+          "conclusion": "success",
+          "at": "2026-10-28T20:05:48Z",
+          "headSha": "90fc44d43661345b647e84865d30dab36129d0f1"
+        }
+      },
+      "verification": {
+        "verified": false,
+        "reasons": [
+          "The first scheduled run has completed (40760184496, 2026-10-28T20:05:48Z), so the schedule works. It is not yet verified over several consecutive hours."
+        ]
+      },
+      "completed_at": null,
+      "payload": {
+        "action": "roblox_live_state_hourly",
+        "capability": "ops",
+        "canonical": true,
+        "autonomous": true,
+        "standing_goal": true,
+        "repo": "aerismusic8-alt/aeris-drive-automation",
+        "path": "scripts/roblox-live-state.py",
+        "blocker": null
+      },
+      "started_at": "2026-10-28T00:00:00.000Z",
+      "attempt": 1,
+      "result": null,
+      "verified_at": null,
+      "parked_at": "2026-11-09T03:54:23Z",
+      "parked_reason": "Parked 2026-11-09 by K's instruction: focus the four aeris938-2 jobs (Facebook, TikTok, YouTube @aerismusicth, Shopee Affiliate) and set the rest aside for now. This is a standing goal, so it is parked, not closed — all evidence and history are kept, and it resumes by setting status back to IN_PROGRESS."
+    },
+    {
+      "task_id": "AKATH-GROWTH-YOUTUBE-001",
+      "type": "PRODUCT",
+      "title": "Grow the one YouTube channel @aerismusicth",
+      "capability": "growth",
+      "action": "grow_youtube",
+      "status": "IN_PROGRESS",
+      "created_at": "2026-11-02T00:00:00.000Z",
+      "deadline_at": null,
+      "milestones": [
+        "Channel brand complete (banner + description); avatar has no API",
+        "Steady cadence: daily Shorts for reach + long-form for watch-hours",
+        "Reach the YPP gate (1,000 subs + 4,000 public watch-hours)"
+      ],
+      "completion_criteria": [
+        "Subscribers and watch-hours grow week over week",
+        "1,000 subscribers and 4,000 public watch-hours reached"
+      ],
+      "evidence": {
+        "channel": "@aerismusicth (ch3)",
+        "channelId": "UCm44BjAn03ruOF-WaA3ZRww",
+        "subscribers": 7,
+        "videos": 31,
+        "views": 1214,
+        "gate": "1,000 subs + 4,000 public watch-hours in 12 months (YPP)",
+        "driver": "aeris938-2/scripts/grow.py youtube",
+        "releaseRail": ".github/workflows/ax-music-release.yml",
+        "measuredAt": "2026-11-09T03:08:25Z",
+        "source": "aeris938-2/work/history.jsonl (latest row)",
+        "notes": [
+          "One channel only — ch1/ch2/ch4 are explicitly out of scope.",
+          "The channel avatar has no API; it is Studio-only.",
+          "YPP thresholds rise 2027-02-01 to 8,000 hours or 20M Shorts views.",
+          "2026-11-09: the compilation rail — the #1 watch-hour lever — was silently dead. The workflow never installed Pillow, so brand.py died at \"No module named 'PIL'\" before building an album and no themed compilation ever shipped. Fixed (install Pillow + pull_media retry on transient 504). Dispatched green: the first themed album is live, video_id wDvzfG9XDfk, 'อกหัก คิดถึงคนเก่า ฟังตอนดึก | รวมเพลงเศร้าไทย 8 เพลง (เลือกเพลงฟังได้)', 29.6 min. Themes sad/chill/power now ship one a week."
+        ]
+      },
+      "verification": {
+        "verified": false,
+        "reasons": [
+          "7 / 1,000 subscribers; the gate is far off and reach is flat"
+        ]
+      },
+      "completed_at": null,
+      "payload": {
+        "action": "grow_youtube",
+        "capability": "growth",
+        "canonical": true,
+        "autonomous": true,
+        "standing_goal": true,
+        "scope": "aeris938-2",
+        "repo": "aerismusic8-alt/aeris-drive-automation",
+        "target": {
+          "subscribers": 1000,
+          "watchHours": 4000
+        },
+        "blocker": null,
+        "source": "aeris938-2/work/growth-report.md"
+      }
+    },
+    {
+      "task_id": "AKATH-GROWTH-FACEBOOK-001",
+      "type": "PRODUCT",
+      "title": "Grow the เพลงส้นทีนไรเนี่ย Facebook Page",
+      "capability": "growth",
+      "action": "grow_facebook",
+      "status": "IN_PROGRESS",
+      "created_at": "2026-11-02T00:00:00.000Z",
+      "deadline_at": null,
+      "milestones": [
+        "Page profile complete (avatar, cover, bio)",
+        "Reels/Shorts posted continuously from the committed queue",
+        "First non-owner follower and first readable 28-day views"
+      ],
+      "completion_criteria": [
+        "Page has followers > 0 and 28-day views > 0",
+        "Reels post continuously from the queue without a pod"
+      ],
+      "evidence": {
+        "pageId": "61595890900382",
+        "followers": 1,
+        "queue": {
+          "posted": 11,
+          "pending": 100
+        },
+        "views28d": null,
+        "driver": "aeris938-2/scripts/grow.py facebook",
+        "rails": [
+          ".github/workflows/ax-music-admin.yml (FB Page watch + draft)",
+          ".github/workflows/ax-music-crosspost.yml (FB Reels)"
+        ],
+        "measuredAt": "2026-11-09T02:39:09Z",
+        "source": "aeris938-2/work/admin-log.jsonl (latest row)",
+        "notes": [
+          "28-day views are only readable inside Business Suite; UNKNOWN here, not guessed.",
+          "The Page posts by itself through the crosspost rail; a Meta System User token would make it API-only (one K action, documented)."
+        ]
+      },
+      "verification": {
+        "verified": false,
+        "reasons": [
+          "1 follower and 0 readable views; the Page has not started growing"
+        ]
+      },
+      "completed_at": null,
+      "payload": {
+        "action": "grow_facebook",
+        "capability": "growth",
+        "canonical": true,
+        "autonomous": true,
+        "standing_goal": true,
+        "scope": "aeris938-2",
+        "repo": "aerismusic8-alt/aeris-drive-automation",
+        "target": {
+          "followers": 1,
+          "views28d": 1
+        },
+        "blocker": "A Meta System User token is the one K action that removes the browser fallback.",
+        "source": "aeris938-2/work/growth-report.md"
+      }
+    },
+    {
+      "task_id": "AKATH-GROWTH-TIKTOK-001",
+      "type": "PRODUCT",
+      "title": "Grow the เพลงส้นทีนไรเนี่ย TikTok account",
+      "capability": "growth",
+      "action": "grow_tiktok",
+      "status": "IN_PROGRESS",
+      "created_at": "2026-11-02T00:00:00.000Z",
+      "deadline_at": null,
+      "milestones": [
+        "Profile complete (avatar + bio)",
+        "Shorts posted continuously from the queue",
+        "First follower and first readable 7-day views"
+      ],
+      "completion_criteria": [
+        "Followers > 0 and 7-day views > 0",
+        "1,000 followers reached so TikTok Shop Affiliate unlocks"
+      ],
+      "evidence": {
+        "account": "@aeris.music4",
+        "followers": 0,
+        "views7d": 447,
+        "queue": {
+          "posted": 16,
+          "pending": 63
+        },
+        "gate": "1,000 followers + age/identity check (TikTok Shop Affiliate, pays in TH)",
+        "driver": "aeris938-2/scripts/grow.py tiktok",
+        "rail": ".github/workflows/ax-music-crosspost.yml",
+        "measuredAt": "2026-11-09T03:08:25Z",
+        "source": "aeris938-2/work/growth-report.md"
+      },
+      "verification": {
+        "verified": false,
+        "reasons": [
+          "0 followers despite 447 7-day views; views are not converting to follows"
+        ]
+      },
+      "completed_at": null,
+      "payload": {
+        "action": "grow_tiktok",
+        "capability": "growth",
+        "canonical": true,
+        "autonomous": true,
+        "standing_goal": true,
+        "scope": "aeris938-2",
+        "repo": "aerismusic8-alt/aeris-drive-automation",
+        "target": {
+          "followers": 1000
+        },
+        "blocker": "TikTok Content Posting API needs a one-time app review for API posting.",
+        "source": "aeris938-2/work/growth-report.md"
+      }
+    },
+    {
+      "task_id": "AKATH-REVENUE-SHOPEE-001",
+      "type": "PRODUCT",
+      "title": "Earn the first Shopee Affiliate commission",
+      "capability": "revenue",
+      "action": "grow_shopee",
+      "status": "IN_PROGRESS",
+      "created_at": "2026-11-02T00:00:00.000Z",
+      "deadline_at": null,
+      "milestones": [
+        "Affiliate account onboarded and per-surface tracking links minted — DONE",
+        "Product-card Shorts rendered + published + queued (the missing producer) — DONE 2026-11-09",
+        "Every video description carries the right surface's link",
+        "First click, then first order"
+      ],
+      "completion_criteria": [
+        "Orders > 0 and commission > 0",
+        "Accumulated commission reaches the $500 goal (THB 16,780)"
+      ],
+      "evidence": {
+        "account": "navintas",
+        "clicks": 0,
+        "orders": 0,
+        "commissionThb": 0.0,
+        "targetThb": 16780,
+        "links": {
+          "youtube": "https://s.shopee.co.th/8pn3G4alfI",
+          "tiktok": "https://s.shopee.co.th/60SrsstoP6",
+          "facebook": "https://s.shopee.co.th/2qVq75ACtW"
+        },
+        "driver": "aeris938-2/scripts/grow.py shopee",
+        "rail": ".github/workflows/ax-music-dashboard.yml",
+        "measuredAt": "2026-11-09T03:08:25Z",
+        "source": "aeris938-2/work/growth-report.md",
+        "notes": [
+          "Shopee is the only surface that pays immediately, with no follower gate.",
+          "The 2026-11-09 fix put the CTA + link into the top compilation's description (the only long-form video whose link is above the fold); read the click count again after ~7 days.",
+          "2026-11-09: the funnel had consumers but no producer — release.py and crosspost.py both read library/affiliate/short-aff-*.mp4, but nothing rendered them, so the directory was always empty and 0 clicks followed. Fixed: .github/workflows/ax-music-affiliate-render.yml renders the 5 product cards, publishes them, and feeds the crosspost queue; ran green on Actions 2026-11-09 (rendered 5, published 10 assets). Cards are now in the FB/TikTok queue (interleaved, first at position 7) and the YouTube release reserves 2 slots/day for them. Read clicks again after ~7 days.",
+          "2026-11-09 (search-first): a free keyless Google Suggest pull showed the funnel's core tag `ของน่าซื้อ` is a souvenir/gift query, NOT a headphone-buying term — so every affiliate clip was tagged for an audience that was not shopping. On a zero-follower channel search is the only free discovery path. Fixed: each card now carries `search`, the real query it answers (หูฟัง ราคาไม่เกิน 500; หูฟัง ตัดเสียงรบกวน ยี่ห้อไหนดี), and release.describe_affiliate / make_affiliate_short.caption / crosspost link_caption build the title + hashtags from it. The 10 pending queue captions were refreshed (live posts untouched); 1571 tests pass.",
+          "2026-11-09 (search-indexable page): social reach is tiny and slow, but a search-indexable page needs no audience — a searcher who types a real Thai query is already shopping. Added a buying-guide section + FAQPage JSON-LD to the agent-owned GitHub Pages site (ops/ar_promo_site.py), targeting the real Google-Suggest queries (หูฟังบลูทูธ ยี่ห้อไหนดี, หูฟัง ตัดเสียงรบกวน ยี่ห้อไหนดี, หูฟัง ราคาไม่เกิน 500, หู ฟัง ใส่ นอน ไม่ เจ็บ, ลำโพงบลูทูธ ยี่ห้อไหนดี), each with the Shopee link (rel=nofollow sponsored). RSS fallback added because the YT Data API is often quota-refused (403). Live + verified: 5 guide cards, FAQPage schema, link resolves with tracking params. 1579 tests pass. Pollinations advisor favored this over more short-form reach (Duck was wedged; quorum not reached, recorded as such)."
+        ]
+      },
+      "verification": {
+        "verified": false,
+        "reasons": [
+          "0 clicks, 0 orders, THB 0 commission — the funnel has no traffic yet"
+        ]
+      },
+      "completed_at": null,
+      "payload": {
+        "action": "grow_shopee",
+        "capability": "revenue",
+        "canonical": true,
+        "autonomous": true,
+        "standing_goal": true,
+        "scope": "aeris938-2",
+        "repo": "aerismusic8-alt/aeris-drive-automation",
+        "target": {
+          "commissionThb": 16780,
+          "orders": 1
+        },
+        "blocker": null,
+        "source": "aeris938-2/work/growth-report.md"
+      }
+    },
+    {
+      "task_id": "AKATH-GROWTH-MEASURE-001",
+      "type": "OPS",
+      "title": "Track the four surfaces daily and name the bottleneck",
+      "capability": "ops",
+      "action": "growth_measure_daily",
+      "status": "IN_PROGRESS",
+      "created_at": "2026-11-02T00:00:00.000Z",
+      "deadline_at": null,
+      "milestones": [
+        "A reporter that reads all four surfaces and writes one report",
+        "A daily watcher that names the one constraint blocking revenue",
+        "A schedule that runs with no sandbox and no K"
+      ],
+      "completion_criteria": [
+        "A reading is recorded every day without manual action",
+        "The report distinguishes a real number from an unreadable one (UNKNOWN)"
+      ],
+      "evidence": {
+        "report": "aeris938-2/scripts/report.py -> aeris938-2/work/growth-report.md",
+        "watch": "aeris938-2/scripts/goal_watch.py -> aeris938-2/work/goal-watch.md",
+        "series": "aeris938-2/work/history.jsonl",
+        "rail": ".github/workflows/ax-music-dashboard.yml",
+        "schedule": "30 8,14,20 * * * (UTC)",
+        "latestBottleneck": "reach",
+        "measuredAt": "2026-11-09T03:08:25Z",
+        "source": "aeris938-2/work/growth-report.md"
+      },
+      "verification": {
+        "verified": false,
+        "reasons": [
+          "The report runs and commits, but Facebook/TikTok/Shopee read only through the desktop, so a surface is UNKNOWN whenever it is down."
+        ]
+      },
+      "completed_at": null,
+      "payload": {
+        "action": "growth_measure_daily",
+        "capability": "ops",
+        "canonical": true,
+        "autonomous": true,
+        "standing_goal": true,
+        "scope": "aeris938-2",
+        "repo": "aerismusic8-alt/aeris-drive-automation",
+        "blocker": null,
+        "source": "aeris938-2/work/growth-report.md"
+      }
+    }
+  ],
+  "task_identity_policy": "1 task_id = 1 canonical task record",
+  "time_governance": {
+    "required": true,
+    "fields": [
+      "started_at",
+      "deadline_at",
+      "milestones",
+      "completion_criteria",
+      "evidence",
+      "verification",
+      "completed_at"
+    ],
+    "overdue_policy": "OVERDUE -> cause analysis -> corrective action -> continue or escalate; never silently extend deadline"
+  },
+  "completion_rule": "DONE requires actual execution result, persisted evidence, and verification",
+  "execution_direction": "K -> AX (GitHub Actions rails + sandbox) -> the four aeris938-2 growth surfaces",
+  "clean_start_rule": "Historical tasks are not current tasks. Experience may inform design but cannot create current state.",
+  "focus": {
+    "scope": "aeris938-2",
+    "tasks": [
+      "AKATH-GROWTH-FACEBOOK-001",
+      "AKATH-GROWTH-TIKTOK-001",
+      "AKATH-GROWTH-YOUTUBE-001",
+      "AKATH-REVENUE-SHOPEE-001"
+    ],
+    "note": "K 2026-11-09: the four jobs below are the focus; everything else (Roblox standing goals) is parked. K 2026-11-13: catalogue genre focus is pop / dance (edm) / rock — lukthung and phuea-chiwit are parked (`music938-1/channel/genres.json` status:parked).",
+    "updated_at": "2026-11-12T23:30:00Z"
+  },
+  "retired_projects": [
+    {
+      "project": "PC1 Runtime/Brain/Control (local node-as-brain)",
+      "retired_on": "2026-11-15",
+      "note": "see docs/RETIREMENT-PC1-BRAIN.md"
+    }
+  ]
+}

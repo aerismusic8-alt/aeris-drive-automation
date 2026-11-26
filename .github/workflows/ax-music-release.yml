@@ -1,0 +1,178 @@
+name: AX Music Daily Release (Actions fallback)
+
+# Uploads the day's batch of music938-1 songs to NEO VINCI (ch3) and schedules
+# them across the day with YouTube's own publishAt.
+#
+# Why this exists next to the OpenHands "AX Music Daily Release" automation: that
+# automation runs on a provisioned sandbox, and provisioning is its failure mode.
+# Five consecutive runs died with "Timed out: Sandbox not available" and the
+# platform auto-paused it. GitHub Actions needs no sandbox, and this repository is
+# public so the minutes are free. This is the durable half of the rail.
+#
+# The driver fetches the media release itself and only pulls each file as it is
+# about to upload, so a run downloads tens of MB, not the whole 500 MB.
+#
+# Secrets: the YouTube refresh tokens already live in this repo's Actions secrets
+# (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_CH3_REFRESH_TOKEN) for the watchdog. The
+# ledger write uses the job's own GITHUB_TOKEN with contents:write — no personal
+# token is stored, so nothing here can be blocked by an expired PAT.
+
+on:
+  schedule:
+    # The daily quotas reset at midnight *Pacific*. The shared 10,000-unit pool
+    # (thumbnails.set, playlistItems.insert, videos.update) is spent within a few
+    # hours of that reset, so the release takes the fresh pool: the first tick is
+    # the hour *after* midnight PT, and the repair step that runs before it is
+    # therefore the first thing to touch the new pool.
+    #
+    # Midnight PT is 07:00 UTC under PDT (Mar-Nov) and 08:00 UTC under PST
+    # (Nov-Mar), so the tick is pinned to a UTC hour that is always clear of the
+    # reset. A 07:00 tick would run an hour *before* the reset for half the year —
+    # on 2026-11-06 that is what happened, and all six uploads landed without a
+    # thumbnail or a playlist slot while the uploads themselves succeeded on their
+    # separate 100/day bucket.
+    #
+    # Three ticks, not one. GitHub drops a scheduled run when the queue is busy
+    # and a once-a-day cron gets a single chance. Later ticks are free:
+    # `release.py` reserves the pool first and `--next` returns 3 ("today's
+    # uploads are done") once the batch is up, so a retry can never double-upload.
+    - cron: '5 8,14,20 * * *'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Videos to upload this run (cadence choice; videos.insert bucket is 100/day)"
+        default: "2"
+      spread:
+        description: "Hours between publishAt times"
+        default: "8"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ax-music-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The clip + thumbnail floor (`ops/clip_standard.py`, `ops/thumb_standard.py`)
+      # is fail-closed: `yt_publish.py` refuses to upload when it cannot measure the
+      # file, and it measures with ffprobe + imageio-ffmpeg + numpy + Pillow. Without
+      # them every upload is refused ("No module named 'imageio_ffmpeg'" → CLIP
+      # STANDARD below the floor) and the rail fails with nothing published — which
+      # is exactly what happened on 2026-11-17/18. This step is the gate's own
+      # dependency, so it runs before any step that can upload.
+      - name: Install ffmpeg and the clip/thumbnail gate deps
+        run: |
+          set -euo pipefail
+          # ffmpeg ships with ffprobe and is preinstalled on ubuntu-latest; only
+          # install when absent so a DNS blip on apt cannot fail the whole run.
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          python3 -m pip install --quiet --disable-pip-version-check \
+            imageio-ffmpeg numpy Pillow
+
+      # Runs first, on purpose. thumbnails.set draws on the shared 10,000-unit
+      # pool that videos.insert also uses, so a late-in-the-day upload succeeds
+      # and its thumbnail returns 403. At 07:00 UTC the pool is fresh and a
+      # thumbnail costs only 50 units, so the repairs are free here — after the
+      # releases below they would be the ones to starve.
+      - name: Repair thumbnails lost to a spent quota
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CH3_REFRESH_TOKEN: ${{ secrets.YT_CH3_REFRESH_TOKEN }}
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd music938-1 && python3 scripts/fix_thumbnails.py --ch ch3 \
+            || echo "::error::thumbnail repair failed — a live video may still show the wrong thumbnail"
+
+      # The compilation is the most-watched video and the only long-form one whose
+      # description is clickable and above the fold, yet it shipped with no
+      # subscribe and no Shopee ask at all (found 2026-11-09: the $500 funnel had
+      # 0 clicks). This inserts the CTA when it is missing and is idempotent, so
+      # it heals the live video once and then does nothing. Runs early, like the
+      # thumbnail repair, to take the fresh quota pool.
+      - name: Repair the compilation's missing revenue ask
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CH3_REFRESH_TOKEN: ${{ secrets.YT_CH3_REFRESH_TOKEN }}
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd music938-1 && python3 scripts/fix_compilation_cta.py --apply \
+            || echo "::error::revenue-ask repair failed — the compilation may still carry no subscribe/Shopee ask"
+
+      - name: Fix the wrong-render backlog first
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CH3_REFRESH_TOKEN: ${{ secrets.YT_CH3_REFRESH_TOKEN }}
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # A replacement spends the same upload slot a new release would, and it
+          # is a defect on content that is already live, so it goes first — but
+          # only up to `AFFILIATE_RESERVE` (2) slots, which `replace_video.py`
+          # holds for the product clips. The backlog is a quality fix and can
+          # wait; the product clips are the only content that can produce a
+          # Shopee click, so they must reach the channel every day.
+          python3 music938-1/scripts/pending_replacements.py --root "$GITHUB_WORKSPACE"
+
+      # The shared 10,000-unit pool resets at midnight Pacific and is spent within
+      # a few hours (measured: a repair at 06:43 PT and a release at 07:19 PT both
+      # got quotaExceeded on their first call). So the release takes the fresh pool
+      # instead of racing the day's other consumers. `release.py` reserves the
+      # units it needs before the first upload and refuses to start without them,
+      # so a later tick cannot produce a video that has no thumbnail.
+      - name: Release the day's batch
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CH3_REFRESH_TOKEN: ${{ secrets.YT_CH3_REFRESH_TOKEN }}
+          # The driver reads AX_GH_TOKEN for the ledger write and the media
+          # release; the job token can do both in this repo.
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AX_RELEASE_COUNT: ${{ github.event.inputs.count || '2' }}
+          AX_RELEASE_SPREAD: ${{ github.event.inputs.spread || '8' }}
+          AX_RELEASE_CH: ch3
+        run: |
+          set -euo pipefail
+          python3 music938-1/scripts/daily_release.py --root "$GITHUB_WORKSPACE"
+
+      # Announce the songs that just went public on AR's own Nostr account. This
+      # is the one distribution surface that needs no operator: the identity is a
+      # self-generated keypair, so nothing can expire it. Idempotent — the ledger
+      # of announced video ids is in the repo, so a re-run only sends what is new.
+      # A dead relay or a missing secret must never fail the release that already
+      # succeeded, hence `|| true`.
+      - name: Announce new releases on Nostr
+        env:
+          AR_NOSTR_NSEC: ${{ secrets.AR_NOSTR_NSEC }}
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          python3 -m pip install -q websocket-client
+          # Cap a run: if the ledger is ever lost, the rail drips the backlog
+          # instead of posting the whole catalogue in one tick.
+          python3 ops/announce_releases.py --limit 3 || echo "nostr announce skipped (no secret or no relays)"
+
+      # Publish one search-indexable Telegraph page per new song. Same operator-free
+      # idea as Nostr: AR opens the account itself (no captcha/phone). Idempotent —
+      # the published ledger is in the repo, so a re-run only sends what is new.
+      - name: Publish new songs on Telegraph
+        env:
+          AR_TELEGRAPH_TOKEN: ${{ secrets.AR_TELEGRAPH_TOKEN }}
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          python3 ops/publish_telegraph.py --limit 3 || echo "telegraph publish skipped (no token)"
