@@ -1,10 +1,10 @@
 {
-  "id": "fe4eb3256e40",
+  "id": "a7e9ccc0ebd6",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:08:09Z",
+  "at": "2026-11-29T10:08:33Z",
   "rc": 0,
-  "out": "??? ?????\r\n001 ????????? - ??? ?????.mp3\r\n002 ?????? - ??? ?????????.mp3\r\n003 ??????????? - ??? ????????.mp3\r\n",
+  "out": "cmd_b64=4LmE4LiX4Lii\r\nname_b64=MDAxIOC5hOC4oeC5iOC5gOC4reC4suC4hOC4t+C4mSAtIOC4lOC4seC4hyDguJ7guLHguJnguIHguKMubXAz\r\nname_len=29\r\n",
   "err": "",
-  "seconds": 0.5,
-  "cmd": "Write-Output \"\u0e44\u0e17\u0e22 \u0e17\u0e14\u0e2a\u0e2d\u0e1a\"; Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 3 | ForEach-Object { $_.Name }"
+  "seconds": 0.57,
+  "cmd": "$s = \"\u0e44\u0e17\u0e22\"; \"cmd_b64=\" + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($s)); $n = (Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 1).Name; \"name_b64=\" + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($n)); \"name_len=\" + $n.Length"
 }
