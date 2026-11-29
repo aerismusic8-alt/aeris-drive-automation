@@ -55,14 +55,36 @@ def log(msg: str) -> None:
     print(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {msg}", flush=True)
 
 
+def read_shared(path: Path) -> bytes:
+    """Read a file Chrome holds open: shutil.copy2 hits WinError 32 there."""
+    import ctypes
+    from ctypes import wintypes
+
+    k32 = ctypes.windll.kernel32
+    handle = k32.CreateFileW(str(path), 0x80000000, 0x7, None, 3, 0x80, None)
+    if handle == -1:
+        raise OSError(f"cannot open {path}")
+    try:
+        chunks, buf, read = [], ctypes.create_string_buffer(1 << 20), wintypes.DWORD()
+        while k32.ReadFile(handle, buf, len(buf), ctypes.byref(read), None):
+            if read.value == 0:
+                break
+            chunks.append(buf.raw[:read.value])
+        return b"".join(chunks)
+    finally:
+        k32.CloseHandle(handle)
+
+
 def copy_profile() -> Path:
     dest = Path(tempfile.mkdtemp(prefix="ax-prof-")) / "ud"
     for rel in NEEDED:
-        src = PROFILE / rel
-        if src.exists():
-            dst = dest / rel
+        for suffix in ("", "-wal", "-journal"):
+            src = PROFILE / (rel + suffix)
+            if not src.exists():
+                continue
+            dst = dest / (rel + suffix)
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
+            dst.write_bytes(read_shared(src))
     return dest
 
 
