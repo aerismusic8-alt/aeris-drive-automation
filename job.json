@@ -1,6 +1,7 @@
 {
   "id": "9701263fc01f",
   "cmd": "$cfg=Get-Content -Raw \"C:\\AX-Runtime\\pc1-agent\\config.json\" | ConvertFrom-Json; $h=@{Authorization=\"Bearer $($cfg.token)\";Accept=\"application/vnd.github+json\"}; $r=Invoke-RestMethod \"https://api.github.com/repos/$($cfg.repo)/contents/ops/pc1_agent/worker.py?ref=main\" -Headers $h; [IO.File]::WriteAllBytes(\"C:\\AX-Runtime\\pc1-agent\\worker.py\",[Convert]::FromBase64String(($r.content -replace \"\\s\",\"\"))); \"worker.py now \" + (Get-Item C:\\AX-Runtime\\pc1-agent\\worker.py).Length + \" bytes\"; Start-Process -WindowStyle Hidden cmd -ArgumentList \"/c timeout /t 10 >nul & schtasks /end /tn AX-PC1-Agent & timeout /t 2 >nul & schtasks /run /tn AX-PC1-Agent\"; \"restart scheduled in 10s\"",
-  "state": "pending",
-  "created": "2026-11-29T10:04:42Z"
+  "state": "done",
+  "created": "2026-11-29T10:04:42Z",
+  "doneAt": "2026-11-29T10:04:47Z"
 }
