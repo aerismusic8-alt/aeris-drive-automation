@@ -1,5 +1,5 @@
 {
-  "made": 26,
+  "made": 27,
   "log": [
     {
       "slug": "25-thai-5bcb50c5",
@@ -573,6 +573,18 @@
       "title": "คืนนี้ไม่ต้องคิดอะไรยามค่ำ",
       "genre": "rap",
       "mood": "hopeful",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "remaster_rc": 0,
+      "instrumental": true
+    },
+    {
+      "slug": "60-luai-mai-yut-v60",
+      "title": "จัดเต็มทุกบาร์ยามค่ำ",
+      "genre": "hiphop",
+      "mood": "epic",
       "result": "lyric",
       "flow": false,
       "audio": "synth-bed",
