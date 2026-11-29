@@ -1,6 +1,7 @@
 {
   "id": "2f338cf0af1c",
   "cmd": "Get-Content \"C:\\AX-Runtime\\pc1-agent\\session-export.log\" -Tail 5",
-  "state": "pending",
-  "created": "2026-11-29T11:17:21Z"
+  "state": "done",
+  "created": "2026-11-29T11:17:21Z",
+  "doneAt": "2026-11-29T11:17:22Z"
 }
