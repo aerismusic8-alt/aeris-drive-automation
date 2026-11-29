@@ -1,7 +1,6 @@
 {
-  "id": "60ab7e7f5a70",
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/tiktok_session.py?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\tiktok_session.py\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n& \"C:\\Python314\\python.exe\" -m pip install --quiet --disable-pip-version-check websocket-client pynacl 2>&1 | Select-Object -Last 3\n& \"C:\\Python314\\python.exe\" \"$root\\tiktok_session.py\" --check\n\"exit=\" + $LASTEXITCODE",
-  "state": "done",
-  "created": "2026-11-29T11:01:41Z",
-  "doneAt": "2026-11-29T11:01:48Z"
+  "id": "e40018690c76",
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/export-session.ps1?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\export-session.ps1\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nschtasks /Create /TN AX-Session-Export /TR \"powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $root\\export-session.ps1\" /SC MINUTE /MO 30 /RU \"DESKTOP-RGK6JKB\\User\" /IT /F\nschtasks /Run /TN AX-Session-Export\nStart-Sleep -Seconds 45\n\"--- session-export.log ---\"\nGet-Content \"$root\\session-export.log\" -Tail 6 -ErrorAction SilentlyContinue",
+  "state": "pending",
+  "created": "2026-11-29T11:02:13Z"
 }
