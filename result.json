@@ -1,10 +1,10 @@
 {
-  "id": "b40e265babb3",
+  "id": "60ab7e7f5a70",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T11:00:34Z",
+  "at": "2026-11-29T11:01:48Z",
   "rc": 0,
-  "out": "chrome=157.0.8103.79\r\nchrome_x86=\r\n--- pip check (no install yet) ---\r\n3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]\r\npip 26.2.1 from C:\\Python314\\Lib\\site-packages\\pip (python 3.14)\r\n\r\ncryptography 50.0.1\r\npython.exe : Traceback (most recent call last):\r\nAt line:7 char:1\r\n+ & \"C:\\Python314\\python.exe\" -c \"import nacl; print('pynacl ok')\" 2>&1 ...\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n",
+  "out": "2026-11-29T18:01:56 error: FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\\\WINDOWS\\\\system32\\\\config\\\\systemprofile\\\\AppData\\\\Local\\\\Google\\\\Chrome\\\\User Data'\r\nexit=3\r\n",
   "err": "",
-  "seconds": 19.53,
-  "cmd": "\"chrome=\" + (Get-Item \"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" -ErrorAction SilentlyContinue).VersionInfo.ProductVersion\n\"chrome_x86=\" + (Get-Item \"C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe\" -ErrorAction SilentlyContinue).VersionInfo.ProductVersion\n\"--- pip check (no install yet) ---\"\n& \"C:\\Python314\\python.exe\" -c \"import sys; print(sys.version)\"\n& \"C:\\Python314\\python.exe\" -m pip --version\n& \"C:\\Python314\\python.exe\" -c \"import cryptography; print('cryptography', cryptography.__version__)\" 2>&1 | Select-Object -First 1\n& \"C:\\Python314\\python.exe\" -c \"import nacl; print('pynacl ok')\" 2>&1 | Select-Object -First 1"
+  "seconds": 8.08,
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/tiktok_session.py?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\tiktok_session.py\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n& \"C:\\Python314\\python.exe\" -m pip install --quiet --disable-pip-version-check websocket-client pynacl 2>&1 | Select-Object -Last 3\n& \"C:\\Python314\\python.exe\" \"$root\\tiktok_session.py\" --check\n\"exit=\" + $LASTEXITCODE"
 }
