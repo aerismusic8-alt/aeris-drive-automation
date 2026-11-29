@@ -29,6 +29,7 @@ import os
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -75,18 +76,33 @@ class Repo:
 
 
 def run_command(cmd: str, timeout: float) -> dict:
+    """Run one PowerShell command and bring its text back intact.
+
+    Windows PowerShell 5.1 writes Thai to a redirected stdout in the OEM code
+    page, so anything non-ASCII arrives as question marks. The command therefore
+    writes its own output to a file as UTF-8, and that file is read back -- the
+    only encoding this path does not have to guess.
+    """
     started = time.time()
+    tmp = os.path.join(tempfile.gettempdir(), f"ax-pc1-out-{os.getpid()}-{time.time_ns()}.txt")
+    script = (
+        f"$o = @({cmd}) 2>&1 | Out-String; "
+        f"[IO.File]::WriteAllText('{tmp}', $o, [Text.UTF8Encoding]::new($false))"
+    )
+    out, err = "", ""
     try:
-        # A Thai Windows writes the OEM code page by default, which turns every
-        # Thai filename into question marks on the way out. Force UTF-8 here.
-        prelude = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; " \
-                  "$OutputEncoding=[Text.Encoding]::UTF8; "
         proc = subprocess.run(
-            [SHELL, "-NoProfile", "-NonInteractive", "-Command", prelude + cmd],
+            [SHELL, "-NoProfile", "-NonInteractive", "-Command", script],
             capture_output=True, timeout=timeout,
         )
-        out, err, rc = (proc.stdout.decode("utf-8", "replace"),
-                        proc.stderr.decode("utf-8", "replace"), proc.returncode)
+        err = proc.stderr.decode("utf-8", "replace")
+        rc = proc.returncode
+        if os.path.exists(tmp):
+            with open(tmp, "rb") as fh:
+                out = fh.read().decode("utf-8", "replace")
+            os.remove(tmp)
+        else:
+            out = proc.stdout.decode("utf-8", "replace")
     except subprocess.TimeoutExpired as exc:
         out = (exc.stdout or b"").decode("utf-8", "replace")
         err, rc = f"TIMEOUT after {timeout}s", 124
