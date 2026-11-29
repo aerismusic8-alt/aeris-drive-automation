@@ -14,7 +14,7 @@ tools/*
 *.p12
 
 # aeris938-1 pipeline: generated assets and renders are large; manifests are kept.
-aeris938-1/work/
+aeris938-1/work/*
 aeris938-1/library/img/*.png
 aeris938-1/library/img/*.jpg
 aeris938-1/library/music/*.mp3
@@ -198,7 +198,11 @@ music938-1/library/quarantine/
 ops/out/
 
 # Scratch: K's source uploads, extracted frames and preview renders.
-/work/
+/work/*
+# The YouTube rail's record of what it uploaded. Ignored, a fresh runner
+# sees an empty ledger and re-uploads every video. The directory itself
+# must stay un-excluded or git cannot re-include a file inside it.
+!/work/posted-songs.json
 
 # The share pack: small files are committed, the audio is large and is not.
 share/aeris-music/music/

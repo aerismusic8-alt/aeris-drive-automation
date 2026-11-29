@@ -39,7 +39,9 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          pip install --quiet -r music938-1/requirements.txt 2>/dev/null || true
+          # The floor measures the picture with numpy; without it every clip is
+          # refused as unreadable and the run looks like a broken rail.
+          pip install --quiet numpy
 
       - name: Post the newest unposted video
         env:
@@ -58,6 +60,8 @@ jobs:
           set -euo pipefail
           git config user.name "ax-yt-rail"
           git config user.email "ax-yt-rail@users.noreply.github.com"
+          mkdir -p work
+          touch work/posted-songs.json
           git add work/posted-songs.json
           if git diff --cached --quiet; then
             echo "ledger unchanged"
