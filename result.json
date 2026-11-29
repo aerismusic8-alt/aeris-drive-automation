@@ -1,10 +1,10 @@
 {
-  "id": "c7e92a61bc6e",
+  "id": "68f2d381d9e1",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T11:20:38Z",
+  "at": "2026-11-29T11:22:08Z",
   "rc": 0,
-  "out": "port 9223 free\r\n2026-11-29T18:14:08 error: OSError: cannot open C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Network\\Cookies\r\n2026-11-29T18:15:39 cookie store locked -- closing Chrome for a moment\r\n2026-11-29T18:17:59 error: WebSocketTimeoutException: Connection timed out\r\n2026-11-29T18:20:46 profile copied to ax-prof-i393ct1d\r\n2026-11-29T18:21:07 error: WebSocketTimeoutException: Connection timed out\r\n",
+  "out": "2026-11-29T18:20:46 profile copied to ax-prof-i393ct1d\r\n2026-11-29T18:21:07 error: WebSocketTimeoutException: Connection timed out\r\n2026-11-29T18:22:11 profile copied to ax-prof-ox7cly9c\r\n2026-11-29T18:22:32 error: WebSocketTimeoutException: Connection timed out\r\n",
   "err": "",
-  "seconds": 66.67,
-  "cmd": "$pat = \"*ax-\" + \"prof-*\"\nGet-CimInstance Win32_Process | Where-Object { $_.Name -eq \"chrome.exe\" -and $_.CommandLine -like $pat } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\n$c = Get-NetTCPConnection -LocalPort 9223 -ErrorAction SilentlyContinue\nif ($c) { \"port 9223 still held by pid \" + ($c.OwningProcess -join \",\") } else { \"port 9223 free\" }\nschtasks /Change /TN AX-Session-Export /ENABLE | Out-Null\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 60\nGet-Content \"C:\\AX-Runtime\\pc1-agent\\session-export.log\" -Tail 5"
+  "seconds": 56.19,
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/tiktok_session.py?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\tiktok_session.py\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 55\nGet-Content \"$root\\session-export.log\" -Tail 4"
 }
