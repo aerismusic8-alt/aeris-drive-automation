@@ -47,19 +47,40 @@ TARGET_W = 3840
 THEMES: dict[str, list[str]] = {
     "horror": ["dark corridor night", "abandoned house fog", "old wooden door dark",
                "candle in dark room", "misty forest night", "empty street lamp night",
-               "rain window night", "old staircase dark"],
+               "rain window night", "old staircase dark",
+               "graveyard stones fog", "broken window dusk", "shadow wall lamp",
+               "fog road headlights", "empty hospital corridor", "doll on shelf dark",
+               "cemetery cross sunset", "storm sky lightning"],
     "lesson": ["quiet road sunrise", "old man hands coffee", "rain on window",
                "lone tree field", "mountain path fog", "still lake reflection dawn",
-               "village morning mist", "bicycle country road"],
+               "village morning mist", "bicycle country road",
+               "empty chair by window", "cup of tea table light", "open notebook pen light",
+               "walking shoes dirt path", "wooden pier lake morning", "kite sky field",
+               "old bicycle wall", "curtain light shadow", "empty swing playground",
+               "footprints sand beach", "paper boat water", "hands holding photograph"],
     "humour": ["street market bangkok", "thai food stall night", "songthaew street",
                "tuk tuk traffic", "night market lanterns", "cats alley street",
                "motorbike street rain", "food vendor smoke"],
     "city": ["bangkok skyline night", "neon street rain", "skytrain station",
-             "rooftop city dusk", "traffic light trail", "alley neon sign"],
+             "rooftop city dusk", "traffic light trail", "alley neon sign",
+             "bangkok street food night", "chao phraya river bridge", "condominium towers dusk",
+             "motorcycle traffic bangkok", "empty parking garage", "wet asphalt reflection",
+             "city bus stop night", "apartment window lights night", "crosswalk rain umbrella",
+             "old shophouse street", "street lamp fog", "highway overpass night",
+             "market alley evening", "phone booth night street"],
     "nature": ["waterfall jungle", "rice terrace green", "tropical beach sunset",
-               "mountain clouds", "river mangrove", "rain forest leaves"],
+               "mountain clouds", "river mangrove", "rain forest leaves",
+               "rain drops leaf macro", "misty valley morning", "sunset over sea rocks",
+               "bamboo forest path", "field of tall grass wind", "cloudy sky over lake",
+               "tropical rain forest stream", "coconut palm silhouette dusk", "wildflower meadow",
+               "fog over hills", "river bank stones", "moon over water",
+               "banana leaves rain", "sunbeam through trees"],
     "temple": ["thai temple golden", "buddha statue temple", "stupa wat sunrise",
-               "monk alms morning", "temple lantern night", "ancient ruin stone"],
+               "monk alms morning", "temple lantern night", "ancient ruin stone",
+               "thai temple roof detail", "incense smoke temple", "marble temple courtyard",
+               "buddha face stone", "temple bell tower", "candle offering temple",
+               "thai mural wall", "pagoda silhouette sunset", "temple gate guardian",
+               "lotus pond temple", "old brick stupa", "prayer flags wind"],
     "abstract": [],  # served by genart, not Commons
 }
 
@@ -119,7 +140,11 @@ def from_commons(theme: str, want: int, lib: Path, log=print) -> list[dict]:
         # Commons only, not `search_multi`: Openverse's "large" tier answers with
         # 1024-1280 px files, which the 4K floor then rejects, so interleaving it
         # just wastes a download per slot.
-        items = sr.search(q, limit=8, min_width=MIN_W)
+        # A rebuild used to fetch page one of every query, so a second run got the
+        # same files the ledger had already spent and the no-repeat gate refused
+        # the MV for lack of unused pictures. Walk a random page instead.
+        items = sr.search(q, limit=8, min_width=MIN_W,
+                          offset=random.choice([0, 24, 48, 72, 96]))
         if not items:
             continue
         nums = [int(m.group(1)) for f in dest_dir.glob("s*")
