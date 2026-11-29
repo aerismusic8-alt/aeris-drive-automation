@@ -8,7 +8,7 @@ $root = 'C:\AX-Runtime\pc1-agent'
 $py = 'C:\Python314\python.exe'
 $log = Join-Path $root 'session-export.log'
 
-& $py (Join-Path $root 'tiktok_session.py') *>> $log
+& $py (Join-Path $root 'tiktok_session.py') --restart-chrome *>> $log
 $code = $LASTEXITCODE
 
 # 2 = nobody signed in to TikTok yet: the normal state until K does it once, so it
