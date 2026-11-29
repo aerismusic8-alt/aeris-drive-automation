@@ -1,6 +1,7 @@
 {
   "id": "2cb05202e6d7",
   "cmd": "Write-Output \"hello from the branch channel\"; $PSVersionTable.PSVersion.ToString()",
-  "state": "pending",
-  "created": "2026-11-29T10:00:52Z"
+  "state": "done",
+  "created": "2026-11-29T10:00:52Z",
+  "doneAt": "2026-11-29T10:00:59Z"
 }
