@@ -1,10 +1,10 @@
 {
-  "id": "68f2d381d9e1",
+  "id": "122d27f866e9",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T11:22:08Z",
+  "at": "2026-11-29T11:23:28Z",
   "rc": 0,
-  "out": "2026-11-29T18:20:46 profile copied to ax-prof-i393ct1d\r\n2026-11-29T18:21:07 error: WebSocketTimeoutException: Connection timed out\r\n2026-11-29T18:22:11 profile copied to ax-prof-ox7cly9c\r\n2026-11-29T18:22:32 error: WebSocketTimeoutException: Connection timed out\r\n",
+  "out": "2026-11-29T18:22:11 profile copied to ax-prof-ox7cly9c\r\n2026-11-29T18:22:32 error: WebSocketTimeoutException: Connection timed out\r\n2026-11-29T18:23:30 profile copied to ax-prof-7mi0_6p3\r\n2026-11-29T18:23:51 error: WebSocketTimeoutException: Connection timed out\r\n",
   "err": "",
-  "seconds": 56.19,
+  "seconds": 56.31,
   "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/tiktok_session.py?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\tiktok_session.py\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 55\nGet-Content \"$root\\session-export.log\" -Tail 4"
 }
