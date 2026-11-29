@@ -1,6 +1,7 @@
 {
   "id": "2caa628972ef",
   "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/keepawake.ps1?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\keepawake.ps1\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n\"keepawake.ps1 \" + (Get-Item \"$root\\keepawake.ps1\").Length + \" bytes\"\n$targets = @(Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.Name -eq \"powershell.exe\" -and $_.CommandLine -match \"keepawake\\.ps1\\s*$\" })\n\"stopping \" + $targets.Count + \" keepawake process(es)\"\n$targets | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\nRemove-Item \"$root\\keepawake.lock\" -ErrorAction SilentlyContinue\nStart-Sleep -Seconds 2\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-WindowStyle\",\"Hidden\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\keepawake.ps1\" -WindowStyle Hidden\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-WindowStyle\",\"Hidden\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\keepawake.ps1\" -WindowStyle Hidden\nStart-Sleep -Seconds 5\n\"keepawake_procs=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match \"keepawake\\.ps1\\s*$\" }).Count\n\"loops=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*run-worker.ps1*\" }).Count\n\"workers=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count",
-  "state": "pending",
-  "created": "2026-11-29T10:25:21Z"
+  "state": "done",
+  "created": "2026-11-29T10:25:21Z",
+  "doneAt": "2026-11-29T10:25:23Z"
 }
