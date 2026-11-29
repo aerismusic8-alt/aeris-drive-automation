@@ -3274,7 +3274,73 @@
      "sha1": "73ccc4fd582149c447149994b65da4b0afab1877"
     }
    ]
+  },
+  "mv-02-rak-thi-mai-mi-wan-chop": {
+   "built": "2026-11-29T14:59:36Z",
+   "count": 12,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/city/s000.jpg",
+     "sha1": "fb59902c18f48de192609ec298eaa52ce0e0a046"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/city/s001.jpg",
+     "sha1": "9a154395574976079846ae132eb7c031880b322f"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/city/s002.jpg",
+     "sha1": "d32e42289bbc073e5b77485e295fb953e2bc28f1"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/city/s003.jpg",
+     "sha1": "628fb8a21fb4bbab6d6fbbd8dd52ff3e5a052cb5"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/city/s004.jpg",
+     "sha1": "739cb25c99386166d0f7ec724c0fb59ff686fef1"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/city/s005.jpg",
+     "sha1": "93b9b594b9ffb6a809b8213eda7621113291c6ff"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/city/s006.jpg",
+     "sha1": "a8a6f810e6c28d603a325f53403e5b331818f867"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/city/s007.jpg",
+     "sha1": "976264d84e04741b07fd016c9a2e3f5f48a63b5f"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/city/s008.jpg",
+     "sha1": "9f4e6667109860fc17ed89a369c4f5b9428d8ba4"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/city/s009.jpg",
+     "sha1": "e84bb8463c37999819481e209e9d8553719e1923"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/covers/cover-02-rak-thi-mai-mi-wan-chop.jpg",
+     "sha1": "65b10932e14bc3bbea94c8626414f2f42a525a8c"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/stories/story-02-rak-thi-mai-mi-wan-chop.jpg",
+     "sha1": "532f072e2327415ee7e413f772a260e48cad4497"
+    }
+   ]
   }
  },
- "updated": "2026-11-29T07:50:10Z"
+ "updated": "2026-11-29T14:59:36Z"
 }
