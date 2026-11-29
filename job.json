@@ -1,6 +1,7 @@
 {
   "id": "9e99cd90048d",
   "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\nGet-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*keepawake.ps1*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-WindowStyle\",\"Hidden\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\keepawake.ps1\" -WindowStyle Hidden\nschtasks /Run /TN AX-PC1-Watchdog | Out-Null\nStart-Sleep -Seconds 8\n\"--- processes ---\"\nGet-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*pc1-agent*\" } | ForEach-Object { \"  \" + $_.Name + \" :: \" + ($_.CommandLine -replace \"\\s+\",\" \").Substring(0, [Math]::Min(90, $_.CommandLine.Length)) }\n\"--- watchdog.log ---\"\nGet-Content \"$root\\watchdog.log\" -Tail 3 -ErrorAction SilentlyContinue\n\"--- power ---\"\n(Get-CimInstance -Namespace root\\cimv2 -ClassName Win32_ComputerSystem).PowerSupplyState",
-  "state": "pending",
-  "created": "2026-11-29T10:22:27Z"
+  "state": "done",
+  "created": "2026-11-29T10:22:27Z",
+  "doneAt": "2026-11-29T10:22:28Z"
 }
