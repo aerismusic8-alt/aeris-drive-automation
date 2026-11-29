@@ -115,7 +115,8 @@ def start_chrome(user_data: Path) -> subprocess.Popen:
         CHROME, "--headless=new", f"--remote-debugging-port={PORT}",
         f"--user-data-dir={user_data}", "--no-first-run", "--no-default-browser-check",
         "--disable-gpu", "--disable-extensions", "--disable-sync",
-        "--proxy-server=direct://", "--proxy-bypass-list=*", "about:blank",
+        "--proxy-server=direct://", "--proxy-bypass-list=*",
+        "--remote-allow-origins=*", "about:blank",
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -138,7 +139,8 @@ def read_cookies(ws_url: str) -> list[dict]:
 
     # A system proxy in the environment makes websocket-client tunnel a loopback
     # connection through it, which just times out.
-    conn = websocket.create_connection(ws_url, timeout=15, http_proxy_host=None)
+    conn = websocket.create_connection(ws_url, timeout=15, http_proxy_host=None,
+                                       suppress_origin=True)
     conn.settimeout(20)
     try:
         conn.send(json.dumps({"id": 1, "method": "Network.getAllCookies"}))
