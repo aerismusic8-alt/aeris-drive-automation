@@ -1,10 +1,10 @@
 {
-  "id": "8699ea527a84",
+  "id": "d1c03f59b696",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:24:34Z",
-  "rc": 0,
-  "out": "--- loops ---\r\n2\r\n--- python workers ---\r\n1\r\n--- keepawake ---\r\n3\r\n--- watchdog.log ---\r\n2026-11-29T17:22:45 worker=restarted awake=restarted\r\n2026-11-29T17:24:01 reset: one loop started\r\n",
+  "at": "2026-11-29T10:25:08Z",
+  "rc": 4294967295,
+  "out": "",
   "err": "",
-  "seconds": 1.1,
-  "cmd": "\"--- loops ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*run-worker.ps1*\" }).Count\n\"--- python workers ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count\n\"--- keepawake ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*keepawake.ps1*\" }).Count\n\"--- watchdog.log ---\"\nGet-Content \"C:\\AX-Runtime\\pc1-agent\\watchdog.log\" -Tail 3"
+  "seconds": 1.37,
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/keepawake.ps1?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\keepawake.ps1\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nGet-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*keepawake.ps1*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\nRemove-Item \"$root\\keepawake.lock\" -ErrorAction SilentlyContinue\nStart-Sleep -Seconds 2\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-WindowStyle\",\"Hidden\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\keepawake.ps1\" -WindowStyle Hidden\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-WindowStyle\",\"Hidden\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\keepawake.ps1\" -WindowStyle Hidden\nStart-Sleep -Seconds 4\n\"keepawake_procs=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*keepawake.ps1*\" }).Count\n\"loops=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*run-worker.ps1*\" }).Count\n\"workers=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count"
 }
