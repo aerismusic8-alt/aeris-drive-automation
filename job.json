@@ -1,6 +1,7 @@
 {
   "id": "46a4740c5240",
   "cmd": "schtasks /Change /TN AX-Session-Export /DISABLE | Out-Null\n\"export task disabled (until the CDP step is proven)\"\nschtasks /Query /TN AX-Session-Export /FO LIST | Select-String \"Status\"\n\"--- python as user? ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*tiktok_session*\" } | ForEach-Object { \"pid=\" + $_.ProcessId + \" \" + $_.CommandLine })\n\"--- headless chrome on the copy? ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*ax-prof-*\" } | ForEach-Object { \"pid=\" + $_.ProcessId })",
-  "state": "pending",
-  "created": "2026-11-29T11:17:45Z"
+  "state": "done",
+  "created": "2026-11-29T11:17:45Z",
+  "doneAt": "2026-11-29T11:17:54Z"
 }
