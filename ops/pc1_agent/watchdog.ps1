@@ -1,42 +1,49 @@
 # Watchdog: nobody is at PC1 any more, so anything that dies has to bring itself
 # back. Runs every five minutes from a scheduled task and does the minimum:
-# restart the worker loop if its python is gone, restart the keep-awake helper if
-# that is gone too, and leave one line in watchdog.log as evidence.
+# restart the worker loop if it is gone, restart the keep-awake helper if that is
+# gone too, and leave one line in watchdog.log as evidence.
+#
+# Liveness is read from the exclusive locks the two helpers hold, not from
+# Win32_Process: the task runs in its own session, where another session's
+# CommandLine reads back empty, so a process scan reported "dead" every cycle.
 
 $root = 'C:\AX-Runtime\pc1-agent'
 $log = Join-Path $root 'watchdog.log'
-$worker = 'worker.py'
-$ps = @{}
 
-function Alive([string]$pattern) {
-    return @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
-        Where-Object { $_.CommandLine -like $pattern })
+function Held([string]$path) {
+    try {
+        $fh = [IO.File]::Open($path, [IO.FileMode]::OpenOrCreate,
+            [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+        $fh.Close()
+        return $false
+    } catch {
+        return $true
+    }
 }
 
 function Launch([string]$file) {
     Start-Process -FilePath 'powershell.exe' `
         -ArgumentList '-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass',
-        '-File', "`"$file`"" -WindowStyle Hidden | Out-Null
+        '-File', "$file" -WindowStyle Hidden | Out-Null
 }
 
-$workers = Alive "*$worker*"
-if ($workers.Count -eq 0) {
-    Launch (Join-Path $root 'run-worker.ps1')
-    $ps.worker = 'restarted'
+$state = @{}
+
+if (Held "$root\worker.lock") {
+    $state.worker = 'alive'
 } else {
-    $ps.worker = "alive:$($workers.Count)"
+    Launch "$root\run-worker.ps1"
+    $state.worker = 'restarted'
 }
 
-$awake = Alive '*keepawake.ps1*'
-if ($awake.Count -eq 0) {
-    Launch (Join-Path $root 'keepawake.ps1')
-    $ps.awake = 'restarted'
+if (Held "$root\keepawake.lock") {
+    $state.awake = 'alive'
 } else {
-    $ps.awake = 'alive'
+    Launch "$root\keepawake.ps1"
+    $state.awake = 'restarted'
 }
 
-$line = "{0} worker={1} awake={2}" -f (Get-Date -Format 's'), $ps.worker, $ps.awake
-Add-Content -Path $log -Value $line
+Add-Content -Path $log -Value ("{0} worker={1} awake={2}" -f (Get-Date -Format 's'), $state.worker, $state.awake)
 # Keep the log small: it is read over the channel, and years of lines are noise.
 if ((Get-Item $log -ErrorAction SilentlyContinue).Length -gt 200000) {
     Get-Content $log -Tail 500 | Set-Content $log
