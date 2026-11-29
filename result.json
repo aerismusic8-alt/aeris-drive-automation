@@ -1,10 +1,10 @@
 {
-  "id": "52573ecef4a9",
+  "id": "108e86c3e695",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:06:56Z",
-  "rc": 0,
-  "out": "001 ????????? - ??? ?????.mp3\r\n002 ?????? - ??? ?????????.mp3\r\n003 ??????????? - ??? ????????.mp3\r\n004 ?????? - Girl.mp3\r\n",
+  "at": "2026-11-29T10:07:10Z",
+  "rc": 1,
+  "out": "??? ?????\r\nhash=753DE48002B8\r\n",
   "err": "",
-  "seconds": 0.54,
-  "cmd": "Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 4 | ForEach-Object { $_.Name }"
+  "seconds": 1.26,
+  "cmd": "Write-Output \"\u0e44\u0e17\u0e22 \u0e17\u0e14\u0e2a\u0e2d\u0e1a\"; \"hash=\" + (Get-FileHash C:\\AX-Runtime\\pc1-agent\\worker.py -Algorithm SHA256).Hash.Substring(0,12); Get-CimInstance Win32_Process -Filter \"Name=$$quote$$python.exe$$quote$$\" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like \"*worker.py*\" } | ForEach-Object { \"pid=$($_.ProcessId) started=$($_.CreationDate)\" }"
 }
