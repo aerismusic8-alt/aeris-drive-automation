@@ -118,22 +118,27 @@ def start_chrome(user_data: Path) -> subprocess.Popen:
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def cdp_ws() -> str:
+def page_ws() -> str:
+    """A page target answers Network.getAllCookies; the browser target does not."""
     for _ in range(60):
         try:
-            with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/json/version", timeout=2) as r:
-                return json.load(r)["webSocketDebuggerUrl"]
+            with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/json/list", timeout=2) as r:
+                for target in json.load(r):
+                    if target.get("type") == "page" and target.get("webSocketDebuggerUrl"):
+                        return target["webSocketDebuggerUrl"]
         except Exception:
-            time.sleep(0.5)
+            pass
+        time.sleep(0.5)
     raise RuntimeError("chrome debugging port never answered")
 
 
 def read_cookies(ws_url: str) -> list[dict]:
     import websocket  # websocket-client
 
-    conn = websocket.create_connection(ws_url, timeout=20)
+    conn = websocket.create_connection(ws_url, timeout=15)
+    conn.settimeout(20)
     try:
-        conn.send(json.dumps({"id": 1, "method": "Storage.getCookies"}))
+        conn.send(json.dumps({"id": 1, "method": "Network.getAllCookies"}))
         while True:
             msg = json.loads(conn.recv())
             if msg.get("id") == 1:
@@ -205,13 +210,15 @@ def main(argv=None) -> int:
     try:
         try:
             user_data = copy_profile()
+            log(f"profile copied to {user_data.parent.name}")
         except OSError:
             if not a.restart_chrome:
                 raise
             log("cookie store locked -- closing Chrome for a moment")
             user_data = copy_with_restart()
+            log("profile copied after restarting Chrome")
         chrome = start_chrome(user_data)
-        state = to_state(read_cookies(cdp_ws()))
+        state = to_state(read_cookies(page_ws()))
         names = sorted({c["name"] for c in state["cookies"] if "tiktok" in c["domain"]})
         log(f"cookies={len(state['cookies'])} tiktok={','.join(names) or 'none'}")
         if not signed_in(state):
