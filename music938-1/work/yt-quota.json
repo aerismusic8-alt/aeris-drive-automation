@@ -469,11 +469,12 @@
    ]
   },
   "2026-11-29": {
-   "units": 50,
+   "units": 350,
    "calls": {
-    "channels.update": 1
+    "channels.update": 1,
+    "videos.update": 6
    },
-   "updated": "2026-11-29T16:54:40+00:00",
+   "updated": "2026-11-29T17:04:33+00:00",
    "reserves": [
     {
      "purpose": "release 0 item(s)",
