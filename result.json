@@ -1,10 +1,10 @@
 {
-  "id": "2caa628972ef",
+  "id": "6da582f614a1",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:25:23Z",
+  "at": "2026-11-29T10:25:56Z",
   "rc": 0,
-  "out": "keepawake.ps1 904 bytes\r\nstopping 0 keepawake process(es)\r\nkeepawake_procs=1\r\nloops=2\r\nworkers=1\r\n",
+  "out": "powershell.exe pid=14196 ppid=17584 start=17:24:01\r\npython.exe pid=15260 ppid=14196 start=17:24:02\r\npowershell.exe pid=15556 ppid=15260 start=17:25:56\r\n--- lock test ---\r\nlock_free=no (held)\r\n",
   "err": "",
-  "seconds": 9.09,
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/keepawake.ps1?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\keepawake.ps1\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n\"keepawake.ps1 \" + (Get-Item \"$root\\keepawake.ps1\").Length + \" bytes\"\n$targets = @(Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.Name -eq \"powershell.exe\" -and $_.CommandLine -match \"keepawake\\.ps1\\s*$\" })\n\"stopping \" + $targets.Count + \" keepawake process(es)\"\n$targets | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\nRemove-Item \"$root\\keepawake.lock\" -ErrorAction SilentlyContinue\nStart-Sleep -Seconds 2\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-WindowStyle\",\"Hidden\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\keepawake.ps1\" -WindowStyle Hidden\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-WindowStyle\",\"Hidden\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\keepawake.ps1\" -WindowStyle Hidden\nStart-Sleep -Seconds 5\n\"keepawake_procs=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match \"keepawake\\.ps1\\s*$\" }).Count\n\"loops=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*run-worker.ps1*\" }).Count\n\"workers=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count"
+  "seconds": 0.88,
+  "cmd": "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*run-worker.ps1*\" -or ($_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\") } | ForEach-Object {\n  \"{0} pid={1} ppid={2} start={3}\" -f $_.Name, $_.ProcessId, $_.ParentProcessId, $_.CreationDate.ToString(\"HH:mm:ss\")\n}\n\"--- lock test ---\"\n$root = \"C:\\AX-Runtime\\pc1-agent\"\ntry { $l = [IO.File]::Open(\"$root\\worker.lock\", 'OpenOrCreate', 'ReadWrite', 'None'); \"lock_free=yes\"; $l.Close() } catch { \"lock_free=no (held)\" }"
 }
