@@ -1,10 +1,10 @@
 {
-  "id": "e40018690c76",
+  "id": "ba56e1881c46",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T11:02:19Z",
+  "at": "2026-11-29T11:03:29Z",
   "rc": 0,
-  "out": "SUCCESS: The scheduled task \"AX-Session-Export\" has successfully been created.\r\nSUCCESS: Attempted to run the scheduled task \"AX-Session-Export\".\r\n--- session-export.log ---\r\n",
+  "out": "\r\nStatus:                               Running\r\nLast Run Time:                        11/29/2026 6:02:21 PM\r\nLast Result:                          267009\r\nRun As User:                          User\r\nSchedule Type:                        One Time Only, Minute \r\n--- log ---\r\n\r\n\r\n",
   "err": "",
-  "seconds": 46.54,
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/export-session.ps1?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\export-session.ps1\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nschtasks /Create /TN AX-Session-Export /TR \"powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $root\\export-session.ps1\" /SC MINUTE /MO 30 /RU \"DESKTOP-RGK6JKB\\User\" /IT /F\nschtasks /Run /TN AX-Session-Export\nStart-Sleep -Seconds 45\n\"--- session-export.log ---\"\nGet-Content \"$root\\session-export.log\" -Tail 6 -ErrorAction SilentlyContinue"
+  "seconds": 3.76,
+  "cmd": "schtasks /Query /TN AX-Session-Export /FO LIST /V | Select-String \"Status|Last Run Time|Last Result|Run As User|Schedule Type\"\n\"--- log ---\"\nif (Test-Path \"C:\\AX-Runtime\\pc1-agent\\session-export.log\") { Get-Content \"C:\\AX-Runtime\\pc1-agent\\session-export.log\" -Tail 8 } else { \"no log file yet\" }"
 }
