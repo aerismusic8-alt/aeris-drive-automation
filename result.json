@@ -1,10 +1,10 @@
 {
-  "id": "151dfd3926b5",
+  "id": "52573ecef4a9",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:06:21Z",
+  "at": "2026-11-29T10:06:56Z",
   "rc": 0,
-  "out": "worker.py now 6277 bytes\r\nrestart in 10s\r\n",
+  "out": "001 ????????? - ??? ?????.mp3\r\n002 ?????? - ??? ?????????.mp3\r\n003 ??????????? - ??? ????????.mp3\r\n004 ?????? - Girl.mp3\r\n",
   "err": "",
-  "seconds": 1.27,
-  "cmd": "$cfg=Get-Content -Raw \"C:\\AX-Runtime\\pc1-agent\\config.json\" | ConvertFrom-Json; $h=@{Authorization=\"Bearer $($cfg.token)\";Accept=\"application/vnd.github+json\"}; $r=Invoke-RestMethod \"https://api.github.com/repos/$($cfg.repo)/contents/ops/pc1_agent/worker.py?ref=main\" -Headers $h; [IO.File]::WriteAllBytes(\"C:\\AX-Runtime\\pc1-agent\\worker.py\",[Convert]::FromBase64String(($r.content -replace \"\\s\",\"\"))); \"worker.py now \" + (Get-Item C:\\AX-Runtime\\pc1-agent\\worker.py).Length + \" bytes\"; Start-Process -WindowStyle Hidden cmd -ArgumentList \"/c timeout /t 10 >nul & schtasks /end /tn AX-PC1-Agent & timeout /t 2 >nul & schtasks /run /tn AX-PC1-Agent\"; \"restart in 10s\""
+  "seconds": 0.54,
+  "cmd": "Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 4 | ForEach-Object { $_.Name }"
 }
