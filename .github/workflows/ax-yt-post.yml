@@ -1,0 +1,68 @@
+name: AX YouTube Post (เพลงขึ้น YouTube เอง)
+
+# YouTube was the one surface with no rail: an MV could be rendered, pushed to
+# the media store and then sit there, because `post_song.py` only ran by hand.
+# This posts the newest unposted video each run, and stops at the channel's
+# daily upload cap rather than going red over it.
+
+on:
+  schedule:
+    - cron: "20 2,10,18 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "how many videos this run"
+        default: "1"
+      hooks:
+        description: "include the 58 s shorts (true/false)"
+        default: "true"
+
+concurrency:
+  group: ax-yt-post
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install what the floor needs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet -r music938-1/requirements.txt 2>/dev/null || true
+
+      - name: Post the newest unposted video
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CH3_REFRESH_TOKEN: ${{ secrets.YT_CH3_REFRESH_TOKEN }}
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          HOOKS=""
+          if [ "${{ inputs.hooks }}" != "false" ]; then HOOKS="--hooks"; fi
+          python3 ops/yt_post_rail.py $HOOKS --limit "${{ inputs.limit || '1' }}"
+
+      - name: Commit the posted ledger
+        run: |
+          set -euo pipefail
+          git config user.name "ax-yt-rail"
+          git config user.email "ax-yt-rail@users.noreply.github.com"
+          git add work/posted-songs.json
+          if git diff --cached --quiet; then
+            echo "ledger unchanged"
+            exit 0
+          fi
+          git commit -m "data(yt): posted songs $(date -u +%FT%TZ)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push
