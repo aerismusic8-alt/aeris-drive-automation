@@ -1,10 +1,10 @@
 {
-  "id": "dd879f8c248c",
+  "id": "3f5bcdbf502c",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:47:29Z",
+  "at": "2026-11-29T10:48:03Z",
   "rc": 0,
-  "out": "desktop-rgk6jkb\\user\r\nuser=User\r\n",
+  "out": "promote-system.ps1 1117 bytes\r\nhandover launched (8s)\r\n",
   "err": "",
-  "seconds": 0.65,
-  "cmd": "whoami; \"user=\" + [Environment]::UserName"
+  "seconds": 1.28,
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/promote-system.ps1?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\promote-system.ps1\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n\"promote-system.ps1 \" + (Get-Item \"$root\\promote-system.ps1\").Length + \" bytes\"\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\promote-system.ps1\" -WindowStyle Hidden\n\"handover launched (8s)\""
 }
