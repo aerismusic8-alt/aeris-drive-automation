@@ -1,6 +1,7 @@
 {
   "id": "8955238bfc93",
   "cmd": "Stop-Process -Id 7440 -Force -ErrorAction SilentlyContinue\nGet-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*ax-prof-*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\nStart-Sleep -Seconds 2\n$ud = \"$env:TEMP\\cdptest\"\nNew-Item -ItemType Directory -Force -Path $ud | Out-Null\n$p = Start-Process \"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" -ArgumentList \"--headless=new\",\"--remote-debugging-port=9224\",\"--user-data-dir=$ud\",\"--no-first-run\",\"about:blank\" -PassThru\nStart-Sleep -Seconds 8\n\"alive=\" + (-not $p.HasExited)\ntry { (Invoke-WebRequest \"http://127.0.0.1:9224/json/version\" -UseBasicParsing -TimeoutSec 5).Content.Substring(0,160) } catch { \"version err: \" + $_.Exception.Message }\ntry { $l = (Invoke-WebRequest \"http://127.0.0.1:9224/json/list\" -UseBasicParsing -TimeoutSec 5).Content; \"list_len=\" + $l.Length; $l.Substring(0,[Math]::Min(200,$l.Length)) } catch { \"list err: \" + $_.Exception.Message }\nGet-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*cdptest*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\nRemove-Item $ud -Recurse -Force -ErrorAction SilentlyContinue",
-  "state": "pending",
-  "created": "2026-11-29T11:18:11Z"
+  "state": "done",
+  "created": "2026-11-29T11:18:11Z",
+  "doneAt": "2026-11-29T11:18:19Z"
 }
