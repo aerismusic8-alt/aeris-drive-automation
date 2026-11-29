@@ -72,8 +72,18 @@ def _put(key: str, value: str) -> bool:
         return False
 
 
-STATE_FILE = Path(os.environ.get(
-    "TT_STATE_FILE", "/workspace/ax-tools/ar-identity/tiktok.json"))
+# The sandbox app (not yet reviewed) keeps its credentials in their own
+# namespace so an unreviewed token can never be mistaken for the live app's.
+PROFILE = (os.environ.get("TT_PROFILE") or "prod").strip().lower() or "prod"
+
+
+def _vk(name: str) -> str:
+    """Vault key for the active app profile."""
+    return f"axsecrets:tiktok-{'sandbox-' if PROFILE == 'sandbox' else ''}{name}"
+
+
+STATE_FILE = Path(os.environ.get("TT_STATE_FILE", "/workspace/ax-tools/ar-identity/"
+                                f"tiktok{'-sandbox' if PROFILE == 'sandbox' else ''}.json"))
 
 
 def _state() -> dict:
@@ -106,24 +116,24 @@ def _env(name: str, vault_key: str, *state_keys: str) -> str:
 
 
 def client_key() -> str:
-    return _env("TT_CLIENT_KEY", "axsecrets:tiktok-client-key", "client_key")
+    return _env("TT_CLIENT_KEY", _vk("client-key"), "client_key")
 
 
 def client_secret() -> str:
-    return _env("TT_CLIENT_SECRET", "axsecrets:tiktok-client-secret", "client_secret")
+    return _env("TT_CLIENT_SECRET", _vk("client-secret"), "client_secret")
 
 
 def refresh_token() -> str:
-    return _env("TT_REFRESH_TOKEN", "axsecrets:tiktok-refresh-token", "refresh_token")
+    return _env("TT_REFRESH_TOKEN", _vk("refresh-token"), "refresh_token")
 
 
 def open_id() -> str:
-    return _env("TT_OPEN_ID", "axsecrets:tiktok-open-id", "open_id")
+    return _env("TT_OPEN_ID", _vk("open-id"), "open_id")
 
 
 def access_token() -> str:
     return (os.environ.get("TT_ACCESS_TOKEN") or "").strip() or _get(
-        "axsecrets:tiktok-access-token") or str(_state().get("access_token") or "")
+        _vk("access-token")) or str(_state().get("access_token") or "")
 
 
 def available() -> bool:
@@ -147,11 +157,11 @@ def exchange_code(code: str, redirect_uri: str) -> dict:
     if d.get("access_token"):
         _save_state(access_token=d["access_token"], refresh_token=d.get("refresh_token", ""),
                     open_id=d.get("open_id", ""))
-        _put("axsecrets:tiktok-access-token", d["access_token"])
+        _put(_vk("access-token"), d["access_token"])
         if d.get("refresh_token"):
-            _put("axsecrets:tiktok-refresh-token", d["refresh_token"])
+            _put(_vk("refresh-token"), d["refresh_token"])
         if d.get("open_id"):
-            _put("axsecrets:tiktok-open-id", d["open_id"])
+            _put(_vk("open-id"), d["open_id"])
     return d
 
 
@@ -193,9 +203,13 @@ def refresh() -> str:
         return ""
     tok = d.get("access_token", "")
     if tok:
-        _put("axsecrets:tiktok-access-token", tok)
+        # The rotation burns the old refresh token, so the local copy must move
+        # with the vault: a pod that cannot reach the vault would otherwise keep
+        # a spent token on disk.
+        _save_state(access_token=tok, refresh_token=d.get("refresh_token", ""))
+        _put(_vk("access-token"), tok)
     if d.get("refresh_token"):
-        _put("axsecrets:tiktok-refresh-token", d["refresh_token"])
+        _put(_vk("refresh-token"), d["refresh_token"])
     return tok
 
 
@@ -263,14 +277,24 @@ def post_video(video: Path, caption: str, *, allow_private: bool = False) -> str
 
     size = video.stat().st_size
     chunks = max(1, (size + CHUNK - 1) // CHUNK)
-    init = _req(f"{API}/post/publish/video/init/", {
-        "post_info": {"title": caption[:2200], "privacy_level": level,
-                      "disable_comment": False, "disable_duet": False,
-                      "disable_stitch": False},
-        "source_info": {"source": "FILE_UPLOAD", "video_size": size,
-                        "chunk_size": size if chunks == 1 else CHUNK,
-                        "total_chunk_count": chunks},
-    }, tok)
+    try:
+        init = _req(f"{API}/post/publish/video/init/", {
+            "post_info": {"title": caption[:2200], "privacy_level": level,
+                          "disable_comment": False, "disable_duet": False,
+                          "disable_stitch": False},
+            "source_info": {"source": "FILE_UPLOAD", "video_size": size,
+                            "chunk_size": size if chunks == 1 else CHUNK,
+                            "total_chunk_count": chunks},
+        }, tok)
+    except RuntimeError as exc:
+        # An unaudited app is refused outright — measured 2026-11-28:
+        # `unaudited_client_can_only_post_to_private_accounts`. The privacy
+        # options still advertise PUBLIC, so the SELF_ONLY check above cannot
+        # see this; the refusal itself is the only honest signal.
+        if "unaudited_client_can_only_post_to_private_accounts" in str(exc):
+            print("  tiktok: app unaudited — TikTok refuses every post until review passes")
+            return None
+        raise
     data = init.get("data", {})
     publish_id, upload_url = data.get("publish_id"), data.get("upload_url")
     if not (publish_id and upload_url):

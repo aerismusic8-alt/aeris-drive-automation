@@ -148,8 +148,7 @@ def blocked(fb: dict, tt: dict) -> list[str]:
         out.append("TikTok: `TT_POLICY_EMAIL` is unset — no policy email, no publish (K's order).")
     if not fb.get("read"):
         out.append(f"Facebook: numbers unreadable here ({fb.get('note', '')}).")
-    out.append("YouTube long-form 90–600 s: refused by `clip_standard.duration_verdict()` "
-               "unless the slug is in `channel/special-releases.json` (max 2/quarter).")
+    out.append("Clip length: free — K dropped the 90–600 s rule on 2026-11-29.")
     out.append("Vol.4: held until 2026-12-15 or five new songs, whichever first.")
     return out
 

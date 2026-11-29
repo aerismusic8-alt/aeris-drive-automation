@@ -397,7 +397,8 @@ def palette_for(slug: str) -> str:
 
 def build(slug: str, *, seconds: float | None = None, full: bool = False,
           ffmpeg: str = "ffmpeg", force_scenes: bool = False,
-          equalizer: bool = False, palette: str | None = None) -> dict:
+          equalizer: bool = False, palette: str | None = None,
+          start: float | None = None) -> dict:
     song = SONGS / f"song-{slug}.mp3"
     if not song.exists():
         raise SystemExit(f"no song: {song}")
@@ -413,12 +414,17 @@ def build(slug: str, *, seconds: float | None = None, full: bool = False,
     total = _duration(song)
     if full:
         start, length = 0.0, total
-    else:
+    elif start is None:
         sf, lf = chorus_span(slug)
         start, length = sf * total, lf * total
         if seconds:
             length = min(length, seconds)
         length = max(length, 8.0)
+    else:
+        # A named start asks for a window, not for the chorus: the chorus length
+        # would otherwise cut the window back to one chorus (~21 s here).
+        start = max(0.0, min(float(start), total - 8.0))
+        length = max(8.0, min(total - start, seconds or total - start))
 
     # The beat. TEMPO is the song's own BPM; cut every 2 beats so a slow ballad
     # still changes picture often enough to hold a scrolling viewer.
@@ -585,6 +591,9 @@ def main() -> int:
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--full", action="store_true", help="the whole song, not the hook")
     ap.add_argument("--seconds", type=float, help="cap the length")
+    ap.add_argument("--start", type=float,
+                    help="start at this second and take a --seconds window, "
+                         "instead of the first chorus")
     ap.add_argument("--force-scenes", action="store_true", help="regenerate AI scenes")
     ap.add_argument("--palette", help="equalizer palette; default is this MV's own")
     ap.add_argument("--eq", action="store_true",
@@ -623,7 +632,7 @@ def main() -> int:
         try:
             info = build(slug, seconds=args.seconds, full=args.full,
                          force_scenes=args.force_scenes, equalizer=args.eq,
-                         palette=args.palette)
+                         palette=args.palette, start=args.start)
             print(f"{slug}: {info['path']} "
                   f"({info['shots']} shots, {info['seconds']}s, {info['bpm']:.0f} bpm)")
         except Exception as e:  # noqa: BLE001

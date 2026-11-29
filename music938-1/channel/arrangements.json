@@ -693,6 +693,55 @@
    "instruments": "felt piano, soft strings, restrained kit entering at the bridge, breathy vocal",
    "groove": "slow pop ballad, half-time feel with a swelling final chorus",
    "mix": "airy and spacious, piano centred"
+  },
+  {
+   "id": "pop-bedroom-lofi",
+   "genre": "pop",
+   "instruments": "soft bedroom pop, fingerpicked guitar over a dusty drum loop, warm sub bass",
+   "groove": "lazy mid-tempo behind the beat, brushed snare",
+   "mix": "intimate, vocal forward, tape hiss kept"
+  },
+  {
+   "id": "pop-stadium-oh",
+   "genre": "pop",
+   "instruments": "anthemic pop with layered oohs, wide guitars and a big kick",
+   "groove": "quarter-note kick build into a wide chorus",
+   "mix": "huge but not harsh, vocal riding on top"
+  },
+  {
+   "id": "pop-neon-synth",
+   "genre": "pop",
+   "instruments": "retro neon pop, gated drums, plucked synth arp, chorus-soaked guitar",
+   "groove": "four-on-the-floor with a snare lift every eight",
+   "mix": "80s sheen, bright top end"
+  },
+  {
+   "id": "pop-acoustic-duet",
+   "genre": "pop",
+   "instruments": "acoustic pop duet, two guitars, light strings pad, cajon",
+   "groove": "gentle mid-tempo, cajon on the backbeat",
+   "mix": "dry and close, two voices level"
+  },
+  {
+   "id": "pop-trap-lite",
+   "genre": "pop",
+   "instruments": "pop with a half-time trap kit, 808 glide and a music-box hook",
+   "groove": "half-time drums, hi-hat rolls",
+   "mix": "modern, vocal thick with reverb throws"
+  },
+  {
+   "id": "pop-city-night",
+   "genre": "pop",
+   "instruments": "city-night pop, electric piano, muted guitar chops, soft brass stabs",
+   "groove": "laid-back groove, snare on three",
+   "mix": "warm low mids, vocal slightly behind"
+  },
+  {
+   "id": "pop-ballad-orchestra",
+   "genre": "pop",
+   "instruments": "pop ballad with a real string orchestra swell and a single piano",
+   "groove": "slow 6/8, cymbal swells into the last chorus",
+   "mix": "cinematic, wide, vocal intimate"
   }
  ]
 }

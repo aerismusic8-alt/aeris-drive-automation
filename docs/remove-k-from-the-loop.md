@@ -68,10 +68,21 @@ removes it.
 
 1. Register an app at **developers.tiktok.com** → *Manage apps* → *Connect an app*.
 2. Add the **Content Posting API** product. Request the **`video.publish`** scope.
-3. Add the redirect URI `https://localhost/` (unused, but required).
+3. Add the redirect URI to a page we actually serve:
+   `https://aerismusic8-alt.github.io/site-aeris-music/callback.html` (it prints the
+   `code` the token exchange needs; `ops/tiktok_api.py` carries it as `DEFAULT_REDIRECT`).
 4. Submit the app for review. Until it is approved, posts are `SELF_ONLY`.
-5. Once approved, run the OAuth flow once to get a refresh token (the desktop
-   helper `ops/phone_login.py` opens the authorise page for `@aeris.music4`).
+5. Run the OAuth flow once to get a refresh token: K opens the authorize link and
+   pastes back the `code` (10-minute TTL), then
+   `TT_PROFILE=sandbox python3 ops/tiktok_api.py exchange <code>`.
+
+**Status 2026-11-28 — steps 1–3 and 5 are done for the sandbox app `aeris-publish`.**
+Tokens for `@aeris.music4` are in the vault (`axsecrets:tiktok-sandbox-*`) plus
+`/workspace/ax-tools/ar-identity/tiktok-sandbox.json`; the sandbox profile keeps them
+apart from the production app's keys. Verify with
+`TT_PROFILE=sandbox python3 ops/tiktok_api.py status` → `configured` + creator info,
+and `... refresh` rotates the token and writes both copies. **Step 4 is what is left**:
+the app is still unaudited, so public posting waits on the demo video.
 
 Set the secrets:
 

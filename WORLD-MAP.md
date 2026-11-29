@@ -30,5 +30,5 @@ Every number below was read from a file or an API at the time above. An unreadab
 ## Blocked, and by what
 
 - TikTok: `TT_POLICY_EMAIL` is unset — no policy email, no publish (K's order).
-- YouTube long-form 90–600 s: refused by `clip_standard.duration_verdict()` unless the slug is in `channel/special-releases.json` (max 2/quarter).
+- Clip length: free — K dropped the 90–600 s rule on 2026-11-29; a clip may be any length.
 - Vol.4: held until 2026-12-15 or five new songs, whichever first.

@@ -112,6 +112,14 @@ def is_bed(path: Path) -> bool:
     follows its song: bed-derived karaoke is a bed, Flow-derived karaoke is not.
     """
     name = Path(path).name
+    # K's own master is a song by his declaration. The sample-rate test exists to
+    # catch *our* synth beds; a file he handed over cannot be one, and a 44.1 kHz
+    # lyric video's audio was being refused as a bed (2026-11-29).
+    if name.startswith("song-"):
+        slug = name[len("song-"):-len(".mp3")]
+        lyric = Path(__file__).resolve().parents[1] / "lyrics" / f"{slug}.txt"
+        if lyric.exists() and "SOURCE: k-master" in lyric.read_text(encoding="utf-8"):
+            return False
     if name.startswith("karaoke-"):
         song = Path(path).parent / f"song-{name[len('karaoke-'):]}"
         return is_bed(song) if song.exists() else False

@@ -16,9 +16,9 @@ name: AX Roblox Live State
 
 on:
   schedule:
-    # Every hour, on the hour (UTC). GitHub may delay a scheduled run under load;
-    # the script records its own capture time, so a late run is still honest.
-    - cron: '0 * * * *'
+    # Daily, not hourly: the project is parked (K), so an hourly reading only
+    # adds commits to a ledger nobody acts on. One reading a day keeps the trend.
+    - cron: '0 4 * * *'
   workflow_dispatch:
 
 permissions:
