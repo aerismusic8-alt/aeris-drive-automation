@@ -1594,7 +1594,16 @@ def main() -> int:
     if args.pending_count:
         plats = [args.platform] if args.platform else list(PLATFORMS)
         for plat in plats:
-            print(len(pending(queue, state, plat)))
+            todo = pending(queue, state, plat)
+            postable = [it for it in todo if _genre_ok(it)]
+            # Count what the rail can post, not what sits in the queue: a backlog
+            # of parked-genre items used to read as work waiting while every item
+            # was refused, so the surface looked busy and every run went green.
+            refused = len(todo) - len(postable)
+            if refused:
+                print(f"::warning::{plat}: {refused} queued item(s) can never post "
+                      f"(genre gate) — the queue needs songs from an active lane")
+            print(len(postable))
         return 0
     if args.status:
         for plat in PLATFORMS:
