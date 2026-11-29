@@ -1,10 +1,10 @@
 {
-  "id": "462e6e918c7b",
+  "id": "b40e265babb3",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:59:43Z",
+  "at": "2026-11-29T11:00:34Z",
   "rc": 0,
-  "out": "db=C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Profile 3\\Network\\Cookies size=327680\r\ntiktok cookies: 2\r\n   .tiktok.com _ttp 2027-11-18\r\n   .tiktok.com ttwid 2027-09-23\r\n",
+  "out": "chrome=157.0.8103.79\r\nchrome_x86=\r\n--- pip check (no install yet) ---\r\n3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]\r\npip 26.2.1 from C:\\Python314\\Lib\\site-packages\\pip (python 3.14)\r\n\r\ncryptography 50.0.1\r\npython.exe : Traceback (most recent call last):\r\nAt line:7 char:1\r\n+ & \"C:\\Python314\\python.exe\" -c \"import nacl; print('pynacl ok')\" 2>&1 ...\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n",
   "err": "",
-  "seconds": 6.51,
-  "cmd": "$p = \"C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Profile 3\\Network\\Cookies\"\nif (-not (Test-Path $p)) { $p = \"C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Profile 3\\Cookies\" }\n\"db=\" + $p + \" size=\" + (Get-Item $p).Length\n$tmp = \"$env:TEMP\\ck3.db\"\nCopy-Item $p $tmp -Force\n$py = @\"\nimport sqlite3, datetime\ndb = sqlite3.connect(r\"$tmp\")\nrows = db.execute(\"select host_key, name, expires_utc, is_secure from cookies where host_key like '%tiktok%' order by expires_utc desc\").fetchall()\nprint(\"tiktok cookies:\", len(rows))\nfor h, n, e, s in rows[:12]:\n    try:\n        exp = datetime.datetime(1601,1,1) + datetime.timedelta(microseconds=e) if e else None\n    except Exception:\n        exp = None\n    print(\"  \", h, n, exp.strftime(\"%Y-%m-%d\") if exp else \"session\")\n\"@\n$py | Set-Content \"$env:TEMP\\ck3.py\" -Encoding UTF8\n& \"C:\\Python314\\python.exe\" \"$env:TEMP\\ck3.py\"\nRemove-Item $tmp,\"$env:TEMP\\ck3.py\" -Force -ErrorAction SilentlyContinue"
+  "seconds": 19.53,
+  "cmd": "\"chrome=\" + (Get-Item \"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" -ErrorAction SilentlyContinue).VersionInfo.ProductVersion\n\"chrome_x86=\" + (Get-Item \"C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe\" -ErrorAction SilentlyContinue).VersionInfo.ProductVersion\n\"--- pip check (no install yet) ---\"\n& \"C:\\Python314\\python.exe\" -c \"import sys; print(sys.version)\"\n& \"C:\\Python314\\python.exe\" -m pip --version\n& \"C:\\Python314\\python.exe\" -c \"import cryptography; print('cryptography', cryptography.__version__)\" 2>&1 | Select-Object -First 1\n& \"C:\\Python314\\python.exe\" -c \"import nacl; print('pynacl ok')\" 2>&1 | Select-Object -First 1"
 }
