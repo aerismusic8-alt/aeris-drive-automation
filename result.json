@@ -1,10 +1,10 @@
 {
-  "id": "60ab7e7f5a70",
+  "id": "e40018690c76",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T11:01:48Z",
+  "at": "2026-11-29T11:02:19Z",
   "rc": 0,
-  "out": "2026-11-29T18:01:56 error: FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\\\WINDOWS\\\\system32\\\\config\\\\systemprofile\\\\AppData\\\\Local\\\\Google\\\\Chrome\\\\User Data'\r\nexit=3\r\n",
+  "out": "SUCCESS: The scheduled task \"AX-Session-Export\" has successfully been created.\r\nSUCCESS: Attempted to run the scheduled task \"AX-Session-Export\".\r\n--- session-export.log ---\r\n",
   "err": "",
-  "seconds": 8.08,
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/tiktok_session.py?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\tiktok_session.py\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n& \"C:\\Python314\\python.exe\" -m pip install --quiet --disable-pip-version-check websocket-client pynacl 2>&1 | Select-Object -Last 3\n& \"C:\\Python314\\python.exe\" \"$root\\tiktok_session.py\" --check\n\"exit=\" + $LASTEXITCODE"
+  "seconds": 46.54,
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/export-session.ps1?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\export-session.ps1\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nschtasks /Create /TN AX-Session-Export /TR \"powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $root\\export-session.ps1\" /SC MINUTE /MO 30 /RU \"DESKTOP-RGK6JKB\\User\" /IT /F\nschtasks /Run /TN AX-Session-Export\nStart-Sleep -Seconds 45\n\"--- session-export.log ---\"\nGet-Content \"$root\\session-export.log\" -Tail 6 -ErrorAction SilentlyContinue"
 }
