@@ -5,6 +5,14 @@
 # encode with it. SetThreadExecutionState needs no admin rights, unlike
 # `powercfg /change`.
 
+$lockPath = 'C:\AX-Runtime\pc1-agent\keepawake.lock'
+try {
+    $lock = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate,
+        [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+} catch {
+    exit 0
+}
+
 $sig = '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
 $util = Add-Type -MemberDefinition $sig -Name PowerUtil -Namespace AX -PassThru
 # ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED
