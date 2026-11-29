@@ -1,10 +1,10 @@
 {
-  "id": "5416c3040409",
+  "id": "6aec427f70a1",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:37:57Z",
+  "at": "2026-11-29T10:38:32Z",
   "rc": 0,
-  "out": "--- watchdog.log ---\r\n2026-11-29T17:22:45 worker=restarted awake=restarted\r\n2026-11-29T17:24:01 reset: one loop started\r\n2026-11-29T17:26:03 worker=restarted awake=restarted\r\n2026-11-29T17:31:03 worker=restarted awake=restarted\r\n2026-11-29T17:36:03 worker=restarted awake=restarted\r\n--- tasks ---\r\n\r\nNext Run Time: 11/29/2026 5:41:00 PM\r\nStatus:        Ready\r\n--- counts ---\r\nworkers=1 keepawake=1\r\n\r\n\r\n",
+  "out": "watchdog.ps1 1698 bytes\r\n2026-11-29T17:31:03 worker=restarted awake=restarted\r\n2026-11-29T17:36:03 worker=restarted awake=restarted\r\n2026-11-29T17:38:34 worker=alive awake=alive\r\n",
   "err": "",
-  "seconds": 1.22,
-  "cmd": "\"--- watchdog.log ---\"\nGet-Content \"C:\\AX-Runtime\\pc1-agent\\watchdog.log\" -Tail 6\n\"--- tasks ---\"\nschtasks /Query /TN AX-PC1-Watchdog /FO LIST | Select-String \"Status|Next Run|Last Run\"\n\"--- counts ---\"\n\"workers=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count + \" keepawake=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match \"keepawake\\.ps1\\s*$\" }).Count"
+  "seconds": 7.21,
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/watchdog.ps1?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\watchdog.ps1\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n\"watchdog.ps1 \" + (Get-Item \"$root\\watchdog.ps1\").Length + \" bytes\"\nschtasks /Run /TN AX-PC1-Watchdog | Out-Null\nStart-Sleep -Seconds 6\nGet-Content \"$root\\watchdog.log\" -Tail 3"
 }
