@@ -1,10 +1,10 @@
 {
-  "id": "89631152bacb",
+  "id": "80ac22acc5eb",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:05:23Z",
+  "at": "2026-11-29T10:05:47Z",
   "rc": 0,
-  "out": "001 ????????? - ??? ?????.mp3\r\n002 ?????? - ??? ?????????.mp3\r\n003 ??????????? - ??? ????????.mp3\r\n",
+  "out": "maxcharcode=3656\r\nname=001 ????????? - ??? ?????.mp3\r\nlen=29\r\n--- folder ---\r\nmaxcharcode_folder=8226\r\n",
   "err": "",
-  "seconds": 0.52,
-  "cmd": "Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 3 | ForEach-Object { $_.Name }"
+  "seconds": 0.6,
+  "cmd": "$f=(Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 1); \"maxcharcode=\" + (($f.Name.ToCharArray() | ForEach-Object {[int]$_} | Measure-Object -Maximum).Maximum); \"name=$($f.Name)\"; \"len=$($f.Name.Length)\"; \"--- folder ---\"; $d=$f.Directory.Name; \"maxcharcode_folder=\" + (($d.ToCharArray() | ForEach-Object {[int]$_} | Measure-Object -Maximum).Maximum)"
 }
