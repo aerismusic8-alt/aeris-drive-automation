@@ -1,10 +1,10 @@
 {
-  "id": "edcd8812f265",
+  "id": "8699ea527a84",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:23:45Z",
+  "at": "2026-11-29T10:24:34Z",
   "rc": 0,
-  "out": "wrote run-worker.ps1 804\r\nwrote reset.ps1 957\r\nreset launched\r\n",
+  "out": "--- loops ---\r\n2\r\n--- python workers ---\r\n1\r\n--- keepawake ---\r\n3\r\n--- watchdog.log ---\r\n2026-11-29T17:22:45 worker=restarted awake=restarted\r\n2026-11-29T17:24:01 reset: one loop started\r\n",
   "err": "",
-  "seconds": 1.95,
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\nforeach ($n in @(\"run-worker.ps1\",\"reset.ps1\")) {\n  $url = \"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/\" + $n + \"?ref=main\"\n  $r = Invoke-RestMethod -Uri $url -Headers $h -TimeoutSec 60\n  [IO.File]::WriteAllBytes(\"$root\\$n\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n  \"wrote $n \" + (Get-Item \"$root\\$n\").Length\n}\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\reset.ps1\" -WindowStyle Hidden\n\"reset launched\""
+  "seconds": 1.1,
+  "cmd": "\"--- loops ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*run-worker.ps1*\" }).Count\n\"--- python workers ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count\n\"--- keepawake ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*keepawake.ps1*\" }).Count\n\"--- watchdog.log ---\"\nGet-Content \"C:\\AX-Runtime\\pc1-agent\\watchdog.log\" -Tail 3"
 }
