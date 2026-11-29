@@ -1,5 +1,5 @@
 {
-  "made": 27,
+  "made": 28,
   "log": [
     {
       "slug": "25-thai-5bcb50c5",
@@ -585,6 +585,18 @@
       "title": "จัดเต็มทุกบาร์ยามค่ำ",
       "genre": "hiphop",
       "mood": "epic",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "remaster_rc": 0,
+      "instrumental": true
+    },
+    {
+      "slug": "66-wan-di-thi-dai-choe",
+      "title": "ใจดีมีสไตล์",
+      "genre": "alternative",
+      "mood": "warm",
       "result": "lyric",
       "flow": false,
       "audio": "synth-bed",
