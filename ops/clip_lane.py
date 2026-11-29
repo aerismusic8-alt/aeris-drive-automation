@@ -1054,9 +1054,6 @@ def render(song: str, query: str, seconds: float, seed: int, out_dir: Path,
     if start > 0:
         # Trim first, then plan on the trimmed file, so the shot boundaries are
         # the ones a viewer actually hears rather than a shifted copy of them.
-        import subprocess  # noqa: PLC0415
-        import tempfile  # noqa: PLC0415
-
         trimmed = Path(tempfile.mkdtemp(prefix="chorus-")) / f"{audio.stem}-from{int(start)}.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}",
                         "-t", f"{seconds + 4:.2f}", "-i", str(audio), str(trimmed)],
