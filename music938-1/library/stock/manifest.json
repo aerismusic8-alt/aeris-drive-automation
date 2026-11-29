@@ -145837,6 +145837,40 @@
 "at": "2026-11-29T01:26:24+00:00",
 "uses": 0,
 "shard": "bank-0025.tar"
+},
+{
+"id": "st-008801",
+"file": "img/st-008801.webp",
+"title": "BelfastZoo CrownedLemur Carrot Portrait Bokeh 2026.jpg",
+"query": "bokeh light",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Ashishkattoor",
+"source": "https://commons.wikimedia.org/wiki/File:BelfastZoo_CrownedLemur_Carrot_Portrait_Bokeh_2026.jpg",
+"w": 3840,
+"h": 5760,
+"bytes": 2164728,
+"sha": "7b3ecfd3cb8f83a81d76",
+"at": "2026-11-29T14:41:04+00:00",
+"uses": 0,
+"shard": "bank-0026.tar"
+},
+{
+"id": "st-008802",
+"file": "img/st-008802.webp",
+"title": "Ananda Temple - Bagan, Myanmar 20130209-26.jpg",
+"query": "mural temple",
+"licence": "CC BY-SA 3.0",
+"origin": "Wikimedia Commons",
+"credit": "Hans A. Rosbach",
+"source": "https://commons.wikimedia.org/wiki/File:Ananda_Temple_-_Bagan,_Myanmar_20130209-26.jpg",
+"w": 3840,
+"h": 2560,
+"bytes": 1471058,
+"sha": "766f3d55b5b4009932c7",
+"at": "2026-11-29T14:41:26+00:00",
+"uses": 0,
+"shard": "bank-0026.tar"
 }
 ],
 "shards": [
@@ -151037,6 +151071,17 @@
 "at": "2026-11-29T02:51:13+00:00",
 "ids": [
 "st-008800"
+]
+},
+{
+"name": "bank-0026.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0026.tar",
+"images": 2,
+"bytes": 3645440,
+"at": "2026-11-29T14:58:19+00:00",
+"ids": [
+"st-008801",
+"st-008802"
 ]
 }
 ],
