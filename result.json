@@ -1,10 +1,10 @@
 {
-  "id": "b9a5f3285c12",
+  "id": "bc70681a6a79",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:46:34Z",
+  "at": "2026-11-29T10:46:59Z",
   "rc": 0,
-  "out": "user=DESKTOP-RGK6JKB\\User\r\nis_admin_role=True\r\nEnableLUA=1\r\n--- can we write HKLM? ---\r\nhklm_write=yes\r\n--- can we create a SYSTEM task? ---\r\nSUCCESS: The scheduled task \"AX-Test-SYSTEM\" has successfully been created.\r\n",
+  "out": "SUCCESS: The scheduled task \"AX-PC1-Worker-SYS\" has successfully been created.\r\nSUCCESS: The scheduled task \"AX-PC1-Awake-SYS\" has successfully been created.\r\nSUCCESS: The scheduled task \"AX-PC1-Watchdog-SYS\" has successfully been created.\r\nSUCCESS: Attempted to run the scheduled task \"AX-PC1-Worker-SYS\".\r\nSUCCESS: Attempted to run the scheduled task \"AX-PC1-Awake-SYS\".\r\n\r\nStatus:        Ready\r\n\r\n\r\n",
   "err": "",
-  "seconds": 0.94,
-  "cmd": "$id = [Security.Principal.WindowsIdentity]::GetCurrent()\n$pr = New-Object Security.Principal.WindowsPrincipal($id)\n\"user=\" + $id.Name\n\"is_admin_role=\" + $pr.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\n$lua = Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" -Name EnableLUA -ErrorAction SilentlyContinue\n\"EnableLUA=\" + $lua.EnableLUA\n\"--- can we write HKLM? ---\"\ntry { New-Item -Path \"HKLM:\\SOFTWARE\\AX-Test\" -Force -ErrorAction Stop | Out-Null; Remove-Item \"HKLM:\\SOFTWARE\\AX-Test\" -Force; \"hklm_write=yes\" } catch { \"hklm_write=no (\" + $_.Exception.Message.Substring(0,[Math]::Min(60,$_.Exception.Message.Length)) + \")\" }\n\"--- can we create a SYSTEM task? ---\"\n$out = schtasks /Create /TN AX-Test-SYSTEM /TR \"cmd /c exit\" /SC ONSTART /RU SYSTEM /F 2>&1\n\"$out\"\nschtasks /Delete /TN AX-Test-SYSTEM /F 2>&1 | Out-Null"
+  "seconds": 6.12,
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$ps = \"powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File\"\nschtasks /Create /TN AX-PC1-Worker-SYS /TR \"$ps $root\\run-worker.ps1\" /SC ONSTART /RU SYSTEM /RL HIGHEST /F\nschtasks /Create /TN AX-PC1-Awake-SYS /TR \"$ps $root\\keepawake.ps1\" /SC ONSTART /RU SYSTEM /RL HIGHEST /F\nschtasks /Create /TN AX-PC1-Watchdog-SYS /TR \"$ps $root\\watchdog.ps1\" /SC MINUTE /MO 5 /RU SYSTEM /RL HIGHEST /F\nschtasks /Run /TN AX-PC1-Worker-SYS\nschtasks /Run /TN AX-PC1-Awake-SYS\nStart-Sleep -Seconds 5\nschtasks /Query /TN AX-PC1-Worker-SYS /FO LIST | Select-String \"Status|Run As\""
 }
