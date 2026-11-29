@@ -1,7 +1,6 @@
 {
-  "id": "ba56e1881c46",
-  "cmd": "schtasks /Query /TN AX-Session-Export /FO LIST /V | Select-String \"Status|Last Run Time|Last Result|Run As User|Schedule Type\"\n\"--- log ---\"\nif (Test-Path \"C:\\AX-Runtime\\pc1-agent\\session-export.log\") { Get-Content \"C:\\AX-Runtime\\pc1-agent\\session-export.log\" -Tail 8 } else { \"no log file yet\" }",
-  "state": "done",
-  "created": "2026-11-29T11:03:20Z",
-  "doneAt": "2026-11-29T11:03:29Z"
+  "id": "69e46142f7b1",
+  "cmd": "schtasks /End /TN AX-Session-Export | Out-Null\nGet-Process chrome -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like \"*ax-prof-*\" } | Stop-Process -Force -ErrorAction SilentlyContinue\nGet-ChildItem $env:TEMP -Directory -Filter \"ax-prof-*\" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue\n$ud = \"$env:LOCALAPPDATA\\Google\\Chrome\\User Data\"\n\"--- top level ---\"\nGet-ChildItem $ud -File | Select-Object Name, @{n=\"MB\";e={[math]::Round($_.Length/1MB,1)}} | Format-Table -AutoSize | Out-String\n\"--- Default subdirs (MB) ---\"\nGet-ChildItem \"$ud\\Default\" -Directory | ForEach-Object { [pscustomobject]@{ Name=$_.Name; MB=[math]::Round((Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1MB,1) } } | Sort-Object MB -Descending | Select-Object -First 12 | Format-Table -AutoSize | Out-String\n\"total_userdata_MB=\" + [math]::Round((Get-ChildItem $ud -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1MB,0)",
+  "state": "pending",
+  "created": "2026-11-29T11:03:49Z"
 }
