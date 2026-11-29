@@ -1,10 +1,10 @@
 {
-  "id": "356c3c2f44a9",
+  "id": "fe4eb3256e40",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:07:34Z",
+  "at": "2026-11-29T10:08:09Z",
   "rc": 0,
-  "out": "restart.ps1 written\r\nrestart launched\r\n",
+  "out": "??? ?????\r\n001 ????????? - ??? ?????.mp3\r\n002 ?????? - ??? ?????????.mp3\r\n003 ??????????? - ??? ????????.mp3\r\n",
   "err": "",
-  "seconds": 0.6,
-  "cmd": "Set-Content -Path C:\\AX-Runtime\\pc1-agent\\restart.ps1 -Value @\"\nStart-Sleep -Seconds 3\nGet-CimInstance Win32_Process | Where-Object { \\$$_.Name -eq \"\"python.exe\"\" -and \\$$_.CommandLine -like \"\"*pc1-agent*worker.py*\"\" } | ForEach-Object { Stop-Process -Id \\$$_.ProcessId -Force }\nStart-Sleep -Seconds 2\nschtasks /run /tn AX-PC1-Agent\n\"@ -Encoding utf8; \"restart.ps1 written\"; Start-Process -WindowStyle Hidden powershell -ArgumentList \"-NoProfile\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"C:\\AX-Runtime\\pc1-agent\\restart.ps1\"; \"restart launched\""
+  "seconds": 0.5,
+  "cmd": "Write-Output \"\u0e44\u0e17\u0e22 \u0e17\u0e14\u0e2a\u0e2d\u0e1a\"; Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 3 | ForEach-Object { $_.Name }"
 }
