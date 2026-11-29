@@ -77,8 +77,12 @@ class Repo:
 def run_command(cmd: str, timeout: float) -> dict:
     started = time.time()
     try:
+        # A Thai Windows writes the OEM code page by default, which turns every
+        # Thai filename into question marks on the way out. Force UTF-8 here.
+        prelude = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; " \
+                  "$OutputEncoding=[Text.Encoding]::UTF8; "
         proc = subprocess.run(
-            [SHELL, "-NoProfile", "-NonInteractive", "-Command", cmd],
+            [SHELL, "-NoProfile", "-NonInteractive", "-Command", prelude + cmd],
             capture_output=True, timeout=timeout,
         )
         out, err, rc = (proc.stdout.decode("utf-8", "replace"),
