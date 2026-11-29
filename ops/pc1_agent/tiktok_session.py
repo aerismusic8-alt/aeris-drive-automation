@@ -45,9 +45,10 @@ SECRET = "AERIS_STORAGE_STATE_B64"
 # Only the two surfaces the rail posts to. A wider set would copy K's personal
 # browsing sessions off the machine for no reason.
 SITES = ("tiktok.com", "facebook.com")
-SKIP_DIRS = {"Cache", "Code Cache", "GPUCache", "Service Worker", "ShaderCache",
-             "GrShaderCache", "DawnCache", "DawnGraphiteCache", "Crashpad", "logs",
-             "BrowserMetrics", "optimization_guide_model_store"}
+# The whole profile is 5.3 GB; Chrome only needs these four files to open the
+# cookie store, and copying the rest made one export take seven minutes.
+NEEDED = ("Local State", "Default/Network/Cookies", "Default/Preferences",
+          "Default/Secure Preferences")
 
 
 def log(msg: str) -> None:
@@ -56,8 +57,12 @@ def log(msg: str) -> None:
 
 def copy_profile() -> Path:
     dest = Path(tempfile.mkdtemp(prefix="ax-prof-")) / "ud"
-    shutil.copytree(PROFILE, dest, symlinks=True, dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns(*SKIP_DIRS), ignore_dangling_symlinks=True)
+    for rel in NEEDED:
+        src = PROFILE / rel
+        if src.exists():
+            dst = dest / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
     return dest
 
 
