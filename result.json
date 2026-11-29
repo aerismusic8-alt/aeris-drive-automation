@@ -1,0 +1,10 @@
+{
+  "id": "2cb05202e6d7",
+  "worker": "linux-test",
+  "at": "2026-11-29T10:00:59Z",
+  "rc": 0,
+  "out": "hello from the branch channel\n7.4.6\n",
+  "err": "",
+  "seconds": 0.32,
+  "cmd": "Write-Output \"hello from the branch channel\"; $PSVersionTable.PSVersion.ToString()"
+}
