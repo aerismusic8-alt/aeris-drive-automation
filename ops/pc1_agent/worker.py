@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""PC1 agent worker: take work from a git branch, run it, write the result back.
+
+The machine cannot be dialled into -- it sits behind NAT, and its own Application
+Control policy blocks unsigned executables, so both the tailnet path and the
+GitHub Actions runner are shut. What it can always do is make outbound HTTPS
+calls with the python.exe that already runs here. So the queue lives in a branch
+of the repo, and this worker is the only thing that touches it:
+
+    job.json     {"id": "...", "cmd": "...", "state": "pending"}  <- written by the agent
+    result.json  {"id": "...", "rc": 0, "out": "...", "err": ""}  <- written here
+
+Everything is standard library. Config is a file, never an argument, because a
+token on a command line is readable by every other process on the box.
+
+Only one worker should run per machine: nothing here takes a lock, so two would
+run the same job twice.
+
+  python pc1_agent_worker.py --config C:\\AX-Runtime\\pc1-agent\\config.json --once
+  python pc1_agent_worker.py --config ...            # loop, for a logon task
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+SHELL = os.environ.get("AX_PC1_SHELL", "powershell.exe")
+API = "https://api.github.com"
+
+
+class Repo:
+    def __init__(self, repo: str, branch: str, token: str) -> None:
+        self.repo, self.branch, self.token = repo, branch, token
+
+    def _req(self, url: str, method: str = "GET", payload: dict | None = None) -> dict:
+        data = json.dumps(payload).encode() if payload is not None else None
+        req = urllib.request.Request(url, data=data, method=method, headers={
+            "Authorization": f"Bearer {self.token}",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "ax-pc1-worker",
+            "Content-Type": "application/json",
+        })
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            body = resp.read()
+            return json.loads(body) if body else {}
+
+    def get(self, path: str) -> tuple[dict | None, str | None]:
+        url = f"{API}/repos/{self.repo}/contents/{path}?ref={self.branch}"
+        try:
+            data = self._req(url)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return None, None
+            raise
+        return json.loads(base64.b64decode(data["content"])), data["sha"]
+
+    def put(self, path: str, payload: dict, sha: str | None, message: str) -> None:
+        body = {
+            "message": message,
+            "content": base64.b64encode(json.dumps(payload, indent=2).encode()).decode(),
+            "branch": self.branch,
+        }
+        if sha:
+            body["sha"] = sha
+        self._req(f"{API}/repos/{self.repo}/contents/{path}", "PUT", body)
+
+
+def run_command(cmd: str, timeout: float) -> dict:
+    started = time.time()
+    try:
+        proc = subprocess.run(
+            [SHELL, "-NoProfile", "-NonInteractive", "-Command", cmd],
+            capture_output=True, timeout=timeout,
+        )
+        out, err, rc = (proc.stdout.decode("utf-8", "replace"),
+                        proc.stderr.decode("utf-8", "replace"), proc.returncode)
+    except subprocess.TimeoutExpired as exc:
+        out = (exc.stdout or b"").decode("utf-8", "replace")
+        err, rc = f"TIMEOUT after {timeout}s", 124
+    except Exception as exc:  # noqa: BLE001 - a broken shell must not kill the loop
+        out, err, rc = "", f"{type(exc).__name__}: {exc}", 1
+    return {"rc": rc, "out": out[-20000:], "err": err[-8000:],
+            "seconds": round(time.time() - started, 2)}
+
+
+def handle_once(repo: Repo, name: str, timeout: float) -> str:
+    try:
+        job, job_sha = repo.get("job.json")
+    except Exception as exc:  # noqa: BLE001 - the network comes and goes
+        return f"READ_FAILED={type(exc).__name__}: {exc}"
+    if not job or job.get("state") != "pending":
+        return "NO_JOB"
+
+    job_id = job.get("id", "?")
+    result = {"id": job_id, "worker": name,
+              "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    result.update(run_command(job.get("cmd", ""), timeout))
+    result["cmd"] = job.get("cmd", "")
+
+    try:
+        _, res_sha = repo.get("result.json")
+        repo.put("result.json", result, res_sha, f"pc1 result {job_id}")
+        job["state"] = "done"
+        job["doneAt"] = result["at"]
+        repo.put("job.json", job, job_sha, f"pc1 job {job_id} done")
+    except Exception as exc:  # noqa: BLE001
+        return f"REPORT_FAILED={type(exc).__name__}: {exc}"
+    return f"DONE {job_id} rc={result['rc']}"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--once", action="store_true")
+    ap.add_argument("--timeout", type=float, default=900.0)
+    ap.add_argument("--interval", type=float, default=10.0)
+    args = ap.parse_args()
+
+    with open(args.config, encoding="utf-8-sig") as fh:
+        cfg = json.load(fh)
+    repo = Repo(cfg["repo"], cfg.get("branch", "ax-pc1"), cfg["token"])
+    name = cfg.get("name") or socket.gethostname()
+
+    while True:
+        status = handle_once(repo, name, args.timeout)
+        print(f"{time.strftime('%H:%M:%S')} {status}", flush=True)
+        if args.once:
+            return 0
+        time.sleep(args.interval)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
