@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Keep the TikTok/Facebook browser session fresh from the Chrome on PC1.
+
+The cloud rail posts to TikTok through a saved browser session, and TikTok has no
+API token here, so the session is the only route. It expires every few weeks and
+the rail then fails with "session not signed in" until somebody exports a new
+one by hand -- which is exactly the manual step K should not have to do.
+
+This runs on PC1 as the signed-in user, every half hour:
+
+* copy the Chrome profile to a temp dir (Chrome is running and holds the live
+  files open; the copy is also what keeps this read-only),
+* start that copy headless with a debugging port,
+* read the cookies over CDP -- Chrome 127+ encrypts them with an app-bound key,
+  so decrypting the database from outside is not reliable, while Chrome handing
+  its own cookies to a local CDP client always is,
+* if a TikTok session cookie is present, upload the state to the
+  `AERIS_STORAGE_STATE_B64` secret so the cloud rail can post again.
+
+Nothing is uploaded until a real session exists: an anonymous cookie set would
+only overwrite a working state with a broken one. Exit codes: 0 uploaded or
+nothing to do, 2 not signed in, 3 error.
+
+    python tiktok_session.py --check     # report, never upload
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+PROFILE = Path(os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\User Data"))
+STATE = Path(r"C:\AX-Runtime\pc1-agent\config.json")
+PORT = 9223
+SECRET = "AERIS_STORAGE_STATE_B64"
+# Only the two surfaces the rail posts to. A wider set would copy K's personal
+# browsing sessions off the machine for no reason.
+SITES = ("tiktok.com", "facebook.com")
+SKIP_DIRS = {"Cache", "Code Cache", "GPUCache", "Service Worker", "ShaderCache",
+             "GrShaderCache", "DawnCache", "DawnGraphiteCache", "Crashpad", "logs",
+             "BrowserMetrics", "optimization_guide_model_store"}
+
+
+def log(msg: str) -> None:
+    print(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {msg}", flush=True)
+
+
+def copy_profile() -> Path:
+    dest = Path(tempfile.mkdtemp(prefix="ax-prof-")) / "ud"
+    shutil.copytree(PROFILE, dest, symlinks=True, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns(*SKIP_DIRS), ignore_dangling_symlinks=True)
+    return dest
+
+
+def start_chrome(user_data: Path) -> subprocess.Popen:
+    return subprocess.Popen([
+        CHROME, "--headless=new", f"--remote-debugging-port={PORT}",
+        f"--user-data-dir={user_data}", "--no-first-run", "--no-default-browser-check",
+        "--disable-gpu", "--disable-extensions", "--disable-sync", "about:blank",
+    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def cdp_ws() -> str:
+    for _ in range(60):
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/json/version", timeout=2) as r:
+                return json.load(r)["webSocketDebuggerUrl"]
+        except Exception:
+            time.sleep(0.5)
+    raise RuntimeError("chrome debugging port never answered")
+
+
+def read_cookies(ws_url: str) -> list[dict]:
+    import websocket  # websocket-client
+
+    conn = websocket.create_connection(ws_url, timeout=20)
+    try:
+        conn.send(json.dumps({"id": 1, "method": "Storage.getCookies"}))
+        while True:
+            msg = json.loads(conn.recv())
+            if msg.get("id") == 1:
+                if "error" in msg:
+                    raise RuntimeError(msg["error"])
+                return msg["result"]["cookies"]
+    finally:
+        conn.close()
+
+
+def to_state(cookies: list[dict]) -> dict:
+    out = []
+    for c in cookies:
+        dom = (c.get("domain") or "").lstrip(".")
+        if not any(dom == s or dom.endswith("." + s) for s in SITES):
+            continue
+        out.append({
+            "name": c["name"], "value": c["value"], "domain": c["domain"],
+            "path": c.get("path", "/"),
+            "expires": c.get("expires", -1),
+            "httpOnly": bool(c.get("httpOnly")), "secure": bool(c.get("secure")),
+            "sameSite": {"Strict": "Strict", "Lax": "Lax", "None": "None"}.get(
+                c.get("sameSite"), "Lax"),
+        })
+    return {"cookies": out, "origins": []}
+
+
+def signed_in(state: dict) -> bool:
+    return any(c["name"] in ("sessionid", "sid_tt") and "tiktok" in c["domain"]
+               for c in state["cookies"])
+
+
+def gh(path: str, method: str = "GET", payload=None) -> dict:
+    cfg = json.loads(STATE.read_text())
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{cfg['repo']}{path}",
+        data=json.dumps(payload).encode() if payload is not None else None,
+        method=method,
+        headers={"Authorization": f"Bearer {cfg['token']}",
+                 "Accept": "application/vnd.github+json",
+                 "Content-Type": "application/json", "User-Agent": "ax-pc1"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        body = r.read()
+        return json.loads(body) if body else {}
+
+
+def upload(state: dict) -> None:
+    from nacl import encoding, public
+
+    key = gh("/actions/secrets/public-key")
+    sealed = public.SealedBox(
+        public.PublicKey(key["key"], encoding.Base64Encoder)
+    ).encrypt(json.dumps(state).encode())
+    gh(f"/actions/secrets/{SECRET}", "PUT", {
+        "encrypted_value": base64.b64encode(sealed).decode(),
+        "key_id": key["key_id"],
+    })
+    log(f"uploaded {len(state['cookies'])} cookie(s) to {SECRET}")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="report only, never upload")
+    a = ap.parse_args(argv)
+
+    user_data, chrome = None, None
+    try:
+        user_data = copy_profile()
+        chrome = start_chrome(user_data)
+        state = to_state(read_cookies(cdp_ws()))
+        names = sorted({c["name"] for c in state["cookies"] if "tiktok" in c["domain"]})
+        log(f"cookies={len(state['cookies'])} tiktok={','.join(names) or 'none'}")
+        if not signed_in(state):
+            log("tiktok: not signed in -- sign in once in Chrome and this picks it up")
+            return 2
+        if a.check:
+            log("tiktok: signed in (check mode, nothing uploaded)")
+            return 0
+        upload(state)
+        return 0
+    except Exception as exc:  # noqa: BLE001 - the log is the only witness here
+        log(f"error: {type(exc).__name__}: {exc}")
+        return 3
+    finally:
+        if chrome is not None:
+            chrome.terminate()
+        if user_data is not None:
+            shutil.rmtree(user_data.parent, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
