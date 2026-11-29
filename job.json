@@ -1,7 +1,6 @@
 {
-  "id": "5de7df33b99e",
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\nforeach ($n in @(\"tiktok_session.py\",\"export-session.ps1\")) {\n  $r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/\" + $n + \"?ref=main\") -Headers $h -TimeoutSec 60\n  [IO.File]::WriteAllBytes(\"$root\\$n\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n}\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 50\n\"--- log ---\"\nGet-Content \"$root\\session-export.log\" -Tail 4 -ErrorAction SilentlyContinue\n\"--- chrome procs ---\"\n@(Get-Process chrome -ErrorAction SilentlyContinue).Count",
-  "state": "done",
-  "created": "2026-11-29T11:15:32Z",
-  "doneAt": "2026-11-29T11:15:36Z"
+  "id": "2f338cf0af1c",
+  "cmd": "Get-Content \"C:\\AX-Runtime\\pc1-agent\\session-export.log\" -Tail 5",
+  "state": "pending",
+  "created": "2026-11-29T11:17:21Z"
 }
