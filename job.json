@@ -1,6 +1,7 @@
 {
   "id": "4212b6531b1f",
   "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/tiktok_session.py?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\tiktok_session.py\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 35\n\"--- log ---\"\nGet-Content \"$root\\session-export.log\" -Tail 5 -ErrorAction SilentlyContinue",
-  "state": "pending",
-  "created": "2026-11-29T11:13:58Z"
+  "state": "done",
+  "created": "2026-11-29T11:13:58Z",
+  "doneAt": "2026-11-29T11:14:05Z"
 }
