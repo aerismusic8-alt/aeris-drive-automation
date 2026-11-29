@@ -1,6 +1,7 @@
 {
   "id": "8699ea527a84",
   "cmd": "\"--- loops ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*run-worker.ps1*\" }).Count\n\"--- python workers ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count\n\"--- keepawake ---\"\n@(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*keepawake.ps1*\" }).Count\n\"--- watchdog.log ---\"\nGet-Content \"C:\\AX-Runtime\\pc1-agent\\watchdog.log\" -Tail 3",
-  "state": "pending",
-  "created": "2026-11-29T10:24:33Z"
+  "state": "done",
+  "created": "2026-11-29T10:24:33Z",
+  "doneAt": "2026-11-29T10:24:34Z"
 }
