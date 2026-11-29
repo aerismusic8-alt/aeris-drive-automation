@@ -1,7 +1,6 @@
 {
-  "id": "5416c3040409",
-  "cmd": "\"--- watchdog.log ---\"\nGet-Content \"C:\\AX-Runtime\\pc1-agent\\watchdog.log\" -Tail 6\n\"--- tasks ---\"\nschtasks /Query /TN AX-PC1-Watchdog /FO LIST | Select-String \"Status|Next Run|Last Run\"\n\"--- counts ---\"\n\"workers=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count + \" keepawake=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match \"keepawake\\.ps1\\s*$\" }).Count",
-  "state": "done",
-  "created": "2026-11-29T10:37:49Z",
-  "doneAt": "2026-11-29T10:37:57Z"
+  "id": "6aec427f70a1",
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/watchdog.ps1?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\watchdog.ps1\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n\"watchdog.ps1 \" + (Get-Item \"$root\\watchdog.ps1\").Length + \" bytes\"\nschtasks /Run /TN AX-PC1-Watchdog | Out-Null\nStart-Sleep -Seconds 6\nGet-Content \"$root\\watchdog.log\" -Tail 3",
+  "state": "pending",
+  "created": "2026-11-29T10:38:25Z"
 }
