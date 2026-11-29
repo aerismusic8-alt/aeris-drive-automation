@@ -75,7 +75,13 @@ def read_shared(path: Path) -> bytes:
         k32.CloseHandle(handle)
 
 
-def copy_profile() -> Path:
+def chrome_running() -> bool:
+    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq chrome.exe", "/NH"],
+                         capture_output=True, text=True).stdout
+    return "chrome.exe" in out.lower()
+
+
+def copy_profile(restart_chrome: bool = False) -> Path:
     dest = Path(tempfile.mkdtemp(prefix="ax-prof-")) / "ud"
     for rel in NEEDED:
         for suffix in ("", "-wal", "-journal"):
@@ -86,6 +92,22 @@ def copy_profile() -> Path:
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(read_shared(src))
     return dest
+
+
+def copy_with_restart() -> Path:
+    """Chrome holds the cookie store open; close it, copy, put it back.
+
+    Nobody is at this machine, so the cost of closing Chrome for a few seconds is
+    nil, and the alternative -- reading a locked SQLite file -- is not available
+    to a non-elevated process.
+    """
+    subprocess.run(["taskkill", "/IM", "chrome.exe", "/F"], capture_output=True)
+    time.sleep(3)
+    try:
+        return copy_profile()
+    finally:
+        subprocess.Popen([CHROME, "--restore-last-session"], stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL)
 
 
 def start_chrome(user_data: Path) -> subprocess.Popen:
@@ -175,11 +197,19 @@ def upload(state: dict) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="report only, never upload")
+    ap.add_argument("--restart-chrome", action="store_true",
+                    help="close Chrome briefly if the cookie store is locked")
     a = ap.parse_args(argv)
 
     user_data, chrome = None, None
     try:
-        user_data = copy_profile()
+        try:
+            user_data = copy_profile()
+        except OSError:
+            if not a.restart_chrome:
+                raise
+            log("cookie store locked -- closing Chrome for a moment")
+            user_data = copy_with_restart()
         chrome = start_chrome(user_data)
         state = to_state(read_cookies(cdp_ws()))
         names = sorted({c["name"] for c in state["cookies"] if "tiktok" in c["domain"]})
