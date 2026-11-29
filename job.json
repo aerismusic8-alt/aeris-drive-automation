@@ -1,6 +1,7 @@
 {
   "id": "108e86c3e695",
   "cmd": "Write-Output \"\u0e44\u0e17\u0e22 \u0e17\u0e14\u0e2a\u0e2d\u0e1a\"; \"hash=\" + (Get-FileHash C:\\AX-Runtime\\pc1-agent\\worker.py -Algorithm SHA256).Hash.Substring(0,12); Get-CimInstance Win32_Process -Filter \"Name=$$quote$$python.exe$$quote$$\" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like \"*worker.py*\" } | ForEach-Object { \"pid=$($_.ProcessId) started=$($_.CreationDate)\" }",
-  "state": "pending",
-  "created": "2026-11-29T10:07:07Z"
+  "state": "done",
+  "created": "2026-11-29T10:07:07Z",
+  "doneAt": "2026-11-29T10:07:10Z"
 }
