@@ -1,6 +1,7 @@
 {
   "id": "8b302945eefd",
   "cmd": "$ud = \"C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\"\nforeach ($f in @(\"Local State\",\"Default\\Network\\Cookies\",\"Default\\Preferences\",\"Default\\Secure Preferences\")) {\n  $p = Join-Path $ud $f\n  if (Test-Path $p) { \"  {0} = {1} MB\" -f $f, [math]::Round((Get-Item $p).Length/1MB,2) } else { \"  $f MISSING\" }\n}\n\"total_userdata_MB=\" + [math]::Round((Get-ChildItem $ud -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1MB,0)\nGet-ChildItem \"C:\\Users\\User\\AppData\\Local\\Temp\" -Directory -Filter \"ax-prof-*\" -ErrorAction SilentlyContinue | ForEach-Object { Remove-Item $_.FullName -Recurse -Force -ErrorAction SilentlyContinue; \"cleaned \" + $_.Name }",
-  "state": "pending",
-  "created": "2026-11-29T11:04:10Z"
+  "state": "done",
+  "created": "2026-11-29T11:04:10Z",
+  "doneAt": "2026-11-29T11:04:12Z"
 }
