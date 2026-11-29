@@ -1,7 +1,6 @@
 {
-  "id": "2cb05202e6d7",
-  "cmd": "Write-Output \"hello from the branch channel\"; $PSVersionTable.PSVersion.ToString()",
-  "state": "done",
-  "created": "2026-11-29T10:00:52Z",
-  "doneAt": "2026-11-29T10:00:59Z"
+  "id": "57bb22a43d71",
+  "cmd": "Write-Output \"HOST=$env:COMPUTERNAME USER=$env:USERNAME\"; Get-PSDrive -PSProvider FileSystem | ForEach-Object { \"{0}: free {1:N1} GB of {2:N1} GB\" -f $_.Name, ($_.Free/1GB), (($_.Used+$_.Free)/1GB) }; Write-Output \"--- top-level dirs ---\"; Get-ChildItem C:\\,D:\\ -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName",
+  "state": "pending",
+  "created": "2026-11-29T10:03:17Z"
 }
