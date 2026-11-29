@@ -1,6 +1,7 @@
 {
   "id": "c20141a4d7ba",
   "cmd": "whoami; \"session=\" + (Get-Process -Id $PID).SessionId",
-  "state": "pending",
-  "created": "2026-11-29T10:48:52Z"
+  "state": "done",
+  "created": "2026-11-29T10:48:52Z",
+  "doneAt": "2026-11-29T10:48:59Z"
 }
