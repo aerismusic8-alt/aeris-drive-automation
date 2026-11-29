@@ -1,7 +1,6 @@
 {
-  "id": "e6ae6724ce89",
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/tiktok_session.py?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\tiktok_session.py\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 60\nGet-Content \"$root\\session-export.log\" -Tail 6",
-  "state": "done",
-  "created": "2026-11-29T11:19:09Z",
-  "doneAt": "2026-11-29T11:19:13Z"
+  "id": "c7e92a61bc6e",
+  "cmd": "$pat = \"*ax-\" + \"prof-*\"\nGet-CimInstance Win32_Process | Where-Object { $_.Name -eq \"chrome.exe\" -and $_.CommandLine -like $pat } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\n$c = Get-NetTCPConnection -LocalPort 9223 -ErrorAction SilentlyContinue\nif ($c) { \"port 9223 still held by pid \" + ($c.OwningProcess -join \",\") } else { \"port 9223 free\" }\nschtasks /Change /TN AX-Session-Export /ENABLE | Out-Null\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 60\nGet-Content \"C:\\AX-Runtime\\pc1-agent\\session-export.log\" -Tail 5",
+  "state": "pending",
+  "created": "2026-11-29T11:20:29Z"
 }
