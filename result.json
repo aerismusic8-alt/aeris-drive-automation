@@ -1,10 +1,10 @@
 {
-  "id": "e6ae6724ce89",
+  "id": "c7e92a61bc6e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T11:19:13Z",
+  "at": "2026-11-29T11:20:38Z",
   "rc": 0,
-  "out": "ERROR: The scheduled task \"AX-Session-Export\" could not run because it is disabled. 2026-11-29T18:13:15 error: PermissionError: [WinError 32] The process cannot access the file because it is being used by another process\r\n2026-11-29T18:14:08 error: OSError: cannot open C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Network\\Cookies\r\n2026-11-29T18:15:39 cookie store locked -- closing Chrome for a moment\r\n2026-11-29T18:17:59 error: WebSocketTimeoutException: Connection timed out\r\n",
+  "out": "port 9223 free\r\n2026-11-29T18:14:08 error: OSError: cannot open C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Network\\Cookies\r\n2026-11-29T18:15:39 cookie store locked -- closing Chrome for a moment\r\n2026-11-29T18:17:59 error: WebSocketTimeoutException: Connection timed out\r\n2026-11-29T18:20:46 profile copied to ax-prof-i393ct1d\r\n2026-11-29T18:21:07 error: WebSocketTimeoutException: Connection timed out\r\n",
   "err": "",
-  "seconds": 61.24,
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/tiktok_session.py?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\tiktok_session.py\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 60\nGet-Content \"$root\\session-export.log\" -Tail 6"
+  "seconds": 66.67,
+  "cmd": "$pat = \"*ax-\" + \"prof-*\"\nGet-CimInstance Win32_Process | Where-Object { $_.Name -eq \"chrome.exe\" -and $_.CommandLine -like $pat } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\n$c = Get-NetTCPConnection -LocalPort 9223 -ErrorAction SilentlyContinue\nif ($c) { \"port 9223 still held by pid \" + ($c.OwningProcess -join \",\") } else { \"port 9223 free\" }\nschtasks /Change /TN AX-Session-Export /ENABLE | Out-Null\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 60\nGet-Content \"C:\\AX-Runtime\\pc1-agent\\session-export.log\" -Tail 5"
 }
