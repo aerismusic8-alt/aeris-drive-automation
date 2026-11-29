@@ -1,10 +1,10 @@
 {
-  "id": "6da582f614a1",
+  "id": "5416c3040409",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:25:56Z",
+  "at": "2026-11-29T10:37:57Z",
   "rc": 0,
-  "out": "powershell.exe pid=14196 ppid=17584 start=17:24:01\r\npython.exe pid=15260 ppid=14196 start=17:24:02\r\npowershell.exe pid=15556 ppid=15260 start=17:25:56\r\n--- lock test ---\r\nlock_free=no (held)\r\n",
+  "out": "--- watchdog.log ---\r\n2026-11-29T17:22:45 worker=restarted awake=restarted\r\n2026-11-29T17:24:01 reset: one loop started\r\n2026-11-29T17:26:03 worker=restarted awake=restarted\r\n2026-11-29T17:31:03 worker=restarted awake=restarted\r\n2026-11-29T17:36:03 worker=restarted awake=restarted\r\n--- tasks ---\r\n\r\nNext Run Time: 11/29/2026 5:41:00 PM\r\nStatus:        Ready\r\n--- counts ---\r\nworkers=1 keepawake=1\r\n\r\n\r\n",
   "err": "",
-  "seconds": 0.88,
-  "cmd": "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*run-worker.ps1*\" -or ($_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\") } | ForEach-Object {\n  \"{0} pid={1} ppid={2} start={3}\" -f $_.Name, $_.ProcessId, $_.ParentProcessId, $_.CreationDate.ToString(\"HH:mm:ss\")\n}\n\"--- lock test ---\"\n$root = \"C:\\AX-Runtime\\pc1-agent\"\ntry { $l = [IO.File]::Open(\"$root\\worker.lock\", 'OpenOrCreate', 'ReadWrite', 'None'); \"lock_free=yes\"; $l.Close() } catch { \"lock_free=no (held)\" }"
+  "seconds": 1.22,
+  "cmd": "\"--- watchdog.log ---\"\nGet-Content \"C:\\AX-Runtime\\pc1-agent\\watchdog.log\" -Tail 6\n\"--- tasks ---\"\nschtasks /Query /TN AX-PC1-Watchdog /FO LIST | Select-String \"Status|Next Run|Last Run\"\n\"--- counts ---\"\n\"workers=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count + \" keepawake=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match \"keepawake\\.ps1\\s*$\" }).Count"
 }
