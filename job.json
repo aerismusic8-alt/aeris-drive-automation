@@ -1,6 +1,7 @@
 {
   "id": "69f1ea9c33a0",
   "cmd": "schtasks /Change /TN AX-Session-Export /DISABLE | Out-Null\n$pat = \"*ax-\" + \"prof-*\"\nGet-CimInstance Win32_Process | Where-Object { $_.Name -eq \"chrome.exe\" -and $_.CommandLine -like $pat } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\n\"export task disabled; temp chrome cleared\"\n\"workers=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count + \" keepawake=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match \"keepawake\\.ps1\\s*$\" }).Count",
-  "state": "pending",
-  "created": "2026-11-29T11:24:39Z"
+  "state": "done",
+  "created": "2026-11-29T11:24:39Z",
+  "doneAt": "2026-11-29T11:24:48Z"
 }
