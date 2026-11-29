@@ -1,7 +1,6 @@
 {
-  "id": "a7e9ccc0ebd6",
-  "cmd": "$s = \"\u0e44\u0e17\u0e22\"; \"cmd_b64=\" + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($s)); $n = (Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 1).Name; \"name_b64=\" + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($n)); \"name_len=\" + $n.Length",
-  "state": "done",
-  "created": "2026-11-29T10:08:24Z",
-  "doneAt": "2026-11-29T10:08:33Z"
+  "id": "8cb20f2c5cb3",
+  "cmd": "Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*pc1-agent*worker.py*\" } | ForEach-Object { \"killing pid \" + $_.ProcessId } | Out-Host; Start-Sleep -Seconds 1; Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*pc1-agent*worker.py*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }",
+  "state": "pending",
+  "created": "2026-11-29T10:08:49Z"
 }
