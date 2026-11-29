@@ -1,6 +1,7 @@
 {
   "id": "702b08d3182f",
   "cmd": "$cfg = Get-Content -Raw \"C:\\AX-Runtime\\pc1-agent\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\" }\nforeach ($n in @(\"keepawake.ps1\",\"watchdog.ps1\")) {\n  $r = Invoke-RestMethod \"https://api.github.com/repos/$($cfg.repo)/contents/ops/pc1_agent/$n?ref=main\" -Headers $h\n  [IO.File]::WriteAllBytes(\"C:\\AX-Runtime\\pc1-agent\\$n\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n  \"wrote $n\"\n}\n$root = \"C:\\AX-Runtime\\pc1-agent\"\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-WindowStyle\",\"Hidden\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\keepawake.ps1\" -WindowStyle Hidden\nschtasks /Create /TN AX-PC1-Awake /TR \"powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $root\\keepawake.ps1\" /SC ONLOGON /F\nschtasks /Create /TN AX-PC1-Watchdog /TR \"powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $root\\watchdog.ps1\" /SC MINUTE /MO 5 /F\nschtasks /Run /TN AX-PC1-Watchdog\n\"installed\"",
-  "state": "pending",
-  "created": "2026-11-29T10:21:35Z"
+  "state": "done",
+  "created": "2026-11-29T10:21:35Z",
+  "doneAt": "2026-11-29T10:21:37Z"
 }
