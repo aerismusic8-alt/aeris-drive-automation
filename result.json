@@ -1,10 +1,10 @@
 {
-  "id": "11607287e5e6",
+  "id": "9e99cd90048d",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:22:14Z",
-  "rc": 0,
-  "out": "wrote keepawake.ps1 size=695\r\nwrote watchdog.ps1 size=1496\r\n",
+  "at": "2026-11-29T10:22:28Z",
+  "rc": 4294967295,
+  "out": "",
   "err": "",
-  "seconds": 1.44,
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\nforeach ($n in @(\"keepawake.ps1\",\"watchdog.ps1\")) {\n  $url = \"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/\" + $n + \"?ref=main\"\n  try {\n    $r = Invoke-RestMethod -Uri $url -Headers $h -TimeoutSec 60\n    [IO.File]::WriteAllBytes(\"$root\\$n\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n    \"wrote $n size=\" + (Get-Item \"$root\\$n\").Length\n  } catch {\n    \"FAIL $n url=$url err=$($_.Exception.Message)\"\n  }\n}"
+  "seconds": 0.86,
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\nGet-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*keepawake.ps1*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-WindowStyle\",\"Hidden\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\keepawake.ps1\" -WindowStyle Hidden\nschtasks /Run /TN AX-PC1-Watchdog | Out-Null\nStart-Sleep -Seconds 8\n\"--- processes ---\"\nGet-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*pc1-agent*\" } | ForEach-Object { \"  \" + $_.Name + \" :: \" + ($_.CommandLine -replace \"\\s+\",\" \").Substring(0, [Math]::Min(90, $_.CommandLine.Length)) }\n\"--- watchdog.log ---\"\nGet-Content \"$root\\watchdog.log\" -Tail 3 -ErrorAction SilentlyContinue\n\"--- power ---\"\n(Get-CimInstance -Namespace root\\cimv2 -ClassName Win32_ComputerSystem).PowerSupplyState"
 }
