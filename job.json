@@ -1,7 +1,6 @@
 {
-  "id": "df08ff171033",
-  "cmd": "Stop-Process -Id 7440 -Force -ErrorAction SilentlyContinue\n$pat = \"*ax-\" + \"prof-*\"\nGet-CimInstance Win32_Process | Where-Object { $_.Name -eq \"chrome.exe\" -and $_.CommandLine -like $pat -and $_.ProcessId -ne $PID } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\nStart-Sleep -Seconds 2\n$tag = \"cdp\" + \"test\"\n$ud = Join-Path $env:TEMP $tag\nNew-Item -ItemType Directory -Force -Path $ud | Out-Null\n$p = Start-Process \"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" -ArgumentList \"--headless=new\",\"--remote-debugging-port=9224\",\"--user-data-dir=$ud\",\"--no-first-run\",\"about:blank\" -PassThru\nStart-Sleep -Seconds 8\n\"alive=\" + (-not $p.HasExited)\ntry { ((Invoke-WebRequest \"http://127.0.0.1:9224/json/version\" -UseBasicParsing -TimeoutSec 5).Content).Substring(0,120) } catch { \"version err: \" + $_.Exception.Message }\nGet-CimInstance Win32_Process | Where-Object { $_.Name -eq \"chrome.exe\" -and $_.CommandLine -like (\"*\" + $tag + \"*\") } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\nRemove-Item $ud -Recurse -Force -ErrorAction SilentlyContinue",
-  "state": "done",
-  "created": "2026-11-29T11:18:33Z",
-  "doneAt": "2026-11-29T11:18:36Z"
+  "id": "e6ae6724ce89",
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/tiktok_session.py?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\tiktok_session.py\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 60\nGet-Content \"$root\\session-export.log\" -Tail 6",
+  "state": "pending",
+  "created": "2026-11-29T11:19:09Z"
 }
