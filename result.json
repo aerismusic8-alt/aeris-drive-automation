@@ -1,10 +1,10 @@
 {
-  "id": "6aec427f70a1",
+  "id": "4300150a52ac",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:38:32Z",
+  "at": "2026-11-29T10:46:10Z",
   "rc": 0,
-  "out": "watchdog.ps1 1698 bytes\r\n2026-11-29T17:31:03 worker=restarted awake=restarted\r\n2026-11-29T17:36:03 worker=restarted awake=restarted\r\n2026-11-29T17:38:34 worker=alive awake=alive\r\n",
+  "out": "--- winlogon ---\r\nAutoAdminLogon= DefaultUserName= DefaultDomain= DefaultPasswordSet=False\r\n--- blank-password policy ---\r\nLimitBlankPasswordUse=\r\n--- startup folder ---\r\n  AERIS-AX-Syncthing-Bridge.lnk\r\n  AX-OpenHands-Dispatcher.cmd\r\n  AX-OpenHands-History-Audit.cmd\r\n  AX-OpenHands-History-Dispatch.cmd\r\n  AX-OpenHands.vbs\r\n  AX-PC1-Agent.vbs\r\n  OpenHands.lnk\r\n--- tasks ---\r\n  AX-PC1-Agent :: Next Run Time: N/A | Status:        Ready\r\n  AX-PC1-Awake :: Next Run Time: N/A | Status:        Ready\r\n  AX-PC1-Watchdog :: Next Run Time: 11/29/2026 5:51:00 PM | Status:        Ready\r\n--- uptime ---\r\nbooted=11/20/2026 05:53:51\r\n--- openhands server ---\r\n200\r\n",
   "err": "",
-  "seconds": 7.21,
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/watchdog.ps1?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\watchdog.ps1\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n\"watchdog.ps1 \" + (Get-Item \"$root\\watchdog.ps1\").Length + \" bytes\"\nschtasks /Run /TN AX-PC1-Watchdog | Out-Null\nStart-Sleep -Seconds 6\nGet-Content \"$root\\watchdog.log\" -Tail 3"
+  "seconds": 1.3,
+  "cmd": "\"--- winlogon ---\"\n$w = Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"\n\"AutoAdminLogon=\" + $w.AutoAdminLogon + \" DefaultUserName=\" + $w.DefaultUserName + \" DefaultDomain=\" + $w.DefaultDomain + \" DefaultPasswordSet=\" + [bool]$w.DefaultPassword\n\"--- blank-password policy ---\"\n$l = Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\" -Name LimitBlankPasswordUse -ErrorAction SilentlyContinue\n\"LimitBlankPasswordUse=\" + $l.LimitBlankPasswordUse\n\"--- startup folder ---\"\nGet-ChildItem ([Environment]::GetFolderPath(\"Startup\")) | ForEach-Object { \"  \" + $_.Name }\n\"--- tasks ---\"\nforeach ($t in @(\"AX-PC1-Agent\",\"AX-PC1-Awake\",\"AX-PC1-Watchdog\")) {\n  $q = schtasks /Query /TN $t /FO LIST 2>&1 | Select-String \"Status|Next Run\" | ForEach-Object { $_.ToString().Trim() }\n  \"  $t :: \" + ($q -join \" | \")\n}\n\"--- uptime ---\"\n\"booted=\" + (Get-CimInstance Win32_OperatingSystem).LastBootUpTime\n\"--- openhands server ---\"\ntry { (Invoke-WebRequest \"http://127.0.0.1:8001/health\" -UseBasicParsing -TimeoutSec 5).StatusCode } catch { \"not running\" }"
 }
