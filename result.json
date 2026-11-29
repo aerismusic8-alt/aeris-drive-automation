@@ -1,10 +1,10 @@
 {
-  "id": "8b302945eefd",
+  "id": "c851111e0738",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T11:04:12Z",
+  "at": "2026-11-29T11:13:11Z",
   "rc": 0,
-  "out": "  Local State = 0.03 MB\r\n  Default\\Network\\Cookies = 1.09 MB\r\n  Default\\Preferences = 0.1 MB\r\n  Default\\Secure Preferences = 0.05 MB\r\ntotal_userdata_MB=5330\r\ncleaned ax-prof-clw52ye0\r\n",
+  "out": "--- log ---\r\n2026-11-29T18:13:15 error: PermissionError: [WinError 32] The process cannot access the file because it is being used by another process\r\n",
   "err": "",
-  "seconds": 421.88,
-  "cmd": "$ud = \"C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\"\nforeach ($f in @(\"Local State\",\"Default\\Network\\Cookies\",\"Default\\Preferences\",\"Default\\Secure Preferences\")) {\n  $p = Join-Path $ud $f\n  if (Test-Path $p) { \"  {0} = {1} MB\" -f $f, [math]::Round((Get-Item $p).Length/1MB,2) } else { \"  $f MISSING\" }\n}\n\"total_userdata_MB=\" + [math]::Round((Get-ChildItem $ud -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1MB,0)\nGet-ChildItem \"C:\\Users\\User\\AppData\\Local\\Temp\" -Directory -Filter \"ax-prof-*\" -ErrorAction SilentlyContinue | ForEach-Object { Remove-Item $_.FullName -Recurse -Force -ErrorAction SilentlyContinue; \"cleaned \" + $_.Name }"
+  "seconds": 31.29,
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\n$r = Invoke-RestMethod -Uri (\"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/tiktok_session.py?ref=main\") -Headers $h -TimeoutSec 60\n[IO.File]::WriteAllBytes(\"$root\\tiktok_session.py\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\nschtasks /Run /TN AX-Session-Export | Out-Null\nStart-Sleep -Seconds 30\n\"--- log ---\"\nGet-Content \"$root\\session-export.log\" -Tail 5 -ErrorAction SilentlyContinue"
 }
