@@ -38,6 +38,10 @@ def assert_ok(path: str, *, allow: str | None = None) -> None:
     """
     slug = allow or genres.resolve_slug(os.path.basename(path))
     if slug is None:
+        # K lifted the genre restriction on 2026-11-29: a clip whose name is not
+        # a song (a mood/scenery reel) has no genre to judge and may publish.
+        if genres.any_genre_allowed():
+            return
         raise SystemExit(
             f"GENRE GATE: refusing to publish {os.path.basename(path)} — its name "
             f"matches no lyric file, so its genre is unknowable")

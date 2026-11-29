@@ -139,6 +139,17 @@ def counts() -> dict[str, int]:
     return out
 
 
+def any_genre_allowed() -> bool:
+    """Has K lifted the genre restriction entirely?
+
+    K, 2026-11-29: "ข้อกำหนดที่ k เคยระบุไว้ยกเลิกไปเลย ... ปลายทางก็ให้เกิด
+    รายได้". The parked-genre refusal and the "no # GENRE: header" refusal were
+    walls between a finished song and an upload, so both are off while this
+    block is present in the plan. Deleting the block restores them.
+    """
+    return bool(plan().get("publish_any_genre"))
+
+
 def is_parked(genre: dict) -> bool:
     """A parked genre keeps its style and tagline but takes no new songs.
 
@@ -208,13 +219,15 @@ def publishable(slug: str) -> tuple[bool, str]:
     hdr = header(slug)
     gid = canonical(hdr.get("genre", ""))
     if not gid:
+        if any_genre_allowed():
+            return True, "no # GENRE: header — allowed by K's 2026-11-29 release"
         sub = hdr.get("subtitle", "")
         return False, (f"no # GENRE: header (subtitle: {sub or 'none'}) — "
                        f"a song outside the plan cannot be published")
     g = by_id().get(gid)
     if g is None:
         return False, f"unknown genre '{gid}' (not in channel/genres.json)"
-    if is_parked(g):
+    if is_parked(g) and not any_genre_allowed():
         return False, f"genre '{gid}' ({g['name_th']}) is parked by K"
     return True, f"genre '{gid}' ({g['name_th']}) is active"
 

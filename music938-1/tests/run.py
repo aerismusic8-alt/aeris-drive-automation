@@ -1979,8 +1979,11 @@ def test_compass_is_the_one_direction() -> None:
           "compass.is_publishable(" in mvsrc)
     # A single-slug form must refuse exactly what the list form refuses, or a
     # lane handed one slug (a rail input, an MV build) publishes a parked song.
-    check("the single-slug form refuses a parked genre",
-          cp.is_publishable("28-khuen-thi-yang-mai-lap-v28")[0] is False)
+    # K lifted the genre restriction on 2026-11-29, so what has to hold is that
+    # the two forms never disagree — that was the bug this pair guarded against.
+    check("the single-slug form agrees with the list form",
+          cp.is_publishable("28-khuen-thi-yang-mai-lap-v28")[0]
+          is genres.publishable("28-khuen-thi-yang-mai-lap-v28")[0])
     # ... and a synthesised bed, which is not a song at any genre. On 2026-11-21
     # five beds sat in library/songs/ inside active genres (pop, rock, edm).
     if any((ROOT / "library" / "songs" / f"song-{s}.mp3").exists()

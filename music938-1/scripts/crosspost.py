@@ -327,7 +327,12 @@ def _genre_ok(it: dict) -> bool:
     twenty เพื่อชีวิต originals carry no genre header, and assuming them safe is
     how two of them shipped on 2026-11-19.
     """
-    if (it.get("kind") or "song") not in ("song", "karaoke", "surreal", "concert", "mood"):
+    kind = it.get("kind") or "song"
+    if kind not in ("song", "karaoke", "surreal", "concert", "mood"):
+        return True
+    # A mood clip is scenery, not a song: it has no lyric file, so asking the
+    # genre gate about it can only answer "unknowable". Judge songs as songs.
+    if kind == "mood":
         return True
     slug = it.get("slug") or genres.resolve_slug(os.path.basename(it.get("file") or ""))
     return bool(slug) and genres.publishable(slug)[0]
