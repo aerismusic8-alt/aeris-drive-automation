@@ -1,7 +1,6 @@
 {
-  "id": "d7944b222982",
-  "cmd": "Write-Output \"--- D:\\music1 ---\"; $m=Get-ChildItem D:\\music1 -Recurse -File -ErrorAction SilentlyContinue; \"files={0} size={1:N1} GB\" -f $m.Count, (($m|Measure-Object Length -Sum).Sum/1GB); $m | Group-Object Extension | Sort-Object Count -Descending | Select-Object -First 6 | ForEach-Object { \"  {0} x{1}\" -f $_.Name,$_.Count }; Write-Output \"--- newest 5 ---\"; $m | Sort-Object LastWriteTime -Descending | Select-Object -First 5 | ForEach-Object { \"  $($_.LastWriteTime.ToString(\"yyyy-MM-dd\")) $([math]::Round($_.Length/1MB,1))MB $($_.FullName)\" }; Write-Output \"--- tools ---\"; if (Test-Path C:\\ffmpeg) { (Get-ChildItem C:\\ffmpeg\\bin\\ffmpeg.exe -ErrorAction SilentlyContinue).FullName }; & C:\\ffmpeg\\bin\\ffmpeg.exe -version 2>$null | Select-Object -First 1",
-  "state": "done",
-  "created": "2026-11-29T10:03:38Z",
-  "doneAt": "2026-11-29T10:03:41Z"
+  "id": "9701263fc01f",
+  "cmd": "$cfg=Get-Content -Raw \"C:\\AX-Runtime\\pc1-agent\\config.json\" | ConvertFrom-Json; $h=@{Authorization=\"Bearer $($cfg.token)\";Accept=\"application/vnd.github+json\"}; $r=Invoke-RestMethod \"https://api.github.com/repos/$($cfg.repo)/contents/ops/pc1_agent/worker.py?ref=main\" -Headers $h; [IO.File]::WriteAllBytes(\"C:\\AX-Runtime\\pc1-agent\\worker.py\",[Convert]::FromBase64String(($r.content -replace \"\\s\",\"\"))); \"worker.py now \" + (Get-Item C:\\AX-Runtime\\pc1-agent\\worker.py).Length + \" bytes\"; Start-Process -WindowStyle Hidden cmd -ArgumentList \"/c timeout /t 10 >nul & schtasks /end /tn AX-PC1-Agent & timeout /t 2 >nul & schtasks /run /tn AX-PC1-Agent\"; \"restart scheduled in 10s\"",
+  "state": "pending",
+  "created": "2026-11-29T10:04:42Z"
 }
