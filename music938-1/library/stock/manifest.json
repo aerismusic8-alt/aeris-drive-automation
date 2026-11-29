@@ -145820,6 +145820,23 @@
 "at": "2026-11-28T17:04:18+00:00",
 "uses": 0,
 "shard": "bank-0024.tar"
+},
+{
+"id": "st-008800",
+"file": "img/st-008800.webp",
+"title": "2011-03-05 03-13 Madeira 180 Monte, Jardim tropical Monte Palace.jpg",
+"query": "tropical plant",
+"licence": "CC BY 2.0",
+"origin": "Wikimedia Commons",
+"credit": "Allie_Caulfield",
+"source": "https://commons.wikimedia.org/wiki/File:2011-03-05_03-13_Madeira_180_Monte,_Jardim_tropical_Monte_Palace.jpg",
+"w": 3840,
+"h": 2552,
+"bytes": 785004,
+"sha": "127f880e5ec958d00027",
+"at": "2026-11-29T01:26:24+00:00",
+"uses": 0,
+"shard": "bank-0025.tar"
 }
 ],
 "shards": [
@@ -151010,6 +151027,16 @@
 "st-008797",
 "st-008798",
 "st-008799"
+]
+},
+{
+"name": "bank-0025.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0025.tar",
+"images": 1,
+"bytes": 788480,
+"at": "2026-11-29T02:51:13+00:00",
+"ids": [
+"st-008800"
 ]
 }
 ],
