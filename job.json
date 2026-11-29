@@ -1,7 +1,6 @@
 {
-  "id": "4300150a52ac",
-  "cmd": "\"--- winlogon ---\"\n$w = Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\"\n\"AutoAdminLogon=\" + $w.AutoAdminLogon + \" DefaultUserName=\" + $w.DefaultUserName + \" DefaultDomain=\" + $w.DefaultDomain + \" DefaultPasswordSet=\" + [bool]$w.DefaultPassword\n\"--- blank-password policy ---\"\n$l = Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\" -Name LimitBlankPasswordUse -ErrorAction SilentlyContinue\n\"LimitBlankPasswordUse=\" + $l.LimitBlankPasswordUse\n\"--- startup folder ---\"\nGet-ChildItem ([Environment]::GetFolderPath(\"Startup\")) | ForEach-Object { \"  \" + $_.Name }\n\"--- tasks ---\"\nforeach ($t in @(\"AX-PC1-Agent\",\"AX-PC1-Awake\",\"AX-PC1-Watchdog\")) {\n  $q = schtasks /Query /TN $t /FO LIST 2>&1 | Select-String \"Status|Next Run\" | ForEach-Object { $_.ToString().Trim() }\n  \"  $t :: \" + ($q -join \" | \")\n}\n\"--- uptime ---\"\n\"booted=\" + (Get-CimInstance Win32_OperatingSystem).LastBootUpTime\n\"--- openhands server ---\"\ntry { (Invoke-WebRequest \"http://127.0.0.1:8001/health\" -UseBasicParsing -TimeoutSec 5).StatusCode } catch { \"not running\" }",
-  "state": "done",
-  "created": "2026-11-29T10:46:00Z",
-  "doneAt": "2026-11-29T10:46:10Z"
+  "id": "b9a5f3285c12",
+  "cmd": "$id = [Security.Principal.WindowsIdentity]::GetCurrent()\n$pr = New-Object Security.Principal.WindowsPrincipal($id)\n\"user=\" + $id.Name\n\"is_admin_role=\" + $pr.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\n$lua = Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" -Name EnableLUA -ErrorAction SilentlyContinue\n\"EnableLUA=\" + $lua.EnableLUA\n\"--- can we write HKLM? ---\"\ntry { New-Item -Path \"HKLM:\\SOFTWARE\\AX-Test\" -Force -ErrorAction Stop | Out-Null; Remove-Item \"HKLM:\\SOFTWARE\\AX-Test\" -Force; \"hklm_write=yes\" } catch { \"hklm_write=no (\" + $_.Exception.Message.Substring(0,[Math]::Min(60,$_.Exception.Message.Length)) + \")\" }\n\"--- can we create a SYSTEM task? ---\"\n$out = schtasks /Create /TN AX-Test-SYSTEM /TR \"cmd /c exit\" /SC ONSTART /RU SYSTEM /F 2>&1\n\"$out\"\nschtasks /Delete /TN AX-Test-SYSTEM /F 2>&1 | Out-Null",
+  "state": "pending",
+  "created": "2026-11-29T10:46:26Z"
 }
