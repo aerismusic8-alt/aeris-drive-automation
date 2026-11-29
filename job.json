@@ -1,6 +1,7 @@
 {
   "id": "7635cc929b18",
   "cmd": "Write-Output \"\u0e44\u0e17\u0e22 \u0e17\u0e14\u0e2a\u0e2d\u0e1a\"",
-  "state": "pending",
-  "created": "2026-11-29T10:10:01Z"
+  "state": "done",
+  "created": "2026-11-29T10:10:01Z",
+  "doneAt": "2026-11-29T10:10:04Z"
 }
