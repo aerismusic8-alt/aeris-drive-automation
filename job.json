@@ -1,7 +1,6 @@
 {
-  "id": "bc70681a6a79",
-  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$ps = \"powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File\"\nschtasks /Create /TN AX-PC1-Worker-SYS /TR \"$ps $root\\run-worker.ps1\" /SC ONSTART /RU SYSTEM /RL HIGHEST /F\nschtasks /Create /TN AX-PC1-Awake-SYS /TR \"$ps $root\\keepawake.ps1\" /SC ONSTART /RU SYSTEM /RL HIGHEST /F\nschtasks /Create /TN AX-PC1-Watchdog-SYS /TR \"$ps $root\\watchdog.ps1\" /SC MINUTE /MO 5 /RU SYSTEM /RL HIGHEST /F\nschtasks /Run /TN AX-PC1-Worker-SYS\nschtasks /Run /TN AX-PC1-Awake-SYS\nStart-Sleep -Seconds 5\nschtasks /Query /TN AX-PC1-Worker-SYS /FO LIST | Select-String \"Status|Run As\"",
-  "state": "done",
-  "created": "2026-11-29T10:46:57Z",
-  "doneAt": "2026-11-29T10:46:59Z"
+  "id": "dd879f8c248c",
+  "cmd": "whoami; \"user=\" + [Environment]::UserName",
+  "state": "pending",
+  "created": "2026-11-29T10:47:22Z"
 }
