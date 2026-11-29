@@ -1,6 +1,7 @@
 {
   "id": "89631152bacb",
   "cmd": "Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 3 | ForEach-Object { $_.Name }",
-  "state": "pending",
-  "created": "2026-11-29T10:05:18Z"
+  "state": "done",
+  "created": "2026-11-29T10:05:18Z",
+  "doneAt": "2026-11-29T10:05:23Z"
 }
