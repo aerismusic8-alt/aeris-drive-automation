@@ -116,8 +116,13 @@ jobs:
           PY
             )
             python3 ops/picture_library.py fill --theme "$theme" --want 10 || true
+            # The hook cut, not the whole song: `clip_standard` refuses a
+            # 90-600 s upload unless it is registered in special-releases.json
+            # (K 2026-11-26 -- that band is the channel's worst), so a full-song
+            # render could only ever be deleted by the floor after 30 minutes of
+            # encoding. 58 s is the length the other rails publish.
             python3 music938-1/scripts/make_music_video.py "$slug" \
-              --height "$HEIGHT" --full
+              --height "$HEIGHT" --seconds 58
             echo "::endgroup::"
           done
 
