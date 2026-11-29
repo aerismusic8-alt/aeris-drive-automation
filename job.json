@@ -1,7 +1,6 @@
 {
-  "id": "89631152bacb",
-  "cmd": "Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 3 | ForEach-Object { $_.Name }",
-  "state": "done",
-  "created": "2026-11-29T10:05:18Z",
-  "doneAt": "2026-11-29T10:05:23Z"
+  "id": "80ac22acc5eb",
+  "cmd": "$f=(Get-ChildItem D:\\music1 -Recurse -File | Select-Object -First 1); \"maxcharcode=\" + (($f.Name.ToCharArray() | ForEach-Object {[int]$_} | Measure-Object -Maximum).Maximum); \"name=$($f.Name)\"; \"len=$($f.Name.Length)\"; \"--- folder ---\"; $d=$f.Directory.Name; \"maxcharcode_folder=\" + (($d.ToCharArray() | ForEach-Object {[int]$_} | Measure-Object -Maximum).Maximum)",
+  "state": "pending",
+  "created": "2026-11-29T10:05:37Z"
 }
