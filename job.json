@@ -1,7 +1,6 @@
 {
-  "id": "6da582f614a1",
-  "cmd": "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like \"*run-worker.ps1*\" -or ($_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\") } | ForEach-Object {\n  \"{0} pid={1} ppid={2} start={3}\" -f $_.Name, $_.ProcessId, $_.ParentProcessId, $_.CreationDate.ToString(\"HH:mm:ss\")\n}\n\"--- lock test ---\"\n$root = \"C:\\AX-Runtime\\pc1-agent\"\ntry { $l = [IO.File]::Open(\"$root\\worker.lock\", 'OpenOrCreate', 'ReadWrite', 'None'); \"lock_free=yes\"; $l.Close() } catch { \"lock_free=no (held)\" }",
-  "state": "done",
-  "created": "2026-11-29T10:25:45Z",
-  "doneAt": "2026-11-29T10:25:56Z"
+  "id": "5416c3040409",
+  "cmd": "\"--- watchdog.log ---\"\nGet-Content \"C:\\AX-Runtime\\pc1-agent\\watchdog.log\" -Tail 6\n\"--- tasks ---\"\nschtasks /Query /TN AX-PC1-Watchdog /FO LIST | Select-String \"Status|Next Run|Last Run\"\n\"--- counts ---\"\n\"workers=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq \"python.exe\" -and $_.CommandLine -like \"*worker.py*\" }).Count + \" keepawake=\" + @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match \"keepawake\\.ps1\\s*$\" }).Count",
+  "state": "pending",
+  "created": "2026-11-29T10:37:49Z"
 }
