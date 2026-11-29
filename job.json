@@ -1,7 +1,6 @@
 {
-  "id": "b9a5f3285c12",
-  "cmd": "$id = [Security.Principal.WindowsIdentity]::GetCurrent()\n$pr = New-Object Security.Principal.WindowsPrincipal($id)\n\"user=\" + $id.Name\n\"is_admin_role=\" + $pr.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\n$lua = Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\" -Name EnableLUA -ErrorAction SilentlyContinue\n\"EnableLUA=\" + $lua.EnableLUA\n\"--- can we write HKLM? ---\"\ntry { New-Item -Path \"HKLM:\\SOFTWARE\\AX-Test\" -Force -ErrorAction Stop | Out-Null; Remove-Item \"HKLM:\\SOFTWARE\\AX-Test\" -Force; \"hklm_write=yes\" } catch { \"hklm_write=no (\" + $_.Exception.Message.Substring(0,[Math]::Min(60,$_.Exception.Message.Length)) + \")\" }\n\"--- can we create a SYSTEM task? ---\"\n$out = schtasks /Create /TN AX-Test-SYSTEM /TR \"cmd /c exit\" /SC ONSTART /RU SYSTEM /F 2>&1\n\"$out\"\nschtasks /Delete /TN AX-Test-SYSTEM /F 2>&1 | Out-Null",
-  "state": "done",
-  "created": "2026-11-29T10:46:26Z",
-  "doneAt": "2026-11-29T10:46:34Z"
+  "id": "bc70681a6a79",
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$ps = \"powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File\"\nschtasks /Create /TN AX-PC1-Worker-SYS /TR \"$ps $root\\run-worker.ps1\" /SC ONSTART /RU SYSTEM /RL HIGHEST /F\nschtasks /Create /TN AX-PC1-Awake-SYS /TR \"$ps $root\\keepawake.ps1\" /SC ONSTART /RU SYSTEM /RL HIGHEST /F\nschtasks /Create /TN AX-PC1-Watchdog-SYS /TR \"$ps $root\\watchdog.ps1\" /SC MINUTE /MO 5 /RU SYSTEM /RL HIGHEST /F\nschtasks /Run /TN AX-PC1-Worker-SYS\nschtasks /Run /TN AX-PC1-Awake-SYS\nStart-Sleep -Seconds 5\nschtasks /Query /TN AX-PC1-Worker-SYS /FO LIST | Select-String \"Status|Run As\"",
+  "state": "pending",
+  "created": "2026-11-29T10:46:57Z"
 }
