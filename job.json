@@ -1,7 +1,6 @@
 {
-  "id": "69e46142f7b1",
-  "cmd": "schtasks /End /TN AX-Session-Export | Out-Null\nGet-Process chrome -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like \"*ax-prof-*\" } | Stop-Process -Force -ErrorAction SilentlyContinue\nGet-ChildItem $env:TEMP -Directory -Filter \"ax-prof-*\" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue\n$ud = \"$env:LOCALAPPDATA\\Google\\Chrome\\User Data\"\n\"--- top level ---\"\nGet-ChildItem $ud -File | Select-Object Name, @{n=\"MB\";e={[math]::Round($_.Length/1MB,1)}} | Format-Table -AutoSize | Out-String\n\"--- Default subdirs (MB) ---\"\nGet-ChildItem \"$ud\\Default\" -Directory | ForEach-Object { [pscustomobject]@{ Name=$_.Name; MB=[math]::Round((Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1MB,1) } } | Sort-Object MB -Descending | Select-Object -First 12 | Format-Table -AutoSize | Out-String\n\"total_userdata_MB=\" + [math]::Round((Get-ChildItem $ud -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1MB,0)",
-  "state": "done",
-  "created": "2026-11-29T11:03:49Z",
-  "doneAt": "2026-11-29T11:03:57Z"
+  "id": "8b302945eefd",
+  "cmd": "$ud = \"C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\"\nforeach ($f in @(\"Local State\",\"Default\\Network\\Cookies\",\"Default\\Preferences\",\"Default\\Secure Preferences\")) {\n  $p = Join-Path $ud $f\n  if (Test-Path $p) { \"  {0} = {1} MB\" -f $f, [math]::Round((Get-Item $p).Length/1MB,2) } else { \"  $f MISSING\" }\n}\n\"total_userdata_MB=\" + [math]::Round((Get-ChildItem $ud -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1MB,0)\nGet-ChildItem \"C:\\Users\\User\\AppData\\Local\\Temp\" -Directory -Filter \"ax-prof-*\" -ErrorAction SilentlyContinue | ForEach-Object { Remove-Item $_.FullName -Recurse -Force -ErrorAction SilentlyContinue; \"cleaned \" + $_.Name }",
+  "state": "pending",
+  "created": "2026-11-29T11:04:10Z"
 }
