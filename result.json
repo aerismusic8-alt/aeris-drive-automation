@@ -1,10 +1,10 @@
 {
-  "id": "702b08d3182f",
+  "id": "11607287e5e6",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-29T10:21:37Z",
+  "at": "2026-11-29T10:22:14Z",
   "rc": 0,
-  "out": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"} {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"} wrote keepawake.ps1\r\nwrote watchdog.ps1\r\nSUCCESS: The scheduled task \"AX-PC1-Awake\" has successfully been created.\r\nSUCCESS: The scheduled task \"AX-PC1-Watchdog\" has successfully been created.\r\nSUCCESS: Attempted to run the scheduled task \"AX-PC1-Watchdog\".\r\ninstalled\r\n",
+  "out": "wrote keepawake.ps1 size=695\r\nwrote watchdog.ps1 size=1496\r\n",
   "err": "",
-  "seconds": 2.6,
-  "cmd": "$cfg = Get-Content -Raw \"C:\\AX-Runtime\\pc1-agent\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\" }\nforeach ($n in @(\"keepawake.ps1\",\"watchdog.ps1\")) {\n  $r = Invoke-RestMethod \"https://api.github.com/repos/$($cfg.repo)/contents/ops/pc1_agent/$n?ref=main\" -Headers $h\n  [IO.File]::WriteAllBytes(\"C:\\AX-Runtime\\pc1-agent\\$n\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n  \"wrote $n\"\n}\n$root = \"C:\\AX-Runtime\\pc1-agent\"\nStart-Process powershell -ArgumentList \"-NoProfile\",\"-WindowStyle\",\"Hidden\",\"-ExecutionPolicy\",\"Bypass\",\"-File\",\"$root\\keepawake.ps1\" -WindowStyle Hidden\nschtasks /Create /TN AX-PC1-Awake /TR \"powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $root\\keepawake.ps1\" /SC ONLOGON /F\nschtasks /Create /TN AX-PC1-Watchdog /TR \"powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File $root\\watchdog.ps1\" /SC MINUTE /MO 5 /F\nschtasks /Run /TN AX-PC1-Watchdog\n\"installed\""
+  "seconds": 1.44,
+  "cmd": "$root = \"C:\\AX-Runtime\\pc1-agent\"\n$cfg = Get-Content -Raw \"$root\\config.json\" | ConvertFrom-Json\n$h = @{ Authorization = \"Bearer $($cfg.token)\"; Accept = \"application/vnd.github+json\"; \"User-Agent\" = \"ax-pc1\" }\nforeach ($n in @(\"keepawake.ps1\",\"watchdog.ps1\")) {\n  $url = \"https://api.github.com/repos/\" + $cfg.repo + \"/contents/ops/pc1_agent/\" + $n + \"?ref=main\"\n  try {\n    $r = Invoke-RestMethod -Uri $url -Headers $h -TimeoutSec 60\n    [IO.File]::WriteAllBytes(\"$root\\$n\", [Convert]::FromBase64String(($r.content -replace \"\\s\",\"\")))\n    \"wrote $n size=\" + (Get-Item \"$root\\$n\").Length\n  } catch {\n    \"FAIL $n url=$url err=$($_.Exception.Message)\"\n  }\n}"
 }
