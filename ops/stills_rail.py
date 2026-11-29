@@ -47,7 +47,7 @@ def _get_json(url, timeout=40):
         return json.loads(f.read().decode())
 
 
-def search(query, limit=8, min_width=1400, max_tries=2):
+def search(query, limit=8, min_width=1400, max_tries=2, offset=0):
     """Wikimedia Commons candidates: high-res, wide-enough, licence we can use.
 
     `iiurlwidth` follows `min_width` (never below 1920) instead of being pinned
@@ -61,6 +61,9 @@ def search(query, limit=8, min_width=1400, max_tries=2):
         "action": "query", "generator": "search",
         "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": "6",
         "gsrlimit": str(limit * 3), "prop": "imageinfo",
+        # Walking deeper than page one is what keeps a rebuild from fetching the
+        # same photographs the ledger has already spent.
+        "gsroffset": str(max(0, int(offset))),
         "iiprop": "url|size|extmetadata|mime", "iiurlwidth": str(thumb_w),
         "format": "json",
     }
