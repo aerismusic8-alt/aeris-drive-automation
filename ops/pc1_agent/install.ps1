@@ -89,6 +89,11 @@ Say "STARTUP_LAUNCHER=$startup\AX-PC1-Agent.vbs"
 schtasks.exe /Create /TN AX-PC1-Agent /TR "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$run`"" /SC ONLOGON /RL HIGHEST /F 2>&1 |
     ForEach-Object { Say "  schtasks: $_" }
 
+# The watchdog is the thing that restarts the loop when it dies, and no task
+# ran it before 2026-11-30. Five minutes, highest privileges, one log line a run.
+schtasks.exe /Create /TN AX-PC1-Watchdog /TR "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$(Join-Path $Root 'watchdog.ps1')`"" /SC MINUTE /MO 5 /RL HIGHEST /F 2>&1 |
+    ForEach-Object { Say "  watchdog: $_" }
+
 Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" -ErrorAction SilentlyContinue |
     Where-Object { $_.CommandLine -like '*worker.py*' } |
     ForEach-Object { Say "STOP_OLD=$($_.ProcessId)"; Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import calendar
 import json
 import os
 import sys
@@ -98,6 +99,30 @@ def cmd_status(repo: Repo) -> int:
     return 0
 
 
+def cmd_health(repo: Repo) -> int:
+    """Is the worker alive? Read from the heartbeat it writes to the branch.
+
+    Stale means the loop is gone (machine asleep, worker died, watchdog never
+    installed) or its token stopped working — the two states that used to look
+    the same from here: a job queued and nothing happening.
+    """
+    hb, _ = repo.get("heartbeat.json")
+    if not hb:
+        print("no heartbeat — the worker has never run, or cannot write")
+        return 1
+    at = hb.get("at", "?")
+    try:
+        age = time.time() - calendar.timegm(time.strptime(at, "%Y-%m-%dT%H:%M:%SZ"))
+    except ValueError:
+        age = float("inf")
+    print(json.dumps(hb, indent=2, ensure_ascii=False))
+    if age > 1500:
+        print(f"STALE {int(age / 60)} min — the worker is not running")
+        return 1
+    print(f"alive {int(age)}s ago")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--token", default=os.environ.get("AX_GH_TOKEN", ""))
@@ -107,12 +132,15 @@ def main() -> int:
     run.add_argument("--timeout", type=float, default=180)
     run.add_argument("--poll", type=float, default=5)
     sub.add_parser("status")
+    sub.add_parser("health")
     args = ap.parse_args()
     if not args.token:
         print("no token: set AX_GH_TOKEN", file=sys.stderr)
         return 3
     repo = Repo(args.token)
-    return cmd_run(repo, args.cmd, args.timeout, args.poll) if args.verb == "run" else cmd_status(repo)
+    if args.verb == "run":
+        return cmd_run(repo, args.cmd, args.timeout, args.poll)
+    return cmd_health(repo) if args.verb == "health" else cmd_status(repo)
 
 
 if __name__ == "__main__":

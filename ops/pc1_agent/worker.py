@@ -137,6 +137,35 @@ def handle_once(repo: Repo, name: str, timeout: float) -> str:
     return f"DONE {job_id} rc={result['rc']}"
 
 
+BEAT_EVERY = 600.0  # a heartbeat commit every 10 min; errors beat at once
+
+
+def _iso() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def beat(repo: Repo, name: str, status: str, started: float, last: list[float]) -> None:
+    """Say we are alive, on the branch, where the agent can see it.
+
+    Without this a dead worker and a worker whose token expired look identical
+    from outside: no job is consumed and nothing is written. Errors beat at once
+    so a 401 shows up in the queue instead of only in worker.log on a machine
+    nobody is sitting at.
+    """
+    now = time.time()
+    urgent = not status.startswith("NO_JOB")
+    if not urgent and now - last[0] < BEAT_EVERY:
+        return
+    last[0] = now
+    payload = {"worker": name, "at": _iso(), "status": status[:400],
+               "uptime_s": int(now - started), "branch": repo.branch}
+    try:
+        _, sha = repo.get("heartbeat.json")
+        repo.put("heartbeat.json", payload, sha, f"pc1 heartbeat {payload['at']}")
+    except Exception:  # noqa: BLE001 - a failed beat must not stop the loop
+        pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
@@ -150,9 +179,11 @@ def main() -> int:
     repo = Repo(cfg["repo"], cfg.get("branch", "ax-pc1"), cfg["token"])
     name = cfg.get("name") or socket.gethostname()
 
+    started, last_beat = time.time(), [0.0]
     while True:
         status = handle_once(repo, name, args.timeout)
         print(f"{time.strftime('%H:%M:%S')} {status}", flush=True)
+        beat(repo, name, status, started, last_beat)
         if args.once:
             return 0
         time.sleep(args.interval)

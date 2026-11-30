@@ -18,6 +18,21 @@ if (-not (Test-Path $py)) {
 }
 if (-not $py) { exit 3 }
 
+# Install the watchdog task on every start. The installer never created it, so
+# when the worker died nothing brought it back: on 2026-11-30 the machine was on
+# and the channel was dead for 18 hours, with no way to tell from outside.
+schtasks.exe /Create /TN AX-PC1-Watchdog /TR "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$root\watchdog.ps1`"" /SC MINUTE /MO 5 /RL HIGHEST /F | Out-Null
+
+# The worker on disk is a download, not a checkout, so a fix in the repo could
+# never reach this machine. Pull it at every start, but only if it parses.
+try {
+    $raw = 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/worker.py'
+    $new = "$root\worker.py.new"
+    Invoke-WebRequest -UseBasicParsing -Uri $raw -OutFile $new -TimeoutSec 30
+    & $py -c "import ast,sys;ast.parse(open(sys.argv[1],encoding='utf-8').read())" $new 2>$null
+    if ($LASTEXITCODE -eq 0) { Move-Item -Force $new "$root\worker.py" }
+} catch { }
+
 $env:PYTHONUNBUFFERED = '1'
 while ($true) {
     & $py "$root\worker.py" --config "$root\config.json" *>> "$root\worker.log"
