@@ -40,5 +40,12 @@
   "video": "/workspace/ax-tools/media-library/finished/mv-65-aep-rak-thi-sa-taen-full.mp4",
   "youtube": "https://youtu.be/DU1xoudDR-E",
   "facebook": "https://www.facebook.com/videos/2097418324254904"
+ },
+ {
+  "slug": "01-khon-di-thi-chak-pai",
+  "video": "/workspace/ax-tools/media-library/shorts/short-song-h3-01-khon-di-thi-chak-pai.mp4",
+  "youtube": "https://youtu.be/",
+  "facebook": "",
+  "hook": true
  }
 ]

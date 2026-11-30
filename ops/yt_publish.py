@@ -191,6 +191,14 @@ def main():
         raise SystemExit("refusing to upload: clip below the channel standard")
     print(f"CLIP STANDARD: ok ({len(rows)}/{len(rows)} rules)")
 
+    # The thumbnail is held to a floor too, and it is measured *here*, before
+    # the upload. It used to be checked inside `set_thumbnail`, i.e. after the
+    # video was already live: a below-floor thumbnail then refused the run while
+    # leaving the video on the channel — three copies of one Short on 2026-11-30.
+    if a.thumb:
+        import thumb_standard
+        thumb_standard.assert_ok(a.thumb)
+
     print(f"uploading {os.path.basename(a.video)} ({os.path.getsize(a.video)/1e6:.1f} MB) to {a.ch}")
     code, body = multipart_upload(a.video, metadata, tok)
     print(f"HTTP {code}")

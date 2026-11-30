@@ -10387,6 +10387,29 @@ def test_peak_window() -> None:
           "in_peak_window()" in body and body.index("in_peak_window()") < body.index("pace_ok("))
 
 
+def test_nothing_uploads_before_the_thumbnail_is_measured() -> None:
+    """A refused thumbnail must not leave the video live on the channel.
+
+    The floor for a thumbnail used to run inside `set_thumbnail`, i.e. after
+    `videos.insert`. A below-floor thumbnail then refused the run while the
+    video stayed up — three copies of one Short on 2026-11-30. The measurement
+    now comes first, and the rail installs what the measurement needs.
+    """
+    section("a thumbnail refusal happens before the upload")
+    root = ROOT.parent
+    body = (root / "ops" / "yt_publish.py").read_text(encoding="utf-8")
+    main_body = body.split("def main(", 1)[1]
+    check("the thumbnail is measured in main()",
+          "thumb_standard.assert_ok(a.thumb)" in main_body)
+    check("and before the upload",
+          main_body.index("thumb_standard.assert_ok(a.thumb)")
+          < main_body.index("multipart_upload(a.video"))
+
+    wf = (root / ".github" / "workflows" / "ax-yt-post.yml").read_text(encoding="utf-8")
+    check("the rail installs Pillow, or every thumbnail reads as unreadable",
+          "pillow" in wf.lower())
+
+
 def main() -> int:
     test_lyrics()
     test_tokenizer()
@@ -10430,6 +10453,7 @@ def main() -> int:
     test_no_repeat_gate()
     test_mv_palettes_never_repeat()
     test_peak_window()
+    test_nothing_uploads_before_the_thumbnail_is_measured()
     test_eq_overlay_is_drawn_from_the_song()
     test_mv_shots_cannot_freeze()
     test_no_advisor_is_left_in_the_system()
