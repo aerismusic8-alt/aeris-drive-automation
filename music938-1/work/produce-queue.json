@@ -1,5 +1,5 @@
 {
-  "made": 29,
+  "made": 30,
   "log": [
     {
       "slug": "25-thai-5bcb50c5",
@@ -607,6 +607,18 @@
     {
       "slug": "67-wan-di-thi-dai-choe-v67",
       "title": "ใจดีมีสไตล์อีกครั้ง",
+      "genre": "alternative",
+      "mood": "warm",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "remaster_rc": 0,
+      "instrumental": true
+    },
+    {
+      "slug": "68-wan-di-thi-dai-choe-v68",
+      "title": "ใจดีมีสไตล์ในฝัน",
       "genre": "alternative",
       "mood": "warm",
       "result": "lyric",
