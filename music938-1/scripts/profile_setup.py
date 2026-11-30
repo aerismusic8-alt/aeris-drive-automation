@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill in the เพลงส้นทีนไรเนี่ย profiles on the social surfaces.
+"""Fill in the ห้องเพลงของเรา profiles on the social surfaces.
 
 K, 2026-11-01: "Fb tk shoppee ต้องอัพเดทโปรไฟล์ หาผู้ติดตามด้วยใช่ไหม kเห็นโล่งๆ".
 Right — a profile with no avatar and no bio reads as abandoned, so a viewer who

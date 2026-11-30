@@ -57,8 +57,8 @@ FILM_TITLE = {"pied_piper": "The Pied Piper of Hamelin (1957)",
               "haunted_hill": "House on Haunted Hill (1959)",
               "his_girl_friday": "His Girl Friday (1940)"}
 
-TITLE_FMT = "{title} — มิวสิควีดีโอ · เพลงส้นทีนไรเนี่ย"
-TAGLINE = "เพลงส้นทีนไรเนี่ย · เพลงที่ {num} · {mood_th} · {mmss} · ตัดภาพยนตร์ {film}"
+TITLE_FMT = "{title} — มิวสิควีดีโอ · ห้องเพลงของเรา"
+TAGLINE = "ห้องเพลงของเรา · เพลงที่ {num} · {mood_th} · {mmss} · ตัดภาพยนตร์ {film}"
 
 
 def gh_token() -> str:
@@ -161,7 +161,7 @@ def render(slug: str, meta: dict, secs: float, poster: str, preview: str,
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{TITLE_FMT.format(title=title)}</title>
-<meta name="description" content="{title} — มิวสิควีดีโอจาก เพลงส้นทีนไรเนี่ย">
+<meta name="description" content="{title} — มิวสิควีดีโอจาก ห้องเพลงของเรา">
 <meta property="og:title" content="{title} — มิวสิควีดีโอ">
 <meta property="og:description" content="{tagline}">
 <meta property="og:type" content="video.other">
@@ -190,7 +190,7 @@ footer{{border-top:1px solid #1e1e2e;margin-top:34px;padding:26px 0;color:var(--
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">เพลงส้นทีนไรเนี่ย<span>·</span>MUSIC</div>
+    <div class="logo">ห้องเพลงของเรา<span>·</span>MUSIC</div>
     <a class="btn btn-primary" href="https://www.youtube.com/@aerismusicth?sub_confirmation=1" target="_blank" rel="noopener">ติดตามช่อง</a>
   </header>
   <h1>{title}</h1>
@@ -198,7 +198,7 @@ footer{{border-top:1px solid #1e1e2e;margin-top:34px;padding:26px 0;color:var(--
   <video controls playsinline preload="metadata" poster="{poster}" src="{preview}"></video>
 {dl}  <p class="note">หน้านี้อยู่บน GitHub Pages — ลิงก์ถาวร ไม่หายเมื่อ pod รีไซเคิล</p>
   <footer>
-    <a href="./">← กลับหน้าแรก เพลงส้นทีนไรเนี่ย</a> ·
+    <a href="./">← กลับหน้าแรก ห้องเพลงของเรา</a> ·
     <a href="https://www.youtube.com/@aerismusicth" target="_blank" rel="noopener">YouTube</a>
   </footer>
 </div>
@@ -343,7 +343,7 @@ def write_index(repo: Path) -> str:
     html = f'''<!doctype html>
 <html lang="th"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>มิวสิควีดีโอ · เพลงส้นทีนไรเนี่ย</title>
+<title>มิวสิควีดีโอ · ห้องเพลงของเรา</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{{--bg:#0b0b0f;--fg:#f4f4f8;--dim:#a6a6b8;--accent:#ff4d6d;--accent2:#ffb03a;--card:#1b1b26}}
@@ -360,7 +360,7 @@ h1{{font-size:1.6rem;font-weight:700;margin-bottom:6px}}
 .card .t{{padding:14px 16px;font-weight:600}}
 </style></head><body>
 <div class="wrap">
-  <h1>มิวสิควีดีโอ · เพลงส้นทีนไรเนี่ย</h1>
+  <h1>มิวสิควีดีโอ · ห้องเพลงของเรา</h1>
   <p class="sub">ภาพยนตร์สาธารณสมบัติ ตัดตามบทเพลง · <a href="./">← หน้าแรก</a></p>
   <div class="grid">
 {grid}

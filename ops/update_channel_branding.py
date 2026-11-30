@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Set the เพลงส้นทีนไรเนี่ย channel description and keywords to the AI-label identity.
+"""Set the ห้องเพลงของเรา channel description and keywords to the AI-label identity.
 
 `channels.update` replaces the whole `brandingSettings`, so the current one is
 read first and only the fields named here are overwritten — a bare PUT would
@@ -21,7 +21,7 @@ import yt_auth  # noqa: E402
 
 CHANNEL_ID = "UCm44BjAn03ruOF-WaA3ZRww"
 
-DESCRIPTION = """🎵 เพลงส้นทีนไรเนี่ย — เพลงไทยใหม่ทุกวัน
+DESCRIPTION = """🎵 ห้องเพลงของเรา — เพลงไทยใหม่ทุกวัน
 
 รวมเพลงไทยป็อป แดนซ์ ร็อก เพลงเศร้า และเพลงให้กำลังใจ
 เนื้อร้องและทำนองใหม่ สร้างด้วย AI อย่างเปิดเผย ทุกเพลงคือผลงานที่ตั้งใจทำ
@@ -32,12 +32,12 @@ DESCRIPTION = """🎵 เพลงส้นทีนไรเนี่ย — �
 
 ▶️ กดติดตามเพื่อไม่พลาดเพลงใหม่
 📱 TikTok: @aeris.music4
-💬 Facebook: เพลงส้นทีนไรเนี่ย
+💬 Facebook: ห้องเพลงของเรา
 🛍️ Shopee: https://th.shp.ee/6hv2uk89
 
-#ค่ายเพลงAI #AIMusic #เพลงไทย #เพลงส้นทีนไรเนี่ย"""
+#ค่ายเพลงAI #AIMusic #เพลงไทย #ห้องเพลงของเรา"""
 
-KEYWORDS = ("เพลงไทย,เพลงใหม่,ศิลปินไทย,เพลงส้นทีนไรเนี่ย,ค่ายเพลง AI,"
+KEYWORDS = ("เพลงไทย,เพลงใหม่,ศิลปินไทย,ห้องเพลงของเรา,ค่ายเพลง AI,"
             "AI music,เพลงป็อป,เพลงแดนซ์,เพลงร็อก,เพลงเศร้า,เพลงเพราะ,เพลงฟังสบาย,"
             "thai music,thai song,ai music")
 

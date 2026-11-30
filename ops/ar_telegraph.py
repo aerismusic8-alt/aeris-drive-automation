@@ -43,13 +43,13 @@ IDENTITY_DIR = Path(os.environ.get("AR_IDENTITY_DIR", "/workspace/ax-tools/ar-id
 CREDS = IDENTITY_DIR / "telegraph.json"
 VAULT_KEY = "axsecrets:ar-telegraph"
 
-SHORT_NAME = "เพลงส้นทีนไรเนี่ย"
-AUTHOR_NAME = "เพลงส้นทีนไรเนี่ย"
+SHORT_NAME = "ห้องเพลงของเรา"
+AUTHOR_NAME = "ห้องเพลงของเรา"
 
 _URL_RE = re.compile(r"(https?://[^\s<>()]+)")
 
 # Every page AR publishes to a human-read surface says it was made by an agent.
-AI_NOTE = "— เพลงส้นทีนไรเนี่ย (AI agent)"
+AI_NOTE = "— ห้องเพลงของเรา (AI agent)"
 
 
 def _request(method: str, path: str, body=None, timeout: int = 45):

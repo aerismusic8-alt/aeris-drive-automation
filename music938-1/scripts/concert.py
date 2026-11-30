@@ -202,7 +202,7 @@ def caption(slug: str, platform: str, song_title: str = "") -> str:
         lines.append(song)
     lines += [f"🏟️ {PROJECT} — เสียงฮอลล์ เสียงเชียร์ เสียงวง",
               f"💬 {SHOW_ASK}", f"⚠️ {AI_NOTE}", tail,
-              "#คอนเสิร์ตจำลอง #เพลงไทย #เพลงส้นทีนไรเนี่ย"]
+              "#คอนเสิร์ตจำลอง #เพลงไทย #ห้องเพลงของเรา"]
     return "\n".join(lines)
 
 

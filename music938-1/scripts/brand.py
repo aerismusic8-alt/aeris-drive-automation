@@ -1,4 +1,4 @@
-"""Generate the เพลงส้นทีนไรเนี่ย channel identity: banner and avatar.
+"""Generate the ห้องเพลงของเรา channel identity: banner and avatar.
 
 Both frames reuse the cover-art helpers in `covers.py` (gradient, blobs, a warm
 highlight, a deep vignette) so the channel reads as one brand rather than a

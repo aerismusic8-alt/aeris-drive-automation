@@ -51,7 +51,7 @@ W, H, FPS = 1080, 1920, 30
 # keeps a pan or push sharp; scaling a 1920 still up first would show its edges.
 SOURCE_MIN_W = 3840
 LANDSCAPE = False        # --landscape renders 1280x720 for the trivia-style lane
-BRAND = "เพลงส้นทีนไรเนี่ย"
+BRAND = "ห้องเพลงของเรา"
 FOLLOW_ASK = "กดติดตามไว้เลย"
 FOLLOW_PROMISE = "เรื่องเล่าใหม่ทุกวัน"
 AI_NOTE = "เสียงและภาพสร้างด้วย AI"

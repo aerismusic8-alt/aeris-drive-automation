@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Release music938-1 songs to the เพลงส้นทีนไรเนี่ย channel (ch3), on a plan.
+"""Release music938-1 songs to the ห้องเพลงของเรา channel (ch3), on a plan.
 
 Two hard limits decide the shape of this:
 
@@ -527,11 +527,11 @@ def describe_affiliate(card: dict) -> tuple[str, str, list[str]]:
         f"🛒 ดูสินค้า/สั่งซื้อ: กดลิงก์ Shopee ที่หน้าโปรไฟล์ช่อง 👉 {link}\n\n"
         f"🎬 {hookline}\n"
         f"{bullets}\n"
-        f"🎵 เพลงจาก เพลงส้นทีนไรเนี่ย — ค่ายเพลง AI\n\n"
-        f"#{search.replace(' ', '')} #หูฟังบลูทูธ #ยี่ห้อไหนดี #Shopee #เพลงส้นทีนไรเนี่ย #Shorts"
+        f"🎵 เพลงจาก ห้องเพลงของเรา — ค่ายเพลง AI\n\n"
+        f"#{search.replace(' ', '')} #หูฟังบลูทูธ #ยี่ห้อไหนดี #Shopee #ห้องเพลงของเรา #Shorts"
     )
     tags = [search, "หูฟังบลูทูธ", "หูฟัง", "ลำโพงบลูทูธ", "ยี่ห้อไหนดี",
-            "รีวิวหูฟัง", "Shopee", "เพลงส้นทีนไรเนี่ย", "shorts"]
+            "รีวิวหูฟัง", "Shopee", "ห้องเพลงของเรา", "shorts"]
     return title[:100], desc[:4900], tags[:30]
 
 
@@ -545,7 +545,7 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
     of 1,546 videos, the ones past 100k views averaged 47.9 characters and used
     `|` in only 8% of titles, while the sub-1k videos averaged 60.7 characters and
     used `|` in 38.9%. YouTube truncates past ~60 characters, so the tail is what
-    gets cut first. The old titles appended `| เพลงส้นทีนไรเนี่ย` to every single
+    gets cut first. The old titles appended `| ห้องเพลงของเรา` to every single
     release, which is the losing shape; the brand is already the channel name, so
     it is dropped from the Shorts and karaoke titles and the words are spent on
     searchable Thai instead.
@@ -594,7 +594,7 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
             f"ร้องตามได้เลย! {tagline}\n"
             f"{LABEL}\n"
             f"{CTA}\n\n"
-            f"🎵 เพลงที่ {int(n)} ในชุดเพลงไทยของ เพลงส้นทีนไรเนี่ย\n"
+            f"🎵 เพลงที่ {int(n)} ในชุดเพลงไทยของ ห้องเพลงของเรา\n"
             f"🎧 ฟังเวอร์ชันเต็ม (มีเสียงร้อง) ได้ในช่อง\n\n"
             f"{HASHTAGS}"
         )
@@ -615,7 +615,7 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
             f"{mv_line}"
             f"{LABEL}\n"
             f"{CTA}\n\n"
-            f"เพลงที่ {int(n)} ในชุดเพลงไทยของ เพลงส้นทีนไรเนี่ย — เนื้อร้องและทำนองใหม่\n\n"
+            f"เพลงที่ {int(n)} ในชุดเพลงไทยของ ห้องเพลงของเรา — เนื้อร้องและทำนองใหม่\n\n"
             f"🎧 ฟังเพลิน ฟังได้ทุกวัน\n\n"
             f"{HASHTAGS}"
         )
@@ -627,7 +627,7 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
         ly = lyric_block(slug)
         if ly:
             desc = f"{desc}\n\n📝 เนื้อเพลง\n\n{ly}"
-    tags = ["เพลงไทย", "เพลงใหม่", "ศิลปินไทย", "เพลงส้นทีนไรเนี่ย", "เพลงเพราะ",
+    tags = ["เพลงไทย", "เพลงใหม่", "ศิลปินไทย", "ห้องเพลงของเรา", "เพลงเพราะ",
             "เพลงฟังสบาย", "ค่ายเพลง AI", "AI music", title_th, tagline,
             "thai music", "thai song"]
     tags += [t for t in extra_tags if t not in tags]
@@ -646,19 +646,19 @@ def playlist_for(kind: str) -> tuple[str, str]:
     if kind == "short":
         return ("ท่อนฮุก — เพลงไทยสั้น ๆ",
                 "รวมท่อนฮุกของทุกเพลงในชุด ฟังสั้น ๆ ได้ใจความ\n\n"
-                "เพลงส้นทีนไรเนี่ย · ค่ายเพลง AI")
+                "ห้องเพลงของเรา · ค่ายเพลง AI")
     if kind == "karaoke":
         return ("คาราโอเกะ — ร้องตามได้ทุกเพลง",
                 "รวมทุกเพลงในชุดเป็นเวอร์ชันคาราโอเกะ ไม่มีเสียงร้อง ร้องตามได้เลย\n\n"
-                "เพลงส้นทีนไรเนี่ย · ค่ายเพลง AI")
+                "ห้องเพลงของเรา · ค่ายเพลง AI")
     if kind == "affiliate":
         return ("รีวิว/ก่อนซื้อ — หูฟัง & ลำโพง (คลิปพร้อมลิงก์)",
                 "รวมคลิปให้ความรู้ก่อนซื้อหูฟังและลำโพง พร้อมลิงก์พันธมิตร Shopee — "
                 "ดูราคา/สั่งซื้อได้จากลิงก์ในคำอธิบาย\n\n"
-                "เพลงส้นทีนไรเนี่ย · ค่ายเพลง AI")
+                "ห้องเพลงของเรา · ค่ายเพลง AI")
     return ("เพลงไทย — รวมทุกเพลง",
-            "รวมทุกเพลงไทยของ เพลงส้นทีนไรเนี่ย ป็อป แดนซ์ ร็อก เนื้อร้องและทำนองใหม่\n\n"
-            "เพลงส้นทีนไรเนี่ย · ค่ายเพลง AI")
+            "รวมทุกเพลงไทยของ ห้องเพลงของเรา ป็อป แดนซ์ ร็อก เนื้อร้องและทำนองใหม่\n\n"
+            "ห้องเพลงของเรา · ค่ายเพลง AI")
 
 
 def ensure_playlist(state: dict, kind: str, ch: str) -> str | None:
@@ -786,7 +786,7 @@ def plan(days: int, shorts: bool = False, spread: float = 0,
     """Pair each built song with its karaoke into a dated release list.
 
     Shorts are discovery, not catalogue: a zero-subscriber channel gets no
-    long-form impressions (เพลงส้นทีนไรเนี่ย's own numbers: 382 of 449 lifetime views
+    long-form impressions (ห้องเพลงของเรา's own numbers: 382 of 449 lifetime views
     came from Shorts, ~33 from long-form). They are planned first, so the
     audience exists before the watch-hour videos need one.
     """

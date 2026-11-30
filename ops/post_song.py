@@ -52,7 +52,7 @@ def copy_for(slug: str, hook: bool) -> tuple[str, str, str]:
 {branding.LABEL}
 
 {branding.HASHTAGS} #เพลงอกหัก #เพลงเศร้า"""
-    tags = "เพลงไทย,เพลงอกหัก,เพลงเศร้า,เพลงใหม่,เพลงป็อป,ศิลปินไทย,เพลงส้นทีนไรเนี่ย,Thai pop,heartbreak"
+    tags = "เพลงไทย,เพลงอกหัก,เพลงเศร้า,เพลงใหม่,เพลงป็อป,ศิลปินไทย,ห้องเพลงของเรา,Thai pop,heartbreak"
     return head, desc, tags
 
 

@@ -1,6 +1,6 @@
 """The channel's brand identity, in one place.
 
-K set the channel's live display name to **เพลงส้นทีนไรเนี่ย** (YouTube shows it
+K set the channel's live display name to **ห้องเพลงของเรา** (YouTube shows it
 on `@aerismusicth`; the handle did not change). The name is Thai, so every mark
 that draws it must use the bundled Thai font — the Latin wordmark font renders it
 as tofu.
@@ -13,7 +13,7 @@ rebrand expensive; keep the name out of the call sites.
 """
 from __future__ import annotations
 
-NAME = "เพลงส้นทีนไรเนี่ย"
+NAME = "ห้องเพลงของเรา"
 # The wordmark is drawn on art; the spoken/typed form is the same string.
 POSITIONING = "เพลงไทยใหม่ทุกวัน"
 TAGLINE = "แดนซ์ · แรพ · ฮิปฮอป · ร็อก · อัลเทอร์นาทีฟ"

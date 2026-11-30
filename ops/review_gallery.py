@@ -178,7 +178,7 @@ def build_html(clips: list[dict]) -> str:
     return f"""<!doctype html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>คลิปที่ยังไม่อัพ — เพลงส้นทีนไรเนี่ย</title>
+<title>คลิปที่ยังไม่อัพ — ห้องเพลงของเรา</title>
 <style>
 :root{{--bg:#0e0f13;--fg:#f2f3f5;--dim:#9aa0aa;--acc:#4ade80;--card:#171922}}
 *{{box-sizing:border-box}}

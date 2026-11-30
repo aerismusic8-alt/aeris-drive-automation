@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""เพลงส้นทีนไรเนี่ย identity, v3 — "Acoustic & Breeze", still the same channel.
+"""ห้องเพลงของเรา identity, v3 — "Acoustic & Breeze", still the same channel.
 
 K brought a design brief from an AI YouTube consult (2026-11-07) that asked for an
 indie / warm / easy-listening look with headphone-and-gear cues and an earth-pastel

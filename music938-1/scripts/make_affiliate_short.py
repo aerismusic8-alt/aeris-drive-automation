@@ -111,19 +111,19 @@ def caption(product: dict, platform: str = "tiktok") -> str:
         return (f"{head}\n{bullets}\n"
                 f"🛒 ดูราคา/สั่งซื้อ 👉 {url}\n"
                 f"⚠️ {DISCLOSURE}\n"
-                f"🎬 เพลงประกอบจาก เพลงส้นทีนไรเนี่ย · YouTube @aerismusicth\n"
-                f"{stag} #หูฟังบลูทูธ #Shopee #เพลงส้นทีนไรเนี่ย")
+                f"🎬 เพลงประกอบจาก ห้องเพลงของเรา · YouTube @aerismusicth\n"
+                f"{stag} #หูฟังบลูทูธ #Shopee #ห้องเพลงของเรา")
     if platform == "youtube":
         return (f"{head}\n{bullets}\n"
                 f"🛒 ลิงก์สินค้า 👉 {url}\n"
                 f"⚠️ {DISCLOSURE}\n"
-                f"🎵 เพลงจาก เพลงส้นทีนไรเนี่ย\n"
-                f"{stag} #หูฟังบลูทูธ #Shopee #เพลงส้นทีนไรเนี่ย")
+                f"🎵 เพลงจาก ห้องเพลงของเรา\n"
+                f"{stag} #หูฟังบลูทูธ #Shopee #ห้องเพลงของเรา")
     return (f"{head}\n{bullets}\n"
             f"🛒 กดลิงก์ 👉 {url}\n"
             f"⚠️ {DISCLOSURE}\n"
-            f"🎵 เพลงจาก เพลงส้นทีนไรเนี่ย\n"
-            f"{stag} #หูฟังบลูทูธ #Shopee #เพลงส้นทีนไรเนี่ย")
+            f"🎵 เพลงจาก ห้องเพลงของเรา\n"
+            f"{stag} #หูฟังบลูทูธ #Shopee #ห้องเพลงของเรา")
 
 
 def _esc(text: str) -> str:
