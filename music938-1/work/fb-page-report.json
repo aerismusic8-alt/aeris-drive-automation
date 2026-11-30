@@ -1,8 +1,11 @@
 {
- "reachable": false,
- "note": "no FB_PAGE_TOKEN",
+ "reachable": true,
+ "source": "graph-api",
+ "followers": 2,
+ "views_28d": 122,
+ "engagements_28d": 13,
  "page": {
-  "name": null,
-  "about": null
+  "name": "ห้องเพลงของเรา",
+  "about": "ห้องเพลงของเรา — เพลงไทยที่หลุดโลก\nศิลปะเสียงหลุดโลก · ของธรรมดา 1 อย่าง → ความรู้สึกที่เป็นไปไม่ได้ 1 อย่าง\nกดติดตามไว้ ดูของชิ้นถัดไปที่เราจะแปลง ❤️\n▶️ YouTube @aerismusicth\n🛒 ลิงก์พันธมิตร: https://s.shopee.co.th/2qVq75ACtW"
  }
 }
