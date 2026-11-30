@@ -137,30 +137,33 @@ def handle_once(repo: Repo, name: str, timeout: float) -> str:
     return f"DONE {job_id} rc={result['rc']}"
 
 
-def ensure_watchdog() -> None:
-    """Create the watchdog task if this machine has never had one.
+def ensure_tasks() -> None:
+    """Make sure something starts the loop after a reboot.
 
-    The loop cannot bring itself back, so something outside it must: a scheduled
-    task every five minutes that restarts the loop when its lock is free. On
-    2026-11-30 that task did not exist and the channel was dead while the machine
-    was on. Doing it here means a single start of the worker installs its own
-    safety net — no reinstall, nobody at the keyboard.
+    The channel depended on `AX-PC1-Worker-SYS` and `AX-PC1-Awake-SYS`, which no
+    script ever created — they were made by hand once, so after a reboot the
+    machine was on, the link was up, and nothing was polling (2026-11-30). This
+    downloads `install-system-tasks.ps1` and runs it whenever those tasks are
+    missing, so one start of the worker repairs the machine for good.
     """
     if os.name != "nt":
         return
     root = os.path.dirname(os.path.abspath(__file__))
     try:
-        q = subprocess.run(["schtasks.exe", "/Query", "/TN", "AX-PC1-Watchdog"],
-                           capture_output=True)
-        if q.returncode == 0:
+        have = subprocess.run(["schtasks.exe", "/Query", "/TN", "AX-PC1-Worker-SYS"],
+                              capture_output=True).returncode == 0
+        if have:
             return
-        subprocess.run(
-            ["schtasks.exe", "/Create", "/TN", "AX-PC1-Watchdog", "/TR",
-             'powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass '
-             f'-File "{os.path.join(root, "watchdog.ps1")}"',
-             "/SC", "MINUTE", "/MO", "5", "/RL", "HIGHEST", "/F"],
-            capture_output=True)
-    except Exception:  # noqa: BLE001 - no watchdog is a degraded mode, not a crash
+        script = os.path.join(root, "install-system-tasks.ps1")
+        if not os.path.exists(script):
+            import urllib.request  # noqa: PLC0415
+
+            url = ("https://raw.githubusercontent.com/aerismusic8-alt/"
+                   "aeris-drive-automation/main/ops/pc1_agent/install-system-tasks.ps1")
+            urllib.request.urlretrieve(url, script)
+        subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                        "-File", script], capture_output=True, timeout=120)
+    except Exception:  # noqa: BLE001 - a missing task is degraded, not fatal
         pass
 
 
@@ -206,7 +209,7 @@ def main() -> int:
     repo = Repo(cfg["repo"], cfg.get("branch", "ax-pc1"), cfg["token"])
     name = cfg.get("name") or socket.gethostname()
 
-    ensure_watchdog()
+    ensure_tasks()
     started, last_beat = time.time(), [0.0]
     while True:
         status = handle_once(repo, name, args.timeout)
