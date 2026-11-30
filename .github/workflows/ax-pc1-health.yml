@@ -1,0 +1,78 @@
+name: AX PC1 Health (แจ้งเตือนเมื่อ PC1 ขาดการติดต่อ)
+
+# The PC1 channel has no inbound path: the worker polls a branch and nothing else
+# can reach the machine. So when the loop dies — a network drop that takes the
+# loop with it, a session that ends, a task that is gone — the only evidence is
+# silence, and silence looked exactly like "nothing to do" until 2026-11-30.
+#
+# This rail turns that silence into an issue. It reads the heartbeat the worker
+# writes, and keeps ONE issue open while the heartbeat is stale.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ax-pc1-health
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the heartbeat
+        id: hb
+        env:
+          AX_GH_TOKEN: ${{ secrets.AX_GH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 ops/pc1_agent/ctl.py health > health.txt 2>&1
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          tail -20 health.txt
+          {
+            echo "body<<EOF"
+            echo "The PC1 worker has not written a heartbeat."
+            echo ""
+            echo '```'
+            tail -20 health.txt
+            echo '```'
+            echo ""
+            echo "Last known job state:"
+            echo '```'
+            python3 ops/pc1_agent/ctl.py status 2>&1 | head -40
+            echo '```'
+            echo ""
+            echo "Recovery: start the loop once on PC1 — \`schtasks /Run /TN AX-PC1-Agent\`"
+            echo "— or log on to the machine. The worker installs its own watchdog from"
+            echo "then on (\`ops/pc1_agent/worker.py\`)."
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open or close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RC: ${{ steps.hb.outputs.rc }}
+          BODY: ${{ steps.hb.outputs.body }}
+        run: |
+          set -euo pipefail
+          existing=$(gh issue list --label pc1-offline --state open --json number --jq '.[0].number // empty')
+          if [ "$RC" != "0" ]; then
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --body "$BODY"
+            else
+              gh issue create --title "PC1 channel is silent" --label pc1-offline --body "$BODY"
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "Heartbeat is fresh again — the worker is alive."
+          else
+            echo "healthy, no issue to touch"
+          fi
