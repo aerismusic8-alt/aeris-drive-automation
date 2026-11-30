@@ -4,10 +4,14 @@ name: AX YouTube Post (เพลงขึ้น YouTube เอง)
 # the media store and then sit there, because `post_song.py` only ran by hand.
 # This posts the newest unposted video each run, and stops at the channel's
 # daily upload cap rather than going red over it.
+#
+# K (2026-11-30): the slots are ICT, not UTC. 01:20/11:20/13:20 UTC is 08:20,
+# 18:20 and 20:20 in Bangkok — the morning commute and the two evening hours the
+# audience actually watches. The old 18:20 UTC slot landed at 01:20 ICT.
 
 on:
   schedule:
-    - cron: "20 2,10,18 * * *"
+    - cron: "20 1,11,13 * * *"
   workflow_dispatch:
     inputs:
       limit:
