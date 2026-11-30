@@ -136,6 +136,29 @@ jobs:
           # and the daily release plans 0 items while staying green (2026-11-23).
           python3 music938-1/scripts/publish_media.py --only musicvideo,songs
 
+      - name: Post the fresh MVs to YouTube
+        # The file is local only in this job, so this is the one place a freshly
+        # rendered MV can reach YouTube without a media-store download.
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CH3_REFRESH_TOKEN: ${{ secrets.YT_CH3_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          pip install --quiet numpy
+          python3 ops/yt_post_rail.py --limit 2 || true
+          git config user.name "ax-mv-rail"
+          git config user.email "ax-mv-rail@users.noreply.github.com"
+          mkdir -p work && touch work/posted-songs.json
+          git add work/posted-songs.json
+          if git diff --cached --quiet; then
+            echo "nothing new posted"
+          else
+            git commit -m "data(yt): posted songs $(date -u +%FT%TZ)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push
+          fi
+
       - name: Stamp the picture ledger
         # K, 2026-11-21: "อันไหนใช้กับ mv ไหนต้อง stamp ไว้เลย". The stamp was
         # written into the runner's throwaway checkout and never committed, so
