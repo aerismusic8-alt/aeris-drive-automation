@@ -3340,7 +3340,68 @@
      "sha1": "532f072e2327415ee7e413f772a260e48cad4497"
     }
    ]
+  },
+  "mv-03-khit-thueng-thoe-thuk-khuen": {
+   "built": "2026-11-30T17:46:48Z",
+   "count": 11,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/lesson/s000.jpg",
+     "sha1": "7b20576b50e103f352be54181ad32934ae90f6ba"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/lesson/s001.jpg",
+     "sha1": "2e0a9e39bc55d95bc8461dde384bf1b64d2e62e8"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/lesson/s002.jpg",
+     "sha1": "df134b6ab74ea5220b6c30b65f616b79edf28acb"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/lesson/s004.jpg",
+     "sha1": "2ab84edd629c00f01d2fd6e5a9684c14aeb5158d"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/lesson/s005.jpg",
+     "sha1": "17b1755990340bb2a555ad6661bf8594d499b2a7"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/lesson/s006.jpg",
+     "sha1": "9d1cf848ab983e0b9b777c503d07dd8c11582347"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/lesson/s007.jpg",
+     "sha1": "efb909f0a0837317e0972725a80aced69866f7b2"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/lesson/s008.jpg",
+     "sha1": "35dfdf041273e3b5555e8cd7fe59caf7cc1f3d37"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/lesson/s009.jpg",
+     "sha1": "57d5fc3c2dc5917a842c9655e1d4341d918404d2"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/covers/cover-03-khit-thueng-thoe-thuk-khuen.jpg",
+     "sha1": "f1909d2ba7f820e373a2963a2ded5fb3c928a7f5"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/stories/story-03-khit-thueng-thoe-thuk-khuen.jpg",
+     "sha1": "120bebd9443fb79c11d443b13cbb8aba6736ec72"
+    }
+   ]
   }
  },
- "updated": "2026-11-29T14:59:36Z"
+ "updated": "2026-11-30T17:46:48Z"
 }
