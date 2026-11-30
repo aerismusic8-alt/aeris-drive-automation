@@ -137,6 +137,33 @@ def handle_once(repo: Repo, name: str, timeout: float) -> str:
     return f"DONE {job_id} rc={result['rc']}"
 
 
+def ensure_watchdog() -> None:
+    """Create the watchdog task if this machine has never had one.
+
+    The loop cannot bring itself back, so something outside it must: a scheduled
+    task every five minutes that restarts the loop when its lock is free. On
+    2026-11-30 that task did not exist and the channel was dead while the machine
+    was on. Doing it here means a single start of the worker installs its own
+    safety net — no reinstall, nobody at the keyboard.
+    """
+    if os.name != "nt":
+        return
+    root = os.path.dirname(os.path.abspath(__file__))
+    try:
+        q = subprocess.run(["schtasks.exe", "/Query", "/TN", "AX-PC1-Watchdog"],
+                           capture_output=True)
+        if q.returncode == 0:
+            return
+        subprocess.run(
+            ["schtasks.exe", "/Create", "/TN", "AX-PC1-Watchdog", "/TR",
+             'powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass '
+             f'-File "{os.path.join(root, "watchdog.ps1")}"',
+             "/SC", "MINUTE", "/MO", "5", "/RL", "HIGHEST", "/F"],
+            capture_output=True)
+    except Exception:  # noqa: BLE001 - no watchdog is a degraded mode, not a crash
+        pass
+
+
 BEAT_EVERY = 600.0  # a heartbeat commit every 10 min; errors beat at once
 
 
@@ -179,6 +206,7 @@ def main() -> int:
     repo = Repo(cfg["repo"], cfg.get("branch", "ax-pc1"), cfg["token"])
     name = cfg.get("name") or socket.gethostname()
 
+    ensure_watchdog()
     started, last_beat = time.time(), [0.0]
     while True:
         status = handle_once(repo, name, args.timeout)
