@@ -12,13 +12,10 @@ channel's first work; never rename a channel without K's approval.
 `ops/compass.py` is the single answer to *which lane may produce what, at which
 standard, into which folder*. **Read it before touching a clip lane; add a row
 before adding a rail.** Row shape in archive; it **fails closed**.
-- **`compass.songs(lane)` is the only way a lane lists songs**;
-  `is_publishable(slug)` is the single form; `--check` must stay clean.
-- **A bed is not a song: the compass filters BOTH**; argv slugs call
-  `require_publishable`; list and single-slug must agree.
-- **The product is a SONG clip, not a narrated one** (`narration` only for
-  `trivia`; `story` = **tool**). Old posted clips untouched.
-- **`mv` has a rail** (`ax-music-mv`: 4K → media-938; publish in
+- **`compass.songs(lane)` is the only way a lane lists songs**; `is_publishable`
+  is the single form; `--check` stays clean. A bed is not a song (both filtered);
+  argv slugs call `require_publishable`. **Product = SONG clip** (`narration` only
+  for `trivia`; `story` = tool). `mv` has a rail (4K → media-938, publish in
   `release.py`); `film` none.
 
 ## Genre = FUN ONLY — **five main lanes** (K 2026-11-21)
@@ -28,6 +25,7 @@ publish.** `genres.publishable()` fails closed at **every** publish path;
 `--list-songs` stdout stays pure (a log line piped to `shuf` killed the lane).
 
 ## Roles and method (K 2026-10-31)
+**K 2026-11-30: ห้ามถาม K อีก** — "arทำเลย kทำเยอะเกินแล้ว kต้องการผลงานจาก ar มากกว่า". Decide, execute, report; ask only for a password/OTP or a brand name.
 **K = final authority. AR = me**: I administer K's work — decide, execute,
 report; no per-step approval. **PCSEV**. **NO ADVISORS** (K 11-27, 20 files
 deleted; AR decides;
@@ -46,8 +44,7 @@ watch-hours/12 mo; clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
 **A blank picture can still have ink** (`picture_std_min` 3.0/4.0). QC is
-mechanical only — **Gemini review is OUT** (pinned by test). **A gate nothing
-can pass is broken.**
+mechanical — **Gemini review is OUT**. **A gate nothing can pass is broken.**
 
 ## Accounts (K 2026-11-14): AR's OWN mail, never K's
 Flow Music/Gemini run on K's `aerismusic8`; K taps a QR, then `login_vault.py
@@ -70,10 +67,8 @@ inputs**.
   `OPENHANDS_RISK_REGISTER.json` + `ops/risk_audit.py --strict`.
 - **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
   = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
-- **Judge a harvest by its manifest**; a hold = rails `disabled_manually`.
-  **TikTok token LIVE** (`TT_PROFILE=sandbox`, `@aeris.music4`). An unaudited app
-  is refused at `init` (403 `unaudited_client_can_only_post_to_private_accounts`)
-  although the privacy list offers PUBLIC; `post_video` then returns None.
+- **TikTok**: token LIVE but the app is unaudited → `init` 403
+  (`unaudited_client_can_only_post_to_private_accounts`), `post_video` returns None.
 - **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
   deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
 - **A local `import` shadows the global**: `clip_lane.render` had
