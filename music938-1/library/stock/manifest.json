@@ -145922,6 +145922,91 @@
 "at": "2026-11-29T23:48:41+00:00",
 "uses": 0,
 "shard": "bank-0027.tar"
+},
+{
+"id": "st-008806",
+"file": "img/st-008806.webp",
+"title": "Aviões nas placas do Aeroporto da Madeira vistos através de uma janela com chuva em 2025 (54293512755).jpg",
+"query": "rain window",
+"licence": "CC BY 2.0",
+"origin": "Wikimedia Commons",
+"credit": "Andrew Bone",
+"source": "https://commons.wikimedia.org/wiki/File:Avi%C3%B5es_nas_placas_do_Aeroporto_da_Madeira_vistos_atrav%C3%A9s_de_uma_janela_com_chuva_em_2025_(54293512755).jpg",
+"w": 3840,
+"h": 1867,
+"bytes": 367930,
+"sha": "1217fe26831ecc2924d4",
+"at": "2026-11-30T08:36:06+00:00",
+"uses": 0,
+"shard": "bank-0028.tar"
+},
+{
+"id": "st-008807",
+"file": "img/st-008807.webp",
+"title": "2016-06-13 MV-LISA 037 Kommunikationsraum auf der Kommandobrücke.jpg",
+"query": "computer screen",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Eduard47",
+"source": "https://commons.wikimedia.org/wiki/File:2016-06-13_MV-LISA_037_Kommunikationsraum_auf_der_Kommandobr%C3%BCcke.jpg",
+"w": 3840,
+"h": 2560,
+"bytes": 1222418,
+"sha": "c79e418e12da21e486da",
+"at": "2026-11-30T08:38:20+00:00",
+"uses": 0,
+"shard": "bank-0028.tar"
+},
+{
+"id": "st-008808",
+"file": "img/st-008808.webp",
+"title": "City by Night tour Brisbane City L1130563.jpg",
+"query": "platform night",
+"licence": "CC0",
+"origin": "Wikimedia Commons",
+"credit": "John Robert McPherson",
+"source": "https://commons.wikimedia.org/wiki/File:City_by_Night_tour_Brisbane_City_L1130563.jpg",
+"w": 3840,
+"h": 2884,
+"bytes": 2462472,
+"sha": "da6058d8836446d4c813",
+"at": "2026-11-30T08:39:57+00:00",
+"uses": 0,
+"shard": "bank-0028.tar"
+},
+{
+"id": "st-008809",
+"file": "img/st-008809.webp",
+"title": "Apis mellifera scutellata on a Nymphaea flower in the Jardim Botânico de São Paulo.jpg",
+"query": "flower field",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Wilfredor",
+"source": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_scutellata_on_a_Nymphaea_flower_in_the_Jardim_Bot%C3%A2nico_de_S%C3%A3o_Paulo.jpg",
+"w": 3840,
+"h": 2498,
+"bytes": 498654,
+"sha": "e4b41d4a4270e1f8362e",
+"at": "2026-11-30T08:42:30+00:00",
+"uses": 0,
+"shard": "bank-0028.tar"
+},
+{
+"id": "st-008810",
+"file": "img/st-008810.webp",
+"title": "Arts et métiers. 1. Le faiseur de nattes; 2. Le faiseur de couffes (NYPL b14212718-1268837).tiff",
+"query": "basket weave",
+"licence": "Public domain",
+"origin": "Wikimedia Commons",
+"credit": "Impr. impériale",
+"source": "https://commons.wikimedia.org/wiki/File:Arts_et_m%C3%A9tiers._1._Le_faiseur_de_nattes;_2._Le_faiseur_de_couffes_(NYPL_b14212718-1268837).tiff",
+"w": 3840,
+"h": 4932,
+"bytes": 3789334,
+"sha": "9eaf3af53b2b28614765",
+"at": "2026-11-30T08:46:41+00:00",
+"uses": 0,
+"shard": "bank-0028.tar"
 }
 ],
 "shards": [
@@ -151145,6 +151230,20 @@
 "st-008803",
 "st-008804",
 "st-008805"
+]
+},
+{
+"name": "bank-0028.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0028.tar",
+"images": 5,
+"bytes": 8355840,
+"at": "2026-11-30T10:03:36+00:00",
+"ids": [
+"st-008806",
+"st-008807",
+"st-008808",
+"st-008809",
+"st-008810"
 ]
 }
 ],
