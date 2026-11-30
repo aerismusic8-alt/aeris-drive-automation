@@ -64,6 +64,8 @@ jobs:
           BODY: ${{ steps.hb.outputs.body }}
         run: |
           set -euo pipefail
+          gh label create pc1-offline --color d93f0b \
+            --description "the PC1 channel has not reported" 2>/dev/null || true
           existing=$(gh issue list --label pc1-offline --state open --json number --jq '.[0].number // empty')
           if [ "$RC" != "0" ]; then
             if [ -n "$existing" ]; then
