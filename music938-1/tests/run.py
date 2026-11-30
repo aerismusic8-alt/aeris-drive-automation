@@ -10345,6 +10345,48 @@ def test_genart_is_original_reproducible_print_art() -> None:
               "secrets.GITHUB_TOKEN" in text)
 
 
+def test_peak_window() -> None:
+    """Posts only go out in the Thai evening, and the gate can be lifted.
+
+    K (2026-11-30): an hourly rail spent daily slots on hours nobody scrolls, so
+    `post()` holds outside 18:00-23:00 ICT. A backfill run needs the gate off,
+    otherwise the queue can never catch up.
+    """
+    section("the posting window is the Thai evening")
+    import calendar
+    import os
+    import crosspost
+
+    def at(hour_utc: int, minute: int = 0) -> float:
+        return calendar.timegm((2026, 11, 30, hour_utc, minute, 0, 0, 0, 0))
+
+    saved = os.environ.pop("AX_PEAK_HOURS_ICT", None)
+    try:
+        check("12:00 ICT is outside the window", crosspost.in_peak_window(at(5)) is False)
+        check("17:59 ICT is outside the window",
+              crosspost.in_peak_window(at(10, 59)) is False)
+        check("18:00 ICT opens it", crosspost.in_peak_window(at(11)) is True)
+        check("22:59 ICT is still inside", crosspost.in_peak_window(at(15, 59)) is True)
+        check("23:00 ICT closes it", crosspost.in_peak_window(at(16)) is False)
+        check("02:00 ICT is outside", crosspost.in_peak_window(at(19)) is False)
+
+        os.environ["AX_PEAK_HOURS_ICT"] = "19-22"
+        check("AX_PEAK_HOURS_ICT moves the window",
+              crosspost.in_peak_window(at(11)) is False
+              and crosspost.in_peak_window(at(12)) is True)
+        os.environ["AX_PEAK_HOURS_ICT"] = "off"
+        check("off disables the gate", crosspost.in_peak_window(at(3)) is True)
+    finally:
+        os.environ.pop("AX_PEAK_HOURS_ICT", None)
+        if saved is not None:
+            os.environ["AX_PEAK_HOURS_ICT"] = saved
+
+    body = (ROOT / "scripts" / "crosspost.py").read_text(encoding="utf-8") \
+        .split("def post(", 1)[1].split("\ndef ", 1)[0]
+    check("post() checks the window before spending a slot",
+          "in_peak_window()" in body and body.index("in_peak_window()") < body.index("pace_ok("))
+
+
 def main() -> int:
     test_lyrics()
     test_tokenizer()
@@ -10387,6 +10429,7 @@ def main() -> int:
     test_a_blank_picture_can_never_ship()
     test_no_repeat_gate()
     test_mv_palettes_never_repeat()
+    test_peak_window()
     test_eq_overlay_is_drawn_from_the_song()
     test_mv_shots_cannot_freeze()
     test_no_advisor_is_left_in_the_system()

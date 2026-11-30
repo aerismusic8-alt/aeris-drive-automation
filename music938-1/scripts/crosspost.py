@@ -842,6 +842,30 @@ def pace_ok(state: dict, platform: str, now: float | None = None,
     return True, "ok"
 
 
+# K (2026-11-30): the feed is awake in the Thai evening. Outside this window the
+# rail stays quiet instead of spending a daily slot on a post nobody scrolls past.
+PEAK_HOURS_ICT = (18, 23)
+
+
+def in_peak_window(now: float | None = None) -> bool:
+    """Is `now` inside the posting window, in ICT (UTC+7)?
+
+    `AX_PEAK_HOURS_ICT=19-22` overrides the window; `off` disables it entirely,
+    which is what a backfill run wants.
+    """
+    raw = (os.environ.get("AX_PEAK_HOURS_ICT") or "").strip().lower()
+    if raw in ("off", "0", "none", "all"):
+        return True
+    lo, hi = PEAK_HOURS_ICT
+    if raw:
+        try:
+            lo, hi = (int(x) for x in raw.split("-", 1))
+        except ValueError:
+            print(f"AX_PEAK_HOURS_ICT={raw!r} is not LO-HI; using {lo}-{hi}")
+    hour = (time.gmtime(time.time() if now is None else now).tm_hour + 7) % 24
+    return lo <= hour < hi
+
+
 def _posted_link_times(state: dict, platform: str, now: float) -> list[float]:
     """Epoch seconds of this platform's link posts in the trailing 24 h.
 
@@ -1307,6 +1331,9 @@ def post(platform: str, limit: int, only: str | None = None) -> int:
     # Base surface rules only (hourly gap + daily cap). The per-format link cap
     # is checked per item, so a link-blocked head of the queue does not abort a
     # run that could still post a photo or a Reel.
+    if not in_peak_window():
+        print("outside the peak window (18-23 ICT) - quiet until the evening")
+        return 0
     allowed, why = pace_ok(state, platform)
     if not allowed:
         print(f"held back by cadence: {why}")
