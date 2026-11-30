@@ -1,6 +1,7 @@
 {
   "id": "a30d99aa6f7d",
   "cmd": "$root='C:\\AX-Runtime\\pc1-agent';$base='https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent';$py='C:\\Python314\\python.exe';if (-not (Test-Path $py)) { $py=(Get-Command python.exe).Source };try {;  Invoke-WebRequest -UseBasicParsing \"$base/worker.py\" -OutFile \"$root\\worker.py.new\" -TimeoutSec 30;  & $py -c \"import ast,sys;ast.parse(open(sys.argv[1],encoding='utf-8').read())\" \"$root\\worker.py.new\";  if ($LASTEXITCODE -eq 0) { Move-Item -Force \"$root\\worker.py.new\" \"$root\\worker.py\"; 'WORKER=UPGRADED' } else { 'WORKER=REJECTED' };} catch { 'WORKER=DOWNLOAD_FAILED ' + $_.Exception.Message };try {;  Invoke-WebRequest -UseBasicParsing \"$base/run-worker.ps1\" -OutFile \"$root\\run-worker.ps1\" -TimeoutSec 30;  'RUNNER=REPLACED';} catch { 'RUNNER=DOWNLOAD_FAILED' };Start-Process -FilePath 'powershell.exe' -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',\"$root\\reset.ps1\" -WindowStyle Hidden;'RESTART=SCHEDULED_IN_10S';",
-  "state": "pending",
-  "created": "2026-11-30T06:52:16Z"
+  "state": "done",
+  "created": "2026-11-30T06:52:16Z",
+  "doneAt": "2026-11-30T07:24:51Z"
 }
