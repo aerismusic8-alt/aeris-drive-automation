@@ -1,10 +1,10 @@
 {
-  "id": "84c54833dea0",
+  "id": "bd04aed86ace",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:35:38Z",
+  "at": "2026-12-01T02:35:54Z",
   "rc": 0,
-  "out": "Status:                               Running\r\nLast Run Time:                        12/1/2026 9:33:43 AM\r\nLast Result:                          267009\r\nTask To Run:                          C:\\AX-Runtime\\pc1-agent\\ttcheck.bat --check --in-place\r\nCHROME=16\r\nPY=4\r\n",
+  "out": "SUCCESS: The scheduled task \"AX-PC1-TTExport\" has been terminated successfully.\r\nVER=158.0.8127.37\r\nCHROME_NOW=16\r\n",
   "err": "",
   "seconds": 0.63,
-  "cmd": "schtasks /Query /TN AX-PC1-TTExport /FO LIST /V 2>&1 | Select-String 'Status|Last Run|Last Result|Task To Run' | ForEach-Object { $_.Line }; 'CHROME=' + (Get-Process chrome -EA SilentlyContinue | Measure-Object).Count; 'PY=' + (Get-Process python -EA SilentlyContinue | Measure-Object).Count"
+  "cmd": "schtasks /End /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1; 'VER=' + (Get-Item 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe').VersionInfo.ProductVersion; 'CHROME_NOW=' + (Get-Process chrome -EA SilentlyContinue | Measure-Object).Count"
 }
