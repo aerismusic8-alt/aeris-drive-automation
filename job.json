@@ -1,6 +1,7 @@
 {
   "id": "2e1d2fc9e0ca",
   "cmd": "w32tm /config /manualpeerlist:'time.windows.com,0x8' /syncfromflags:manual /update 2>&1; Restart-Service w32time -Force 2>&1; Start-Sleep 3; w32tm /resync /force 2>&1; Start-Sleep 2; 'NOW=' + (Get-Date).ToUniversalTime().ToString('o')",
-  "state": "pending",
-  "created": "2026-12-01T01:50:26Z"
+  "state": "done",
+  "created": "2026-12-01T01:50:26Z",
+  "doneAt": "2026-12-01T01:51:33Z"
 }
