@@ -1,6 +1,7 @@
 {
   "id": "bd04aed86ace",
   "cmd": "schtasks /End /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1; 'VER=' + (Get-Item 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe').VersionInfo.ProductVersion; 'CHROME_NOW=' + (Get-Process chrome -EA SilentlyContinue | Measure-Object).Count",
-  "state": "pending",
-  "created": "2026-12-01T02:35:49Z"
+  "state": "done",
+  "created": "2026-12-01T02:35:49Z",
+  "doneAt": "2026-12-01T02:35:54Z"
 }
