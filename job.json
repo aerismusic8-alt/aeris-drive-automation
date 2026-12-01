@@ -1,7 +1,6 @@
 {
-  "id": "b0aa95612197",
-  "cmd": "schtasks /Create /TN AX-PC1-TTExport /TR 'cmd /c \"set HTTP_PROXY=\\&\\&set HTTPS_PROXY=\\&\\&set ALL_PROXY=\\&\\&set NO_PROXY=* \\&\\&\"C:\\Python314\\python.exe\" \"C:\\AX-Runtime\\pc1-agent\\tiktok_session.py\" --check --restart-chrome > \"C:\\AX-Runtime\\pc1-agent\\ttcheck.log\" 2>\\&\\&1' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 2; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1",
-  "state": "done",
-  "created": "2026-12-01T02:28:13Z",
-  "doneAt": "2026-12-01T02:28:18Z"
+  "id": "778915cd9616",
+  "cmd": "[IO.File]::WriteAllBytes('C:\\AX-Runtime\\pc1-agent\\ttcheck.bat',[Convert]::FromBase64String('QGVjaG8gb2ZmCnNldCBIVFRQX1BST1hZPQpzZXQgSFRUUFNfUFJPWFk9CnNldCBBTExfUFJPWFk9CnNldCBOT19QUk9YWT0qCiJDOlxQeXRob24zMTRccHl0aG9uLmV4ZSIgIkM6XEFYLVJ1bnRpbWVccGMxLWFnZW50XHRpa3Rva19zZXNzaW9uLnB5IiAlKiA+ICJDOlxBWC1SdW50aW1lXHBjMS1hZ2VudFx0dGNoZWNrLmxvZyIgMj4mMQo=')); schtasks /Create /TN AX-PC1-TTExport /TR 'C:\\AX-Runtime\\pc1-agent\\ttcheck.bat --check --restart-chrome' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1; Remove-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1",
+  "state": "pending",
+  "created": "2026-12-01T02:28:30Z"
 }
