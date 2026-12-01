@@ -112,13 +112,18 @@ void setup() {
     digitalWrite(relayPin[i], HIGH);   // Active LOW = OFF
   }
 
+  // บอร์ดนี้บางขามี pull-down ภายนอกอยู่แล้ว (อ่านได้ LOW ตอนไม่กด)
+  // การเปิด pull-up ทับลงไปทำให้แรงดันครึ่ง ๆ -> โมดูลที่ต่ออยู่สั่น/คราง
+  // จึงตรวจเองว่า "ขานี้มี pull-down ไหม" แล้วเลือกโหมดให้ตรง
   for (int i = 0; i < BTN_COUNT; i++) {
     pinMode(btnPin[i], INPUT_PULLUP);
+    delay(5);
+    if (digitalRead(btnPin[i]) == LOW) pinMode(btnPin[i], INPUT);  // มี pull-down ภายนอก
     btnLast[i] = digitalRead(btnPin[i]);
   }
   Serial.print("buttons:");
   for (int i = 0; i < BTN_COUNT; i++) {
-    Serial.printf(" GPIO%d=%s", btnPin[i], btnLast[i] == HIGH ? "HIGH" : "LOW(กดค้าง?)");
+    Serial.printf(" GPIO%d=%s", btnPin[i], btnLast[i] == HIGH ? "HIGH" : "LOW");
   }
   Serial.println();
 
