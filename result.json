@@ -1,10 +1,10 @@
 {
-  "id": "86072a1258ef",
+  "id": "03e5720afc29",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T03:01:01Z",
+  "at": "2026-12-01T03:35:35Z",
   "rc": 0,
-  "out": "SUCCESS: The scheduled task \"AX-PC1-TTAttach\" was successfully deleted.\r\nSUCCESS: The scheduled task \"AX-PC1-TTAttach\" has successfully been created.\r\nNext Run Time: 12/1/2026 11:01:00 AM\r\nStatus:        Ready\r\n",
+  "out": "    raise HTTPError(req.full_url, code, msg, hdrs, fp)\r\nurllib.error.HTTPError: HTTP Error 405: Method Not Allowed\r\n                                                                                                                    \r\n~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Python314\\Lib\\encodings\\cp1252.py\", line 19, in encode\r\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\r\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nUnicodeEncodeError: 'charmap' codec can't encode characters in position 0-13: character maps to <undefined>\r\nTAB \r\n",
   "err": "",
-  "seconds": 0.82,
-  "cmd": "schtasks /Delete /TN AX-PC1-TTAttach /F 2>&1 | Select-Object -Last 1; schtasks /Create /TN AX-PC1-TTAttach /TR 'C:\\AX-Runtime\\pc1-agent\\tt-attach.bat' /SC HOURLY /MO 1 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1; schtasks /Query /TN AX-PC1-TTAttach /FO LIST | Select-String 'Status|Next Run' | ForEach-Object { $_.Line }"
+  "seconds": 16.78,
+  "cmd": "& 'C:\\Python314\\python.exe' -c \"import json,urllib.request; t=urllib.request.urlopen('http://127.0.0.1:9223/json/new?https://studio.tiktok.com/', data=b'', timeout=20).read(); print('NEWTAB', json.loads(t).get('type'))\" 2>&1 | Select-Object -Last 2; Start-Sleep 12; & 'C:\\Python314\\python.exe' -c \"import json,urllib.request; L=json.load(urllib.request.urlopen('http://127.0.0.1:9223/json/list',timeout=10)); [print('TAB', x.get('title')[:60], '|', x.get('url')[:80]) for x in L if x.get('type')=='page']\" 2>&1 | Select-Object -Last 6"
 }
