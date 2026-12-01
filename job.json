@@ -1,6 +1,7 @@
 {
   "id": "b9310d63a3e0",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; $d='C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3'; foreach ($f in @('config.h','relay.h','lcd.h','SmartRelayESP32_V3.ino')) { '########## ' + $f; Get-Content \"$d\\$f\" -Raw }",
-  "state": "pending",
-  "created": "2026-12-01T09:16:57Z"
+  "state": "done",
+  "created": "2026-12-01T09:16:57Z",
+  "doneAt": "2026-12-01T09:17:03Z"
 }
