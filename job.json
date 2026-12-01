@@ -1,6 +1,7 @@
 {
   "id": "05087f26ad9b",
   "cmd": "$env:PYTHONIOENCODING='utf-8'; & 'C:\\Python314\\python.exe' -c \"import sys,json,time; sys.path.insert(0,r'C:\\AX-Runtime\\pc1-agent'); import websocket; from tt_attach import page_ws; c=websocket.create_connection(page_ws(),timeout=25,http_proxy_host=None,suppress_origin=True); c.send(json.dumps({'id':1,'method':'Runtime.evaluate','params':{'expression':'location.href=\\'https://www.tiktok.com/tiktokstudio\\'','returnByValue':True}})); time.sleep(10); c.send(json.dumps({'id':2,'method':'Runtime.evaluate','params':{'expression':'document.body.innerText.replace(/\\\\s+/g,\\' \\').slice(0,900)','returnByValue':True}})); r=json.loads(c.recv()); print(r['result']['result']['value'])\" 2>&1 | Select-Object -Last 6",
-  "state": "pending",
-  "created": "2026-12-01T03:40:13Z"
+  "state": "done",
+  "created": "2026-12-01T03:40:13Z",
+  "doneAt": "2026-12-01T03:40:21Z"
 }
