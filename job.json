@@ -1,6 +1,7 @@
 {
   "id": "737268f8c671",
   "cmd": "'TZ=' + (tzutil /g); 'NOW=' + (Get-Date -Format o); 'UTC=' + (Get-Date).ToUniversalTime().ToString('o'); 'W32=' + ((w32tm /query /status 2>&1) -join ' | ').Substring(0,200)",
-  "state": "pending",
-  "created": "2026-12-01T01:50:08Z"
+  "state": "done",
+  "created": "2026-12-01T01:50:08Z",
+  "doneAt": "2026-12-01T01:50:09Z"
 }
