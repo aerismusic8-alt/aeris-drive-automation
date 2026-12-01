@@ -10387,6 +10387,29 @@ def test_peak_window() -> None:
           "in_peak_window()" in body and body.index("in_peak_window()") < body.index("pace_ok("))
 
 
+def test_the_page_spends_its_slots_on_reels_not_photos() -> None:
+    """A photo reaches the followers a young Page already has; a Reel reaches strangers.
+
+    The Page had 2 followers and a photo at the head of the queue, so every
+    limited slot went to the one format Facebook will not distribute.
+    """
+    section("the Page posts Reels before photos")
+    import crosspost
+
+    todo = [{"id": "photo", "kind": "photo"},
+            {"id": "song", "kind": "song"},
+            {"id": "link", "kind": "link"},
+            {"id": "mood", "kind": "mood"}]
+    check("video comes first on facebook",
+          [it["id"] for it in crosspost.order_for("facebook", todo)]
+          == ["song", "mood", "photo", "link"])
+    check("another surface keeps its rotation",
+          [it["id"] for it in crosspost.order_for("tiktok", todo)]
+          == ["photo", "song", "link", "mood"])
+    body = (ROOT / "scripts" / "crosspost.py").read_text(encoding="utf-8")
+    check("the plan and the post share one order", body.count("order_for(") >= 3)
+
+
 def test_nothing_uploads_before_the_thumbnail_is_measured() -> None:
     """A refused thumbnail must not leave the video live on the channel.
 
@@ -10470,6 +10493,7 @@ def main() -> int:
     test_no_repeat_gate()
     test_mv_palettes_never_repeat()
     test_peak_window()
+    test_the_page_spends_its_slots_on_reels_not_photos()
     test_pc1_reads_the_users_chrome_not_systems()
     test_nothing_uploads_before_the_thumbnail_is_measured()
     test_eq_overlay_is_drawn_from_the_song()

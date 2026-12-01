@@ -697,6 +697,21 @@ def save_state(state: dict) -> None:
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def order_for(platform: str, todo: list[dict]) -> list[dict]:
+    """Video before photo on the Page.
+
+    A Reel is the one Facebook format still shown to strangers; a photo post
+    reaches the followers the Page already has, which on a young Page is almost
+    nobody. Same starvation the browser path had: a photo at the head spends the
+    limited slot. sorted() is stable, so the rotation inside each group is
+    untouched — the photos keep their order behind the video.
+    """
+    if platform != "facebook":
+        return todo
+    return sorted(todo, key=lambda it: (it.get("kind") or "song")
+                  in ("photo", "link", "text"))
+
+
 def pending(queue: list[dict], state: dict, platform: str | None) -> list[dict]:
     done = state.get("posted", {})
     # A refused item stays pending (the gate is not bypassed), but it must not
@@ -1324,7 +1339,7 @@ def post(platform: str, limit: int, only: str | None = None) -> int:
     if api is None and platform == "facebook":
         todo = [it for it in todo
                 if (it.get("kind") or "song") not in ("photo", "link", "text")]
-    todo = todo[:limit]
+    todo = order_for(platform, todo)[:limit]
     if not todo:
         print("nothing pending")
         return 0
@@ -1648,6 +1663,8 @@ def main() -> int:
         return 0
     if args.plan:
         todo = pending(queue, state, args.platform)
+        if args.platform:
+            todo = order_for(args.platform, todo)
         print(f"{len(todo)} pending" + (f" for {args.platform}" if args.platform else ""))
         for plat in (PLATFORMS if not args.platform else [args.platform]):
             ok, why = pace_ok(state, plat)
