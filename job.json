@@ -1,6 +1,7 @@
 {
   "id": "ef76888586f3",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; $t = Get-Content 'C:\\AX-Runtime\\btn.log'; 'lines=' + $t.Count; 'CHG_COUNT=' + @($t | Select-String 'CHG').Count; $t | Select-String 'CHG|PIN GPIO' | ForEach-Object { $_.Line }",
-  "state": "pending",
-  "created": "2026-12-01T10:19:42Z"
+  "state": "done",
+  "created": "2026-12-01T10:19:42Z",
+  "doneAt": "2026-12-01T10:19:44Z"
 }
