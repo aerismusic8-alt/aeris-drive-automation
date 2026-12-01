@@ -258,6 +258,10 @@ def main() -> int:
     ap.add_argument("--list", action="store_true", help="show the tracklist, render nothing")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--only", metavar="FILE",
+                    help="one song slug per line; overrides --theme/--max")
+    ap.add_argument("--min-tracks", type=int, default=None,
+                    help="override the track floor (the ten-new-songs album is ten)")
     args = ap.parse_args()
 
     theme = args.theme
@@ -268,7 +272,15 @@ def main() -> int:
     # published sad album from a chill one and never re-upload the same theme.
     stem = args.out or (f"compilation-{theme}" if theme else "compilation")
 
-    slugs = pick(args.max, theme)
+    if args.only:
+        wanted = [l.strip() for l in Path(args.only).read_text(encoding="utf-8").splitlines() if l.strip()]
+        have = {p.name[5:-4] for p in SONGS.glob("song-*.mp3")}
+        slugs = [s for s in wanted if s in have]
+        missing = [s for s in wanted if s not in have]
+        if missing:
+            print(f"no master on disk for: {', '.join(missing)}")
+    else:
+        slugs = pick(args.max, theme)
     if not slugs:
         print("nothing built yet — no song-*.mp3 with a cover on disk")
         return 0
@@ -276,7 +288,7 @@ def main() -> int:
     # "N เพลง" and a viewer who opens it for 3 minutes feels misled. The scan's
     # winning compilations carry 32-110 songs. Hold the shape until the
     # catalogue can support it rather than shipping a thin one under a big title.
-    floor = MIN_THEME_TRACKS if theme else MIN_TRACKS
+    floor = args.min_tracks if args.min_tracks is not None else (MIN_THEME_TRACKS if theme else MIN_TRACKS)
     if len(slugs) < floor:
         print(f"only {len(slugs)} song(s) eligible; a compilation needs at least "
               f"{floor} for the title to be honest. Nothing written.")

@@ -23,7 +23,7 @@ on:
   schedule:
     # 10:00 UTC on Mondays. After the 09:00 daily-release tick, so the two
     # uploads do not fight for the same quota pool.
-    - cron: '0 10 * * 1'
+    - cron: '0 10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -86,6 +86,42 @@ jobs:
       # (the sfizz sampler — no Flow Music, no login), pulled pre-rendered, music
       # only, and the picture is one held still, so the encode is minutes. One
       # upload, then the state file stops a re-run from doubling it.
+      # K (2026-12-01): "พอเราออกเพลงใหม่ครบ 10 เพลง ก็ทำคลิปรวมอัลบั้ม
+      # เก็บงานคลิปยาวฟังต่อเนื่อง". The trigger is the count of new songs, not
+      # the weekday: the gate reads the upload ledger, so a week that shipped
+      # three songs builds nothing and a week that shipped twelve builds one and
+      # carries two towards the next. `upload_compilation` keeps its own state
+      # file, so a retry can never double an album.
+      - name: Album for every ten new songs
+        id: ten
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CH3_REFRESH_TOKEN: ${{ secrets.YT_CH3_REFRESH_TOKEN }}
+          AX_REQUIRE_REAL_INSTRUMENTS: "1"
+        run: |
+          set -euo pipefail
+          due=$(python3 ops/album_gate.py --next --json)
+          if [ "$due" = "{}" ] || [ -z "$due" ]; then
+            echo "no album due yet"
+            python3 ops/album_gate.py --status
+            exit 0
+          fi
+          n=$(python3 -c "import json,sys;print(json.loads(sys.argv[1])['n'])" "$due")
+          python3 -c "import json,sys;d=json.loads(sys.argv[1]);open('music938-1/work/album-%d.songs.txt'%d['n'],'w').write('\n'.join(d['songs'])+'\n')" "$due"
+          echo "album #$n due"
+          cd music938-1
+          python3 scripts/compile_album.py \
+            --only "work/album-$n.songs.txt" \
+            --name "รวมเพลงใหม่ ชุดที่ $n" \
+            --out "album-$n" --min-tracks 10 --render
+          python3 scripts/upload_compilation.py --upload --ch ch3 --stem "album-$n"
+          vid=$(python3 -c "import json;print(json.load(open('work/compilation-state-album-$n.json'))['video_id'])")
+          songs=$(paste -sd, "work/album-$n.songs.txt")
+          cd ..
+          python3 ops/album_gate.py --record "$n" --video "$vid" --songs "$songs"
+          echo "album #$n live: https://youtu.be/$vid"
+
       - name: Build and upload the sleep/ambient loop (once)
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

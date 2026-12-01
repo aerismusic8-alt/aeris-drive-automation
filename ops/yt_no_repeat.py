@@ -66,6 +66,7 @@ def song_key(title: str, loose: bool = False) -> str:
     """
     t = title.split("💔")[0]
     t = t.split("|")[0]
+    t = re.split(r"\s[—–]\s", t)[0]   # "ยืนหยัดไม่ยอม — เพลงปลุกใจ" is one song
     if loose:
         t = re.sub(r"[\(\[].*?[\)\]]", " ", t)
     t = NOISE.sub(" ", t)
@@ -164,13 +165,14 @@ def assert_new(ch: str, title: str, video: str | None = None,
 
 
 def stamp(ch: str, title: str, video_id: str, video: str | None = None,
-          thumb: str | None = None) -> None:
+          thumb: str | None = None, songs: list[str] | None = None) -> None:
     """Record a successful upload so the next run sees it even without quota."""
     led = load_ledger()
     led[video_id] = {
         "ch": ch,
         "title": title,
         "song": song_key(title),
+        "songs": songs or [],
         "video_sha": sha256(video) if video and os.path.exists(video) else None,
         "thumb_sha": sha256(thumb) if thumb and os.path.exists(thumb) else None,
         "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

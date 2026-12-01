@@ -218,7 +218,7 @@ def main():
     if a.thumb:
         tc, tb = set_thumbnail(vid, a.thumb, tok)
         print(f"thumbnail HTTP {tc}")
-    yt_no_repeat.stamp(a.ch, a.title, vid, a.video, a.thumb)
+    yt_no_repeat.stamp(a.ch, a.title, vid, a.video, a.thumb, songs=declared)
     print(f"https://youtu.be/{vid}")
 
 
