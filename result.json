@@ -1,10 +1,10 @@
 {
-  "id": "f79a7007f16d",
+  "id": "ef76888586f3",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T10:19:27Z",
+  "at": "2026-12-01T10:19:44Z",
   "rc": 0,
-  "out": "still_running=0\r\nlog_bytes=365\r\nHB 4:1 5:1 16:1 17:1 18:1 19:1 23:1 25:0 32:0 33:0 34:1 35:1 36:1 39:1 \r\nHB 4:1 5:1 16:1 17:1 18:1 19:1 23:1 25:0 32:0 33:0 34:1 35:1 36:1 39:1 \r\nHB 4:1 5:1 16:1 17:1 18:1 19:1 23:1 25:0 32:0 33:0 34:1 35:1 36:1 39:1 \r\n",
+  "out": "lines=5\r\nCHG_COUNT=0\r\n",
   "err": "",
-  "seconds": 2.93,
-  "cmd": "$ErrorActionPreference='SilentlyContinue'\n$myself = $PID\n$targets = Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" |\n  Where-Object { $_.CommandLine -match 'btnl.g\\.ps1' -and $_.ProcessId -ne $myself }\n$targets | ForEach-Object { Stop-Process -Id $_.ProcessId -Force; Write-Output ('killed ' + $_.ProcessId) }\nStart-Sleep -Seconds 2\n$left = @(Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -match 'btnl.g\\.ps1' })\n'still_running=' + $left.Count\n'log_bytes=' + (Get-Item 'C:\\AX-Runtime\\btn.log').Length\nGet-Content 'C:\\AX-Runtime\\btn.log' -Tail 3"
+  "seconds": 0.54,
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; $t = Get-Content 'C:\\AX-Runtime\\btn.log'; 'lines=' + $t.Count; 'CHG_COUNT=' + @($t | Select-String 'CHG').Count; $t | Select-String 'CHG|PIN GPIO' | ForEach-Object { $_.Line }"
 }
