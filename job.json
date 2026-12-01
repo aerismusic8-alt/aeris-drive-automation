@@ -1,7 +1,6 @@
 {
-  "id": "86072a1258ef",
-  "cmd": "schtasks /Delete /TN AX-PC1-TTAttach /F 2>&1 | Select-Object -Last 1; schtasks /Create /TN AX-PC1-TTAttach /TR 'C:\\AX-Runtime\\pc1-agent\\tt-attach.bat' /SC HOURLY /MO 1 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1; schtasks /Query /TN AX-PC1-TTAttach /FO LIST | Select-String 'Status|Next Run' | ForEach-Object { $_.Line }",
-  "state": "done",
-  "created": "2026-12-01T03:00:54Z",
-  "doneAt": "2026-12-01T03:01:01Z"
+  "id": "03e5720afc29",
+  "cmd": "& 'C:\\Python314\\python.exe' -c \"import json,urllib.request; t=urllib.request.urlopen('http://127.0.0.1:9223/json/new?https://studio.tiktok.com/', data=b'', timeout=20).read(); print('NEWTAB', json.loads(t).get('type'))\" 2>&1 | Select-Object -Last 2; Start-Sleep 12; & 'C:\\Python314\\python.exe' -c \"import json,urllib.request; L=json.load(urllib.request.urlopen('http://127.0.0.1:9223/json/list',timeout=10)); [print('TAB', x.get('title')[:60], '|', x.get('url')[:80]) for x in L if x.get('type')=='page']\" 2>&1 | Select-Object -Last 6",
+  "state": "pending",
+  "created": "2026-12-01T03:35:33Z"
 }
