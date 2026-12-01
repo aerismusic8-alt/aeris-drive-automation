@@ -1,7 +1,6 @@
 {
-  "id": "7bed74cdbc85",
-  "cmd": "'BEAT=' + ((Select-String -Path 'C:\\AX-Runtime\\pc1-agent\\worker.py' -Pattern 'BEAT_EVERY' -SimpleMatch | Measure-Object).Count); 'SHA=' + (Get-FileHash 'C:\\AX-Runtime\\pc1-agent\\worker.py' -Algorithm SHA256).Hash.Substring(0,16); 'SIZE=' + (Get-Item 'C:\\AX-Runtime\\pc1-agent\\worker.py').Length; 'MTIME=' + (Get-Item 'C:\\AX-Runtime\\pc1-agent\\worker.py').LastWriteTime.ToString('yyyy-MM-dd HH:mm')",
-  "state": "done",
-  "created": "2026-12-01T01:52:53Z",
-  "doneAt": "2026-12-01T01:52:59Z"
+  "id": "77adf7db2bed",
+  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\worker.py' -Raw",
+  "state": "pending",
+  "created": "2026-12-01T01:53:21Z"
 }
