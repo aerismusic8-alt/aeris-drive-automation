@@ -1,6 +1,6 @@
 {
-  "id": "1b643ec85f9f",
-  "cmd": "cd 'C:\\AX-Runtime\\pc1-agent'; & 'C:\\Python314\\python.exe' tiktok_session.py --check 2>&1 | Select-Object -Last 12",
+  "id": "f597cee04428",
+  "cmd": "'PING=' + (Get-Date).ToUniversalTime().ToString('o')",
   "state": "pending",
-  "created": "2026-12-01T02:08:57Z"
+  "created": "2026-12-01T02:16:24Z"
 }
