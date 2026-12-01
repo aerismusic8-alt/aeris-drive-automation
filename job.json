@@ -1,6 +1,7 @@
 {
   "id": "48eb59976443",
   "cmd": "$ls='C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Local State'; $j=Get-Content $ls -Raw | ConvertFrom-Json; 'app_bound=' + [bool]$j.os_crypt.app_bound_encrypted_key; 'encrypted_key=' + [bool]$j.os_crypt.encrypted_key; 'cookie_rules=' + $j.profile.cookie_controls; 'SIZES:'; foreach ($f in @('Default\\Network\\Cookies','Local State','Default\\Preferences')) { $p = Join-Path 'C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data' $f; $p + ' = ' + (Get-Item $p -EA SilentlyContinue).Length }",
-  "state": "pending",
-  "created": "2026-12-01T02:36:12Z"
+  "state": "done",
+  "created": "2026-12-01T02:36:12Z",
+  "doneAt": "2026-12-01T02:36:20Z"
 }
