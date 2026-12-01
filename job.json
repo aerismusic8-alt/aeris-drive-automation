@@ -1,6 +1,7 @@
 {
   "id": "f2049ea0f07f",
   "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; $cfg='C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml'; & $cli compile --fqbn esp32:esp32:esp32 --build-path 'C:\\AX-Runtime\\build-scan' 'C:\\Users\\User\\Documents\\Arduino\\ButtonScan' --config-file $cfg 2>&1 | Select-String -Pattern 'error|Sketch uses' | Select-Object -Last 4; & $cli upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir 'C:\\AX-Runtime\\build-scan' --config-file $cfg 2>&1 | Select-String -Pattern 'Hash of data verified|error' | Select-Object -Last 2",
-  "state": "pending",
-  "created": "2026-12-01T10:16:19Z"
+  "state": "done",
+  "created": "2026-12-01T10:16:19Z",
+  "doneAt": "2026-12-01T10:16:32Z"
 }
