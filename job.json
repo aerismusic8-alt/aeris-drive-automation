@@ -1,7 +1,6 @@
 {
-  "id": "39d39223701d",
-  "cmd": "cd 'C:\\AX-Runtime\\pc1-agent'; & 'C:\\Python314\\python.exe' tiktok_session.py --check 2>&1 | Select-Object -Last 12",
-  "state": "done",
-  "created": "2026-12-01T01:49:24Z",
-  "doneAt": "2026-12-01T01:49:37Z"
+  "id": "737268f8c671",
+  "cmd": "'TZ=' + (tzutil /g); 'NOW=' + (Get-Date -Format o); 'UTC=' + (Get-Date).ToUniversalTime().ToString('o'); 'W32=' + ((w32tm /query /status 2>&1) -join ' | ').Substring(0,200)",
+  "state": "pending",
+  "created": "2026-12-01T01:50:08Z"
 }
