@@ -1,10 +1,10 @@
 {
-  "id": "365737ba3dfe",
+  "id": "1b643ec85f9f",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T01:54:49Z",
+  "at": "2026-12-01T02:13:13Z",
   "rc": 0,
-  "out": "SIZE=8898\r\nBEAT=2\r\nLOG:\r\n[2026-12-01T08:54:43.9377495+07:00] done\r\n[2026-12-01T08:54:46.1245657+07:00] start\r\n[2026-12-01T08:54:46.4194833+07:00] downloaded 8898 bytes\r\n[2026-12-01T08:54:46.4421328+07:00] replaced, restarting task\r\n[2026-12-01T08:54:48.5317875+07:00] done\r\n",
+  "out": "2026-12-01T09:16:41 profile copied to ax-prof-fjhs94py\r\n2026-12-01T09:18:10 cookies=0 tiktok=none\r\n2026-12-01T09:18:10 tiktok: not signed in -- sign in once in Chrome and this picks it up\r\n",
   "err": "",
-  "seconds": 0.58,
-  "cmd": "'SIZE=' + (Get-Item 'C:\\AX-Runtime\\pc1-agent\\worker.py').Length; 'BEAT=' + ((Select-String -Path 'C:\\AX-Runtime\\pc1-agent\\worker.py' -Pattern 'BEAT_EVERY' -SimpleMatch | Measure-Object).Count); 'LOG:'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\update-worker.log' -Tail 5"
+  "seconds": 302.89,
+  "cmd": "cd 'C:\\AX-Runtime\\pc1-agent'; & 'C:\\Python314\\python.exe' tiktok_session.py --check 2>&1 | Select-Object -Last 12"
 }
