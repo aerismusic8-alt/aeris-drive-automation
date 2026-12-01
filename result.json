@@ -1,10 +1,10 @@
 {
-  "id": "c09334ff2254",
+  "id": "6777c767cb59",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:18:55Z",
+  "at": "2026-12-01T02:20:56Z",
   "rc": 0,
-  "out": "started pid 18796\r\n",
+  "out": "--- out ---\r\n2026-12-01T09:19:23 profile copied to ax-prof-owawr0ae\r\n2026-12-01T09:19:52 cookies=0 tiktok=none\r\n2026-12-01T09:19:52 tiktok: not signed in -- sign in once in Chrome and this picks it up\r\n--- err ---\r\n--- running ---\r\nno\r\n",
   "err": "",
-  "seconds": 62.97,
-  "cmd": "Remove-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue; $p = Start-Process -FilePath 'C:\\Python314\\python.exe' -ArgumentList 'tiktok_session.py','--check' -WorkingDirectory 'C:\\AX-Runtime\\pc1-agent' -RedirectStandardOutput 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -RedirectStandardError 'C:\\AX-Runtime\\pc1-agent\\ttcheck.err' -PassThru -WindowStyle Hidden; 'started pid ' + $p.Id"
+  "seconds": 2.87,
+  "cmd": "'--- out ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue; '--- err ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.err' -Tail 5 -EA SilentlyContinue; '--- running ---'; if (Get-Process -Id 18796 -EA SilentlyContinue) {'yes'} else {'no'}"
 }
