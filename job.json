@@ -1,7 +1,6 @@
 {
-  "id": "fd8e078036e5",
-  "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; $cfg='C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml'; & $cli compile --fqbn esp32:esp32:esp32 --build-path 'C:\\AX-Runtime\\build-marquee' 'C:\\Users\\User\\Documents\\Arduino\\LCDMarquee' --config-file $cfg 2>&1 | Select-String -Pattern 'error|Sketch uses' | Select-Object -Last 3; & $cli upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir 'C:\\AX-Runtime\\build-marquee' --config-file $cfg 2>&1 | Select-String -Pattern 'Hash of data verified|error' | Select-Object -Last 2",
-  "state": "done",
-  "created": "2026-12-01T10:11:20Z",
-  "doneAt": "2026-12-01T10:11:28Z"
+  "id": "0f9d7e6d9e12",
+  "cmd": "$ErrorActionPreference='Continue'; $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $sp.Open(); $sp.DtrEnable=$false; $sp.RtsEnable=$true; Start-Sleep -Milliseconds 200; $sp.RtsEnable=$false; $end=(Get-Date).AddSeconds(8); $out=''; while ((Get-Date) -lt $end) { try { $out += $sp.ReadExisting() } catch {}; Start-Sleep -Milliseconds 120 }; $sp.Close(); '=== SERIAL ==='; $out",
+  "state": "pending",
+  "created": "2026-12-01T10:12:21Z"
 }
