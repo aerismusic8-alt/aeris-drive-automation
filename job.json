@@ -1,7 +1,6 @@
 {
-  "id": "5eda6e9c5353",
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -like '*btnlog.ps1*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force; 'stopped ' + $_.ProcessId }; 'log bytes=' + (Get-Item 'C:\\AX-Runtime\\btn.log').Length; '--- log ---'; Get-Content 'C:\\AX-Runtime\\btn.log' | Select-Object -Last 6",
-  "state": "done",
-  "created": "2026-12-01T10:18:48Z",
-  "doneAt": "2026-12-01T10:18:53Z"
+  "id": "8cdb8c53ef45",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'\n$killer = @'\n$me = $PID\nGet-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" |\n  Where-Object { $_.CommandLine -like '*-File C:\\AX-Runtime\\btnlog.ps1*' -and $_.ProcessId -ne $me } |\n  ForEach-Object { Stop-Process -Id $_.ProcessId -Force; Write-Output (\"killed \" + $_.ProcessId) }\n'@\nSet-Content -Path 'C:\\AX-Runtime\\kill_btnlog.ps1' -Value $killer -Encoding UTF8\n& powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'C:\\AX-Runtime\\kill_btnlog.ps1'\nStart-Sleep -Seconds 2\n$left = @(Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -like '*-File C:\\AX-Runtime\\btnlog.ps1*' })\n'still_running=' + $left.Count\n'log_bytes=' + (Get-Item 'C:\\AX-Runtime\\btn.log').Length\n'--- tail ---'\nGet-Content 'C:\\AX-Runtime\\btn.log' -Tail 4",
+  "state": "pending",
+  "created": "2026-12-01T10:19:09Z"
 }
