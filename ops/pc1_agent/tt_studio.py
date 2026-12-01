@@ -56,6 +56,13 @@ def main() -> int:
         print("  nav  :", evaluate(
             ws, "Array.from(document.querySelectorAll('a[href]'))"
                 ".map(a=>a.textContent.trim()).filter(Boolean).slice(0,14).join(' | ')")[:200])
+    # The dashboard numbers, in the page's own words — the follower count is the
+    # metric the revenue gate is judged on, so read it from the source.
+    evaluate(ws, f"location.href = {PAGES['home']!r}")
+    time.sleep(10)
+    text = evaluate(ws, "document.body.innerText.replace(/\\s+/g, ' ')")
+    print("--- dashboard text ---")
+    print(" ", text[:1200])
     ws.close()
     return 0
 
