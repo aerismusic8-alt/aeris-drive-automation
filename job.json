@@ -1,7 +1,6 @@
 {
-  "id": "0dd200bdc820",
-  "cmd": "schtasks /Create /TN AX-PC1-TTExport /TR 'cmd /c \"C:\\Python314\\python.exe\" \"C:\\AX-Runtime\\pc1-agent\\tiktok_session.py\" --check --restart-chrome > \"C:\\AX-Runtime\\pc1-agent\\ttcheck.log\" 2>&1' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1; Remove-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1",
-  "state": "done",
-  "created": "2026-12-01T02:26:24Z",
-  "doneAt": "2026-12-01T02:26:32Z"
+  "id": "587f0ff77dc9",
+  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 12 -EA SilentlyContinue; 'TS=', (Get-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue).LastWriteTime",
+  "state": "pending",
+  "created": "2026-12-01T02:27:53Z"
 }
