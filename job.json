@@ -1,6 +1,7 @@
 {
   "id": "86072a1258ef",
   "cmd": "schtasks /Delete /TN AX-PC1-TTAttach /F 2>&1 | Select-Object -Last 1; schtasks /Create /TN AX-PC1-TTAttach /TR 'C:\\AX-Runtime\\pc1-agent\\tt-attach.bat' /SC HOURLY /MO 1 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1; schtasks /Query /TN AX-PC1-TTAttach /FO LIST | Select-String 'Status|Next Run' | ForEach-Object { $_.Line }",
-  "state": "pending",
-  "created": "2026-12-01T03:00:54Z"
+  "state": "done",
+  "created": "2026-12-01T03:00:54Z",
+  "doneAt": "2026-12-01T03:01:01Z"
 }
