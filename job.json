@@ -1,6 +1,7 @@
 {
   "id": "f9b08d942069",
   "cmd": "(Get-Content 'C:\\AX-Runtime\\pc1-agent\\config.json' -Raw | ConvertFrom-Json).PSObject.Properties.Name -join ','",
-  "state": "pending",
-  "created": "2026-12-01T02:56:12Z"
+  "state": "done",
+  "created": "2026-12-01T02:56:12Z",
+  "doneAt": "2026-12-01T02:56:14Z"
 }
