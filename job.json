@@ -1,7 +1,6 @@
 {
-  "id": "6777c767cb59",
-  "cmd": "'--- out ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue; '--- err ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.err' -Tail 5 -EA SilentlyContinue; '--- running ---'; if (Get-Process -Id 18796 -EA SilentlyContinue) {'yes'} else {'no'}",
-  "state": "done",
-  "created": "2026-12-01T02:20:50Z",
-  "doneAt": "2026-12-01T02:20:56Z"
+  "id": "08d298ed65e9",
+  "cmd": "Get-ChildItem 'C:\\Users' -Directory | ForEach-Object { $ud = Join-Path $_.FullName 'AppData\\Local\\Google\\Chrome\\User Data'; if (Test-Path $ud) { $ck = Join-Path $ud 'Default\\Network\\Cookies'; $sz = if (Test-Path $ck) { (Get-Item $ck).Length } else { 0 }; $lm = if (Test-Path $ck) { (Get-Item $ck).LastWriteTime.ToString('MM-dd HH:mm') } else { '-' }; 'USER=' + $_.Name + ' cookies_bytes=' + $sz + ' mtime=' + $lm } }; 'SYSPROF=' + $env:LOCALAPPDATA",
+  "state": "pending",
+  "created": "2026-12-01T02:21:09Z"
 }
