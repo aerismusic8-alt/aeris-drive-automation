@@ -1,10 +1,10 @@
 {
-  "id": "1737185fb43e",
+  "id": "56b87986802e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T10:02:19Z",
+  "at": "2026-12-01T10:02:41Z",
   "rc": 0,
-  "out": "=== SERIAL ===\r\n(\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2d\u0e2d\u0e01\u0e21\u0e32)\r\n",
+  "out": "=== SERIAL (after reset) ===\r\nets Jul 29 2019 12:21:46\r\n\r\nrst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)\r\nconfigsip: 0, SPIWP:0xee\r\nclk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00\r\nmode:DIO, clock div:1\r\nload:0x3fff0030,len:1344\r\nload:0x40078000,len:13964\r\nload:0x40080400,len:3600\r\nentry 0x400805f0\r\n\r\nLCDMarquee: ????????????????????????????????? 3 ?????????????????? (?????????????????????????????????)\r\n\r\n",
   "err": "",
-  "seconds": 6.95,
-  "cmd": "$ErrorActionPreference='Continue'; $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $sp.ReadTimeout=1000; try { $sp.Open() } catch { 'OPEN_FAIL ' + $_.Exception.Message; exit 0 }; $end=(Get-Date).AddSeconds(6); $out=''; while ((Get-Date) -lt $end) { try { $out += $sp.ReadExisting() } catch {}; Start-Sleep -Milliseconds 200 }; $sp.Close(); '=== SERIAL ==='; if ($out.Trim().Length -eq 0) { '(\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2d\u0e2d\u0e01\u0e21\u0e32)' } else { $out }"
+  "seconds": 8.89,
+  "cmd": "$ErrorActionPreference='Continue'; $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $sp.ReadTimeout=1000; try { $sp.Open() } catch { 'OPEN_FAIL ' + $_.Exception.Message; exit 0 }; $sp.DtrEnable=$false; $sp.RtsEnable=$true; Start-Sleep -Milliseconds 200; $sp.RtsEnable=$false; $end=(Get-Date).AddSeconds(8); $out=''; while ((Get-Date) -lt $end) { try { $out += $sp.ReadExisting() } catch {}; Start-Sleep -Milliseconds 150 }; $sp.Close(); '=== SERIAL (after reset) ==='; if ($out.Trim().Length -eq 0) { '(\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25)' } else { $out }"
 }
