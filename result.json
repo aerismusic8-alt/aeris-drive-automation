@@ -1,10 +1,10 @@
 {
-  "id": "9251320ebd2c",
+  "id": "7bed74cdbc85",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T01:52:08Z",
+  "at": "2026-12-01T01:52:59Z",
   "rc": 0,
-  "out": "SRC_UTC=2026-12-01T01:52:12.0000000Z\r\n\r\nTuesday, December 1, 2026 8:52:12 AM\r\nNOW_UTC=2026-12-01T01:52:12.0104095Z\r\n\r\n\r\n",
+  "out": "BEAT=0\r\nSHA=753DE48002B80E91\r\nSIZE=6277\r\nMTIME=2026-11-29 17:06\r\n",
   "err": "",
-  "seconds": 3.98,
-  "cmd": "$r = Invoke-WebRequest -Uri 'https://api.github.com' -Method Head -UseBasicParsing -TimeoutSec 20; $d = [DateTime]::Parse($r.Headers.Date).ToUniversalTime(); 'SRC_UTC=' + $d.ToString('o'); Set-Date -Date $d.ToLocalTime(); 'NOW_UTC=' + (Get-Date).ToUniversalTime().ToString('o')"
+  "seconds": 3.19,
+  "cmd": "'BEAT=' + ((Select-String -Path 'C:\\AX-Runtime\\pc1-agent\\worker.py' -Pattern 'BEAT_EVERY' -SimpleMatch | Measure-Object).Count); 'SHA=' + (Get-FileHash 'C:\\AX-Runtime\\pc1-agent\\worker.py' -Algorithm SHA256).Hash.Substring(0,16); 'SIZE=' + (Get-Item 'C:\\AX-Runtime\\pc1-agent\\worker.py').Length; 'MTIME=' + (Get-Item 'C:\\AX-Runtime\\pc1-agent\\worker.py').LastWriteTime.ToString('yyyy-MM-dd HH:mm')"
 }
