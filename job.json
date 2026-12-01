@@ -1,6 +1,7 @@
 {
   "id": "adb43a38256f",
   "cmd": "Get-Content 'C:\\AX-Runtime\\btn.log' -Raw",
-  "state": "pending",
-  "created": "2026-12-01T10:18:22Z"
+  "state": "done",
+  "created": "2026-12-01T10:18:22Z",
+  "doneAt": "2026-12-01T10:18:26Z"
 }
