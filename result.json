@@ -1,10 +1,10 @@
 {
-  "id": "3ad90bfd20a0",
+  "id": "ec2ca56dbefe",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T09:16:31Z",
+  "at": "2026-12-01T09:16:47Z",
   "rc": 0,
-  "out": "=== recentworkspace ===\r\n{\"recentRoots\":[\"file:///c%3A/Users/User/Documents/Arduino/SmartRelayESP32_V3\",\"file:///c%3A/Users/User/Documents/Arduino/SmartRelayESP32\",\"file:///c%3A/Users/User/Documents/Arduino/SmartRelayESP32_V4\"]}\n\r\n=== recent-sketches ===\r\n{\n  \"file:///c%3A/Users/User/Documents/Arduino/SmartRelayESP32_V4\": 1785982400120,\n  \"file:///c%3A/Users/User/Documents/Arduino/Blink\": 1785750257136,\n  \"file:///c%3A/Users/User/Documents/Arduino/SmartRelayESP32\": 1786007699169,\n  \"file:///c%3A/Users/User/Documents/Arduino/SmartRelayESP32_V3\": 1796116159105\n}\r\n=== settings ===\r\n{\r\n  \"window.titleBarStyle\": \"native\",\r\n  \"editor.fontSize\": 14,\r\n  \"workbench.colorTheme\": \"arduino-theme\",\r\n  \"files.autoSave\": \"afterDelay\",\r\n  \"editor.quickSuggestions\": {\r\n    \"other\": false,\r\n    \"comments\": false,\r\n    \"strings\": false\r\n  },\r\n  \"arduino.window.autoScale\": true,\r\n  \"window.zoomLevel\": 0,\r\n  \"arduino.compile.verbose\": false,\r\n  \"arduino.compile.warnings\": \"None\",\r\n  \"arduino.upload.verbose\": false,\r\n  \"arduino.upload.verify\": false,\r\n  \"arduino.sketchbook.showAllFiles\": false\r\n}\r\n",
+  "out": "2026-08-03 01:43  477  C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\config.h\r\n2026-08-03 01:44  1720  C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\lcd.cpp\r\n2026-08-03 01:14  175  C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\lcd.h\r\n2026-08-03 02:42  2497  C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\relay.cpp\r\n2026-08-03 01:43  216  C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\relay.h\r\n2026-08-06 16:42  4120  C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\SmartRelayESP32_V3.ino\r\n=== arduino-cli.yaml ===\r\nboard_manager:\n    additional_urls:\n        - https://dl.espressif.com/dl/package_esp32_index.json\ndirectories:\n    builtin:\n        libraries: C:\\Users\\User\\AppData\\Local\\Arduino15\\libraries\n    data: c:\\Users\\User\\AppData\\Local\\Arduino15\n    user: c:\\Users\\User\\Documents\\Arduino\nlocale: en\n\r\n",
   "err": "",
-  "seconds": 0.6,
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; '=== recentworkspace ==='; Get-Content 'C:\\Users\\User\\.arduinoIDE\\recentworkspace.json' -Raw; '=== recent-sketches ==='; Get-Content 'C:\\Users\\User\\.arduinoIDE\\recent-sketches.json' -Raw; '=== settings ==='; (Get-Content 'C:\\Users\\User\\.arduinoIDE\\settings.json' -Raw)"
+  "seconds": 0.58,
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3' -Recurse | ForEach-Object { $_.LastWriteTime.ToString('yyyy-MM-dd HH:mm') + '  ' + $_.Length + '  ' + $_.FullName }; '=== arduino-cli.yaml ==='; Get-Content 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' -Raw"
 }
