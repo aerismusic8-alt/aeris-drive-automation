@@ -1,6 +1,7 @@
 {
   "id": "778915cd9616",
   "cmd": "[IO.File]::WriteAllBytes('C:\\AX-Runtime\\pc1-agent\\ttcheck.bat',[Convert]::FromBase64String('QGVjaG8gb2ZmCnNldCBIVFRQX1BST1hZPQpzZXQgSFRUUFNfUFJPWFk9CnNldCBBTExfUFJPWFk9CnNldCBOT19QUk9YWT0qCiJDOlxQeXRob24zMTRccHl0aG9uLmV4ZSIgIkM6XEFYLVJ1bnRpbWVccGMxLWFnZW50XHRpa3Rva19zZXNzaW9uLnB5IiAlKiA+ICJDOlxBWC1SdW50aW1lXHBjMS1hZ2VudFx0dGNoZWNrLmxvZyIgMj4mMQo=')); schtasks /Create /TN AX-PC1-TTExport /TR 'C:\\AX-Runtime\\pc1-agent\\ttcheck.bat --check --restart-chrome' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1; Remove-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1",
-  "state": "pending",
-  "created": "2026-12-01T02:28:30Z"
+  "state": "done",
+  "created": "2026-12-01T02:28:30Z",
+  "doneAt": "2026-12-01T02:28:33Z"
 }
