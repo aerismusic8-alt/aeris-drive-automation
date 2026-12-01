@@ -1,0 +1,66 @@
+name: AX PC1 Heal (กู้ worker บน PC1)
+
+# The worker is the only thing that runs commands on PC1, so when the worker
+# itself dies there is nobody left to ask. The self-hosted runner is a second,
+# independent way in: it starts the machine's scheduled tasks again from
+# outside the loop. Dispatch this when `ctl.py health` goes stale.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ax-pc1-heal
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  heal:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 15
+    steps:
+      - name: Where are we
+        shell: pwsh
+        run: |
+          "HOST=$env:COMPUTERNAME"
+          "USER=$([Security.Principal.WindowsIdentity]::GetCurrent().Name)"
+          "PY=$((Get-Command python.exe -ErrorAction SilentlyContinue).Source)"
+          "NOW=$((Get-Date).ToUniversalTime().ToString('o'))"
+
+      - name: What the worker said last
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $log = 'C:\AX-Runtime\pc1-agent\worker.log'
+          if (Test-Path $log) { Get-Content $log -Tail 25 } else { "no worker.log" }
+          $w = 'C:\AX-Runtime\pc1-agent\watchdog.log'
+          if (Test-Path $w) { '--- watchdog ---'; Get-Content $w -Tail 10 }
+
+      - name: Task states before
+        shell: pwsh
+        continue-on-error: true
+        run: schtasks /Query /FO CSV /NH | Select-String 'AX-PC1' | ForEach-Object { $_.Line }
+
+      - name: Install the tasks if missing, then start the loop
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $root = 'C:\AX-Runtime\pc1-agent'
+          $script = Join-Path $root 'install-system-tasks.ps1'
+          if (-not (Test-Path $script)) {
+            Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/install-system-tasks.ps1' -OutFile $script -UseBasicParsing -TimeoutSec 60
+          }
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script
+          schtasks /End /TN AX-PC1-Worker-SYS 2>$null
+          Start-Sleep 2
+          schtasks /Run /TN AX-PC1-Worker-SYS
+
+      - name: Task states after, and is a python running
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          Start-Sleep 5
+          schtasks /Query /FO CSV /NH | Select-String 'AX-PC1' | ForEach-Object { $_.Line }
+          $p = Get-Process python -ErrorAction SilentlyContinue
+          if ($p) { "python pid(s): " + (($p | Select-Object -ExpandProperty Id) -join ',') } else { 'NO python running' }
