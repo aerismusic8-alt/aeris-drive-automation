@@ -1,7 +1,6 @@
 {
-  "id": "f9b08d942069",
-  "cmd": "(Get-Content 'C:\\AX-Runtime\\pc1-agent\\config.json' -Raw | ConvertFrom-Json).PSObject.Properties.Name -join ','",
-  "state": "done",
-  "created": "2026-12-01T02:56:12Z",
-  "doneAt": "2026-12-01T02:56:14Z"
+  "id": "fdc7e4ecc95f",
+  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; $u='https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/tt_attach.py?ref=main'; Invoke-WebRequest -Uri $u -Headers @{'Accept'='application/vnd.github.raw'} -OutFile \"$root\\tt_attach.py\" -UseBasicParsing -TimeoutSec 60; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" --save --upload 2>&1 | Select-Object -Last 5",
+  "state": "pending",
+  "created": "2026-12-01T02:56:32Z"
 }
