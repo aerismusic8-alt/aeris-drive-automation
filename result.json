@@ -1,10 +1,10 @@
 {
-  "id": "4ebf0aefb484",
+  "id": "49cd89679575",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:30:45Z",
+  "at": "2026-12-01T02:32:04Z",
   "rc": 0,
-  "out": "SUCCESS: The scheduled task \"AX-PC1-TTExport\" has successfully been created.\r\nSUCCESS: Attempted to run the scheduled task \"AX-PC1-TTExport\".\r\n",
+  "out": "2026-12-01T09:30:50 reading the live profile at C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\r\n",
   "err": "",
-  "seconds": 0.72,
-  "cmd": "schtasks /Create /TN AX-PC1-TTExport /TR 'C:\\AX-Runtime\\pc1-agent\\ttcheck.bat --check --in-place' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1; Remove-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1"
+  "seconds": 0.5,
+  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue"
 }
