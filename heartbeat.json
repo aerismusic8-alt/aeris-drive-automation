@@ -1,7 +1,7 @@
 {
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T01:54:53Z",
-  "status": "DONE 365737ba3dfe rc=0",
-  "uptime_s": 4,
+  "at": "2026-12-01T01:56:31Z",
+  "status": "READ_FAILED=ConnectionAbortedError: [Errno 10053] An established connection was aborted by the software in your host machine",
+  "uptime_s": 101,
   "branch": "ax-pc1"
 }
