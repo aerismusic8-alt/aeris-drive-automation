@@ -1,6 +1,7 @@
 {
   "id": "f5db47c11cef",
   "cmd": "Get-Process | Where-Object { $_.ProcessName -match 'arduino|java|code|notepad|explorer' } | Select-Object ProcessName,Id,MainWindowTitle | Format-Table -AutoSize | Out-String -Width 200",
-  "state": "pending",
-  "created": "2026-12-01T09:15:46Z"
+  "state": "done",
+  "created": "2026-12-01T09:15:46Z",
+  "doneAt": "2026-12-01T09:15:49Z"
 }
