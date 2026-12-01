@@ -1,7 +1,6 @@
 {
-  "id": "587f0ff77dc9",
-  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 12 -EA SilentlyContinue; 'TS=', (Get-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue).LastWriteTime",
-  "state": "done",
-  "created": "2026-12-01T02:27:53Z",
-  "doneAt": "2026-12-01T02:28:02Z"
+  "id": "b0aa95612197",
+  "cmd": "schtasks /Create /TN AX-PC1-TTExport /TR 'cmd /c \"set HTTP_PROXY=\\&\\&set HTTPS_PROXY=\\&\\&set ALL_PROXY=\\&\\&set NO_PROXY=* \\&\\&\"C:\\Python314\\python.exe\" \"C:\\AX-Runtime\\pc1-agent\\tiktok_session.py\" --check --restart-chrome > \"C:\\AX-Runtime\\pc1-agent\\ttcheck.log\" 2>\\&\\&1' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 2; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1",
+  "state": "pending",
+  "created": "2026-12-01T02:28:13Z"
 }
