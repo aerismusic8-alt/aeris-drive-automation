@@ -143,6 +143,9 @@ jobs:
           # release; the job token can do both in this repo.
           AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AX_RELEASE_COUNT: ${{ github.event.inputs.count || '2' }}
+          # K (2026-12-01): two new songs a day, counted in
+          # work/release-daily.json so the three ticks cannot add up to six.
+          AX_RELEASE_DAILY_CAP: '2'
           AX_RELEASE_SPREAD: ${{ github.event.inputs.spread || '8' }}
           AX_RELEASE_CH: ch3
         run: |

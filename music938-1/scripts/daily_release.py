@@ -195,6 +195,25 @@ def main() -> int:
     ledger = music / "work" / "release-state.json"
     before = ledger.read_bytes() if ledger.exists() else b"{}"
 
+    # K (2026-12-01): two new songs a day. The rail ticks three times, so without
+    # a day counter the same schedule publishes six. The counter lives in the
+    # repo next to the ledger, so a tick that finds the day already full is a
+    # clean no-op rather than a burst.
+    cap = int(os.environ.get("AX_RELEASE_DAILY_CAP", "2"))
+    counter = music / "work" / "release-daily.json"
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    try:
+        day = json.loads(counter.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        day = {}
+    if day.get("date") != today:
+        day = {"date": today, "released": 0}
+    left = cap - int(day.get("released", 0))
+    if left <= 0:
+        print(f"{today}: {cap}/{cap} songs already released today — nothing to do")
+        return 0
+    args.count = min(args.count, left)
+
     prog = Path(tempfile.mkdtemp(prefix="ax-progress-")) / "progress.txt"
     cmd = [sys.executable, str(music / "scripts" / "release.py"), "--next", "--public",
            "--ch", args.ch, "--count", str(args.count), "--spread", str(args.spread),
@@ -211,6 +230,18 @@ def main() -> int:
     if prog.exists():
         print("--- progress ---")
         print(prog.read_text(encoding="utf-8").strip())
+
+    if not args.dry_run and rc == 0:
+        try:
+            added = len(set(json.loads(ledger.read_text(encoding="utf-8"))) -
+                        set(json.loads(before.decode("utf-8") or "{}")))
+        except (OSError, ValueError):
+            added = 0
+        if added:
+            day["released"] = int(day.get("released", 0)) + added
+            counter.parent.mkdir(parents=True, exist_ok=True)
+            counter.write_text(json.dumps(day, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"daily counter: {day['released']}/{cap} on {today}")
 
     if args.dry_run:
         return 0
