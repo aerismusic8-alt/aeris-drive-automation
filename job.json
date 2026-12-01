@@ -1,7 +1,6 @@
 {
-  "id": "737268f8c671",
-  "cmd": "'TZ=' + (tzutil /g); 'NOW=' + (Get-Date -Format o); 'UTC=' + (Get-Date).ToUniversalTime().ToString('o'); 'W32=' + ((w32tm /query /status 2>&1) -join ' | ').Substring(0,200)",
-  "state": "done",
-  "created": "2026-12-01T01:50:08Z",
-  "doneAt": "2026-12-01T01:50:09Z"
+  "id": "2e1d2fc9e0ca",
+  "cmd": "w32tm /config /manualpeerlist:'time.windows.com,0x8' /syncfromflags:manual /update 2>&1; Restart-Service w32time -Force 2>&1; Start-Sleep 3; w32tm /resync /force 2>&1; Start-Sleep 2; 'NOW=' + (Get-Date).ToUniversalTime().ToString('o')",
+  "state": "pending",
+  "created": "2026-12-01T01:50:26Z"
 }
