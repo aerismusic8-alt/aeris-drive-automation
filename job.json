@@ -1,6 +1,7 @@
 {
   "id": "f25e268c650d",
   "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/tiktok_session.py' -OutFile \"$root\\tiktok_session.py\" -UseBasicParsing -TimeoutSec 60; 'bytes=' + (Get-Item \"$root\\tiktok_session.py\").Length; Remove-Item \"$root\\ttcheck.log\" -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1",
-  "state": "pending",
-  "created": "2026-12-01T02:30:26Z"
+  "state": "done",
+  "created": "2026-12-01T02:30:26Z",
+  "doneAt": "2026-12-01T02:30:29Z"
 }
