@@ -1,6 +1,7 @@
 {
   "id": "6612b3f2b105",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; $cfg='C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml'; '### cores'; & $cli core list --config-file $cfg 2>&1 | Select-Object -Last 5; '### libs'; & $cli lib list --config-file $cfg 2>&1 | Select-Object -Last 12",
-  "state": "pending",
-  "created": "2026-12-01T09:18:22Z"
+  "state": "done",
+  "created": "2026-12-01T09:18:22Z",
+  "doneAt": "2026-12-01T09:18:29Z"
 }
