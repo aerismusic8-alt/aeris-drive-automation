@@ -1,7 +1,6 @@
 {
-  "id": "d0ec3c2633cc",
-  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 8 -EA SilentlyContinue; '--- chrome ---'; (Get-Process chrome -EA SilentlyContinue | Measure-Object).Count; '--- port ---'; try { (Invoke-WebRequest 'http://127.0.0.1:9223/json/version' -UseBasicParsing -TimeoutSec 3).StatusCode } catch { 'no port: ' + $_.Exception.Message.Substring(0,[Math]::Min(60,$_.Exception.Message.Length)) }",
-  "state": "done",
-  "created": "2026-12-01T02:32:51Z",
-  "doneAt": "2026-12-01T02:33:02Z"
+  "id": "128f2f5fdc46",
+  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/tiktok_session.py' -OutFile \"$root\\tiktok_session.py\" -UseBasicParsing -TimeoutSec 60; Remove-Item \"$root\\ttcheck.log\" -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1",
+  "state": "pending",
+  "created": "2026-12-01T02:33:32Z"
 }
