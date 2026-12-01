@@ -1,6 +1,7 @@
 {
   "id": "6ce4841cd487",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; Get-CimInstance Win32_Process -Filter \"Name like '%arduino%'\" | Where-Object { $_.CommandLine -and $_.CommandLine.Length -gt 60 } | Select-Object ProcessId,CommandLine | ForEach-Object { 'PID ' + $_.ProcessId + ' :: ' + $_.CommandLine.Substring(0,[Math]::Min(220,$_.CommandLine.Length)) }; '--- recent .ino ---'; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino' -Recurse -Filter *.ino | Sort-Object LastWriteTime -Descending | Select-Object -First 8 | ForEach-Object { $_.LastWriteTime.ToString('yyyy-MM-dd HH:mm') + '  ' + $_.Length + '  ' + $_.FullName }; '--- .arduinoIDE ---'; Get-ChildItem 'C:\\Users\\User\\.arduinoIDE' -File | ForEach-Object { $_.Name + ' ' + $_.LastWriteTime.ToString('yyyy-MM-dd HH:mm') }",
-  "state": "pending",
-  "created": "2026-12-01T09:16:05Z"
+  "state": "done",
+  "created": "2026-12-01T09:16:05Z",
+  "doneAt": "2026-12-01T09:16:11Z"
 }
