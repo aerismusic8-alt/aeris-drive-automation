@@ -1,10 +1,10 @@
 {
-  "id": "6165e6a39b5e",
+  "id": "78552335028d",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T01:48:41Z",
+  "at": "2026-12-01T01:49:04Z",
   "rc": 0,
-  "out": "CHROME=True\r\nTT_SESSION=11/29/2026 18:23:51\r\nFREE_GB=317.6\r\nWORKER_LOG:\r\n08:47:54 NO_JOB\r\n08:48:06 NO_JOB\r\n08:48:18 NO_JOB\r\n08:48:29 NO_JOB\r\n",
+  "out": "usage: tiktok_session.py [-h] [--check] [--restart-chrome]\r\n\r\noptions:\r\n  -h, --help        show this help message and exit\r\n  --check           report only, never upload\r\n  --restart-chrome  close Chrome briefly if the cookie store is locked\r\n",
   "err": "",
-  "seconds": 5.84,
-  "cmd": "'CHROME=' + (Test-Path 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'); 'TT_SESSION=' + ((Get-Item 'C:\\AX-Runtime\\pc1-agent\\session-export.log' -EA SilentlyContinue).LastWriteTime); 'FREE_GB=' + [math]::Round((Get-PSDrive C).Free/1GB,1); 'WORKER_LOG:'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\worker.log' -Tail 4"
+  "seconds": 9.87,
+  "cmd": "cd 'C:\\AX-Runtime\\pc1-agent'; & 'C:\\Python314\\python.exe' tiktok_session.py --help 2>&1 | Select-Object -First 15"
 }
