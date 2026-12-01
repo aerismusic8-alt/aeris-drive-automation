@@ -1,10 +1,10 @@
 {
-  "id": "fdc7e4ecc95f",
+  "id": "171b1bc22f76",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:56:40Z",
+  "at": "2026-12-01T02:57:07Z",
   "rc": 0,
-  "out": "    cfg = json.loads(STATE.read_text(encoding=\"utf-8\"))\r\n  File \"C:\\Python314\\Lib\\json\\__init__.py\", line 341, in loads\r\n    raise JSONDecodeError(\"Unexpected UTF-8 BOM (decode using utf-8-sig)\",\r\n                          s, 0)\r\njson.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)\r\n",
+  "out": "cookies=34 tiktok=cmpl_token,d_ticket,delay_guest_mode_vid,last_login_method,last_visited_page,msToken,multi_sids,odin_tt,passport_fe_beating_status,perf_feed_cache,s_v_web_id,sessionid,sessionid_ss,sid_guard,sid_tt,sid_ucp_v1,ssid_ucp_v1,store-country-code,store-country-code-src,store-country-sign,store-idc,tiktok_webapp_theme,tiktok_webapp_theme_source,tt-target-idc,tt-target-idc-sign,tt_chain_token,tt_csrf_token,tt_session_tlb_tag,tt_ticket_guard_has_set_public_key,ttwid,uid_tt,uid_tt_ss,x-web-secsdk-uid\r\ntiktok: signed in\r\nstate saved to config.json\r\n2026-12-01T09:57:11 uploaded 34 cookie(s) to AERIS_STORAGE_STATE_B64\r\n",
   "err": "",
-  "seconds": 1.5,
-  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; $u='https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/tt_attach.py?ref=main'; Invoke-WebRequest -Uri $u -Headers @{'Accept'='application/vnd.github.raw'} -OutFile \"$root\\tt_attach.py\" -UseBasicParsing -TimeoutSec 60; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" --save --upload 2>&1 | Select-Object -Last 5"
+  "seconds": 3.8,
+  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; foreach ($f in @('tt_attach.py','tiktok_session.py')) { $u='https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/' + $f + '?ref=main'; Invoke-WebRequest -Uri $u -Headers @{'Accept'='application/vnd.github.raw'} -OutFile \"$root\\$f\" -UseBasicParsing -TimeoutSec 60 }; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" --save --upload 2>&1 | Select-Object -Last 5"
 }
