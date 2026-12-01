@@ -1,10 +1,10 @@
 {
-  "id": "fc52b1bf8dac",
+  "id": "1737185fb43e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T10:01:45Z",
+  "at": "2026-12-01T10:02:19Z",
   "rc": 0,
-  "out": "Writing at 0x0003cece... (70 %)\r\nWriting at 0x000467b9... (80 %)\r\nWriting at 0x0004bb81... (90 %)\r\nWriting at 0x000512ed... (100 %)\r\nWrote 278816 bytes (155691 compressed) at 0x00010000 in 2.7 seconds (effective 828.0 kbit/s)...\r\nHash of data verified.\r\n\r\nLeaving...\r\nHard resetting via RTS pin...\r\nNew upload port: COM3 (serial)\r\nUPLOAD_RC=0\r\n",
+  "out": "=== SERIAL ===\r\n(\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2d\u0e2d\u0e01\u0e21\u0e32)\r\n",
   "err": "",
-  "seconds": 14.71,
-  "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; & $cli upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir 'C:\\AX-Runtime\\build-marquee' --config-file 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' 2>&1 | Select-Object -Last 10; 'UPLOAD_RC=' + $LASTEXITCODE"
+  "seconds": 6.95,
+  "cmd": "$ErrorActionPreference='Continue'; $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $sp.ReadTimeout=1000; try { $sp.Open() } catch { 'OPEN_FAIL ' + $_.Exception.Message; exit 0 }; $end=(Get-Date).AddSeconds(6); $out=''; while ((Get-Date) -lt $end) { try { $out += $sp.ReadExisting() } catch {}; Start-Sleep -Milliseconds 200 }; $sp.Close(); '=== SERIAL ==='; if ($out.Trim().Length -eq 0) { '(\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2d\u0e2d\u0e01\u0e21\u0e32)' } else { $out }"
 }
