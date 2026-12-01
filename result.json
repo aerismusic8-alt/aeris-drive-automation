@@ -1,10 +1,10 @@
 {
-  "id": "0f9d7e6d9e12",
+  "id": "63e4b8973da1",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T10:12:24Z",
+  "at": "2026-12-01T10:13:52Z",
   "rc": 0,
-  "out": "=== SERIAL ===\r\nets Jul 29 2019 12:21:46\r\n\r\nrst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)\r\nconfigsip: 0, SPIWP:0xee\r\nclk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00\r\nmode:DIO, clock div:1\r\nload:0x3fff0030,len:1344\r\nload:0x40078000,len:13964\r\nload:0x40080400,len:3600\r\nentry 0x400805f0\r\n\r\nLCDMarquee: scroll + button on/off (no relays)\r\nbuttons: GPIO32=LOW(???????????????????) GPIO33=LOW(???????????????????) GPIO25=LOW(???????????????????) GPIO4=HIGH GPIO16=HIGH GPIO17=HIGH\r\nI2C scan:\r\n  found 0x27  <-- LCD\nDISPLAY: ON\r\n\r\n",
+  "out": "=== SERIAL (0 chars) ===\r\n\r\n",
   "err": "",
-  "seconds": 9.14,
-  "cmd": "$ErrorActionPreference='Continue'; $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $sp.Open(); $sp.DtrEnable=$false; $sp.RtsEnable=$true; Start-Sleep -Milliseconds 200; $sp.RtsEnable=$false; $end=(Get-Date).AddSeconds(8); $out=''; while ((Get-Date) -lt $end) { try { $out += $sp.ReadExisting() } catch {}; Start-Sleep -Milliseconds 120 }; $sp.Close(); '=== SERIAL ==='; $out"
+  "seconds": 12.65,
+  "cmd": "$ErrorActionPreference='Continue'; $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $sp.Open(); $end=(Get-Date).AddSeconds(12); $out=''; while ((Get-Date) -lt $end) { try { $out += $sp.ReadExisting() } catch {}; Start-Sleep -Milliseconds 100 }; $sp.Close(); $o=$out.Trim(); '=== SERIAL (' + $o.Length + ' chars) ==='; if ($o.Length -gt 1200) { $o.Substring(0,1200) + '...[\u0e15\u0e31\u0e14]' } else { $o }"
 }
