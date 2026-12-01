@@ -1,10 +1,10 @@
 {
-  "id": "0e0e76cf89a0",
+  "id": "0dd200bdc820",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:26:08Z",
+  "at": "2026-12-01T02:26:32Z",
   "rc": 0,
-  "out": " USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME\r\n user                  console             1  Active      none   11/30/2026 5:35 PM\r\nUSERS:\r\nAdministrator=False\r\nCodexSandboxOffline=False\r\nCodexSandboxOnline=False\r\nDefaultAccount=False\r\nGuest=False\r\nUser=True\r\nWDAGUtilityAccount=False\r\n",
+  "out": "schtasks : WARNING: Task may not run because /ST is earlier than current time.\r\nAt line:1 char:8\r\n+ $o = @(schtasks /Create /TN AX-PC1-TTExport /TR 'cmd /c \"C:\\Python314 ...\r\n+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (WARNING: Task m...n current time.:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nSUCCESS: The scheduled task \"AX-PC1-TTExport\" has successfully been created.\r\nSUCCESS: Attempted to run the scheduled task \"AX-PC1-TTExport\".\r\n",
   "err": "",
-  "seconds": 8.37,
-  "cmd": "query user 2>&1; 'USERS:'; Get-LocalUser | Select-Object Name,Enabled | ForEach-Object { $_.Name + '=' + $_.Enabled }"
+  "seconds": 1.28,
+  "cmd": "schtasks /Create /TN AX-PC1-TTExport /TR 'cmd /c \"C:\\Python314\\python.exe\" \"C:\\AX-Runtime\\pc1-agent\\tiktok_session.py\" --check --restart-chrome > \"C:\\AX-Runtime\\pc1-agent\\ttcheck.log\" 2>&1' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1; Remove-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1"
 }
