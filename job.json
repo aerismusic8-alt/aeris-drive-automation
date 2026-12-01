@@ -1,6 +1,7 @@
 {
   "id": "8582657debc5",
   "cmd": "[IO.File]::WriteAllBytes('C:\\AX-Runtime\\pc1-agent\\tt-attach.bat',[Convert]::FromBase64String('QGVjaG8gb2ZmCnNldCBIVFRQX1BST1hZPQpzZXQgSFRUUFNfUFJPWFk9CnNldCBBTExfUFJPWFk9CiJDOlxQeXRob24zMTRccHl0aG9uLmV4ZSIgIkM6XEFYLVJ1bnRpbWVccGMxLWFnZW50XHR0X2F0dGFjaC5weSIgLS1zYXZlIC0tdXBsb2FkID4+ICJDOlxBWC1SdW50aW1lXHBjMS1hZ2VudFx0dF9hdHRhY2gubG9nIiAyPiYxCg==')); schtasks /Change /TN AX-PC1-TTAttach /SC HOURLY /MO 1 2>&1 | Select-Object -Last 1; schtasks /Query /TN AX-PC1-TTAttach /FO LIST | Select-String 'Status|Next Run|Task To Run' | ForEach-Object { $_.Line }",
-  "state": "pending",
-  "created": "2026-12-01T03:00:39Z"
+  "state": "done",
+  "created": "2026-12-01T03:00:39Z",
+  "doneAt": "2026-12-01T03:00:45Z"
 }
