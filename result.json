@@ -1,10 +1,10 @@
 {
-  "id": "63aacb3ce5f0",
+  "id": "fc52b1bf8dac",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T10:01:12Z",
+  "at": "2026-12-01T10:01:45Z",
   "rc": 0,
-  "out": "### ports\r\nOK | Silicon Labs CP210x USB to UART Bridge (COM3) | USB\\VID_10C4&PID_EA60\\0001\r\nOK | Communications Port (COM1) | ACPI\\PNP0501\\1\r\nUnknown | ECP Printer Port (LPT1) | ACPI\\PNP0401\\4&2BF6A00E&0\r\nUnknown | USB Serial Device (COM4) | USB\\VID_04E8&PID_6860&MI_01\\7&9E36884&0&0001\r\n### usb-serial / unknown devices\r\nOK | Ports | Silicon Labs CP210x USB to UART Bridge (COM3)\r\n",
+  "out": "Writing at 0x0003cece... (70 %)\r\nWriting at 0x000467b9... (80 %)\r\nWriting at 0x0004bb81... (90 %)\r\nWriting at 0x000512ed... (100 %)\r\nWrote 278816 bytes (155691 compressed) at 0x00010000 in 2.7 seconds (effective 828.0 kbit/s)...\r\nHash of data verified.\r\n\r\nLeaving...\r\nHard resetting via RTS pin...\r\nNew upload port: COM3 (serial)\r\nUPLOAD_RC=0\r\n",
   "err": "",
-  "seconds": 5.59,
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; '### ports'; Get-PnpDevice -Class Ports | ForEach-Object { $_.Status + ' | ' + $_.FriendlyName + ' | ' + $_.InstanceId }; '### usb-serial / unknown devices'; Get-PnpDevice | Where-Object { $_.FriendlyName -match 'CH34|CP210|FT232|USB-SERIAL|Silicon|Unknown' } | ForEach-Object { $_.Status + ' | ' + $_.Class + ' | ' + $_.FriendlyName }"
+  "seconds": 14.71,
+  "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; & $cli upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir 'C:\\AX-Runtime\\build-marquee' --config-file 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' 2>&1 | Select-Object -Last 10; 'UPLOAD_RC=' + $LASTEXITCODE"
 }
