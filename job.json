@@ -1,7 +1,6 @@
 {
-  "id": "6165e6a39b5e",
-  "cmd": "'CHROME=' + (Test-Path 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'); 'TT_SESSION=' + ((Get-Item 'C:\\AX-Runtime\\pc1-agent\\session-export.log' -EA SilentlyContinue).LastWriteTime); 'FREE_GB=' + [math]::Round((Get-PSDrive C).Free/1GB,1); 'WORKER_LOG:'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\worker.log' -Tail 4",
-  "state": "done",
-  "created": "2026-12-01T01:48:40Z",
-  "doneAt": "2026-12-01T01:48:41Z"
+  "id": "78552335028d",
+  "cmd": "cd 'C:\\AX-Runtime\\pc1-agent'; & 'C:\\Python314\\python.exe' tiktok_session.py --help 2>&1 | Select-Object -First 15",
+  "state": "pending",
+  "created": "2026-12-01T01:49:05Z"
 }
