@@ -1,10 +1,10 @@
 {
-  "id": "bd04aed86ace",
+  "id": "48eb59976443",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:35:54Z",
+  "at": "2026-12-01T02:36:20Z",
   "rc": 0,
-  "out": "SUCCESS: The scheduled task \"AX-PC1-TTExport\" has been terminated successfully.\r\nVER=158.0.8127.37\r\nCHROME_NOW=16\r\n",
+  "out": "app_bound=True\r\nencrypted_key=True\r\ncookie_rules=\r\nSIZES:\r\nC:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Network\\Cookies = 1146880\r\nC:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Local State = 48273\r\nC:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Preferences = 105320\r\n",
   "err": "",
-  "seconds": 0.63,
-  "cmd": "schtasks /End /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1; 'VER=' + (Get-Item 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe').VersionInfo.ProductVersion; 'CHROME_NOW=' + (Get-Process chrome -EA SilentlyContinue | Measure-Object).Count"
+  "seconds": 1.13,
+  "cmd": "$ls='C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Local State'; $j=Get-Content $ls -Raw | ConvertFrom-Json; 'app_bound=' + [bool]$j.os_crypt.app_bound_encrypted_key; 'encrypted_key=' + [bool]$j.os_crypt.encrypted_key; 'cookie_rules=' + $j.profile.cookie_controls; 'SIZES:'; foreach ($f in @('Default\\Network\\Cookies','Local State','Default\\Preferences')) { $p = Join-Path 'C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data' $f; $p + ' = ' + (Get-Item $p -EA SilentlyContinue).Length }"
 }
