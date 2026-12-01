@@ -1,10 +1,10 @@
 {
-  "id": "9650116865a0",
+  "id": "51366fa79bbb",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:44:05Z",
+  "at": "2026-12-01T02:44:21Z",
   "rc": 0,
-  "out": "python.exe :   File \"C:\\AX-Runtime\\pc1-agent\\tt_attach.py\", line 2\r\nAt line:1 char:234\r\n+ ... eoutSec 60; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" 2>&1 | S ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (  File \"C:\\AX-R...ach.py\", line 2:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n    \"\"\"Read the cookies of a Chrome that is already open on a debug port.\r\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nSyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 357-358: truncated \\UXXXXXXXX escape\r\n",
+  "out": "bytes=2416\r\ncookies=6 tiktok=msToken,tiktok_webapp_theme,tiktok_webapp_theme_source,tt_csrf_token,ttwid\r\ntiktok: not signed in\r\n",
   "err": "",
-  "seconds": 0.87,
-  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/tt_attach.py' -OutFile \"$root\\tt_attach.py\" -UseBasicParsing -TimeoutSec 60; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" 2>&1 | Select-Object -Last 4"
+  "seconds": 1.46,
+  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; $u='https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/tt_attach.py?ref=main'; Invoke-WebRequest -Uri $u -Headers @{'Accept'='application/vnd.github.raw'} -OutFile \"$root\\tt_attach.py\" -UseBasicParsing -TimeoutSec 60; 'bytes=' + (Get-Item \"$root\\tt_attach.py\").Length; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" 2>&1 | Select-Object -Last 4"
 }
