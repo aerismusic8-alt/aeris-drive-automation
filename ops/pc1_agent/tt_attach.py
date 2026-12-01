@@ -41,6 +41,8 @@ def page_ws(port: int = PORT) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--save", action="store_true")
+    ap.add_argument("--upload", action="store_true",
+                    help="seal the state into the Actions secret the rails read")
     a = ap.parse_args()
 
     from tiktok_session import read_cookies, signed_in, to_state  # noqa: PLC0415
@@ -58,6 +60,10 @@ def main() -> int:
             json.dumps(state).encode()).decode()
         STATE.write_text(json.dumps(cfg, indent=1), encoding="utf-8")
         print("state saved to config.json")
+    if a.upload and ok:
+        from tiktok_session import upload  # noqa: PLC0415
+
+        upload(state)
     return 0 if ok else 2
 
 
