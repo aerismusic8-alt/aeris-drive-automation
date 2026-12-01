@@ -1,6 +1,7 @@
 {
   "id": "4524b1031da5",
   "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue",
-  "state": "pending",
-  "created": "2026-12-01T02:30:00Z"
+  "state": "done",
+  "created": "2026-12-01T02:30:00Z",
+  "doneAt": "2026-12-01T02:30:03Z"
 }
