@@ -252,8 +252,21 @@ def main(argv=None) -> int:
         # only way to read the store is to let Chrome open it where it lives.
         copy_profile.profile = chrome_profile()
         user_data = copy_profile.profile
-        subprocess.run(["taskkill", "/IM", "chrome.exe", "/F"], capture_output=True)
-        time.sleep(3)
+        subprocess.run(["taskkill", "/IM", "chrome.exe", "/F", "/T"],
+                       capture_output=True)
+        # A half-dead instance still holds the profile, and Chrome then hands the
+        # launch to it instead of opening the debug port. Wait it out, then drop
+        # the singleton files a killed instance leaves behind.
+        for _ in range(30):
+            if not subprocess.run(["tasklist", "/FI", "IMAGENAME eq chrome.exe"],
+                                  capture_output=True, text=True).stdout.count("chrome.exe"):
+                break
+            time.sleep(0.5)
+        for name in ("SingletonLock", "SingletonCookie", "SingletonSocket"):
+            try:
+                (user_data / name).unlink()
+            except OSError:
+                pass
     try:
         try:
             if a.in_place:
