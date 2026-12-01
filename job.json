@@ -1,6 +1,7 @@
 {
   "id": "171b1bc22f76",
   "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; foreach ($f in @('tt_attach.py','tiktok_session.py')) { $u='https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/' + $f + '?ref=main'; Invoke-WebRequest -Uri $u -Headers @{'Accept'='application/vnd.github.raw'} -OutFile \"$root\\$f\" -UseBasicParsing -TimeoutSec 60 }; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" --save --upload 2>&1 | Select-Object -Last 5",
-  "state": "pending",
-  "created": "2026-12-01T02:56:57Z"
+  "state": "done",
+  "created": "2026-12-01T02:56:57Z",
+  "doneAt": "2026-12-01T02:57:07Z"
 }
