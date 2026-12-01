@@ -1,6 +1,7 @@
 {
   "id": "56b87986802e",
   "cmd": "$ErrorActionPreference='Continue'; $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $sp.ReadTimeout=1000; try { $sp.Open() } catch { 'OPEN_FAIL ' + $_.Exception.Message; exit 0 }; $sp.DtrEnable=$false; $sp.RtsEnable=$true; Start-Sleep -Milliseconds 200; $sp.RtsEnable=$false; $end=(Get-Date).AddSeconds(8); $out=''; while ((Get-Date) -lt $end) { try { $out += $sp.ReadExisting() } catch {}; Start-Sleep -Milliseconds 150 }; $sp.Close(); '=== SERIAL (after reset) ==='; if ($out.Trim().Length -eq 0) { '(\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25)' } else { $out }",
-  "state": "pending",
-  "created": "2026-12-01T10:02:38Z"
+  "state": "done",
+  "created": "2026-12-01T10:02:38Z",
+  "doneAt": "2026-12-01T10:02:41Z"
 }
