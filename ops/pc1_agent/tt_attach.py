@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read the cookies of a Chrome that is already open on a debug port.
+r"""Read the cookies of a Chrome that is already open on a debug port.
 
 Chrome 136+ refuses `--remote-debugging-port` on the *default* profile, and
 Chrome 127+ app-bound encryption makes a copied cookie store unreadable (it comes
