@@ -1,6 +1,7 @@
 {
   "id": "4c6a0e606a1d",
   "cmd": "$ErrorActionPreference='Continue'; 'port:'; @(Get-PnpDevice -Class Ports | Where-Object { $_.Status -eq 'OK' -and $_.FriendlyName -match 'COM3' }).Count; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; $cfg='C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml'; & $cli compile --fqbn esp32:esp32:esp32 --build-path 'C:\\AX-Runtime\\build-scan' 'C:\\Users\\User\\Documents\\Arduino\\ButtonScan' --config-file $cfg 2>&1 | Select-String -Pattern 'error|Sketch uses' | Select-Object -Last 4; & $cli upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir 'C:\\AX-Runtime\\build-scan' --config-file $cfg 2>&1 | Select-String -Pattern 'Hash of data verified|error|No device|Failed' | Select-Object -Last 3",
-  "state": "pending",
-  "created": "2026-12-01T10:20:24Z"
+  "state": "done",
+  "created": "2026-12-01T10:20:24Z",
+  "doneAt": "2026-12-01T10:20:26Z"
 }
