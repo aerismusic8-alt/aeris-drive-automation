@@ -1,10 +1,10 @@
 {
-  "id": "78552335028d",
+  "id": "39d39223701d",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T01:49:04Z",
+  "at": "2026-12-01T01:49:37Z",
   "rc": 0,
-  "out": "usage: tiktok_session.py [-h] [--check] [--restart-chrome]\r\n\r\noptions:\r\n  -h, --help        show this help message and exit\r\n  --check           report only, never upload\r\n  --restart-chrome  close Chrome briefly if the cookie store is locked\r\n",
+  "out": "2026-12-01T08:49:37 profile copied to ax-prof-x5v_fnr9\r\n2026-12-01T08:49:53 cookies=0 tiktok=none\r\n2026-12-01T08:49:53 tiktok: not signed in -- sign in once in Chrome and this picks it up\r\n",
   "err": "",
-  "seconds": 9.87,
-  "cmd": "cd 'C:\\AX-Runtime\\pc1-agent'; & 'C:\\Python314\\python.exe' tiktok_session.py --help 2>&1 | Select-Object -First 15"
+  "seconds": 16.12,
+  "cmd": "cd 'C:\\AX-Runtime\\pc1-agent'; & 'C:\\Python314\\python.exe' tiktok_session.py --check 2>&1 | Select-Object -Last 12"
 }
