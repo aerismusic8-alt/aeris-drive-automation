@@ -1,6 +1,7 @@
 {
   "id": "78552335028d",
   "cmd": "cd 'C:\\AX-Runtime\\pc1-agent'; & 'C:\\Python314\\python.exe' tiktok_session.py --help 2>&1 | Select-Object -First 15",
-  "state": "pending",
-  "created": "2026-12-01T01:49:05Z"
+  "state": "done",
+  "created": "2026-12-01T01:49:05Z",
+  "doneAt": "2026-12-01T01:49:04Z"
 }
