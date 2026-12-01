@@ -1,6 +1,7 @@
 {
   "id": "4d555d31a066",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; 'serial-loggers running: ' + @(Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -match 'btnl.g\\.ps1' }).Count",
-  "state": "pending",
-  "created": "2026-12-01T10:27:22Z"
+  "state": "done",
+  "created": "2026-12-01T10:27:22Z",
+  "doneAt": "2026-12-01T10:27:27Z"
 }
