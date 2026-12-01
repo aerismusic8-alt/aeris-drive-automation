@@ -10410,6 +10410,23 @@ def test_nothing_uploads_before_the_thumbnail_is_measured() -> None:
           "pillow" in wf.lower())
 
 
+def test_pc1_reads_the_users_chrome_not_systems() -> None:
+    """The worker runs as SYSTEM; SYSTEM has never opened a browser.
+
+    Reading %LOCALAPPDATA% from SYSTEM reported "cookies=0, not signed in" while
+    K was signed in on the desktop (2026-12-01). The script must find the
+    interactive user's cookie store instead.
+    """
+    section("the TikTok export reads the profile a person is signed in to")
+    src = (ROOT.parent / "ops" / "pc1_agent" / "tiktok_session.py").read_text(encoding="utf-8")
+    check("profile resolution is a function, not a constant",
+          "def chrome_profile()" in src)
+    check("it scans the real users before falling back",
+          "C:/Users" in src and "AX_CHROME_PROFILE" in src)
+    check("the copy uses the resolved profile",
+          "copy_profile.profile / (rel + suffix)" in src)
+
+
 def main() -> int:
     test_lyrics()
     test_tokenizer()
@@ -10453,6 +10470,7 @@ def main() -> int:
     test_no_repeat_gate()
     test_mv_palettes_never_repeat()
     test_peak_window()
+    test_pc1_reads_the_users_chrome_not_systems()
     test_nothing_uploads_before_the_thumbnail_is_measured()
     test_eq_overlay_is_drawn_from_the_song()
     test_mv_shots_cannot_freeze()

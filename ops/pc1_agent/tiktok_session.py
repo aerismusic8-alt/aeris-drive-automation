@@ -38,7 +38,36 @@ import urllib.request
 from pathlib import Path
 
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-PROFILE = Path(os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\User Data"))
+DEFAULT_PROFILE = Path(os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\User Data"))
+
+
+def chrome_profile() -> Path:
+    """The Chrome profile a *person* signed in to.
+
+    The worker runs as SYSTEM (so the loop survives a logoff), and SYSTEM's
+    %LOCALAPPDATA% is C:\WINDOWS\system32\config\systemprofile — a profile
+    nobody has ever opened a browser in. Reading it said "cookies=0, not signed
+    in" while K was signed in on their own desktop. So: ask the environment
+    first, then the interactive user, then scan the users for a populated
+    cookie store; only then fall back to the default.
+    """
+    env = os.environ.get("AX_CHROME_PROFILE")
+    if env and Path(env).is_dir():
+        return Path(env)
+    if (DEFAULT_PROFILE / "Default" / "Network" / "Cookies").exists():
+        return DEFAULT_PROFILE
+    best: tuple[float, Path] | None = None
+    for user in Path("C:/Users").glob("*"):
+        ud = user / "AppData" / "Local" / "Google" / "Chrome" / "User Data"
+        jar = ud / "Default" / "Network" / "Cookies"
+        try:
+            if jar.stat().st_size > 0:
+                mtime = jar.stat().st_mtime
+                if best is None or mtime > best[0]:
+                    best = (mtime, ud)
+        except OSError:
+            continue
+    return best[1] if best else DEFAULT_PROFILE
 STATE = Path(r"C:\AX-Runtime\pc1-agent\config.json")
 PORT = 9223
 SECRET = "AERIS_STORAGE_STATE_B64"
@@ -82,10 +111,11 @@ def chrome_running() -> bool:
 
 
 def copy_profile(restart_chrome: bool = False) -> Path:
+    copy_profile.profile = chrome_profile()
     dest = Path(tempfile.mkdtemp(prefix="ax-prof-")) / "ud"
     for rel in NEEDED:
         for suffix in ("", "-wal", "-journal"):
-            src = PROFILE / (rel + suffix)
+            src = copy_profile.profile / (rel + suffix)
             if not src.exists():
                 continue
             dst = dest / (rel + suffix)
@@ -215,7 +245,7 @@ def main(argv=None) -> int:
     try:
         try:
             user_data = copy_profile()
-            log(f"profile copied to {user_data.parent.name}")
+            log(f"profile copied to {user_data.parent.name} from {copy_profile.profile}")
         except OSError:
             if not a.restart_chrome:
                 raise
