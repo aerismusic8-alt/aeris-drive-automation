@@ -1,7 +1,6 @@
 {
-  "id": "fc52b1bf8dac",
-  "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; & $cli upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir 'C:\\AX-Runtime\\build-marquee' --config-file 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' 2>&1 | Select-Object -Last 10; 'UPLOAD_RC=' + $LASTEXITCODE",
-  "state": "done",
-  "created": "2026-12-01T10:01:34Z",
-  "doneAt": "2026-12-01T10:01:45Z"
+  "id": "1737185fb43e",
+  "cmd": "$ErrorActionPreference='Continue'; $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $sp.ReadTimeout=1000; try { $sp.Open() } catch { 'OPEN_FAIL ' + $_.Exception.Message; exit 0 }; $end=(Get-Date).AddSeconds(6); $out=''; while ((Get-Date) -lt $end) { try { $out += $sp.ReadExisting() } catch {}; Start-Sleep -Milliseconds 200 }; $sp.Close(); '=== SERIAL ==='; if ($out.Trim().Length -eq 0) { '(\u0e44\u0e21\u0e48\u0e21\u0e35\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2d\u0e2d\u0e01\u0e21\u0e32)' } else { $out }",
+  "state": "pending",
+  "created": "2026-12-01T10:02:13Z"
 }
