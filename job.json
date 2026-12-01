@@ -1,6 +1,7 @@
 {
   "id": "0b883c617454",
   "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/tiktok_session.py' -OutFile \"$root\\tiktok_session.py.new\" -UseBasicParsing -TimeoutSec 60; $len=(Get-Item \"$root\\tiktok_session.py.new\").Length; Copy-Item \"$root\\tiktok_session.py\" \"$root\\tiktok_session.py.bak\" -Force; Move-Item \"$root\\tiktok_session.py.new\" \"$root\\tiktok_session.py\" -Force; 'deployed bytes=' + $len; Remove-Item \"$root\\ttcheck.log\" -EA SilentlyContinue; $p=Start-Process -FilePath 'C:\\Python314\\python.exe' -ArgumentList 'tiktok_session.py','--check' -WorkingDirectory $root -RedirectStandardOutput \"$root\\ttcheck.log\" -RedirectStandardError \"$root\\ttcheck.err\" -PassThru -WindowStyle Hidden; 'pid ' + $p.Id",
-  "state": "pending",
-  "created": "2026-12-01T02:21:47Z"
+  "state": "done",
+  "created": "2026-12-01T02:21:47Z",
+  "doneAt": "2026-12-01T02:21:52Z"
 }
