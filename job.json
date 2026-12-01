@@ -1,7 +1,6 @@
 {
-  "id": "c09334ff2254",
-  "cmd": "Remove-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue; $p = Start-Process -FilePath 'C:\\Python314\\python.exe' -ArgumentList 'tiktok_session.py','--check' -WorkingDirectory 'C:\\AX-Runtime\\pc1-agent' -RedirectStandardOutput 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -RedirectStandardError 'C:\\AX-Runtime\\pc1-agent\\ttcheck.err' -PassThru -WindowStyle Hidden; 'started pid ' + $p.Id",
-  "state": "done",
-  "created": "2026-12-01T02:18:54Z",
-  "doneAt": "2026-12-01T02:18:55Z"
+  "id": "6777c767cb59",
+  "cmd": "'--- out ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue; '--- err ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.err' -Tail 5 -EA SilentlyContinue; '--- running ---'; if (Get-Process -Id 18796 -EA SilentlyContinue) {'yes'} else {'no'}",
+  "state": "pending",
+  "created": "2026-12-01T02:20:50Z"
 }
