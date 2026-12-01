@@ -1,7 +1,6 @@
 {
-  "id": "4f0ef6a8c9c3",
-  "cmd": "'--- out ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 12 -EA SilentlyContinue; '--- err ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.err' -Tail 4 -EA SilentlyContinue",
-  "state": "done",
-  "created": "2026-12-01T02:25:41Z",
-  "doneAt": "2026-12-01T02:25:52Z"
+  "id": "0e0e76cf89a0",
+  "cmd": "query user 2>&1; 'USERS:'; Get-LocalUser | Select-Object Name,Enabled | ForEach-Object { $_.Name + '=' + $_.Enabled }",
+  "state": "pending",
+  "created": "2026-12-01T02:26:04Z"
 }
