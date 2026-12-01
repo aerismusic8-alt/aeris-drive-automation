@@ -42,7 +42,7 @@ DEFAULT_PROFILE = Path(os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\User Da
 
 
 def chrome_profile() -> Path:
-    """The Chrome profile a *person* signed in to.
+    r"""The Chrome profile a *person* signed in to.
 
     The worker runs as SYSTEM (so the loop survives a logoff), and SYSTEM's
     %LOCALAPPDATA% is C:\WINDOWS\system32\config\systemprofile — a profile
@@ -239,13 +239,28 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true", help="report only, never upload")
     ap.add_argument("--restart-chrome", action="store_true",
                     help="close Chrome briefly if the cookie store is locked")
+    ap.add_argument("--in-place", action="store_true",
+                    help="read the real profile instead of a copy (Chrome 127+ "
+                         "app-bound encryption makes a copied store unreadable)")
     a = ap.parse_args(argv)
 
     user_data, chrome = None, None
+    if a.in_place:
+        # A copied cookie store comes back empty: Chrome 127+ binds the
+        # decryption key to the profile's own path, so `Network.getAllCookies`
+        # on a copy answers zero cookies and looks like "not signed in". The
+        # only way to read the store is to let Chrome open it where it lives.
+        copy_profile.profile = chrome_profile()
+        user_data = copy_profile.profile
+        subprocess.run(["taskkill", "/IM", "chrome.exe", "/F"], capture_output=True)
+        time.sleep(3)
     try:
         try:
-            user_data = copy_profile()
-            log(f"profile copied to {user_data.parent.name} from {copy_profile.profile}")
+            if a.in_place:
+                log(f"reading the live profile at {user_data}")
+            else:
+                user_data = copy_profile()
+                log(f"profile copied to {user_data.parent.name} from {copy_profile.profile}")
         except OSError:
             if not a.restart_chrome:
                 raise
@@ -270,7 +285,10 @@ def main(argv=None) -> int:
     finally:
         if chrome is not None:
             chrome.terminate()
-        if user_data is not None:
+        if a.in_place:
+            subprocess.Popen([CHROME, "--restore-last-session"],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        elif user_data is not None:
             shutil.rmtree(user_data.parent, ignore_errors=True)
 
 
