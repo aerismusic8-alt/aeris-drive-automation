@@ -1,6 +1,7 @@
 {
   "id": "2fb2437553f2",
   "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; Remove-Item \"$root\\ttcheck.log\" -EA SilentlyContinue; $p=Start-Process -FilePath 'C:\\Python314\\python.exe' -ArgumentList 'tiktok_session.py','--check','--restart-chrome' -WorkingDirectory $root -RedirectStandardOutput \"$root\\ttcheck.log\" -RedirectStandardError \"$root\\ttcheck.err\" -PassThru -WindowStyle Hidden; 'pid ' + $p.Id",
-  "state": "pending",
-  "created": "2026-12-01T02:23:20Z"
+  "state": "done",
+  "created": "2026-12-01T02:23:20Z",
+  "doneAt": "2026-12-01T02:23:25Z"
 }
