@@ -1,10 +1,10 @@
 {
-  "id": "1b643ec85f9f",
+  "id": "f597cee04428",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:13:13Z",
+  "at": "2026-12-01T02:18:35Z",
   "rc": 0,
-  "out": "2026-12-01T09:16:41 profile copied to ax-prof-fjhs94py\r\n2026-12-01T09:18:10 cookies=0 tiktok=none\r\n2026-12-01T09:18:10 tiktok: not signed in -- sign in once in Chrome and this picks it up\r\n",
+  "out": "PING=2026-12-01T02:18:40.5707391Z\r\n",
   "err": "",
-  "seconds": 302.89,
-  "cmd": "cd 'C:\\AX-Runtime\\pc1-agent'; & 'C:\\Python314\\python.exe' tiktok_session.py --check 2>&1 | Select-Object -Last 12"
+  "seconds": 5.57,
+  "cmd": "'PING=' + (Get-Date).ToUniversalTime().ToString('o')"
 }
