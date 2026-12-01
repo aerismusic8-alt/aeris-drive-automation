@@ -1,7 +1,6 @@
 {
-  "id": "365737ba3dfe",
-  "cmd": "'SIZE=' + (Get-Item 'C:\\AX-Runtime\\pc1-agent\\worker.py').Length; 'BEAT=' + ((Select-String -Path 'C:\\AX-Runtime\\pc1-agent\\worker.py' -Pattern 'BEAT_EVERY' -SimpleMatch | Measure-Object).Count); 'LOG:'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\update-worker.log' -Tail 5",
-  "state": "done",
-  "created": "2026-12-01T01:54:50Z",
-  "doneAt": "2026-12-01T01:54:49Z"
+  "id": "1b643ec85f9f",
+  "cmd": "cd 'C:\\AX-Runtime\\pc1-agent'; & 'C:\\Python314\\python.exe' tiktok_session.py --check 2>&1 | Select-Object -Last 12",
+  "state": "pending",
+  "created": "2026-12-01T02:08:57Z"
 }
