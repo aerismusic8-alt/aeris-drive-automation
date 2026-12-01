@@ -1,6 +1,7 @@
 {
   "id": "9251320ebd2c",
   "cmd": "$r = Invoke-WebRequest -Uri 'https://api.github.com' -Method Head -UseBasicParsing -TimeoutSec 20; $d = [DateTime]::Parse($r.Headers.Date).ToUniversalTime(); 'SRC_UTC=' + $d.ToString('o'); Set-Date -Date $d.ToLocalTime(); 'NOW_UTC=' + (Get-Date).ToUniversalTime().ToString('o')",
-  "state": "pending",
-  "created": "2026-12-01T01:51:58Z"
+  "state": "done",
+  "created": "2026-12-01T01:51:58Z",
+  "doneAt": "2026-12-01T01:52:08Z"
 }
