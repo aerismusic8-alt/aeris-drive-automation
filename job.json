@@ -1,6 +1,7 @@
 {
   "id": "14543341c672",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; '########## config.h (\u0e04\u0e48\u0e32\u0e25\u0e31\u0e1a\u0e16\u0e39\u0e01\u0e1b\u0e34\u0e14)'; Get-Content 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\config.h' | ForEach-Object { $_ -replace '(?i)(\"[^\"]*(pass|ssid|key|token)[^\"]*\"\\s*)\"[^\"]*\"', '$1\"***\"' -replace '((SSID|PASS|PASSWORD|KEY|TOKEN)[A-Z_]*\\s+)\"[^\"]*\"', '$1\"***\"' }; '########## board list'; & 'C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe' board list --config-file 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' 2>&1 | Select-Object -Last 8",
-  "state": "pending",
-  "created": "2026-12-01T09:17:32Z"
+  "state": "done",
+  "created": "2026-12-01T09:17:32Z",
+  "doneAt": "2026-12-01T09:17:37Z"
 }
