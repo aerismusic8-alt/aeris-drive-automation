@@ -1,6 +1,7 @@
 {
   "id": "fd8e078036e5",
   "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; $cfg='C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml'; & $cli compile --fqbn esp32:esp32:esp32 --build-path 'C:\\AX-Runtime\\build-marquee' 'C:\\Users\\User\\Documents\\Arduino\\LCDMarquee' --config-file $cfg 2>&1 | Select-String -Pattern 'error|Sketch uses' | Select-Object -Last 3; & $cli upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir 'C:\\AX-Runtime\\build-marquee' --config-file $cfg 2>&1 | Select-String -Pattern 'Hash of data verified|error' | Select-Object -Last 2",
-  "state": "pending",
-  "created": "2026-12-01T10:11:20Z"
+  "state": "done",
+  "created": "2026-12-01T10:11:20Z",
+  "doneAt": "2026-12-01T10:11:28Z"
 }
