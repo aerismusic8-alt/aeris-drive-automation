@@ -1,10 +1,10 @@
 {
-  "id": "6777c767cb59",
+  "id": "08d298ed65e9",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:20:56Z",
+  "at": "2026-12-01T02:21:13Z",
   "rc": 0,
-  "out": "--- out ---\r\n2026-12-01T09:19:23 profile copied to ax-prof-owawr0ae\r\n2026-12-01T09:19:52 cookies=0 tiktok=none\r\n2026-12-01T09:19:52 tiktok: not signed in -- sign in once in Chrome and this picks it up\r\n--- err ---\r\n--- running ---\r\nno\r\n",
+  "out": "USER=User cookies_bytes=1146880 mtime=12-01 09:12\r\nSYSPROF=C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\r\n",
   "err": "",
-  "seconds": 2.87,
-  "cmd": "'--- out ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue; '--- err ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.err' -Tail 5 -EA SilentlyContinue; '--- running ---'; if (Get-Process -Id 18796 -EA SilentlyContinue) {'yes'} else {'no'}"
+  "seconds": 1.79,
+  "cmd": "Get-ChildItem 'C:\\Users' -Directory | ForEach-Object { $ud = Join-Path $_.FullName 'AppData\\Local\\Google\\Chrome\\User Data'; if (Test-Path $ud) { $ck = Join-Path $ud 'Default\\Network\\Cookies'; $sz = if (Test-Path $ck) { (Get-Item $ck).Length } else { 0 }; $lm = if (Test-Path $ck) { (Get-Item $ck).LastWriteTime.ToString('MM-dd HH:mm') } else { '-' }; 'USER=' + $_.Name + ' cookies_bytes=' + $sz + ' mtime=' + $lm } }; 'SYSPROF=' + $env:LOCALAPPDATA"
 }
