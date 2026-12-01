@@ -1,10 +1,10 @@
 {
-  "id": "8a24585093e5",
+  "id": "93c7d6a61287",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T09:20:35Z",
+  "at": "2026-12-01T09:22:05Z",
   "rc": 0,
-  "out": "arduino-cli.exe : Unable to get Documents Folder: The system cannot find the file specified.\r\nAt line:1 char:216\r\n+ ... | Out-Null; & $cli compile --fqbn esp32:esp32:esp32 --build-path 'C:\\ ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (Unable to get D...file specified.:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nWARNING: library LiquidCrystal_I2C claims to run on all architecture(s) and may be incompatible with your current board which runs on esp32 architecture(s).\r\nSketch uses 279185 bytes (21%) of program storage space. Maximum is 1310720 bytes.\r\nGlobal variables use 21792 bytes (6%) of dynamic memory, leaving 305888 bytes for local variables. Maximum is 327680 bytes.\r\n",
+  "out": "### V4 head\r\n/*\r\n * ESP32 Relay Control with WiFiManager\r\n * Version 4.0 - \u00e0\u00b9\u0192\u00e0\u00b8\u0160\u00e0\u00b9\u2030 WiFiManager + \u00e0\u00b8\u2014\u00e0\u00b8\u00b3\u00e0\u00b8\u2021\u00e0\u00b8\u00b2\u00e0\u00b8\u2122\u00e0\u00b9\u201e\u00e0\u00b8\u201d\u00e0\u00b9\u2030\u00e0\u00b9\u201a\u00e0\u00b8\u201d\u00e0\u00b8\u00a2\u00e0\u00b9\u201e\u00e0\u00b8\u00a1\u00e0\u00b9\u02c6\u00e0\u00b8\u2022\u00e0\u00b9\u2030\u00e0\u00b8\u00ad\u00e0\u00b8\u2021\u00e0\u00b8\u00a1\u00e0\u00b8\u00b5 WiFi\r\n */\r\n\r\n#include <WiFi.h>\r\n#include <WebServer.h>\r\n#include <ArduinoJson.h>\r\n#include <WiFiManager.h>\r\n\r\n// ============== \u00e0\u00b8\u0081\u00e0\u00b8\u00b3\u00e0\u00b8\u00ab\u00e0\u00b8\u2122\u00e0\u00b8\u201d Pin ==============\r\n#define RELAY1_PIN 33\r\n#define RELAY2_PIN 25\r\n#define RELAY3_PIN 26\r\n### V4 files\r\nSmartRelayESP32_V4.ino  25573\r\n",
   "err": "",
-  "seconds": 64.67,
-  "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; New-Item -ItemType Directory -Force -Path 'C:\\AX-Runtime\\arduino-build' | Out-Null; & $cli compile --fqbn esp32:esp32:esp32 --build-path 'C:\\AX-Runtime\\arduino-build' 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3' --config-file 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' 2>&1 | Select-Object -Last 20"
+  "seconds": 0.58,
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; '### V4 head'; (Get-Content 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V4\\SmartRelayESP32_V4.ino' -TotalCount 14); '### V4 files'; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V4' | ForEach-Object { $_.Name + '  ' + $_.Length }"
 }
