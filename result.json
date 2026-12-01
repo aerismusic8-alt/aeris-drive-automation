@@ -1,10 +1,10 @@
 {
-  "id": "b0aa95612197",
+  "id": "778915cd9616",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:28:18Z",
+  "at": "2026-12-01T02:28:33Z",
   "rc": 0,
-  "out": "schtasks : ERROR: Invalid argument/option - 'HTTP_PROXY=\\&\\&set'.\r\nAt line:1 char:8\r\n+ $o = @(schtasks /Create /TN AX-PC1-TTExport /TR 'cmd /c \"set HTTP_PRO ...\r\n+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (ERROR: Invalid ...PROXY=\\&\\&set'.:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nType \"SCHTASKS /CREATE /?\" for usage.\r\nSUCCESS: Attempted to run the scheduled task \"AX-PC1-TTExport\".\r\n",
+  "out": "SUCCESS: The scheduled task \"AX-PC1-TTExport\" has successfully been created.\r\nSUCCESS: Attempted to run the scheduled task \"AX-PC1-TTExport\".\r\n",
   "err": "",
-  "seconds": 0.74,
-  "cmd": "schtasks /Create /TN AX-PC1-TTExport /TR 'cmd /c \"set HTTP_PROXY=\\&\\&set HTTPS_PROXY=\\&\\&set ALL_PROXY=\\&\\&set NO_PROXY=* \\&\\&\"C:\\Python314\\python.exe\" \"C:\\AX-Runtime\\pc1-agent\\tiktok_session.py\" --check --restart-chrome > \"C:\\AX-Runtime\\pc1-agent\\ttcheck.log\" 2>\\&\\&1' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 2; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1"
+  "seconds": 1.05,
+  "cmd": "[IO.File]::WriteAllBytes('C:\\AX-Runtime\\pc1-agent\\ttcheck.bat',[Convert]::FromBase64String('QGVjaG8gb2ZmCnNldCBIVFRQX1BST1hZPQpzZXQgSFRUUFNfUFJPWFk9CnNldCBBTExfUFJPWFk9CnNldCBOT19QUk9YWT0qCiJDOlxQeXRob24zMTRccHl0aG9uLmV4ZSIgIkM6XEFYLVJ1bnRpbWVccGMxLWFnZW50XHRpa3Rva19zZXNzaW9uLnB5IiAlKiA+ICJDOlxBWC1SdW50aW1lXHBjMS1hZ2VudFx0dGNoZWNrLmxvZyIgMj4mMQo=')); schtasks /Create /TN AX-PC1-TTExport /TR 'C:\\AX-Runtime\\pc1-agent\\ttcheck.bat --check --restart-chrome' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1; Remove-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1"
 }
