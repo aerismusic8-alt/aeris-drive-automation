@@ -1,10 +1,10 @@
 {
-  "id": "171b1bc22f76",
+  "id": "8582657debc5",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:57:07Z",
+  "at": "2026-12-01T03:00:45Z",
   "rc": 0,
-  "out": "cookies=34 tiktok=cmpl_token,d_ticket,delay_guest_mode_vid,last_login_method,last_visited_page,msToken,multi_sids,odin_tt,passport_fe_beating_status,perf_feed_cache,s_v_web_id,sessionid,sessionid_ss,sid_guard,sid_tt,sid_ucp_v1,ssid_ucp_v1,store-country-code,store-country-code-src,store-country-sign,store-idc,tiktok_webapp_theme,tiktok_webapp_theme_source,tt-target-idc,tt-target-idc-sign,tt_chain_token,tt_csrf_token,tt_session_tlb_tag,tt_ticket_guard_has_set_public_key,ttwid,uid_tt,uid_tt_ss,x-web-secsdk-uid\r\ntiktok: signed in\r\nstate saved to config.json\r\n2026-12-01T09:57:11 uploaded 34 cookie(s) to AERIS_STORAGE_STATE_B64\r\n",
+  "out": "Type \"SCHTASKS /CHANGE /?\" for usage.\r\nNext Run Time: 12/1/2026 10:04:00 AM\r\nStatus:        Ready\r\n",
   "err": "",
-  "seconds": 3.8,
-  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; foreach ($f in @('tt_attach.py','tiktok_session.py')) { $u='https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/' + $f + '?ref=main'; Invoke-WebRequest -Uri $u -Headers @{'Accept'='application/vnd.github.raw'} -OutFile \"$root\\$f\" -UseBasicParsing -TimeoutSec 60 }; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" --save --upload 2>&1 | Select-Object -Last 5"
+  "seconds": 0.66,
+  "cmd": "[IO.File]::WriteAllBytes('C:\\AX-Runtime\\pc1-agent\\tt-attach.bat',[Convert]::FromBase64String('QGVjaG8gb2ZmCnNldCBIVFRQX1BST1hZPQpzZXQgSFRUUFNfUFJPWFk9CnNldCBBTExfUFJPWFk9CiJDOlxQeXRob24zMTRccHl0aG9uLmV4ZSIgIkM6XEFYLVJ1bnRpbWVccGMxLWFnZW50XHR0X2F0dGFjaC5weSIgLS1zYXZlIC0tdXBsb2FkID4+ICJDOlxBWC1SdW50aW1lXHBjMS1hZ2VudFx0dF9hdHRhY2gubG9nIiAyPiYxCg==')); schtasks /Change /TN AX-PC1-TTAttach /SC HOURLY /MO 1 2>&1 | Select-Object -Last 1; schtasks /Query /TN AX-PC1-TTAttach /FO LIST | Select-String 'Status|Next Run|Task To Run' | ForEach-Object { $_.Line }"
 }
