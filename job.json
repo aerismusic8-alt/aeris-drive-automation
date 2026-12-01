@@ -1,7 +1,6 @@
 {
-  "id": "482fa5ca8e24",
-  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; $u='https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/tt_studio.py?ref=main'; Invoke-WebRequest -Uri $u -Headers @{'Accept'='application/vnd.github.raw'} -OutFile \"$root\\tt_studio.py\" -UseBasicParsing -TimeoutSec 60; $env:PYTHONIOENCODING='utf-8'; & 'C:\\Python314\\python.exe' \"$root\\tt_studio.py\" 2>&1 | Select-Object -Last 8",
-  "state": "done",
-  "created": "2026-12-01T03:40:44Z",
-  "doneAt": "2026-12-01T03:40:46Z"
+  "id": "f5db47c11cef",
+  "cmd": "Get-Process | Where-Object { $_.ProcessName -match 'arduino|java|code|notepad|explorer' } | Select-Object ProcessName,Id,MainWindowTitle | Format-Table -AutoSize | Out-String -Width 200",
+  "state": "pending",
+  "created": "2026-12-01T09:15:46Z"
 }
