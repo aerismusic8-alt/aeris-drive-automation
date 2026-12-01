@@ -1,10 +1,10 @@
 {
-  "id": "49cd89679575",
+  "id": "d0ec3c2633cc",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:32:04Z",
+  "at": "2026-12-01T02:33:02Z",
   "rc": 0,
-  "out": "2026-12-01T09:30:50 reading the live profile at C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\r\n",
+  "out": "2026-12-01T09:30:50 reading the live profile at C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\r\n--- chrome ---\r\n16\r\n--- port ---\r\nno port: Unable to connect to the remote server\r\n",
   "err": "",
-  "seconds": 0.5,
-  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue"
+  "seconds": 3.1,
+  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 8 -EA SilentlyContinue; '--- chrome ---'; (Get-Process chrome -EA SilentlyContinue | Measure-Object).Count; '--- port ---'; try { (Invoke-WebRequest 'http://127.0.0.1:9223/json/version' -UseBasicParsing -TimeoutSec 3).StatusCode } catch { 'no port: ' + $_.Exception.Message.Substring(0,[Math]::Min(60,$_.Exception.Message.Length)) }"
 }
