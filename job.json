@@ -1,6 +1,7 @@
 {
   "id": "6777c767cb59",
   "cmd": "'--- out ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue; '--- err ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.err' -Tail 5 -EA SilentlyContinue; '--- running ---'; if (Get-Process -Id 18796 -EA SilentlyContinue) {'yes'} else {'no'}",
-  "state": "pending",
-  "created": "2026-12-01T02:20:50Z"
+  "state": "done",
+  "created": "2026-12-01T02:20:50Z",
+  "doneAt": "2026-12-01T02:20:56Z"
 }
