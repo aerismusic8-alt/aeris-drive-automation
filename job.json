@@ -1,7 +1,6 @@
 {
-  "id": "31dda365136b",
-  "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; & $cli compile --fqbn esp32:esp32:esp32 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3' --config-file 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' 2>&1 | Select-Object -Last 25",
-  "state": "done",
-  "created": "2026-12-01T09:18:45Z",
-  "doneAt": "2026-12-01T09:18:54Z"
+  "id": "8a24585093e5",
+  "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; New-Item -ItemType Directory -Force -Path 'C:\\AX-Runtime\\arduino-build' | Out-Null; & $cli compile --fqbn esp32:esp32:esp32 --build-path 'C:\\AX-Runtime\\arduino-build' 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3' --config-file 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' 2>&1 | Select-Object -Last 20",
+  "state": "pending",
+  "created": "2026-12-01T09:20:31Z"
 }
