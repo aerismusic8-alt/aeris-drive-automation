@@ -1,7 +1,6 @@
 {
-  "id": "51366fa79bbb",
-  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; $u='https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/tt_attach.py?ref=main'; Invoke-WebRequest -Uri $u -Headers @{'Accept'='application/vnd.github.raw'} -OutFile \"$root\\tt_attach.py\" -UseBasicParsing -TimeoutSec 60; 'bytes=' + (Get-Item \"$root\\tt_attach.py\").Length; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" 2>&1 | Select-Object -Last 4",
-  "state": "done",
-  "created": "2026-12-01T02:44:19Z",
-  "doneAt": "2026-12-01T02:44:21Z"
+  "id": "57bedf7ebaf0",
+  "cmd": "[IO.File]::WriteAllBytes('C:\\AX-Runtime\\pc1-agent\\tt-attach.bat',[Convert]::FromBase64String('QGVjaG8gb2ZmCnNldCBIVFRQX1BST1hZPQpzZXQgSFRUUFNfUFJPWFk9CnNldCBBTExfUFJPWFk9CiJDOlxQeXRob24zMTRccHl0aG9uLmV4ZSIgIkM6XEFYLVJ1bnRpbWVccGMxLWFnZW50XHR0X2F0dGFjaC5weSIgLS1zYXZlID4+ICJDOlxBWC1SdW50aW1lXHBjMS1hZ2VudFx0dF9hdHRhY2gubG9nIiAyPiYxCg==')); schtasks /Create /TN AX-PC1-TTAttach /TR 'C:\\AX-Runtime\\pc1-agent\\tt-attach.bat' /SC MINUTE /MO 5 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1",
+  "state": "pending",
+  "created": "2026-12-01T02:44:30Z"
 }
