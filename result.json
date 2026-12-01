@@ -1,10 +1,10 @@
 {
-  "id": "f9b08d942069",
+  "id": "fdc7e4ecc95f",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:56:14Z",
+  "at": "2026-12-01T02:56:40Z",
   "rc": 0,
-  "out": "repo,branch,token,name\r\n",
+  "out": "    cfg = json.loads(STATE.read_text(encoding=\"utf-8\"))\r\n  File \"C:\\Python314\\Lib\\json\\__init__.py\", line 341, in loads\r\n    raise JSONDecodeError(\"Unexpected UTF-8 BOM (decode using utf-8-sig)\",\r\n                          s, 0)\r\njson.decoder.JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)\r\n",
   "err": "",
-  "seconds": 0.75,
-  "cmd": "(Get-Content 'C:\\AX-Runtime\\pc1-agent\\config.json' -Raw | ConvertFrom-Json).PSObject.Properties.Name -join ','"
+  "seconds": 1.5,
+  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; $u='https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/tt_attach.py?ref=main'; Invoke-WebRequest -Uri $u -Headers @{'Accept'='application/vnd.github.raw'} -OutFile \"$root\\tt_attach.py\" -UseBasicParsing -TimeoutSec 60; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" --save --upload 2>&1 | Select-Object -Last 5"
 }
