@@ -95,5 +95,4 @@ recycling >3×/day. **K 11-29: cut work that earns nothing** (karaoke checks,
 hourly Roblox ledger).
 
 ## Recovery
-`ops/ax_vault.py`; a lost `work/*.json`
-is in the event log.
+`ops/ax_vault.py` / `axvault:readme`; details in archive.

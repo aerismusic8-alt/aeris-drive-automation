@@ -6677,3 +6677,17 @@ route needs the gate more than a render lane** (`song_to_page --post` had none).
 
 ## Moved out of the card 2026-11-25 (Art + NEW work)
 `ops/song_prune.py --release` keeps the newest take of a song family.
+
+
+# Folded from MEMORY.md 2026-12-01 (cap)
+## Recovery
+`ops/ax_vault.py`; a lost `work/*.json`
+is in the event log.
+
+## PC1 + TikTok session (2026-12-01)
+**Never read K's own Chrome cookies**: app-bound crypto zeroes a copied profile,
+CDP is blocked on the default profile. AR owns the profile instead — `AXTikTok` +
+`ops/pc1_agent/tt-open.bat` (port 9223), K signs in once (QR),
+`tt_attach.py --save --upload` seals `AERIS_STORAGE_STATE_B64`, task
+`AX-PC1-TTAttach` refreshes hourly. Worker = SYSTEM (no browser profile);
+runner = PS 5.1 only; `ax-pc1-heal.yml` restarts the worker from the outside.
