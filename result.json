@@ -1,10 +1,10 @@
 {
-  "id": "128f2f5fdc46",
+  "id": "1a05e7263c59",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:33:42Z",
+  "at": "2026-12-01T02:35:22Z",
   "rc": 0,
-  "out": "SUCCESS: Attempted to run the scheduled task \"AX-PC1-TTExport\".\r\n",
+  "out": "2026-12-01T09:33:47 reading the live profile at C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\r\n",
   "err": "",
-  "seconds": 0.74,
-  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/tiktok_session.py' -OutFile \"$root\\tiktok_session.py\" -UseBasicParsing -TimeoutSec 60; Remove-Item \"$root\\ttcheck.log\" -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1"
+  "seconds": 0.51,
+  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue"
 }
