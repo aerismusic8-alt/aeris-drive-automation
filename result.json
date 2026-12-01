@@ -1,10 +1,10 @@
 {
-  "id": "a6e5896f2151",
+  "id": "6165e6a39b5e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-11-30T12:16:29Z",
+  "at": "2026-12-01T01:48:41Z",
   "rc": 0,
-  "out": "nt authority\\system\r\nPY=C:\\Python314\\python.exe\r\nFILES=config.json,export-session.ps1,keepawake.lock,keepawake.ps1,promote-system.ps1,reset.ps1,restart.ps1,run-worker.ps1,session-export.log,tiktok_session.py,watchdog.log,watchdog.ps1,worker.lock,worker.log,worker.py\r\nTASKS:\r\n\"\\AERIS-AX-PC1-MONITOR\",\"N/A\",\"Disabled\"\r\n\"\\AERIS-AX-PC1-MONITOR-UI\",\"N/A\",\"Disabled\"\r\n\"\\AX-PC1-Agent\",\"N/A\",\"Ready\"\r\n\"\\AX-PC1-Awake\",\"N/A\",\"Ready\"\r\n\"\\AX-PC1-Awake-SYS\",\"N/A\",\"Running\"\r\n\"\\AX-PC1-Watchdog\",\"11/30/2026 7:21:00 PM\",\"Ready\"\r\n\"\\AX-PC1-Watchdog-SYS\",\"11/30/2026 7:21:00 PM\",\"Ready\"\r\n\"\\AX-PC1-Worker-SYS\",\"N/A\",\"Running\"\r\n",
+  "out": "CHROME=True\r\nTT_SESSION=11/29/2026 18:23:51\r\nFREE_GB=317.6\r\nWORKER_LOG:\r\n08:47:54 NO_JOB\r\n08:48:06 NO_JOB\r\n08:48:18 NO_JOB\r\n08:48:29 NO_JOB\r\n",
   "err": "",
-  "seconds": 12.99,
-  "cmd": "whoami; 'PY=' + (Get-Command python.exe -ErrorAction SilentlyContinue).Source; 'FILES=' + ((Get-ChildItem 'C:\\AX-Runtime\\pc1-agent' -File | Select-Object -ExpandProperty Name) -join ','); 'TASKS:'; schtasks /Query /FO CSV /NH | Select-String 'AX-PC1' | ForEach-Object { $_.Line }"
+  "seconds": 5.84,
+  "cmd": "'CHROME=' + (Test-Path 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'); 'TT_SESSION=' + ((Get-Item 'C:\\AX-Runtime\\pc1-agent\\session-export.log' -EA SilentlyContinue).LastWriteTime); 'FREE_GB=' + [math]::Round((Get-PSDrive C).Free/1GB,1); 'WORKER_LOG:'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\worker.log' -Tail 4"
 }
