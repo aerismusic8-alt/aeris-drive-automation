@@ -1,34 +1,43 @@
 /*
- * LCDMarquee - ข้อความวิ่งบนจอ LCD I2C 16x4 (โหมดโฆษณา)
+ * LCDMarquee - ข้อความวิ่งบนจอ LCD I2C + เปิด/ปิดจอด้วยปุ่มกด
  *
- * ใช้จอ LCD 20x4/16x4 ที่มีโมดูล I2C (0x27) ตาม config.h ของโปรเจกต์ V3
- *   SDA = GPIO 21 , SCL = GPIO 22
+ * จอ : LCD I2C 16x4 ที่ 0x27 (SDA=GPIO21, SCL=GPIO22)
+ * ปุ่ม: GPIO 32, 33, 25, 4, 16, 17 — กดปุ่มไหนก็ได้ = สลับ เปิด/ปิดจอ
+ *       ตรวจ "ขอบสัญญาณ" ทั้งขาขึ้นและขาลง ไม่สนว่าวงจรเป็น active-low
+ *       หรือ active-high (บอร์ดนี้บางขาต่อ pull-down ภายนอก อ่านได้ LOW ตอนยังไม่กด)
  *
- * ไม่แตะรีเลย์เลย — sketch นี้ไม่รู้จักรีเลย์ ไม่สั่งขาใด ๆ นอกจาก I2C
+ * ปิดจอ = ล้างข้อความ + ดับไฟ backlight (ไม่ใช่แค่หยุดวิ่ง)
+ * ไม่แตะรีเลย์เลย
  *
- * หมายเหตุภาษาไทย: จอ LCD มาตรฐาน (ชิป HD44780) ไม่มีฟอนต์ไทยในตัว
- * ถ้าพิมพ์ภาษาไทยลงไปจะขึ้นเป็นตัวประหลาด จอที่ขึ้นไทยได้ต้องเป็นรุ่นที่
- * มี ROM ภาษาไทย (หรือใช้จอกราฟิก) — ค่าเริ่มต้นในไฟล์นี้จึงเป็นอังกฤษ
- * ถ้าจอของคุณเป็นรุ่นไทย ให้แก้ข้อความใน MSG[] เป็นภาษาไทยได้เลย
+ * หมายเหตุ: จอ HD44780 มาตรฐานไม่มีฟอนต์ไทย — ใช้ภาษาอังกฤษ
  */
 
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
-// ---- ตั้งค่าฮาร์ดแวร์ ----
+// ---- ฮาร์ดแวร์ ----
 #define LCD_ADDR   0x27
 #define LCD_COLS   16
 #define LCD_ROWS   4
 #define I2C_SDA    21
 #define I2C_SCL    22
 
-// ---- ตั้งค่าการวิ่ง ----
-#define STEP_MS    300    // ยิ่งน้อยยิ่งวิ่งเร็ว (300 = ช้าแบบอ่านทัน)
-#define GAP        "   *   "   // ตัวคั่นเมื่อข้อความวนจบรอบ
+// ---- รีเลย์: ไม่ได้ควบคุม แต่ต้อง "ปิดให้เงียบ" ----
+// ขารีเลย์ของโปรเจกต์ V3 = 26, 27, 14, 12, 13, 15 (Active LOW)
+// ถ้าปล่อยลอย รีเลย์จะสั่น/คราง => ตั้ง OUTPUT HIGH (OFF) ทันทีตั้งแต่ boot
+#define RELAY_COUNT 6
+const uint8_t relayPin[RELAY_COUNT] = {26, 27, 14, 12, 13, 15};
 
-// ---- ข้อความ (บรรทัดบนสุดอยู่นิ่ง ที่เหลือวิ่ง) ----
+// ---- ปุ่มกด ----
+#define BTN_COUNT  6
+const uint8_t btnPin[BTN_COUNT] = {32, 33, 25, 4, 16, 17};
+const uint16_t DEBOUNCE_MS = 250;   // กันกดครั้งเดียวติดหลายรอบ
+
+// ---- การวิ่ง ----
+#define STEP_MS    300
+#define GAP        "   *   "
+
 const char* TITLE = "*** AERIS MUSIC ***";
-
 const char* MSG[3] = {
   "THAI SONGS EVERY DAY",
   "FOLLOW: FB PAGE  /  TIKTOK @aeris.music4",
@@ -37,6 +46,9 @@ const char* MSG[3] = {
 
 LiquidCrystal_I2C lcd(LCD_ADDR, LCD_COLS, LCD_ROWS);
 
+bool displayOn = true;
+bool btnLast[BTN_COUNT];
+unsigned long lastPress = 0;
 unsigned long lastTick = 0;
 int offset[3] = {0, 0, 0};
 
@@ -56,27 +68,59 @@ void drawRow(int row) {
   lcd.print(canvas.substring(offset[row], offset[row] + LCD_COLS));
 }
 
-// สแกนบัส I2C ว่าจอต่ออยู่จริงไหม และอยู่ที่ address ไหน
+void drawAll() {
+  lcd.setCursor(0, 0);
+  lcd.print(TITLE);
+  for (int r = 0; r < 3; r++) drawRow(r);
+}
+
+void displayOff() {
+  lcd.clear();
+  lcd.noBacklight();
+  displayOn = false;
+  Serial.println("DISPLAY: OFF");
+}
+
+void displayOnNow() {
+  lcd.backlight();
+  lcd.clear();
+  drawAll();
+  displayOn = true;
+  Serial.println("DISPLAY: ON");
+}
+
 void scanI2C() {
   Serial.println("I2C scan:");
   int found = 0;
   for (uint8_t a = 1; a < 127; a++) {
     Wire.beginTransmission(a);
     if (Wire.endTransmission() == 0) {
-      Serial.printf("  found 0x%02X\n", a);
+      Serial.printf("  found 0x%02X%s\n", a, a == LCD_ADDR ? "  <-- LCD" : "");
       found++;
-      if (a == LCD_ADDR) Serial.println("  ^ LCD_ADDR - using this one");
     }
   }
-  if (!found) {
-    Serial.println("  nothing on the bus: check SDA=GPIO21, SCL=GPIO22, 5V, GND");
-  }
+  if (!found) Serial.println("  nothing on the bus: check SDA=21 SCL=22 5V GND");
 }
 
 void setup() {
   Serial.begin(115200);
   Serial.println();
-  Serial.println("LCDMarquee: scrolling 3 lines, no relays");
+  Serial.println("LCDMarquee: scroll + button on/off (no relays)");
+
+  for (int i = 0; i < RELAY_COUNT; i++) {
+    pinMode(relayPin[i], OUTPUT);
+    digitalWrite(relayPin[i], HIGH);   // Active LOW = OFF
+  }
+
+  for (int i = 0; i < BTN_COUNT; i++) {
+    pinMode(btnPin[i], INPUT_PULLUP);
+    btnLast[i] = digitalRead(btnPin[i]);
+  }
+  Serial.print("buttons:");
+  for (int i = 0; i < BTN_COUNT; i++) {
+    Serial.printf(" GPIO%d=%s", btnPin[i], btnLast[i] == HIGH ? "HIGH" : "LOW(กดค้าง?)");
+  }
+  Serial.println();
 
   Wire.begin(I2C_SDA, I2C_SCL);
   scanI2C();
@@ -84,20 +128,27 @@ void setup() {
   lcd.backlight();
   lcd.clear();
 
-  lcd.setCursor(0, 0);
-  lcd.print(TITLE);
-
-  // เริ่มแต่ละบรรทัดเหลื่อมกัน จะได้ดูเหมือนป้ายโฆษณา ไม่วิ่งพร้อมกันหมด
-  for (int r = 0; r < 3; r++) {
-    offset[r] = (cycleLength(r) / 3) * r;
-    drawRow(r);
-  }
+  for (int r = 0; r < 3; r++) offset[r] = (cycleLength(r) / 3) * r;
+  displayOnNow();
 }
 
 void loop() {
+  // ---- ปุ่มกด: กดปุ่มไหนก็ได้ สลับ เปิด/ปิด ----
+  for (int i = 0; i < BTN_COUNT; i++) {
+    bool now = digitalRead(btnPin[i]);
+    // เปลี่ยนสถานะไม่ว่าทิศไหน = มีคนกด (กันทั้งวงจร active-low และ active-high)
+    if (now != btnLast[i] && millis() - lastPress > DEBOUNCE_MS) {
+      lastPress = millis();
+      Serial.printf("BTN GPIO%d pressed -> ", btnPin[i]);
+      if (displayOn) displayOff(); else displayOnNow();
+    }
+    btnLast[i] = now;
+  }
+
+  // ---- ข้อความวิ่ง (เฉพาะตอนจอเปิด) ----
+  if (!displayOn) return;
   if (millis() - lastTick < STEP_MS) return;
   lastTick = millis();
-
   for (int r = 0; r < 3; r++) {
     drawRow(r);
     offset[r] = (offset[r] + 1) % cycleLength(r);
