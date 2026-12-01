@@ -1,7 +1,6 @@
 {
-  "id": "03e5720afc29",
-  "cmd": "& 'C:\\Python314\\python.exe' -c \"import json,urllib.request; t=urllib.request.urlopen('http://127.0.0.1:9223/json/new?https://studio.tiktok.com/', data=b'', timeout=20).read(); print('NEWTAB', json.loads(t).get('type'))\" 2>&1 | Select-Object -Last 2; Start-Sleep 12; & 'C:\\Python314\\python.exe' -c \"import json,urllib.request; L=json.load(urllib.request.urlopen('http://127.0.0.1:9223/json/list',timeout=10)); [print('TAB', x.get('title')[:60], '|', x.get('url')[:80]) for x in L if x.get('type')=='page']\" 2>&1 | Select-Object -Last 6",
-  "state": "done",
-  "created": "2026-12-01T03:35:33Z",
-  "doneAt": "2026-12-01T03:35:35Z"
+  "id": "d7de820072eb",
+  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; $u='https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/tt_studio.py?ref=main'; Invoke-WebRequest -Uri $u -Headers @{'Accept'='application/vnd.github.raw'} -OutFile \"$root\\tt_studio.py\" -UseBasicParsing -TimeoutSec 60; $env:PYTHONIOENCODING='utf-8'; & 'C:\\Python314\\python.exe' \"$root\\tt_studio.py\" 2>&1 | Select-Object -Last 22",
+  "state": "pending",
+  "created": "2026-12-01T03:39:30Z"
 }
