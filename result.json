@@ -1,10 +1,10 @@
 {
-  "id": "778915cd9616",
+  "id": "4524b1031da5",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:28:33Z",
+  "at": "2026-12-01T02:30:03Z",
   "rc": 0,
-  "out": "SUCCESS: The scheduled task \"AX-PC1-TTExport\" has successfully been created.\r\nSUCCESS: Attempted to run the scheduled task \"AX-PC1-TTExport\".\r\n",
+  "out": "C:\\AX-Runtime\\pc1-agent\\tiktok_session.py:48: SyntaxWarning: \"\\W\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\W\"? A raw string is also an option.\r\n  %LOCALAPPDATA% is C:\\WINDOWS\\system32\\config\\systemprofile \u2014 a profile\r\n2026-12-01T09:28:35 profile copied to ax-prof-ki06oq3w from C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\r\n2026-12-01T09:28:44 cookies=0 tiktok=none\r\n2026-12-01T09:28:44 tiktok: not signed in -- sign in once in Chrome and this picks it up\r\n",
   "err": "",
-  "seconds": 1.05,
-  "cmd": "[IO.File]::WriteAllBytes('C:\\AX-Runtime\\pc1-agent\\ttcheck.bat',[Convert]::FromBase64String('QGVjaG8gb2ZmCnNldCBIVFRQX1BST1hZPQpzZXQgSFRUUFNfUFJPWFk9CnNldCBBTExfUFJPWFk9CnNldCBOT19QUk9YWT0qCiJDOlxQeXRob24zMTRccHl0aG9uLmV4ZSIgIkM6XEFYLVJ1bnRpbWVccGMxLWFnZW50XHRpa3Rva19zZXNzaW9uLnB5IiAlKiA+ICJDOlxBWC1SdW50aW1lXHBjMS1hZ2VudFx0dGNoZWNrLmxvZyIgMj4mMQo=')); schtasks /Create /TN AX-PC1-TTExport /TR 'C:\\AX-Runtime\\pc1-agent\\ttcheck.bat --check --restart-chrome' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1; Remove-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1"
+  "seconds": 0.5,
+  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue"
 }
