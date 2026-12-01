@@ -1,0 +1,29 @@
+name: AX Facebook Reach (อะไรที่ AR แตะได้จริง)
+
+# Ask the token, do not guess: a Page can be published to through the Graph API, a
+# personal profile cannot be published to at all. Dispatch this before promising
+# anything about a new Facebook surface.
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: page/profile handle to resolve
+        default: aeris-akath
+
+permissions:
+  contents: read
+
+jobs:
+  reach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the Graph API
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          set -uo pipefail
+          python3 ops/fb_reach.py --name "${{ github.event.inputs.name || 'aeris-akath' }}" | tee reach.log
+          { echo '### Facebook reach'; echo '```'; cat reach.log; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
