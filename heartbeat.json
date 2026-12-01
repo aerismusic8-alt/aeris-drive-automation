@@ -1,7 +1,7 @@
 {
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T01:56:31Z",
-  "status": "READ_FAILED=ConnectionAbortedError: [Errno 10053] An established connection was aborted by the software in your host machine",
-  "uptime_s": 101,
+  "at": "2026-12-01T02:12:33Z",
+  "status": "READ_FAILED=URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>",
+  "uptime_s": 1064,
   "branch": "ax-pc1"
 }
