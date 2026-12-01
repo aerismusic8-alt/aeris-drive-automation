@@ -173,6 +173,20 @@ def attempted_titles(q: dict) -> set[str]:
     return made | {t for t, n in fails.items() if n >= MAX_DRAFT_ATTEMPTS}
 
 
+def _song_key(title: str) -> str:
+    """The base title, with no version/ท่อน/hashtag wrapper (see ops/yt_no_repeat).
+
+    Matching the pool on the exact string is what shipped "วันดีที่ได้เจอ" five
+    times: every take carried a new suffix, so `full in used` never fired.
+    """
+    try:
+        sys.path.insert(0, str(ROOT.parent / "ops"))
+        import yt_no_repeat
+        return yt_no_repeat.song_key(title)
+    except Exception:
+        return title.strip().lower()
+
+
 def taken_titles(q: dict) -> set[str]:
     """Every title the picker must not choose: the log's record plus the songs on
     disk.
@@ -200,13 +214,22 @@ def pick_theme(used: set[str], counts: dict[str, int] | None = None) -> tuple[st
     2026-11-14: 11 pop songs, 8 pop arrangements).
     """
     counts = counts if counts is not None else G.counts()
+    used_keys = {_song_key(t) for t in used}
     for genre, angle, title, mood, slug_word in THEMES:
         cap = G.by_id().get(genre, {}).get("planned")
         if cap is not None and counts.get(genre, 0) >= cap:
             continue
+        # The pool glues the variant onto the title with no separator
+        # ("วันดีที่ได้เจอ" + "ยามค่ำ"), so an exact key compare misses it. If any
+        # existing song's key overlaps this base, the whole theme is spent.
+        base = _song_key(title)
+        if any(base in uk or uk in base for uk in used_keys if uk):
+            continue
         for suffix, label in VARIANTS:
             full = f"{title}{suffix}"
-            if full in used:
+            # The song, not the label: a new take of a song that already exists
+            # is the repeat K rejected, so the base title decides.
+            if full in used or _song_key(full) in used_keys:
                 continue
             return genre, angle, full, mood, slug_word, suffix
     return None

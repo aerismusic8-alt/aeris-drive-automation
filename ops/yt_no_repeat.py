@@ -96,13 +96,24 @@ def save_ledger(data: dict) -> None:
                       encoding="utf-8")
 
 
+def _unique(rows: list[dict]) -> list[dict]:
+    """One row per video.
+
+    A paging walk that overlaps after a delete listed the same video twice, and
+    the report then claimed 61 uploads on a 60-video channel — a duplicate that
+    does not exist is as bad as one that does.
+    """
+    seen: set[str] = set()
+    return [r for r in rows if not (r["id"] in seen or seen.add(r["id"]))]
+
+
 def uploads(ch: str, refresh: bool = False) -> list[dict]:
     """Every upload on `ch`, cached for CACHE_HOURS. [] when it cannot be read."""
     cache = OUT / f"yt-uploads-{ch}.json"
     if not refresh and cache.exists() and \
             time.time() - cache.stat().st_mtime < CACHE_HOURS * 3600:
         try:
-            return json.loads(cache.read_text(encoding="utf-8"))
+            return _unique(json.loads(cache.read_text(encoding="utf-8")))
         except ValueError:
             pass
     try:
@@ -119,6 +130,7 @@ def uploads(ch: str, refresh: bool = False) -> list[dict]:
                              "title": v["snippet"]["title"],
                              "published": v["snippet"]["publishedAt"],
                              "privacy": v["status"]["privacyStatus"]})
+        rows = _unique(rows)
         rows.sort(key=lambda r: r["published"])
     except (SystemExit, Exception) as exc:  # noqa: BLE001 — a dead token is data
         print(f"yt_no_repeat: cannot read {ch} ({exc}); using the ledger only",

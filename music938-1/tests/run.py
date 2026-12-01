@@ -125,6 +125,29 @@ def test_every_upload_route_checks_for_repeats() -> None:
     assert "yt_no_repeat.stamp" in src
 
 
+def test_a_video_is_counted_once() -> None:
+    """A paging walk that overlaps after a delete listed one video twice."""
+    import yt_no_repeat
+
+    rows = [{"id": "a", "title": "x"}, {"id": "b", "title": "y"},
+            {"id": "a", "title": "x"}]
+    assert [r["id"] for r in yt_no_repeat._unique(rows)] == ["a", "b"]
+
+
+def test_the_theme_pool_never_reuses_a_song() -> None:
+    """K 2026-12-01: the same song under a new label is not a new song.
+
+    The pool glues the variant onto the title with no separator, so an exact
+    compare let "วันดีที่ได้เจอ" come back as "วันดีที่ได้เจอยามค่ำ" again and
+    again. The base title decides now.
+    """
+    import produce_loop
+
+    theme = produce_loop.pick_theme({"วันดีที่ได้เจอ"})
+    assert theme is None or produce_loop._song_key(theme[2]) != "วันดีที่ได้เจอ", \
+        f"picked a spent song: {theme}"
+
+
 def test_lyrics() -> None:
     section("lyrics")
     files = sorted(common.LYRICS.glob("*.txt"))
