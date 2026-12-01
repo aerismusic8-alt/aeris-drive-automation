@@ -1,6 +1,7 @@
 {
   "id": "fc52b1bf8dac",
   "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; & $cli upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir 'C:\\AX-Runtime\\build-marquee' --config-file 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' 2>&1 | Select-Object -Last 10; 'UPLOAD_RC=' + $LASTEXITCODE",
-  "state": "pending",
-  "created": "2026-12-01T10:01:34Z"
+  "state": "done",
+  "created": "2026-12-01T10:01:34Z",
+  "doneAt": "2026-12-01T10:01:45Z"
 }
