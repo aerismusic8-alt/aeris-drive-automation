@@ -1,6 +1,7 @@
 {
   "id": "6165e6a39b5e",
   "cmd": "'CHROME=' + (Test-Path 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'); 'TT_SESSION=' + ((Get-Item 'C:\\AX-Runtime\\pc1-agent\\session-export.log' -EA SilentlyContinue).LastWriteTime); 'FREE_GB=' + [math]::Round((Get-PSDrive C).Free/1GB,1); 'WORKER_LOG:'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\worker.log' -Tail 4",
-  "state": "pending",
-  "created": "2026-12-01T01:48:40Z"
+  "state": "done",
+  "created": "2026-12-01T01:48:40Z",
+  "doneAt": "2026-12-01T01:48:41Z"
 }
