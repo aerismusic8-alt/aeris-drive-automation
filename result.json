@@ -1,10 +1,10 @@
 {
-  "id": "c141b873dc39",
+  "id": "2fb2437553f2",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:23:10Z",
+  "at": "2026-12-01T02:23:25Z",
   "rc": 0,
-  "out": "--- out ---\r\n2026-12-01T09:22:01 error: OSError: cannot open C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Network\\Cookies\r\n--- err ---\r\nC:\\AX-Runtime\\pc1-agent\\tiktok_session.py:48: SyntaxWarning: \"\\W\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\W\"? A raw string is also an option.\r\n  %LOCALAPPDATA% is C:\\WINDOWS\\system32\\config\\systemprofile \u2014 a profile\r\n--- alive ---\r\nno\r\n",
+  "out": "pid 2816\r\n",
   "err": "",
-  "seconds": 0.58,
-  "cmd": "'--- out ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 12 -EA SilentlyContinue; '--- err ---'; Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.err' -Tail 6 -EA SilentlyContinue; '--- alive ---'; if (Get-Process -Id 9680 -EA SilentlyContinue) {'yes'} else {'no'}"
+  "seconds": 54.89,
+  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; Remove-Item \"$root\\ttcheck.log\" -EA SilentlyContinue; $p=Start-Process -FilePath 'C:\\Python314\\python.exe' -ArgumentList 'tiktok_session.py','--check','--restart-chrome' -WorkingDirectory $root -RedirectStandardOutput \"$root\\ttcheck.log\" -RedirectStandardError \"$root\\ttcheck.err\" -PassThru -WindowStyle Hidden; 'pid ' + $p.Id"
 }
