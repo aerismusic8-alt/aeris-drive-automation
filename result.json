@@ -1,10 +1,10 @@
 {
-  "id": "1a05e7263c59",
+  "id": "84c54833dea0",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:35:22Z",
+  "at": "2026-12-01T02:35:38Z",
   "rc": 0,
-  "out": "2026-12-01T09:33:47 reading the live profile at C:\\Users\\User\\AppData\\Local\\Google\\Chrome\\User Data\r\n",
+  "out": "Status:                               Running\r\nLast Run Time:                        12/1/2026 9:33:43 AM\r\nLast Result:                          267009\r\nTask To Run:                          C:\\AX-Runtime\\pc1-agent\\ttcheck.bat --check --in-place\r\nCHROME=16\r\nPY=4\r\n",
   "err": "",
-  "seconds": 0.51,
-  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue"
+  "seconds": 0.63,
+  "cmd": "schtasks /Query /TN AX-PC1-TTExport /FO LIST /V 2>&1 | Select-String 'Status|Last Run|Last Result|Task To Run' | ForEach-Object { $_.Line }; 'CHROME=' + (Get-Process chrome -EA SilentlyContinue | Measure-Object).Count; 'PY=' + (Get-Process python -EA SilentlyContinue | Measure-Object).Count"
 }
