@@ -55,7 +55,7 @@ def main() -> int:
     if a.save and ok:
         import base64  # noqa: PLC0415
 
-        cfg = json.loads(STATE.read_text(encoding="utf-8"))
+        cfg = json.loads(STATE.read_text(encoding="utf-8-sig"))
         cfg["AERIS_STORAGE_STATE_B64"] = base64.b64encode(
             json.dumps(state).encode()).decode()
         STATE.write_text(json.dumps(cfg, indent=1), encoding="utf-8")

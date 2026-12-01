@@ -207,7 +207,7 @@ def signed_in(state: dict) -> bool:
 
 
 def gh(path: str, method: str = "GET", payload=None) -> dict:
-    cfg = json.loads(STATE.read_text())
+    cfg = json.loads(STATE.read_text(encoding="utf-8-sig"))
     req = urllib.request.Request(
         f"https://api.github.com/repos/{cfg['repo']}{path}",
         data=json.dumps(payload).encode() if payload is not None else None,
