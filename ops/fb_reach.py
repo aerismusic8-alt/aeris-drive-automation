@@ -42,6 +42,9 @@ def main() -> int:
     accounts = get("me/accounts", token,
                    fields="id,name,username,followers_count,tasks")
     print("accounts:", json.dumps(accounts, ensure_ascii=False)[:600])
+    print("businesses:", json.dumps(get("me/businesses", token,
+                                        fields="id,name,verification_status"), ensure_ascii=False)[:400])
+    print("perms   :", json.dumps(get("me/permissions", token), ensure_ascii=False)[:600])
     print(f"by name :", json.dumps(get(a.name, token,
                                      fields="id,name,username,followers_count,category"),
                                  ensure_ascii=False)[:400])
