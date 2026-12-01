@@ -1,6 +1,7 @@
 {
   "id": "9650116865a0",
   "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/tt_attach.py' -OutFile \"$root\\tt_attach.py\" -UseBasicParsing -TimeoutSec 60; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" 2>&1 | Select-Object -Last 4",
-  "state": "pending",
-  "created": "2026-12-01T02:44:00Z"
+  "state": "done",
+  "created": "2026-12-01T02:44:00Z",
+  "doneAt": "2026-12-01T02:44:05Z"
 }
