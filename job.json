@@ -1,6 +1,7 @@
 {
   "id": "77adf7db2bed",
   "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\worker.py' -Raw",
-  "state": "pending",
-  "created": "2026-12-01T01:53:21Z"
+  "state": "done",
+  "created": "2026-12-01T01:53:21Z",
+  "doneAt": "2026-12-01T01:53:26Z"
 }
