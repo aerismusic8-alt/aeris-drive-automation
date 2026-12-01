@@ -1,7 +1,6 @@
 {
-  "id": "531041641391",
-  "cmd": "[IO.File]::WriteAllBytes('C:\\AX-Runtime\\pc1-agent\\tt-open.bat',[Convert]::FromBase64String('QGVjaG8gb2ZmCnNldCBIVFRQX1BST1hZPQpzZXQgSFRUUFNfUFJPWFk9CnNldCBBTExfUFJPWFk9CmlmIG5vdCBleGlzdCAiQzpcVXNlcnNcVXNlclxBcHBEYXRhXExvY2FsXEFYVGlrVG9rIiBta2RpciAiQzpcVXNlcnNcVXNlclxBcHBEYXRhXExvY2FsXEFYVGlrVG9rIgpzdGFydCAiIiAiQzpcUHJvZ3JhbSBGaWxlc1xHb29nbGVcQ2hyb21lXEFwcGxpY2F0aW9uXGNocm9tZS5leGUiIC0tdXNlci1kYXRhLWRpcj0iQzpcVXNlcnNcVXNlclxBcHBEYXRhXExvY2FsXEFYVGlrVG9rIiAtLXJlbW90ZS1kZWJ1Z2dpbmctcG9ydD05MjIzIC0tbm8tZmlyc3QtcnVuIC0tbm8tZGVmYXVsdC1icm93c2VyLWNoZWNrIC0tZGlzYWJsZS1mZWF0dXJlcz1DaHJvbWVXaGF0c05ld1VJIGh0dHBzOi8vd3d3LnRpa3Rvay5jb20vbG9naW4K')); schtasks /Create /TN AX-PC1-TTOpen /TR 'C:\\AX-Runtime\\pc1-agent\\tt-open.bat' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1; schtasks /Run /TN AX-PC1-TTOpen 2>&1 | Select-Object -Last 1; Start-Sleep 8; try { 'PORT=' + (Invoke-WebRequest 'http://127.0.0.1:9223/json/version' -UseBasicParsing -TimeoutSec 5).StatusCode } catch { 'PORT=down' }",
-  "state": "done",
-  "created": "2026-12-01T02:36:32Z",
-  "doneAt": "2026-12-01T02:36:36Z"
+  "id": "534c96520cc3",
+  "cmd": "$root='C:\\AX-Runtime\\pc1-agent'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/tt_attach.py' -OutFile \"$root\\tt_attach.py\" -UseBasicParsing -TimeoutSec 60; & 'C:\\Python314\\python.exe' \"$root\\tt_attach.py\" 2>&1 | Select-Object -Last 5",
+  "state": "pending",
+  "created": "2026-12-01T02:43:46Z"
 }
