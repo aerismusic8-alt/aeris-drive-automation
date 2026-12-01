@@ -1,6 +1,7 @@
 {
   "id": "f597cee04428",
   "cmd": "'PING=' + (Get-Date).ToUniversalTime().ToString('o')",
-  "state": "pending",
-  "created": "2026-12-01T02:16:24Z"
+  "state": "done",
+  "created": "2026-12-01T02:16:24Z",
+  "doneAt": "2026-12-01T02:18:35Z"
 }
