@@ -1,6 +1,7 @@
 {
   "id": "1fdb59183486",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; $d='C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3'; '########## config.h'; Get-Content \"$d\\config.h\" -Raw; '########## relay.cpp'; Get-Content \"$d\\relay.cpp\" -Raw",
-  "state": "pending",
-  "created": "2026-12-01T09:17:15Z"
+  "state": "done",
+  "created": "2026-12-01T09:17:15Z",
+  "doneAt": "2026-12-01T09:17:20Z"
 }
