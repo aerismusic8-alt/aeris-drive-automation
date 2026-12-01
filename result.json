@@ -1,10 +1,10 @@
 {
-  "id": "2e1d2fc9e0ca",
+  "id": "9251320ebd2c",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T01:51:33Z",
+  "at": "2026-12-01T01:52:08Z",
   "rc": 0,
-  "out": "The command completed successfully.\r\nSending resync command to local computer\r\nThe computer did not resync because no time data was available.\r\nNOW=2026-12-01T01:51:44.4037089Z\r\n",
+  "out": "SRC_UTC=2026-12-01T01:52:12.0000000Z\r\n\r\nTuesday, December 1, 2026 8:52:12 AM\r\nNOW_UTC=2026-12-01T01:52:12.0104095Z\r\n\r\n\r\n",
   "err": "",
-  "seconds": 10.63,
-  "cmd": "w32tm /config /manualpeerlist:'time.windows.com,0x8' /syncfromflags:manual /update 2>&1; Restart-Service w32time -Force 2>&1; Start-Sleep 3; w32tm /resync /force 2>&1; Start-Sleep 2; 'NOW=' + (Get-Date).ToUniversalTime().ToString('o')"
+  "seconds": 3.98,
+  "cmd": "$r = Invoke-WebRequest -Uri 'https://api.github.com' -Method Head -UseBasicParsing -TimeoutSec 20; $d = [DateTime]::Parse($r.Headers.Date).ToUniversalTime(); 'SRC_UTC=' + $d.ToString('o'); Set-Date -Date $d.ToLocalTime(); 'NOW_UTC=' + (Get-Date).ToUniversalTime().ToString('o')"
 }
