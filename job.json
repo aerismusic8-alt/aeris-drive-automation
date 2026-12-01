@@ -1,7 +1,6 @@
 {
-  "id": "4ebf0aefb484",
-  "cmd": "schtasks /Create /TN AX-PC1-TTExport /TR 'C:\\AX-Runtime\\pc1-agent\\ttcheck.bat --check --in-place' /SC ONCE /ST 00:00 /RU user /IT /F /RL LIMITED 2>&1 | Select-Object -Last 1; Remove-Item 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -EA SilentlyContinue; schtasks /Run /TN AX-PC1-TTExport 2>&1 | Select-Object -Last 1",
-  "state": "done",
-  "created": "2026-12-01T02:30:43Z",
-  "doneAt": "2026-12-01T02:30:45Z"
+  "id": "49cd89679575",
+  "cmd": "Get-Content 'C:\\AX-Runtime\\pc1-agent\\ttcheck.log' -Tail 10 -EA SilentlyContinue",
+  "state": "pending",
+  "created": "2026-12-01T02:32:01Z"
 }
