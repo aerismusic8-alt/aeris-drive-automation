@@ -1,7 +1,6 @@
 {
-  "id": "0f9d7e6d9e12",
-  "cmd": "$ErrorActionPreference='Continue'; $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $sp.Open(); $sp.DtrEnable=$false; $sp.RtsEnable=$true; Start-Sleep -Milliseconds 200; $sp.RtsEnable=$false; $end=(Get-Date).AddSeconds(8); $out=''; while ((Get-Date) -lt $end) { try { $out += $sp.ReadExisting() } catch {}; Start-Sleep -Milliseconds 120 }; $sp.Close(); '=== SERIAL ==='; $out",
-  "state": "done",
-  "created": "2026-12-01T10:12:21Z",
-  "doneAt": "2026-12-01T10:12:24Z"
+  "id": "63e4b8973da1",
+  "cmd": "$ErrorActionPreference='Continue'; $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $sp.Open(); $end=(Get-Date).AddSeconds(12); $out=''; while ((Get-Date) -lt $end) { try { $out += $sp.ReadExisting() } catch {}; Start-Sleep -Milliseconds 100 }; $sp.Close(); $o=$out.Trim(); '=== SERIAL (' + $o.Length + ' chars) ==='; if ($o.Length -gt 1200) { $o.Substring(0,1200) + '...[\u0e15\u0e31\u0e14]' } else { $o }",
+  "state": "pending",
+  "created": "2026-12-01T10:13:45Z"
 }
