@@ -1,7 +1,6 @@
 {
-  "id": "8a24585093e5",
-  "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; New-Item -ItemType Directory -Force -Path 'C:\\AX-Runtime\\arduino-build' | Out-Null; & $cli compile --fqbn esp32:esp32:esp32 --build-path 'C:\\AX-Runtime\\arduino-build' 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3' --config-file 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' 2>&1 | Select-Object -Last 20",
-  "state": "done",
-  "created": "2026-12-01T09:20:31Z",
-  "doneAt": "2026-12-01T09:20:35Z"
+  "id": "93c7d6a61287",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; '### V4 head'; (Get-Content 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V4\\SmartRelayESP32_V4.ino' -TotalCount 14); '### V4 files'; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V4' | ForEach-Object { $_.Name + '  ' + $_.Length }",
+  "state": "pending",
+  "created": "2026-12-01T09:21:58Z"
 }
