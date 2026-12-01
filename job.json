@@ -1,6 +1,7 @@
 {
   "id": "3ad90bfd20a0",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; '=== recentworkspace ==='; Get-Content 'C:\\Users\\User\\.arduinoIDE\\recentworkspace.json' -Raw; '=== recent-sketches ==='; Get-Content 'C:\\Users\\User\\.arduinoIDE\\recent-sketches.json' -Raw; '=== settings ==='; (Get-Content 'C:\\Users\\User\\.arduinoIDE\\settings.json' -Raw)",
-  "state": "pending",
-  "created": "2026-12-01T09:16:23Z"
+  "state": "done",
+  "created": "2026-12-01T09:16:23Z",
+  "doneAt": "2026-12-01T09:16:31Z"
 }
