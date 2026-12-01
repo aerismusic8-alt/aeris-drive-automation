@@ -719,8 +719,15 @@ def pending(queue: list[dict], state: dict, platform: str | None) -> list[dict]:
     # consumed the only slot every hour and the surface posted nothing at all.
     # Sink it so the rotation advances; it returns once it is reviewed.
     refused = state.get("refused", {})
+    # K (2026-12-01): "เพลง ภาพ ชื่อ ไม่ควรซ้ำกัน". A song has several shorts
+    # (ท่อนที่ 1/2/3), so filtering by item id alone ships the same song again
+    # under a new wrapper. Once a (surface, song) pair is posted, its other
+    # items are spent — the song waits for a new master, not a new clip.
+    spent = {(it["platform"], it.get("slug")) for it in queue if it["id"] in done}
     live = [it for it in queue
-            if it["id"] not in done and (platform is None or it["platform"] == platform)]
+            if it["id"] not in done
+            and (platform is None or it["platform"] == platform)
+            and (it["platform"], it.get("slug")) not in spent]
     return ([it for it in live if it["id"] not in refused]
             + [it for it in live if it["id"] in refused])
 

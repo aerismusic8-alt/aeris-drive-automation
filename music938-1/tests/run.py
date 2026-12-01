@@ -89,6 +89,42 @@ def skip(name: str) -> None:
 
 # --- lyrics ----------------------------------------------------------------
 
+def test_yt_no_repeat_sees_the_song_not_the_wrapper() -> None:
+    """K 2026-12-01: 'เพลง ภาพ ชื่อ ไม่ควรซ้ำกัน และสลับเพื่อหลอก ก็ไม่ควรทำ'.
+
+    The channel had 131 uploads and 87 songs because a new wrapper
+    ("ท่อนที่ 2", "| ร้องต่อไหม?", "(Official MV 2026)") was enough to ship an old
+    clip again. `song_key` is the fix, so every wrapper must collapse.
+    """
+    import yt_no_repeat
+
+    base = yt_no_repeat.song_key("คนดีที่จากไป")
+    assert base, "empty key would match everything"
+    for wrapper in ("คนดีที่จากไป 💔 | MV เต็มเพลง",
+                    "คนดีที่จากไป 💔 #shorts",
+                    "คนดีที่จากไป (ท่อนที่ 2) #เพลงไทย #Shorts",
+                    "คนดีที่จากไป | ร้องต่อไหม? #Shorts",
+                    "คนดีที่จากไป 2026 remaster",
+                    "คนดีที่จากไป official MV 4K"):
+        assert yt_no_repeat.song_key(wrapper) == base, wrapper
+
+    # a bracketed disguise collapses in both forms
+    assert (yt_no_repeat.song_key("คนดีที่จากไป (Official MV 2026)", loose=True)
+            == base)
+    assert yt_no_repeat.song_key("คนดีที่จากไป (Official MV 2026)") == base
+
+    # a different song must not collapse into the same key
+    assert yt_no_repeat.song_key("ดอกไม้ริมทาง") != base
+
+
+def test_every_upload_route_checks_for_repeats() -> None:
+    """The gate has to sit at the chokepoint, or a rail will bypass it."""
+    src = (Path(__file__).resolve().parents[2] / "ops" / "yt_publish.py").read_text(
+        encoding="utf-8")
+    assert "yt_no_repeat.assert_new" in src
+    assert "yt_no_repeat.stamp" in src
+
+
 def test_lyrics() -> None:
     section("lyrics")
     files = sorted(common.LYRICS.glob("*.txt"))
@@ -10385,6 +10421,26 @@ def test_peak_window() -> None:
         .split("def post(", 1)[1].split("\ndef ", 1)[0]
     check("post() checks the window before spending a slot",
           "in_peak_window()" in body and body.index("in_peak_window()") < body.index("pace_ok("))
+
+
+def test_a_song_is_posted_once_per_surface() -> None:
+    """K 2026-12-01: a song with three shorts is still one song.
+
+    Filtering the queue by item id shipped "ท่อนที่ 1/2/3" as three posts; the
+    state now spends the whole (surface, song) pair once one item goes out.
+    """
+    import crosspost
+
+    queue = [
+        {"id": "t1", "platform": "tiktok", "slug": "song-a"},
+        {"id": "t2", "platform": "tiktok", "slug": "song-a"},
+        {"id": "t3", "platform": "tiktok", "slug": "song-b"},
+        {"id": "f1", "platform": "facebook", "slug": "song-a"},
+    ]
+    state = {"posted": {"t1": {}}}
+    assert [i["id"] for i in crosspost.pending(queue, state, "tiktok")] == ["t3"]
+    # the same song may still go out on the other surface
+    assert [i["id"] for i in crosspost.pending(queue, state, "facebook")] == ["f1"]
 
 
 def test_the_page_spends_its_slots_on_reels_not_photos() -> None:

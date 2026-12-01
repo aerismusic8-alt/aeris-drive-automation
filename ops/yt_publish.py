@@ -128,6 +128,13 @@ def main():
             raise SystemExit(f"refusing to upload: {why}")
         print(f"GENRE: ok — {slug}: {why}")
 
+    # K (2026-12-01): "เพลง ภาพ ชื่อ ไม่ควรซ้ำกัน และสลับเพื่อหลอก ก็ไม่ควรทำ".
+    # The channel had 131 uploads and ~90 songs; this is the gate that stops the
+    # next repeat. It looks at the song and at the file bytes, not at the title
+    # string, so a rewritten title cannot smuggle an old MV back out.
+    import yt_no_repeat
+    yt_no_repeat.assert_new(a.ch, a.title, a.video, a.thumb)
+
     tags = []
     if a.tags_file and os.path.exists(a.tags_file):
         tags = [t.strip() for t in open(a.tags_file, encoding="utf-8").read().split(",") if t.strip()]
@@ -211,6 +218,7 @@ def main():
     if a.thumb:
         tc, tb = set_thumbnail(vid, a.thumb, tok)
         print(f"thumbnail HTTP {tc}")
+    yt_no_repeat.stamp(a.ch, a.title, vid, a.video, a.thumb)
     print(f"https://youtu.be/{vid}")
 
 
