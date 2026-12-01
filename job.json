@@ -1,7 +1,6 @@
 {
-  "id": "f2049ea0f07f",
-  "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; $cfg='C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml'; & $cli compile --fqbn esp32:esp32:esp32 --build-path 'C:\\AX-Runtime\\build-scan' 'C:\\Users\\User\\Documents\\Arduino\\ButtonScan' --config-file $cfg 2>&1 | Select-String -Pattern 'error|Sketch uses' | Select-Object -Last 4; & $cli upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir 'C:\\AX-Runtime\\build-scan' --config-file $cfg 2>&1 | Select-String -Pattern 'Hash of data verified|error' | Select-Object -Last 2",
-  "state": "done",
-  "created": "2026-12-01T10:16:19Z",
-  "doneAt": "2026-12-01T10:16:32Z"
+  "id": "c28d3f7a3d9f",
+  "cmd": "$ErrorActionPreference='Continue'\n$dir='C:\\AX-Runtime'\nNew-Item -ItemType Directory -Force -Path $dir | Out-Null\n$script = @'\n$sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$sp.ReadTimeout = 500\ntry { $sp.Open() } catch { [IO.File]::AppendAllText(\"C:\\AX-Runtime\\btn.log\", \"OPEN_FAIL: \" + $_.Exception.Message + \"`n\"); exit }\n$end = (Get-Date).AddMinutes(25)\nwhile ((Get-Date) -lt $end) {\n  try { $d = $sp.ReadExisting(); if ($d) { [IO.File]::AppendAllText(\"C:\\AX-Runtime\\btn.log\", $d) } } catch {}\n  Start-Sleep -Milliseconds 40\n}\n$sp.Close()\n'@\nSet-Content -Path \"$dir\\btnlog.ps1\" -Value $script -Encoding UTF8\nif (Test-Path \"$dir\\btn.log\") { Remove-Item \"$dir\\btn.log\" }\nStart-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',\"$dir\\btnlog.ps1\") -WindowStyle Hidden\nStart-Sleep -Seconds 4\nif (Test-Path \"$dir\\btn.log\") { 'LOG_OK bytes=' + (Get-Item \"$dir\\btn.log\").Length } else { 'LOG_MISSING' }",
+  "state": "pending",
+  "created": "2026-12-01T10:17:56Z"
 }
