@@ -1,7 +1,6 @@
 {
-  "id": "c28d3f7a3d9f",
-  "cmd": "$ErrorActionPreference='Continue'\n$dir='C:\\AX-Runtime'\nNew-Item -ItemType Directory -Force -Path $dir | Out-Null\n$script = @'\n$sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$sp.ReadTimeout = 500\ntry { $sp.Open() } catch { [IO.File]::AppendAllText(\"C:\\AX-Runtime\\btn.log\", \"OPEN_FAIL: \" + $_.Exception.Message + \"`n\"); exit }\n$end = (Get-Date).AddMinutes(25)\nwhile ((Get-Date) -lt $end) {\n  try { $d = $sp.ReadExisting(); if ($d) { [IO.File]::AppendAllText(\"C:\\AX-Runtime\\btn.log\", $d) } } catch {}\n  Start-Sleep -Milliseconds 40\n}\n$sp.Close()\n'@\nSet-Content -Path \"$dir\\btnlog.ps1\" -Value $script -Encoding UTF8\nif (Test-Path \"$dir\\btn.log\") { Remove-Item \"$dir\\btn.log\" }\nStart-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',\"$dir\\btnlog.ps1\") -WindowStyle Hidden\nStart-Sleep -Seconds 4\nif (Test-Path \"$dir\\btn.log\") { 'LOG_OK bytes=' + (Get-Item \"$dir\\btn.log\").Length } else { 'LOG_MISSING' }",
-  "state": "done",
-  "created": "2026-12-01T10:17:56Z",
-  "doneAt": "2026-12-01T10:18:06Z"
+  "id": "adb43a38256f",
+  "cmd": "Get-Content 'C:\\AX-Runtime\\btn.log' -Raw",
+  "state": "pending",
+  "created": "2026-12-01T10:18:22Z"
 }
