@@ -1,6 +1,7 @@
 {
   "id": "84c54833dea0",
   "cmd": "schtasks /Query /TN AX-PC1-TTExport /FO LIST /V 2>&1 | Select-String 'Status|Last Run|Last Result|Task To Run' | ForEach-Object { $_.Line }; 'CHROME=' + (Get-Process chrome -EA SilentlyContinue | Measure-Object).Count; 'PY=' + (Get-Process python -EA SilentlyContinue | Measure-Object).Count",
-  "state": "pending",
-  "created": "2026-12-01T02:35:34Z"
+  "state": "done",
+  "created": "2026-12-01T02:35:34Z",
+  "doneAt": "2026-12-01T02:35:38Z"
 }
