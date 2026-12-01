@@ -1,6 +1,7 @@
 {
   "id": "35c7cd0bef49",
   "cmd": "& 'C:\\Python314\\python.exe' 'C:\\AX-Runtime\\pc1-agent\\tt_attach.py' 2>&1 | Select-Object -Last 4",
-  "state": "pending",
-  "created": "2026-12-01T02:52:31Z"
+  "state": "done",
+  "created": "2026-12-01T02:52:31Z",
+  "doneAt": "2026-12-01T02:52:39Z"
 }
