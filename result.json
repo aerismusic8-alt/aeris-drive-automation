@@ -1,10 +1,10 @@
 {
-  "id": "35c7cd0bef49",
+  "id": "f9b08d942069",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T02:52:39Z",
+  "at": "2026-12-01T02:56:14Z",
   "rc": 0,
-  "out": "cookies=34 tiktok=cmpl_token,d_ticket,delay_guest_mode_vid,last_login_method,last_visited_page,msToken,multi_sids,odin_tt,passport_fe_beating_status,perf_feed_cache,s_v_web_id,sessionid,sessionid_ss,sid_guard,sid_tt,sid_ucp_v1,ssid_ucp_v1,store-country-code,store-country-code-src,store-country-sign,store-idc,tiktok_webapp_theme,tiktok_webapp_theme_source,tt-target-idc,tt-target-idc-sign,tt_chain_token,tt_csrf_token,tt_session_tlb_tag,tt_ticket_guard_has_set_public_key,ttwid,uid_tt,uid_tt_ss,x-web-secsdk-uid\r\ntiktok: signed in\r\n",
+  "out": "repo,branch,token,name\r\n",
   "err": "",
-  "seconds": 1.04,
-  "cmd": "& 'C:\\Python314\\python.exe' 'C:\\AX-Runtime\\pc1-agent\\tt_attach.py' 2>&1 | Select-Object -Last 4"
+  "seconds": 0.75,
+  "cmd": "(Get-Content 'C:\\AX-Runtime\\pc1-agent\\config.json' -Raw | ConvertFrom-Json).PSObject.Properties.Name -join ','"
 }
