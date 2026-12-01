@@ -1,7 +1,6 @@
 {
-  "id": "d532fd0fde77",
-  "cmd": "$ErrorActionPreference='Continue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; New-Item -ItemType Directory -Force -Path 'C:\\AX-Runtime\\build-marquee' | Out-Null; & $cli compile --fqbn esp32:esp32:esp32 --build-path 'C:\\AX-Runtime\\build-marquee' 'C:\\Users\\User\\Documents\\Arduino\\LCDMarquee' --config-file 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml' 2>&1 | Select-Object -Last 15",
-  "state": "done",
-  "created": "2026-12-01T09:59:54Z",
-  "doneAt": "2026-12-01T09:59:57Z"
+  "id": "63aacb3ce5f0",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; '### ports'; Get-PnpDevice -Class Ports | ForEach-Object { $_.Status + ' | ' + $_.FriendlyName + ' | ' + $_.InstanceId }; '### usb-serial / unknown devices'; Get-PnpDevice | Where-Object { $_.FriendlyName -match 'CH34|CP210|FT232|USB-SERIAL|Silicon|Unknown' } | ForEach-Object { $_.Status + ' | ' + $_.Class + ' | ' + $_.FriendlyName }",
+  "state": "pending",
+  "created": "2026-12-01T10:01:06Z"
 }
