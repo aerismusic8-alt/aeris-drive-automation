@@ -1,10 +1,10 @@
 {
-  "id": "54f1e0521e99",
+  "id": "d6606aa25be9",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T07:26:22Z",
+  "at": "2026-12-02T07:29:24Z",
   "rc": 0,
-  "out": "started 14:26:22\r\n",
+  "out": "--- done: OK\r\n2026-12-02T14:27:37.7081901+07:00 compile rc=0\r\n2026-12-02T14:27:53.0858427+07:00 upload rc=0\r\n2026-12-02T14:27:53.7490921+07:00 SER sensor: DHT11 on GPIO13 (25.0C 27%)\r\n2026-12-02T14:27:53.7910935+07:00 SER THERMO3 ready: relay1 ON when temp > 25.0C, LCD=1\r\n2026-12-02T14:27:53.7910935+07:00 SER serial: 1-6 toggle, N/F ch, A, S, T<temp>, M\r\n",
   "err": "",
-  "seconds": 0.71,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\t3-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.55,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 5"
 }
