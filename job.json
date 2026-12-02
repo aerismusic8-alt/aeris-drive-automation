@@ -1,7 +1,6 @@
 {
-  "id": "926b2833e817",
-  "cmd": "Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\SensorScan3' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name; Test-Path C:\\AX-Runtime\\scan3-flash.ps1",
-  "state": "done",
-  "created": "2026-12-02T06:11:23Z",
-  "doneAt": "2026-12-02T06:11:28Z"
+  "id": "8908baf24162",
+  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 2; 'com3 cleared'",
+  "state": "pending",
+  "created": "2026-12-02T06:11:36Z"
 }
