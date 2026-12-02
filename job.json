@@ -1,7 +1,6 @@
 {
-  "id": "e8f20e07868e",
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-run.ps1' -WindowStyle Hidden; 'v2 started'",
-  "state": "done",
-  "created": "2026-12-02T02:25:14Z",
-  "doneAt": "2026-12-02T02:25:24Z"
+  "id": "460981fe2b39",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); '--- log'; Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 40",
+  "state": "pending",
+  "created": "2026-12-02T02:28:01Z"
 }
