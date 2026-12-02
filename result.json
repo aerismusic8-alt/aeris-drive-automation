@@ -1,10 +1,10 @@
 {
-  "id": "d319573c44e5",
+  "id": "676038c8e899",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T05:48:55Z",
+  "at": "2026-12-02T05:49:10Z",
   "rc": 0,
-  "out": "2026-12-02T12:48:20.5129833+07:00 port open\r\n",
+  "out": "sent S\r\n",
   "err": "",
-  "seconds": 0.52,
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 10"
+  "seconds": 0.55,
+  "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'S' -Encoding ascii; 'sent S'"
 }
