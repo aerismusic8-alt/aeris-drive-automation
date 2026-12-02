@@ -1,6 +1,7 @@
 {
   "id": "926b2833e817",
   "cmd": "Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\SensorScan3' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name; Test-Path C:\\AX-Runtime\\scan3-flash.ps1",
-  "state": "pending",
-  "created": "2026-12-02T06:11:23Z"
+  "state": "done",
+  "created": "2026-12-02T06:11:23Z",
+  "doneAt": "2026-12-02T06:11:28Z"
 }
