@@ -1,7 +1,6 @@
 {
-  "id": "a5cf8026a838",
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER (GPIO|RELAY-PROBE|pin )' } | Select-Object -First 25",
-  "state": "done",
-  "created": "2026-12-02T03:06:12Z",
-  "doneAt": "2026-12-02T03:06:21Z"
+  "id": "9509d403414d",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 30",
+  "state": "pending",
+  "created": "2026-12-02T03:07:31Z"
 }
