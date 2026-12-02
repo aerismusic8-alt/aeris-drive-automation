@@ -1,6 +1,7 @@
 {
   "id": "5442d3009db3",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); '--- V4 ino head'; Get-Content 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V4\\*.ino' -TotalCount 30; '--- recent images'; Get-ChildItem 'C:\\Users\\User\\Pictures','C:\\Users\\User\\Desktop','C:\\Users\\User\\Downloads' -Include *.jpg,*.jpeg,*.png -Recurse -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 8 | ForEach-Object { $_.LastWriteTime.ToString('yyyy-MM-dd') + ' ' + $_.FullName }",
-  "state": "pending",
-  "created": "2026-12-02T02:22:49Z"
+  "state": "done",
+  "created": "2026-12-02T02:22:49Z",
+  "doneAt": "2026-12-02T02:22:54Z"
 }
