@@ -1,10 +1,10 @@
 {
-  "id": "c8c0189ec881",
+  "id": "e42f0ee186b9",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:22:00Z",
+  "at": "2026-12-02T04:23:08Z",
   "rc": 0,
-  "out": "--- done: \r\n",
+  "out": "--- done: \r\n2026-12-02T11:21:46.3592271+07:00 compile start\r\n",
   "err": "",
-  "seconds": 11.75,
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER ' } | Select-Object -First 12"
+  "seconds": 7.01,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 25"
 }
