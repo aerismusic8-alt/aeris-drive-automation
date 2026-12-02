@@ -1,7 +1,6 @@
 {
-  "id": "52e236122f1b",
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Where-Object { $_ -match '>> [FN] ' } | Select-Object -Last 16",
-  "state": "done",
-  "created": "2026-12-02T03:33:15Z",
-  "doneAt": "2026-12-02T03:33:17Z"
+  "id": "6bb8023435be",
+  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { 'killing ' + $_.ProcessId; Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 3; 'bridge stopped'",
+  "state": "pending",
+  "created": "2026-12-02T03:46:11Z"
 }
