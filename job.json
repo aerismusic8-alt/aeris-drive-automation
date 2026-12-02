@@ -1,7 +1,6 @@
 {
-  "id": "4d555d31a066",
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'serial-loggers running: ' + @(Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -match 'btnl.g\\.ps1' }).Count",
-  "state": "done",
-  "created": "2026-12-01T10:27:22Z",
-  "doneAt": "2026-12-01T10:27:27Z"
+  "id": "ac3a01317e47",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'host: ' + $env:COMPUTERNAME + ' / ' + (Get-Date -Format o); '--- ports'; Get-PnpDevice -Class Ports | Select-Object -ExpandProperty FriendlyName; '--- arduino-cli'; (Get-Command arduino-cli).Source; '--- sketches'; Get-ChildItem C:\\Users\\User\\Documents\\Arduino -Directory | Select-Object -ExpandProperty Name",
+  "state": "pending",
+  "created": "2026-12-02T02:04:14Z"
 }
