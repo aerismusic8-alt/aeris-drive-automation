@@ -1,7 +1,6 @@
 {
-  "id": "303581fb8add",
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -First 45",
-  "state": "done",
-  "created": "2026-12-02T05:52:57Z",
-  "doneAt": "2026-12-02T05:53:01Z"
+  "id": "e8808abcc2e6",
+  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 2; 'com3 cleared'",
+  "state": "pending",
+  "created": "2026-12-02T05:54:22Z"
 }
