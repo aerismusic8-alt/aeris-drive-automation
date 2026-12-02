@@ -1,10 +1,10 @@
 {
-  "id": "fe4e5629da49",
+  "id": "61ebd109860e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T07:48:52Z",
+  "at": "2026-12-02T07:49:07Z",
   "rc": 0,
-  "out": "ok\r\n",
+  "out": "2026-12-02T14:46:38.5997574+07:00 port open\r\n2026-12-02T14:47:01.8083938+07:00 << KEY GPIO35 pressed\r\n2026-12-02T14:47:01.8083938+07:00 << KEY4 +1 min -> 659 s\r\n2026-12-02T14:47:01.9837426+07:00 << KEY GPIO35 released\r\n2026-12-02T14:47:04.1405340+07:00 >> M1\r\n2026-12-02T14:47:04.1445540+07:00 << set 1 min\r\n2026-12-02T14:47:19.5502649+07:00 >> G\r\n2026-12-02T14:47:19.7081184+07:00 << TIMER start 60 s\r\n2026-12-02T14:47:35.5055541+07:00 >> S\r\n2026-12-02T14:47:35.6658676+07:00 << STATE CH1=ON CH2=off CH3=off CH4=off CH5=off CH6=off  timer=RUN 45 s set=10 min\r\n",
   "err": "",
-  "seconds": 0.55,
-  "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'S' -Encoding ascii; 'ok'"
+  "seconds": 0.83,
+  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 10"
 }
