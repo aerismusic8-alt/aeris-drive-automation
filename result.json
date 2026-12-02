@@ -1,10 +1,10 @@
 {
-  "id": "f53100cea7d5",
+  "id": "ad8823c05775",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T06:12:33Z",
+  "at": "2026-12-02T06:15:45Z",
   "rc": 0,
-  "out": "started 13:12:34\r\n",
+  "out": "--- done: OK\r\n2026-12-02T13:13:57.6177062+07:00 compile rc=0\r\n2026-12-02T13:14:09.7258707+07:00 upload rc=0\r\n2026-12-02T13:14:12.9369225+07:00 SER SENSOR-SCAN-3 start (relays parked OFF, read only)\r\n2026-12-02T13:14:12.9369225+07:00 SER --- probe at 4077 ms\r\n2026-12-02T13:14:12.9427287+07:00 SER DS18B20 on GPIO13: none\r\n2026-12-02T13:14:12.9427287+07:00 SER DS18B20 on GPIO4: none\r\n2026-12-02T13:14:12.9427287+07:00 SER DS18B20 on GPIO12: none\r\n2026-12-02T13:14:23.5594350+07:00 SER DHT22 on GPIO13: no answer\r\n2026-12-02T13:14:34.2861417+07:00 SER DHT22 on GPIO12: no answer\r\n2026-12-02T13:14:45.0184151+07:00 SER DHT22 on GPIO4: no answer\r\n2026-12-02T13:14:45.0350403+07:00 SER --- end of probe\r\n2026-12-02T13:14:49.0318900+07:00 SER --- probe at 40287 ms\r\n2026-12-02T13:14:49.0364219+07:00 SER DS18B20 on GPIO13: none\r\n2026-12-02T13:14:49.0453678+07:00 SER DS18B20 on GPIO4: none\r\n2026-12-02T13:14:49.0571311+07:00 SER DS18B20 on GPIO12: none\r\n2026-12-02T13:14:59.7686238+07:00 SER DHT22 on GPIO13: no answer\r\n2026-12-02T13:15:10.5198778+07:00 SER DHT22 on GPIO12: no answer\r\n2026-12-02T13:15:21.2521085+07:00 SER DHT22 on GPIO4: no answer\r\n2026-12-02T13:15:21.2521085+07:00 SER --- end of probe\r\n2026-12-02T13:15:25.2521150+07:00 SER --- probe at 76511 ms\r\n",
   "err": "",
-  "seconds": 0.73,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\scan3-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.59,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -First 25"
 }
