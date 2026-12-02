@@ -1,6 +1,7 @@
 {
   "id": "0912b3c899d5",
   "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'F 15' -Encoding ascii; 'ok'",
-  "state": "pending",
-  "created": "2026-12-02T03:32:42Z"
+  "state": "done",
+  "created": "2026-12-02T03:32:42Z",
+  "doneAt": "2026-12-02T03:32:47Z"
 }
