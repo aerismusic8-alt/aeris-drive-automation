@@ -1,10 +1,10 @@
 {
-  "id": "ce6a175b48aa",
+  "id": "1fe8339c3eb4",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T08:39:04Z",
+  "at": "2026-12-02T08:50:31Z",
   "rc": 0,
-  "out": "--- done: \r\n",
+  "out": "--- done: OK\r\n2026-12-02T15:39:15.1102931+07:00 compile rc=0\r\n2026-12-02T15:39:29.8879002+07:00 upload rc=0\r\n2026-12-02T15:39:30.5979450+07:00 SER AUTO ready: LCD=1 mode=MANUAL every 1800 s on 300 s\r\n2026-12-02T15:39:30.6135098+07:00 SER serial: A auto, U manual, P<min>, D<min>, G, X, S, N1, F1\r\n",
   "err": "",
-  "seconds": 2.84,
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 5"
+  "seconds": 0.58,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 6"
 }
