@@ -1,7 +1,6 @@
 {
-  "id": "37f6f4ceb3b9",
-  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\lcd.cpp') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\lcd.cpp', [Convert]::FromBase64String('I2luY2x1ZGUgPFdpcmUuaD4KI2luY2x1ZGUgPExpcXVpZENyeXN0YWxfSTJDLmg+CiNpbmNsdWRlICJjb25maWcuaCIKI2luY2x1ZGUgImxjZC5oIgoKc3RhdGljIExpcXVpZENyeXN0YWxfSTJDIGxjZChMQ0RfQUREUkVTUywgTENEX0NPTFVNTlMsIExDRF9ST1dTKTsKc3RhdGljIGJvb2wgcmVhZHkgPSBmYWxzZTsKCnN0YXRpYyB2b2lkIHJvdyh1aW50OF90IHIsIGNvbnN0IGNoYXIgKnRleHQpIHsKICAgIGlmICghcmVhZHkgfHwgIXRleHQpIHJldHVybjsKICAgIGNoYXIgYnVmW0xDRF9DT0xVTU5TICsgMV07CiAgICBzbnByaW50ZihidWYsIHNpemVvZihidWYpLCAiJS0xNnMiLCB0ZXh0KTsKICAgIGxjZC5zZXRDdXJzb3IoMCwgcik7CiAgICBsY2QucHJpbnQoYnVmKTsKfQoKdm9pZCBsY2RCZWdpbigpIHsKICAgIFdpcmUuYmVnaW4oSTJDX1NEQSwgSTJDX1NDTCk7CiAgICBXaXJlLmJlZ2luVHJhbnNtaXNzaW9uKExDRF9BRERSRVNTKTsKICAgIHJlYWR5ID0gKFdpcmUuZW5kVHJhbnNtaXNzaW9uKCkgPT0gMCk7CiAgICBpZiAoIXJlYWR5KSByZXR1cm47CiAgICBsY2QuaW5pdCgpOwogICAgbGNkLmJhY2tsaWdodCgpOwogICAgbGNkLmNsZWFyKCk7Cn0KCmJvb2wgbGNkUmVhZHkoKSB7IHJldHVybiByZWFkeTsgfQoKdm9pZCBsY2RMaW5lcyhjb25zdCBjaGFyICpsMSwgY29uc3QgY2hhciAqbDIsIGNvbnN0IGNoYXIgKmwzLCBjb25zdCBjaGFyICpsNCkgewogICAgcm93KDAsIGwxKTsKICAgIHJvdygxLCBsMik7CiAgICByb3coMiwgbDMpOwogICAgcm93KDMsIGw0KTsKfQo=')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\lcd.cpp').Length",
-  "state": "done",
-  "created": "2026-12-02T07:19:53Z",
-  "doneAt": "2026-12-02T07:20:02Z"
+  "id": "eba8d55a9eca",
+  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\lcd.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\lcd.h', [Convert]::FromBase64String('I2lmbmRlZiBMQ0RfSAojZGVmaW5lIExDRF9ICgojaW5jbHVkZSA8QXJkdWluby5oPgoKdm9pZCBsY2RCZWdpbigpOwpib29sIGxjZFJlYWR5KCk7CnZvaWQgbGNkTGluZXMoY29uc3QgY2hhciAqbDEsIGNvbnN0IGNoYXIgKmwyLCBjb25zdCBjaGFyICpsMywgY29uc3QgY2hhciAqbDQpOwoKI2VuZGlmCg==')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\lcd.h').Length",
+  "state": "pending",
+  "created": "2026-12-02T07:20:12Z"
 }
