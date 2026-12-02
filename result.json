@@ -1,10 +1,10 @@
 {
-  "id": "6e1641f5dc34",
+  "id": "c72e0273e3d2",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T03:18:01Z",
+  "at": "2026-12-02T03:18:16Z",
   "rc": 0,
-  "out": "2026-12-02T10:17:11.5700161+07:00 port open\r\n2026-12-02T10:17:36.4953174+07:00 >> S\r\n2026-12-02T10:17:36.5151955+07:00 << STATE GPIO26=off GPIO27=off GPIO14=off GPIO12=off GPIO13=off GPIO15=off GPIO33=off GPIO25=off GPIO32=off GPIO4=off GPIO16=off GPIO17=off GPIO18=off GPIO19=off GPIO23=off GPIO5=off\r\n",
+  "out": "P 26\r\n",
   "err": "",
-  "seconds": 0.5,
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 12"
+  "seconds": 1.1,
+  "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'P 26 5000' -Encoding ascii; 'P 26'"
 }
