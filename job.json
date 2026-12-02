@@ -1,6 +1,7 @@
 {
   "id": "d08f42e2fd8d",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; 'P: ' + ((Get-ChildItem 'C:\\Users\\User\\AppData\\Local\\Programs' -Directory).Name -join ','); $c = Get-ChildItem 'C:\\Users\\User\\AppData\\Local\\Programs' -Recurse -Filter arduino-cli.exe -ErrorAction SilentlyContinue | Select-Object -First 2 -ExpandProperty FullName; 'CLI: ' + ($c -join ';'); 'PF: ' + ((Get-ChildItem 'C:\\Program Files' -Directory).Name -join ',')",
-  "state": "pending",
-  "created": "2026-12-02T02:14:52Z"
+  "state": "done",
+  "created": "2026-12-02T02:14:52Z",
+  "doneAt": "2026-12-02T02:15:02Z"
 }
