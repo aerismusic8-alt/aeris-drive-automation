@@ -1,10 +1,10 @@
 {
-  "id": "8c70d340ce39",
+  "id": "04843753b54a",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T05:46:13Z",
+  "at": "2026-12-02T05:48:03Z",
   "rc": 0,
-  "out": "--- done: \r\n",
+  "out": "--- done: OK\r\n2026-12-02T12:46:16.6570739+07:00 compile rc=0\r\n2026-12-02T12:46:31.2499045+07:00 upload rc=0\r\n",
   "err": "",
-  "seconds": 2.4,
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER |error' }"
+  "seconds": 0.64,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER |error' } | Select-Object -First 20"
 }
