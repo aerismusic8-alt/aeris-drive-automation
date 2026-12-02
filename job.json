@@ -1,7 +1,6 @@
 {
-  "id": "75547bf8ddde",
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-run.ps1' -WindowStyle Hidden; 'slow sweep started ' + (Get-Date -Format o)",
-  "state": "done",
-  "created": "2026-12-02T02:32:59Z",
-  "doneAt": "2026-12-02T02:33:09Z"
+  "id": "e6e3691a7948",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER (PASS|J31|V4|SWEEP|RELAY|all relays)' } | Select-Object -First 45",
+  "state": "pending",
+  "created": "2026-12-02T02:36:16Z"
 }
