@@ -1,10 +1,10 @@
 {
-  "id": "0c6c8f9df5ac",
+  "id": "923ce60ac532",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T06:38:43Z",
+  "at": "2026-12-02T06:39:08Z",
   "rc": 0,
-  "out": "--- done: OK\r\n2026-12-02T13:37:25.2668137+07:00 SER --- cycle done\r\n2026-12-02T13:37:27.2857436+07:00 SER GPIO13 14 00 19 80 AD  checksum OK\r\n2026-12-02T13:37:28.8123562+07:00 SER GPIO12 no response (line stays low)\r\n2026-12-02T13:37:30.2976345+07:00 SER --- cycle done\r\n2026-12-02T13:37:32.3357695+07:00 SER GPIO13 14 00 19 80 AD  checksum OK\r\n2026-12-02T13:37:33.8420867+07:00 SER GPIO12 no response (line stays low)\r\n2026-12-02T13:37:35.3488054+07:00 SER --- cycle done\r\n2026-12-02T13:37:37.3648059+07:00 SER GPIO13 14 00 19 80 AD  checksum OK\r\n2026-12-02T13:37:38.8837222+07:00 SER GPIO12 no response (line stays low)\r\n2026-12-02T13:37:40.3915585+07:00 SER --- cycle done\r\n2026-12-02T13:37:42.4199019+07:00 SER GPIO13 14 00 19 80 AD  checksum OK\r\n2026-12-02T13:37:43.9331568+07:00 SER GPIO12 no response (line stays low)\r\n2026-12-02T13:37:45.4281493+07:00 SER --- cycle done\r\n2026-12-02T13:37:47.4505264+07:00 SER GPIO13 14 00 19 80 AD  checksum OK\r\n2026-12-02T13:37:48.9846311+07:00 SER GPIO12 no response (line stays low)\r\n2026-12-02T13:37:50.4806980+07:00 SER --- cycle done\r\n",
+  "out": "started 13:39:09\r\n",
   "err": "",
-  "seconds": 0.52,
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 16"
+  "seconds": 0.64,
+  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-console.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
 }
