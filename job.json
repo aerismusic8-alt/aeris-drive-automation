@@ -1,6 +1,7 @@
 {
   "id": "a684a68f769f",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); '--- log tail'; Get-Content C:\\AX-Runtime\\relay-run.log -Tail 25 -Encoding utf8",
-  "state": "pending",
-  "created": "2026-12-02T02:19:44Z"
+  "state": "done",
+  "created": "2026-12-02T02:19:44Z",
+  "doneAt": "2026-12-02T02:19:54Z"
 }
