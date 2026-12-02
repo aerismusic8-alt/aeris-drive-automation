@@ -41,11 +41,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install ffmpeg
+      - name: Install ffmpeg and the render deps
         run: |
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
+          # The renderer reads the song with numpy and draws the label card with
+          # Pillow. Without them the job died at the first song list
+          # (ModuleNotFoundError: numpy, 2026-12-02) and produced nothing: the
+          # affiliate funnel had no clip at all. Same two packages as the clip
+          # lane and the compilation rail install.
+          python3 -m pip install --quiet --disable-pip-version-check pillow numpy
 
       - name: Pull the song masters and covers
         env:
