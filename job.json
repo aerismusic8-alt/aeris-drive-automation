@@ -1,6 +1,7 @@
 {
   "id": "5734068f2e2f",
   "cmd": "Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-String -Pattern 'error' | Select-Object -First 12",
-  "state": "pending",
-  "created": "2026-12-02T08:34:57Z"
+  "state": "done",
+  "created": "2026-12-02T08:34:57Z",
+  "doneAt": "2026-12-02T08:35:02Z"
 }
