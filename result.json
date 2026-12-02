@@ -1,10 +1,10 @@
 {
-  "id": "cc4da1e465c8",
+  "id": "232fde51ef87",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:02:43Z",
+  "at": "2026-12-02T04:03:10Z",
   "rc": 0,
-  "out": "started 11:02:44\r\n",
+  "out": "2026-12-02T11:03:02.9634510+07:00 << CH3 GPIO26 off  (ON=HIGH)\r\n2026-12-02T11:03:03.6410858+07:00 << CH3 GPIO26 ON  (ON=HIGH)\r\n2026-12-02T11:03:04.5615600+07:00 << CH3 GPIO26 off  (ON=HIGH)\r\n2026-12-02T11:03:05.3578383+07:00 << CH3 GPIO26 ON  (ON=HIGH)\r\n2026-12-02T11:03:06.3110440+07:00 << CH3 GPIO26 off  (ON=HIGH)\r\n",
   "err": "",
-  "seconds": 1.15,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-log.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.65,
+  "cmd": "Get-Content C:\\AX-Runtime\\relay-manual.log -Encoding utf8 | Select-Object -Last 5"
 }
