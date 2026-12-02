@@ -1,10 +1,10 @@
 {
-  "id": "f4c8285245ed",
+  "id": "c52302d00c2e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:25:00Z",
+  "at": "2026-12-02T04:25:22Z",
   "rc": 0,
-  "out": "exists: True\r\ngen_esp32part.exe : usage: gen_esp32part.exe [-h] [--flash-size [{1MB,2MB,4MB,8MB,16MB}]]\r\nAt line:1 char:236\r\n+ ... t-Path $t) { (Get-Item $t).VersionInfo.FileVersion; & $t 2>&1 | Selec ...\r\n+                                                         ~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (usage: gen_esp3...4MB,8MB,16MB}]]:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n                         [--disable-md5sum] [--no-verify] [--verify] [--quiet]\r\n                         [--offset OFFSET] [--secure]\r\n--- device guard\r\nCodeIntegrityEnforcement: 2\r\nUserModeCodeIntegrity: 2\r\n--- smart app control\r\n\r\n\r\nEmodePolicyRequired             : 0\r\nSkuPolicyRequired               : 0\r\nVerifiedAndReputablePolicyState : 1\r\nSAC_PreviousState               : 2\r\nSAC_EnforcementReason           : 1\r\nPSPath                          : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Contr\r\n                                  ol\\CI\\Policy\r\nPSParentPath                    : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Contr\r\n                                  ol\\CI\r\nPSChildName                     : Policy\r\nPSDrive                         : HKLM\r\nPSProvider                      : Microsoft.PowerShell.Core\\Registry\r\n\r\n\r\n\r\n\r\n",
+  "out": "started 11:25:22\r\n",
   "err": "",
-  "seconds": 6.96,
-  "cmd": "$ErrorActionPreference='Continue'; $t='C:\\Users\\User\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\2.0.17\\tools\\gen_esp32part.exe'; 'exists: ' + (Test-Path $t); if (Test-Path $t) { (Get-Item $t).VersionInfo.FileVersion; & $t 2>&1 | Select-Object -First 3 }; '--- device guard'; $dg = Get-CimInstance -Namespace root\\Microsoft\\Windows\\DeviceGuard -ClassName Win32_DeviceGuard -ErrorAction SilentlyContinue; 'CodeIntegrityEnforcement: ' + $dg.CodeIntegrityPolicyEnforcementStatus; 'UserModeCodeIntegrity: ' + ($dg.UsermodeCodeIntegrityPolicyEnforcementStatus); '--- smart app control'; (Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CI\\Policy' -ErrorAction SilentlyContinue | Out-String)"
+  "seconds": 0.86,
+  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-hammer-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
 }
