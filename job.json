@@ -1,7 +1,6 @@
 {
-  "id": "a91a7de2d85a",
-  "cmd": "'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\SmartRelayPro.ino').Length",
-  "state": "done",
-  "created": "2026-12-02T09:31:57Z",
-  "doneAt": "2026-12-02T09:32:06Z"
+  "id": "5ee6ff5517db",
+  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 2; 'com3 cleared'",
+  "state": "pending",
+  "created": "2026-12-02T09:32:15Z"
 }
