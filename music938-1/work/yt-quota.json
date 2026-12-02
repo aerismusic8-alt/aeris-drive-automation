@@ -503,8 +503,10 @@
    ]
   },
   "2026-12-01": {
-   "units": 0,
-   "calls": {},
+   "units": 50,
+   "calls": {
+    "channels.update": 1
+   },
    "reserves": [
     {
      "purpose": "release 0 item(s)",
@@ -515,9 +517,14 @@
      "purpose": "release 0 item(s)",
      "units": 0,
      "at": "2026-12-01T15:07:53+00:00"
+    },
+    {
+     "purpose": "release 0 item(s)",
+     "units": 0,
+     "at": "2026-12-02T01:54:41+00:00"
     }
    ],
-   "updated": "2026-12-01T15:07:53+00:00"
+   "updated": "2026-12-02T01:54:41+00:00"
   }
  }
 }
