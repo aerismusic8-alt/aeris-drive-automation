@@ -1,7 +1,6 @@
 {
-  "id": "6e64af01d128",
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-run.ps1' -WindowStyle Hidden; 'safe flash started'",
-  "state": "done",
-  "created": "2026-12-02T02:37:09Z",
-  "doneAt": "2026-12-02T02:37:17Z"
+  "id": "5397a4563c26",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER ' } | Select-Object -First 8",
+  "state": "pending",
+  "created": "2026-12-02T02:38:56Z"
 }
