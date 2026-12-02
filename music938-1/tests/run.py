@@ -125,6 +125,28 @@ def test_every_upload_route_checks_for_repeats() -> None:
     assert "yt_no_repeat.stamp" in src
 
 
+def test_a_duplicate_upload_is_a_skip_not_a_failure() -> None:
+    """2026-12-02: the daily release went red and shipped 1 of 2 planned items.
+
+    The no-repeat guard refused a song the channel already had — correct — but
+    the refusal came back as rc 1, and `release.py` breaks the batch on any
+    non-zero code. Every song behind the duplicate stayed unuploaded and the run
+    failed each morning, which also hides a real failure in the noise. A
+    duplicate has to be recorded as done and skipped.
+    """
+    ops = Path(__file__).resolve().parents[2] / "ops"
+    yt = (ops / "yt_publish.py").read_text(encoding="utf-8")
+    assert "ALREADY_PUBLISHED" in yt
+    assert "raise SystemExit(6)" in yt, "the duplicate needs its own exit code"
+
+    rel = (Path(__file__).resolve().parents[1] / "scripts" / "release.py").read_text(
+        encoding="utf-8")
+    assert "already-on-channel" in rel, "a skipped item must be recorded as done"
+    loop = rel.split("rc = release_one(item, args)", 1)[1]
+    assert loop.index("rc == 6") < loop.index("rc != 0"), \
+        "rc 6 must be handled before the batch-ending check"
+
+
 def test_a_video_is_counted_once() -> None:
     """A paging walk that overlaps after a delete listed one video twice."""
     import yt_no_repeat

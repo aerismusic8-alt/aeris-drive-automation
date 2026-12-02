@@ -133,7 +133,17 @@ def main():
     # next repeat. It looks at the song and at the file bytes, not at the title
     # string, so a rewritten title cannot smuggle an old MV back out.
     import yt_no_repeat
-    yt_no_repeat.assert_new(a.ch, a.title, a.video, a.thumb)
+    try:
+        yt_no_repeat.assert_new(a.ch, a.title, a.video, a.thumb)
+    except SystemExit as exc:
+        # A song the channel already has is the guard doing its job, not a
+        # failure. A distinct exit code lets the caller record the item as done
+        # and carry on; rc 1 stopped the daily release dead at the first
+        # duplicate, so every song behind it never shipped and the run went red
+        # every day (2026-12-02: 1 of 2 attempted, nothing uploaded).
+        print(exc, file=sys.stderr)
+        print("ALREADY_PUBLISHED")
+        raise SystemExit(6) from None
 
     tags = []
     if a.tags_file and os.path.exists(a.tags_file):

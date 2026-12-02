@@ -1046,6 +1046,20 @@ def release_one(item: dict, args) -> int:
     proc = subprocess.run(cmd, text=True, capture_output=True)
     sys.stdout.write(proc.stdout)
     sys.stderr.write(proc.stderr)
+    if proc.returncode == 6 or "ALREADY_PUBLISHED" in proc.stdout:
+        # The channel already has this song. Record it as done — otherwise the
+        # plan offers it again every day — and let the caller move on to the
+        # next item instead of ending the batch.
+        state = load_state()
+        state["released"].append({
+            "slug": slug, "kind": kind, "variant": item.get("variant", ""),
+            "video_id": None,
+            "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "public": False, "thumb_ok": None, "playlist_ok": None,
+            "skipped": "already-on-channel",
+        })
+        save_state(state)
+        return 6
     if proc.returncode != 0:
         # A channel-level cap, distinct from the API's 100/day insert bucket:
         # YouTube throttles how many videos an account may upload in a day and
@@ -1190,6 +1204,15 @@ def main() -> int:
         if rc == 2:
             print(f"skipping {item['kind']} {item['slug']} (no media); "
                   f"continuing the batch", file=sys.stderr)
+            rc = 0
+            continue
+        # rc 6 is a song the channel already has: the no-repeat guard did its
+        # job, the item is recorded as done, and the rest of the batch still
+        # ships. Breaking here is what left 25-thai-5bcb50c5's neighbour
+        # unuploaded and the rail red every day.
+        if rc == 6:
+            print(f"skipping {item['kind']} {item['slug']} (already on the "
+                  f"channel); continuing the batch", file=sys.stderr)
             rc = 0
             continue
         # rc 4 is the account's own daily upload cap. If something already
