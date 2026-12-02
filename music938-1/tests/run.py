@@ -154,6 +154,9 @@ def test_the_album_is_normalised_before_it_is_encoded() -> None:
     assert float(m.group(2)) <= -1.5, (
         f"true peak {m.group(2)} dBTP leaves no room for AAC overshoot")
     assert '"[aout]"' in src, "the normalised stream must be what gets mapped"
+    # loudnorm hands on a 96-192 kHz stream, so the encode has to state 48 kHz or
+    # the build is refused for its sample rate instead (2026-12-02).
+    assert '"-ar", "48000"' in src, "the floor asks for a 48 kHz audio track"
 
 
 def test_a_duplicate_upload_is_a_skip_not_a_failure() -> None:

@@ -244,7 +244,10 @@ def render(name: str, slugs: list[str], *, out_name: str | None = None,
            "-filter_complex", fc, "-map", "[v]", "-map", audio_map,
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
            "-pix_fmt", "yuv420p", "-r", str(FPS),
-           "-c:a", "aac", "-b:a", "192k", "-shortest",
+           # Masters are 96 kHz, and ffmpeg keeps the highest input rate for the
+           # joined stream, so the build came out at 96 kHz and the clip floor
+           # refused it ("aac 96000Hz", 2026-12-02). The floor asks for 48 kHz.
+           "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest",
            "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
 
