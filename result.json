@@ -1,10 +1,10 @@
 {
-  "id": "0ea634deaf20",
+  "id": "34626e288cdc",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:36:07Z",
+  "at": "2026-12-02T04:41:34Z",
   "rc": 0,
-  "out": "2026-12-02T11:35:07.6431659+07:00 << off CH3/GPIO26=off CH4/GPIO27=off CH5/GPIO14=off CH6/GPIO12=off  ON=HIGH\r\n2026-12-02T11:35:37.7180493+07:00 >> 1\r\n2026-12-02T11:35:37.8777523+07:00 << ????????????????????????????????????????????????????????????????ON=HIGH)\r\n2026-12-02T11:35:53.4323665+07:00 >> A\r\n2026-12-02T11:35:53.6155779+07:00 << CH1 GPIO33 off  CH2 GPIO25 off  CH3 GPIO26 off  CH4 GPIO27 off  CH5 GPIO14 off  CH6 GPIO12 off  (all off)\r\n2026-12-02T11:35:53.6175857+07:00 << all off -> CH1 GPIO33 off (ON=HIGH)\r\n",
+  "out": "--- OneWire\r\nAlready installed OneWire@2.3.8\r\n--- DallasTemperature\r\nAlready installed DallasTemperature@4.0.6\r\n--- DHT sensor library\r\nAlready installed DHT sensor library@1.4.7\r\nAlready installed Adafruit Unified Sensor@1.1.15\r\n=== installed\r\nName                    Installed Available Location Description\r\nAdafruit BusIO          1.17.4    -         user     -\r\nAdafruit GFX Library    1.12.6    2.0.0     user     Adafruit GFX graphics core library, t...\r\nAdafruit SSD1306        2.5.17    2.5.18    user     SSD1306 oled driver library for monoc...\r\nAdafruit Unified Sensor 1.1.15    -         user     -\r\nArduinoJson             7.4.3     -         user     -\r\nAsync TCP               3.5.0     3.6.1     user     Async TCP Library for ESP32\r\nAsyncTCP                1.1.4     -         user     -\r\nDallasTemperature       4.0.6     -         user     -\r\nDHT sensor library      1.4.7     -         user     -\r\nElegantOTA              3.1.7     4.0.0     user     OTA updates made slick and simple for...\r\nESP Async WebServer     3.12.0    3.12.1    user     Asynchronous HTTP and WebSocket Serve...\r\n",
   "err": "",
-  "seconds": 0.59,
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 6"
+  "seconds": 22.97,
+  "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; $cfg='C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml'; foreach ($l in 'OneWire','DallasTemperature','DHT sensor library') {   $o = & $cli lib install $l --config-file $cfg 2>&1 | Select-Object -Last 2;   '--- ' + $l; $o }; '=== installed'; & $cli lib list --config-file $cfg 2>&1 | Select-Object -First 12"
 }
