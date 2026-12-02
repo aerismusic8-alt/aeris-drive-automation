@@ -1,10 +1,10 @@
 {
-  "id": "a9788300d262",
+  "id": "8c70d340ce39",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T05:44:12Z",
+  "at": "2026-12-02T05:46:13Z",
   "rc": 0,
-  "out": "started 12:44:13\r\n",
+  "out": "--- done: \r\n",
   "err": "",
-  "seconds": 0.88,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\thermo-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 2.4,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER |error' }"
 }
