@@ -1,10 +1,10 @@
 {
-  "id": "80e1ea25b8df",
+  "id": "24aa1b7ba19c",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T08:24:04Z",
+  "at": "2026-12-02T08:24:20Z",
   "rc": 0,
-  "out": "ok\r\n",
+  "out": "2026-12-02T15:23:34.3320309+07:00 << period 1800 s\r\n2026-12-02T15:23:49.5156348+07:00 << run 300 s\r\n2026-12-02T15:24:05.6163647+07:00 << STATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  cycle=STOP period=1800 s run=300 s phase=0 s\r\n",
   "err": "",
   "seconds": 0.53,
-  "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'S' -Encoding ascii; 'ok'"
+  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Where-Object { $_ -match '<<' } | Select-Object -Last 3"
 }
