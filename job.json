@@ -1,7 +1,6 @@
 {
-  "id": "5442d3009db3",
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); '--- V4 ino head'; Get-Content 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V4\\*.ino' -TotalCount 30; '--- recent images'; Get-ChildItem 'C:\\Users\\User\\Pictures','C:\\Users\\User\\Desktop','C:\\Users\\User\\Downloads' -Include *.jpg,*.jpeg,*.png -Recurse -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 8 | ForEach-Object { $_.LastWriteTime.ToString('yyyy-MM-dd') + ' ' + $_.FullName }",
-  "state": "done",
-  "created": "2026-12-02T02:22:49Z",
-  "doneAt": "2026-12-02T02:22:54Z"
+  "id": "febbe7e57000",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; '--- V3 folder'; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3' | ForEach-Object { $_.Name + ' ' + $_.Length }; '--- docs mentioning relay'; Get-ChildItem 'C:\\Users\\User\\Documents','C:\\Users\\User\\Desktop','C:\\Users\\User\\Downloads' -Recurse -Include *.pdf,*.docx,*.txt,*.md,*.csv -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 2MB } | Select-String -Pattern 'SRD-05|JQC|relay module|5V relay|10A' -List | Select-Object -First 8 | ForEach-Object { $_.Path + ' :: ' + $_.Line.Trim() }",
+  "state": "pending",
+  "created": "2026-12-02T02:23:19Z"
 }
