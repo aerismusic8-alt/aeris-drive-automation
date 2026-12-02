@@ -1,7 +1,6 @@
 {
-  "id": "666232bc8ee3",
-  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\dht11.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\dht11.h', [Convert]::FromBase64String('I2lmbmRlZiBESFQxMV9ICiNkZWZpbmUgREhUMTFfSAoKI2luY2x1ZGUgPEFyZHVpbm8uaD4KCi8vIERIVDExIG9uIHRoZSBib2FyZCdzIERIVCBwb3J0LiBUaGUgQWRhZnJ1aXQgbGlicmFyeSBtaXMtcmVhZHMgdGhpcyBtb2R1bGU6Ci8vIGl0cyBkZWNpbWFsIGJ5dGUgY2FycmllcyBhIHNwdXJpb3VzIDB4ODAsIHdoaWNoIHRoZSBsaWJyYXJ5IHR1cm5zIGludG8KLy8gLTI1IEMuIFJlYWRpbmcgdGhlIDQwIGJpdHMgYnkgaGFuZCBhbmQgaWdub3JpbmcgdGhhdCBiaXQgZ2l2ZXMgdGhlIHJlYWwKLy8gdmFsdWUsIHNvIHRoZSBmcmFtZSBpcyBkZWNvZGVkIGhlcmUgaW5zdGVhZC4KI2RlZmluZSBESFQxMV9QSU4gMTMKCnZvaWQgZGh0MTFCZWdpbigpOwpib29sIGRodDExUmVhZChmbG9hdCAmY2Vsc2l1cywgZmxvYXQgJmh1bWlkaXR5LCBjaGFyICp3aHkpOwoKI2VuZGlmCg==')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\dht11.h').Length",
-  "state": "done",
-  "created": "2026-12-02T07:18:40Z",
-  "doneAt": "2026-12-02T07:18:46Z"
+  "id": "c209a2c04580",
+  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\ds18.cpp') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\ds18.cpp', [Convert]::FromBase64String('I2luY2x1ZGUgImRzMTguaCIKCiNpbmNsdWRlIDxEYWxsYXNUZW1wZXJhdHVyZS5oPgojaW5jbHVkZSA8T25lV2lyZS5oPgoKc3RhdGljIE9uZVdpcmUgKndpcmUgPSBudWxscHRyOwpzdGF0aWMgRGFsbGFzVGVtcGVyYXR1cmUgKnByb2JlID0gbnVsbHB0cjsKCmJvb2wgZHMxOEJlZ2luKCkgewogICAgaWYgKHdpcmUpIHJldHVybiB0cnVlOwogICAgd2lyZSA9IG5ldyBPbmVXaXJlKERTMThfUElOKTsKICAgIHByb2JlID0gbmV3IERhbGxhc1RlbXBlcmF0dXJlKHdpcmUpOwogICAgcHJvYmUtPmJlZ2luKCk7CiAgICByZXR1cm4gcHJvYmUtPmdldERldmljZUNvdW50KCkgPiAwOwp9Cgpib29sIGRzMThSZWFkKGZsb2F0ICZjZWxzaXVzKSB7CiAgICBpZiAoIXByb2JlIHx8IHByb2JlLT5nZXREZXZpY2VDb3VudCgpID09IDApIHJldHVybiBmYWxzZTsKICAgIHByb2JlLT5yZXF1ZXN0VGVtcGVyYXR1cmVzKCk7CiAgICBmbG9hdCBjID0gcHJvYmUtPmdldFRlbXBDQnlJbmRleCgwKTsKICAgIGlmIChjID09IERFVklDRV9ESVNDT05ORUNURURfQyB8fCBjIDwgLTU1LjBmIHx8IGMgPiAxMjUuMGYpIHJldHVybiBmYWxzZTsKICAgIGNlbHNpdXMgPSBjOwogICAgcmV0dXJuIHRydWU7Cn0K')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\ds18.cpp').Length",
+  "state": "pending",
+  "created": "2026-12-02T07:18:53Z"
 }
