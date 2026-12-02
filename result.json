@@ -1,10 +1,10 @@
 {
-  "id": "ac911b35b1c8",
+  "id": "8a23fdb708d5",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T08:01:44Z",
+  "at": "2026-12-02T08:02:00Z",
   "rc": 0,
-  "out": "ok\r\n",
+  "out": "2026-12-02T14:56:27.1620678+07:00 << clock set 14:55\r\n2026-12-02T14:56:43.1724770+07:00 << schedule on 14:56\r\n2026-12-02T14:56:58.2780828+07:00 << schedule off 14:58\r\n2026-12-02T14:57:13.1452229+07:00 << STATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  clock=14:55:45 set=no on=14:56 off=14:58 sched=on\r\n",
   "err": "",
-  "seconds": 0.53,
-  "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'S' -Encoding ascii; 'ok'"
+  "seconds": 0.6,
+  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Where-Object { $_ -match '<<' } | Select-Object -Last 14"
 }
