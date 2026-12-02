@@ -1,7 +1,6 @@
 {
-  "id": "d9aca11ed69a",
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; '=== where ==='; where.exe arduino-cli; '=== AX-Runtime ==='; Get-ChildItem C:\\AX-Runtime -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name; '=== relay.cpp head ==='; Get-Content 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\relay.cpp' -TotalCount 30; '=== esp32 core ==='; Test-Path 'C:\\Users\\User\\AppData\\Local\\Arduino15\\packages\\esp32'; Get-ChildItem 'C:\\Users\\User\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name",
-  "state": "done",
-  "created": "2026-12-02T02:06:19Z",
-  "doneAt": "2026-12-02T02:06:26Z"
+  "id": "08630d1e9272",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; $p = (where.exe arduino-cli 2>$null) -join ';'; if (-not $p) { $p = (Get-ChildItem 'C:\\Users\\User\\AppData\\Local','C:\\Program Files','C:\\AX-Runtime' -Recurse -Filter arduino-cli.exe -Depth 6 -ErrorAction SilentlyContinue | Select-Object -First 5 -ExpandProperty FullName) -join ';' }; 'CLI=' + $p",
+  "state": "pending",
+  "created": "2026-12-02T02:06:58Z"
 }
