@@ -1,6 +1,7 @@
 {
   "id": "b0be22e3607f",
   "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 14",
-  "state": "pending",
-  "created": "2026-12-02T04:27:07Z"
+  "state": "done",
+  "created": "2026-12-02T04:27:07Z",
+  "doneAt": "2026-12-02T04:27:11Z"
 }
