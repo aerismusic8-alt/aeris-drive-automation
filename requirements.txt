@@ -22,6 +22,7 @@ python-crfsuite      # pythainlp's syllable tokenizer raises without it (tts.py)
 mido
 edge-tts
 imageio-ffmpeg
+static-ffmpeg       # ops/yt_post_rail.py falls back to it when ffprobe is absent
 fonttools
 playwright
 websocket-client

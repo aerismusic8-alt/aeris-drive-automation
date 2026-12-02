@@ -566,6 +566,15 @@ def assert_ok(path: str, profile: str | None = None) -> None:
 # the masterer's -14 LUFS target, with the true-peak ceiling the floor demands.
 REPAIR_TARGET_LUFS = -14.0
 REPAIR_TRUE_PEAK = -1.5
+# loudnorm's limiter works on the PCM; the AAC encode after it pushes
+# inter-sample peaks back up, and on a long, wide-LRA source (a 72-min volume of
+# 21 masters) loudnorm's dynamic mode misses its own target by more. Measured
+# 2026-11-30: asked for -1.5 dBTP, wrote -0.7. So the repair measures the file it
+# wrote and catches the overshoot with an oversampled limiter instead of trusting
+# the filter.
+REPAIR_LIMIT_DB = -1.2
+REPAIR_ATTEMPTS = 3
+REPAIR_PEAK_MARGIN = 0.2
 
 
 def needs_audio_repair(path: str, profile: str | None = None) -> bool:
@@ -615,18 +624,48 @@ def repair_audio(path: str, out: str | None = None) -> str:
         fd, out = tempfile.mkstemp(suffix=".fixed.mp4")
         os.close(fd)
     dst = out
-    measured = _measure_loudnorm(src, target=REPAIR_TARGET_LUFS)
-    filt = (f"loudnorm=I={REPAIR_TARGET_LUFS}:TP={REPAIR_TRUE_PEAK}:LRA=11:"
-            f"linear=true:measured_I={measured.get('input_i')}:"
-            f"measured_TP={measured.get('input_tp')}:"
-            f"measured_LRA={measured.get('input_lra')}:"
-            f"measured_thresh={measured.get('input_thresh')}:"
-            f"offset={measured.get('target_offset', 0)}:print_format=summary")
-    subprocess.run(
-        [ffmpeg(), "-y", "-v", "error", "-i", src,
-         "-c:v", "copy", "-af", filt, "-ar", "48000", "-ac", "2",
-         "-c:a", "aac", "-b:a", "192k", dst], check=True)
+    prof = PROFILES.get(profile_for(src) or "", {})
+    lo, hi = _thresh(prof, "lufs_min"), _thresh(prof, "lufs_max")
+    ceiling = FLOOR["true_peak_max"] - REPAIR_PEAK_MARGIN
+    lufs, _peak = loudness(src)
+    gain = REPAIR_TARGET_LUFS - (lufs if lufs is not None else REPAIR_TARGET_LUFS)
+    limit = REPAIR_LIMIT_DB
+    try:
+        dur = probe(src)["seconds"]
+    except Exception:  # noqa: BLE001
+        dur = 0.0
+    fade_out = f",afade=t=out:st={dur - 0.05:.2f}:d=0.05" if dur > 0.2 else ""
+    for _ in range(REPAIR_ATTEMPTS):
+        # A constant gain keeps the mix intact, and the limiter is what catches
+        # the peaks; loudnorm's dynamic mode instead trades loudness away for
+        # peaks (a dense master measured -17.9 LUFS, below the band).
+        # A 20 ms fade removes the click a trimmed master starts and ends with;
+        # that step is a broadband transient and it alone can hold the true peak
+        # above the ceiling no limiter can reach (measured -0.2 dBTP on a file
+        # whose audio was otherwise inside the band).
+        filt = (f"afade=t=in:st=0:d=0.02,volume={gain:.2f}dB,aresample=192000,"
+                # Limit at 4x so the true peak, not the sample peak, is what is
+                # capped; `level=disabled` keeps the loudness the gain just set.
+                f"alimiter=level=disabled:limit={_db_to_linear(limit):.4f}:"
+                f"attack=5:release=50,aresample=48000{fade_out}")
+        subprocess.run(
+            [ffmpeg(), "-y", "-v", "error", "-i", src,
+             "-c:v", "copy", "-af", filt, "-ar", "48000", "-ac", "2",
+             "-c:a", "aac", "-b:a", "192k", dst], check=True)
+        got_lufs, peak = loudness(dst)
+        if peak is None or got_lufs is None:
+            return dst
+        if peak <= ceiling and lo <= got_lufs <= hi:
+            return dst
+        if peak > ceiling:
+            limit -= (peak - ceiling) + 0.2
+        else:
+            gain += REPAIR_TARGET_LUFS - got_lufs
     return dst
+
+
+def _db_to_linear(db: float) -> float:
+    return 10.0 ** (db / 20.0)
 
 
 def _measure_loudnorm(src: str, *, target: float) -> dict:

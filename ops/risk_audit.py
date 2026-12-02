@@ -33,6 +33,7 @@ DIST = {
     "PIL": "pillow", "websocket": "websocket-client", "nacl": "PyNaCl",
     "eth_account": "eth-account", "edge_tts": "edge-tts",
     "imageio_ffmpeg": "imageio-ffmpeg", "fontTools": "fonttools",
+    "static_ffmpeg": "static-ffmpeg",
 }
 SCAN_DIRS = ["ops", "aeris938-2/scripts", "aeris938-1/scripts",
              "music938-1/scripts", "scripts", "tools"]

@@ -6691,3 +6691,8 @@ CDP is blocked on the default profile. AR owns the profile instead — `AXTikTok
 `tt_attach.py --save --upload` seals `AERIS_STORAGE_STATE_B64`, task
 `AX-PC1-TTAttach` refreshes hourly. Worker = SYSTEM (no browser profile);
 runner = PS 5.1 only; `ax-pc1-heal.yml` restarts the worker from the outside.
+
+## folded from MEMORY.md 2026-12-01 (picture floor detail)
+**A blank picture can still have ink** — `picture_std_min` 3.0/4.0 catches a
+grey panel that passes a naive variance check; a well-formed intermediate still
+must never pass the gate (`music938-1/tests/run.py::test_clip_standard_is_a_floor`).

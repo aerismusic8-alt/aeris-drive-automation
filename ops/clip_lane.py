@@ -1153,7 +1153,18 @@ def render(song: str, query: str, seconds: float, seed: int, out_dir: Path,
         parts.append(f"[base][{n + 1}:v]overlay=(W-w)/2:{top}:enable='lt(t,2.5)'[t1]")
         parts.append(f"[t1][{n + 2}:v]overlay=(W-w)/2:h-h-{bottom}:"
                      f"enable='gt(t,{seconds - 3:.2f})'[vout]")
-        parts.append("[0:a]loudnorm=I=-15:TP=-1.5:LRA=11[aout]")
+        # A 20 ms fade in and out: a trimmed master starts and stops mid-waveform,
+        # so the first and last sample step is a click — and a step is all
+        # broadband transient, which is why the true-peak meter read -0.7 dBTP
+        # (later -0.2 with a limiter) on a render that had been normalised.
+        parts.append(f"[0:a]afade=t=in:st=0:d=0.02,loudnorm=I=-15:TP=-1.5:LRA=11,"
+                     # Single-pass loudnorm cannot promise the true peak: the AAC
+                     # encode after it pushes inter-sample peaks back up. Cap at
+                     # 4x with 0.8 dB of headroom for the encode; measured -1.9
+                     # dBTP on the render that used to fail at -0.7.
+                     "aresample=192000,alimiter=level=disabled:limit=0.7943:"
+                     "attack=5:release=50,aresample=48000,"
+                     f"afade=t=out:st={max(0.0, seconds - 0.05):.2f}:d=0.05[aout]")
 
         args += ["-filter_complex", ";".join(parts),
                  "-map", "[vout]", "-map", "[aout]",
@@ -1170,8 +1181,19 @@ def render(song: str, query: str, seconds: float, seed: int, out_dir: Path,
 
     import clip_standard  # noqa: PLC0415
 
-    failed = [f"{name}: {detail}" for name, ok, detail
-              in clip_standard.check(str(out), profile="bank") if not ok]
+    AUDIO_RULES = ("loudness normalised", "no clipping")
+    rows = clip_standard.check(str(out), profile="bank")
+    failed = [f"{name}: {detail}" for name, ok, detail in rows if not ok]
+    # A render whose only fault is the audio can be healed without touching the
+    # picture: the master it muxed may predate a re-master. Deleting it would
+    # throw away a good clip and leave the rail red every night (2026-11-30 and
+    # 12-01 both lost this way to one hot master).
+    if failed and all(name in AUDIO_RULES for name, ok, _ in rows if not ok):
+        log("render: audio below the floor, repairing -- " + "; ".join(failed))
+        fixed = clip_standard.repair_audio(str(out))
+        os.replace(fixed, out)
+        rows = clip_standard.check(str(out), profile="bank")
+        failed = [f"{name}: {detail}" for name, ok, detail in rows if not ok]
     if failed:
         log("render: below the clip floor, deleted -- " + "; ".join(failed))
         out.unlink(missing_ok=True)

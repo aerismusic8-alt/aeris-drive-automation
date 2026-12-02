@@ -312,8 +312,9 @@ def short_pin_targets(state: dict | None = None) -> list[tuple[str, str, str]]:
         state = json.loads(p.read_text())
     rel = state["released"]
     # A retired entry is a deleted/replaced upload: its id now 404s, so pinning it
-    # would only fail. Skip those.
-    live = [r for r in rel if not r.get("retired_at")]
+    # would only fail. Skip those. An entry with no id is a placeholder for an
+    # upload that never landed — there is nothing to pin.
+    live = [r for r in rel if not r.get("retired_at") and r.get("video_id")]
     songs = {r["slug"]: r["video_id"] for r in live if r["kind"] == "song"}
     out = []
     for r in live:

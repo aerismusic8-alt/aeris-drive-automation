@@ -43,8 +43,9 @@ watch-hours/12 mo; clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 **One FLOOR, every format: "ห้ามอัพขึ้นเด็ดขาด"** — `ops/clip_standard.py`
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
-**A blank picture can still have ink** (`picture_std_min` 3.0/4.0). QC is
-mechanical — **Gemini review is OUT**. **A gate nothing can pass is broken.**
+QC is mechanical — **Gemini review is OUT**. **A gate nothing can pass is broken.**
+**A trimmed master's first sample step is a click** — no limiter can cap it
+(-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
 
 ## Accounts (K 2026-11-14): AR's OWN mail, never K's
 Flow Music/Gemini run on K's `aerismusic8`; K taps a QR, then `login_vault.py

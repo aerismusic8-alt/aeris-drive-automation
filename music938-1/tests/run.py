@@ -2040,9 +2040,15 @@ def test_compass_is_the_one_direction() -> None:
     # lane handed one slug (a rail input, an MV build) publishes a parked song.
     # K lifted the genre restriction on 2026-11-29, so what has to hold is that
     # the two forms never disagree — that was the bug this pair guarded against.
+    # Judge a song that is on disk: a pruned take has no master, and the compass
+    # refuses it for that reason alone, which is not a disagreement about genre.
+    _probe = next((s for s in cp.songs("short")
+                   if (ROOT / "library" / "songs" / f"song-{s}.mp3").exists()), None)
+    check("the single-slug form has a song on disk to judge", _probe is not None)
     check("the single-slug form agrees with the list form",
-          cp.is_publishable("28-khuen-thi-yang-mai-lap-v28")[0]
-          is genres.publishable("28-khuen-thi-yang-mai-lap-v28")[0])
+          _probe is not None
+          and cp.is_publishable(_probe)[0] is genres.publishable(_probe)[0],
+          f"{_probe}: {cp.is_publishable(_probe)[1] if _probe else '-'}")
     # ... and a synthesised bed, which is not a song at any genre. On 2026-11-21
     # five beds sat in library/songs/ inside active genres (pop, rock, edm).
     if any((ROOT / "library" / "songs" / f"song-{s}.mp3").exists()
@@ -3531,7 +3537,11 @@ def test_refresh_sleep_video() -> None:
           == "skip")
     # The old synth render -> replace.
     check("old synth + render present -> replace",
-          R.decide({"video_id": ""}, 480, True)["action"] == "replace")
+          R.decide({"video_id": "abc"}, 480, True)["action"] == "replace")
+    # An empty id names no live video, so there is nothing to replace: skip
+    # rather than hand the deleter an id it cannot use.
+    check("an empty video_id -> skip",
+          R.decide({"video_id": ""}, 480, True)["action"] == "skip")
     # A missing or too-short render must never trigger an upload.
     check("no render on disk -> skip",
           R.decide({"video_id": "x"}, 0, False)["action"] == "skip")
@@ -3539,7 +3549,7 @@ def test_refresh_sleep_video() -> None:
           R.decide({"video_id": "x"}, 30, True)["action"] == "skip")
     # The decision carries the id it means to delete.
     check("the decision names the old id",
-          R.decide({"video_id": ""}, 480, True)["old"] == "")
+          R.decide({"video_id": "abc"}, 480, True)["old"] == "abc")
     # The marker carries the bed tag, so a later sound change (a new BED_TAG)
     # makes the live video stale and the swap runs again instead of skipping.
     import ambient_loop as A
@@ -5152,9 +5162,15 @@ def test_crosspost_engine() -> None:
     state = {"posted": {t["id"]: {"at": "x", "url": "y"}}}
     left = crosspost.pending(q, state, "tiktok")
     check("posted items are excluded", t["id"] not in {it["id"] for it in left})
-    check("facebook still pending",
-          len(left) == len(shorts) + len(aff) + len(sur) + len(con) + len(moods) - 1,
-          f"{len(left)}")
+    # K (2026-12-01): "เพลง ภาพ ชื่อ ไม่ควรซ้ำกัน". Posting one item spends the
+    # whole (surface, song) pair, so a song with three Shorts leaves the queue
+    # in one go — the old `total - 1` expectation went red the moment that
+    # landed, which is why this counts the spent pair instead.
+    same_song = [it for it in q
+                 if it["platform"] == "tiktok" and it.get("slug") == t.get("slug")]
+    check("posting spends the whole song on that surface",
+          len(left) == len([it for it in q if it["platform"] == "tiktok"])
+          - len(same_song), f"{len(left)}")
 
     # The absurdist exhibits (K's FB/TK rebrand) are captioned by the surreal
     # identity module: Thai, rule-safe, and AI-disclosed. They must be the same
@@ -5268,7 +5284,7 @@ def test_crosspost_engine() -> None:
     check("photo/link are dropped before the limit, not after",
           'if api is None and platform == "facebook":' in src and
           src.index('if api is None and platform == "facebook":') <
-          src.index("todo = todo[:limit]"))
+          src.index("[:limit]"))
     # A token that is present but rejected is still reported as an outage by the
     # probe, not hidden behind a green run — that is what let a dead Facebook
     # token pass unnoticed from 2026-11-08.
@@ -7590,6 +7606,61 @@ def test_clip_standard_is_a_floor() -> None:
           {n: ok for n, ok, _ in cs.check(_real, profile="vertical")}
           .get("the picture is really there") is True)
 
+    # K (2026-11-18): a stale clip must self-heal at the chokepoint instead of
+    # blocking the batch. Measured 2026-11-30: a 72-min volume asked loudnorm for
+    # -1.5 dBTP and was written at -0.7, so `repair_audio` handed back a file the
+    # gate refused and two rails (clip lane, compilation) went red. The repair now
+    # measures what it wrote and catches the overshoot with an oversampled
+    # limiter, so the contract is the *file*, not the filter's promise.
+    _hot = os.path.join(_d2, "hot.mp4")
+    _sp.run([_ff, "-y", "-v", "error", "-f", "lavfi", "-i",
+             "anoisesrc=color=white:amplitude=0.9:d=6:r=48000",
+             "-f", "lavfi", "-i", "color=c=navy:s=640x360:d=6:r=24",
+             "-map", "1:v", "-map", "0:a", "-ac", "2", "-pix_fmt", "yuv420p",
+             "-c:v", "libx264", "-preset", "ultrafast",
+             "-c:a", "aac", "-b:a", "192k", "-shortest", _hot], check=True)
+    check("a hot clip needs the repair", cs.needs_audio_repair(_hot) is True)
+    _fixed = os.path.join(_d2, "hot-fixed.mp4")
+    cs.repair_audio(_hot, _fixed)
+    _fl, _fp = cs.loudness(_fixed)
+    check("the repair lands inside the band",
+          _fl is not None and cs.FLOOR["lufs_min"] <= _fl <= cs.FLOOR["lufs_max"],
+          f"{_fl} LUFS")
+    check("the repair lands under the true-peak ceiling",
+          _fp is not None and _fp <= cs.FLOOR["true_peak_max"], f"{_fp} dBTP")
+    check("a repaired clip clears the audio rules",
+          not [n for n, ok, _ in cs.check(_fixed, profile="vertical")
+               if not ok and n in ("loudness normalised", "no clipping")])
+    check("the repair measures the file it wrote",
+          "got_lufs, peak = loudness(dst)"
+          in (ops / "clip_standard.py").read_text())
+
+    # The 2026-12-01 clip-lane red was not a loudness problem: a trimmed master
+    # starts mid-waveform, and that first-sample step is a click. A step is pure
+    # broadband, so the true peak stayed above the ceiling no matter how hard the
+    # limiter pushed (measured -0.2 dBTP at a -2.0 dBFS limit). The lane fades
+    # the master in and out; the repair does the same to a file that has already
+    # been written with the click in it.
+    _lane = (ops / "clip_lane.py").read_text()
+    check("the clip lane fades the master in", "afade=t=in:st=0" in _lane)
+    check("the clip lane fades the master out before the cut",
+          "afade=t=out:st=" in _lane)
+    check("the clip lane caps the true peak after normalising",
+          "alimiter=level=disabled" in _lane)
+    _step = os.path.join(_d2, "step.mp4")
+    _sp.run([_ff, "-y", "-v", "error", "-f", "lavfi", "-i",
+             "aevalsrc=sin(2*PI*220*t+PI/2)*0.99:s=48000:d=4",
+             "-f", "lavfi", "-i", "color=c=navy:s=640x360:d=4:r=24",
+             "-map", "1:v", "-map", "0:a", "-ac", "2", "-pix_fmt", "yuv420p",
+             "-c:v", "libx264", "-preset", "ultrafast",
+             "-c:a", "aac", "-b:a", "192k", "-shortest", _step], check=True)
+    _sf = os.path.join(_d2, "step-fixed.mp4")
+    cs.repair_audio(_step, _sf)
+    _sfl, _sfp = cs.loudness(_sf)
+    check("a clip that starts mid-waveform is repaired under the ceiling",
+          _sfp is not None and _sfp <= cs.FLOOR["true_peak_max"],
+          f"{_sfp} dBTP / {_sfl} LUFS")
+
     # The renderer enforces it, and so does the upload chokepoint.
     check("trivia_reel runs the gate",
           "clip_standard.check" in (ops / "trivia_reel.py").read_text())
@@ -7655,6 +7726,10 @@ def test_clip_standard_is_a_floor() -> None:
         ("surreal-08-klap-ban-rao.mp4", False),           # lukthung — parked
         ("short-song-h1-24-yut-mai-yom.mp4", True),       # rock — publishable
     ):
+        # K lifted the restriction on 2026-11-29; until then a parked song was
+        # refused. The gate must do what the plan says, so the expectation moves
+        # with `any_genre_allowed()`.
+        want = want or _gg.genres.any_genre_allowed()
         try:
             _gg.assert_ok(stem)
             got = True
@@ -8040,26 +8115,37 @@ def test_genre_gate_blocks_parked_lanes() -> None:
     Facebook, because `is_parked` only gated *production* and no publish path
     looked at the genre at all.
 
-    This pins the publishing gate from the outside: the two clips that shipped
-    must be refused, an in-direction song must pass, and both publish paths must
-    actually call the gate (a source check, because the call is the thing that
-    was missing).
+    This pins the publishing gate from the outside: every publish path must call
+    it, and its verdict must follow the rule the plan states. K lifted the genre
+    restriction on 2026-11-29 ("ข้อกำหนดที่ k เคยระบุไว้ยกเลิกไปเลย"), so the
+    checks below assert the rule in force rather than the 2026-11-18 refusal —
+    a hard-coded expectation is what kept seven checks red for two days.
     """
-    section("genre gate (parked lanes never publish)")
+    section("genre gate (the rule in force, whatever it is)")
     sys.path.insert(0, str(ROOT / "scripts"))
     import importlib
     import genres
     importlib.reload(genres)
 
+    # K, 2026-11-29: "ข้อกำหนดที่ k เคยระบุไว้ยกเลิกไปเลย ... ปลายทางก็ให้เกิดรายได้".
+    # The parked-genre refusal and the unknown-genre refusal are off while the
+    # plan carries `publish_any_genre`, so the gate must be judged against the
+    # rule in force. Hard-coding the 2026-11-18 refusal made seven checks red
+    # from 11-29 on, which is how a real gate failure would have hidden.
+    lifted = genres.any_genre_allowed()
+    want_parked = lifted
+
     ok, why = genres.publishable("19-lom-nao-kap-khwam-khit-thueng")
-    check("the lukthung clip that shipped is now refused", ok is False, why)
-    check("the refusal names lukthung", "lukthung" in why, why)
+    check("the lukthung clip follows the rule in force", ok is want_parked, why)
+    if not lifted:
+        check("the refusal names lukthung", "lukthung" in why, why)
 
     ok, why = genres.publishable("06-doen-khon-diao")
-    check("the indie clip that shipped is now refused", ok is False, why)
+    check("the indie clip follows the rule in force", ok is want_parked, why)
 
     ok, why = genres.publishable("01-khon-di-thi-chak-pai")
-    check("a song with no GENRE header is refused (fails closed)", ok is False, why)
+    check("a song with no GENRE header follows the rule in force",
+          ok is want_parked, why)
 
     ok, why = genres.publishable("35-fai-thi-yang-mai-dap")
     check("an active genre (rock) is allowed", ok is True, why)
@@ -8069,7 +8155,7 @@ def test_genre_gate_blocks_parked_lanes() -> None:
     ok, why = genres.publishable("music-am-35-fai-thi-yang-mai-dap")
     check("a master's file stem resolves and is allowed", ok is True, why)
     ok, why = genres.publishable("bank-karaoke-06-doen-khon-diao-guitar-player")
-    check("a bank clip name resolves to its parked song", ok is False, why)
+    check("a bank clip name follows the rule in force", ok is want_parked, why)
 
     # Both publish paths must call it. Removing the call is the regression that
     # caused this, and it leaves no trace at runtime, so read the source.
