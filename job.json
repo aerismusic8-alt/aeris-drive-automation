@@ -1,7 +1,6 @@
 {
-  "id": "f4c8285245ed",
-  "cmd": "$ErrorActionPreference='Continue'; $t='C:\\Users\\User\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\2.0.17\\tools\\gen_esp32part.exe'; 'exists: ' + (Test-Path $t); if (Test-Path $t) { (Get-Item $t).VersionInfo.FileVersion; & $t 2>&1 | Select-Object -First 3 }; '--- device guard'; $dg = Get-CimInstance -Namespace root\\Microsoft\\Windows\\DeviceGuard -ClassName Win32_DeviceGuard -ErrorAction SilentlyContinue; 'CodeIntegrityEnforcement: ' + $dg.CodeIntegrityPolicyEnforcementStatus; 'UserModeCodeIntegrity: ' + ($dg.UsermodeCodeIntegrityPolicyEnforcementStatus); '--- smart app control'; (Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CI\\Policy' -ErrorAction SilentlyContinue | Out-String)",
-  "state": "done",
-  "created": "2026-12-02T04:24:51Z",
-  "doneAt": "2026-12-02T04:25:00Z"
+  "id": "c52302d00c2e",
+  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-hammer-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
+  "state": "pending",
+  "created": "2026-12-02T04:25:17Z"
 }
