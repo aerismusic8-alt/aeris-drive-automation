@@ -1,10 +1,10 @@
 {
-  "id": "c0f35af0b9e0",
+  "id": "aaa5cde67f66",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T07:01:50Z",
+  "at": "2026-12-02T07:02:05Z",
   "rc": 0,
-  "out": "2026-12-02T14:00:07.6690030+07:00 port open\r\n2026-12-02T14:00:32.9586571+07:00 >> S\r\n2026-12-02T14:00:33.1187209+07:00 << STATE CH1=ON CH2=off CH3=off CH4=off CH5=off CH6=off  temp=60.1C hum=3% trip=25.0 mode=AUTO\r\n2026-12-02T14:00:49.8947950+07:00 >> T24\r\n2026-12-02T14:00:50.0622992+07:00 << trip 24.0C\r\n2026-12-02T14:01:05.5698637+07:00 >> S\r\n2026-12-02T14:01:05.7381309+07:00 << STATE CH1=ON CH2=off CH3=off CH4=off CH5=off CH6=off  temp=60.1C hum=3% trip=24.0 mode=AUTO\r\n2026-12-02T14:01:20.8252095+07:00 >> T25\r\n2026-12-02T14:01:20.9842440+07:00 << trip 25.0C\r\n2026-12-02T14:01:35.8175240+07:00 >> S\r\n2026-12-02T14:01:36.2091782+07:00 << STATE CH1=ON CH2=off CH3=off CH4=off CH5=off CH6=off  temp=60.1C hum=3% trip=25.0 mode=AUTO\r\n",
+  "out": "sent\r\n",
   "err": "",
-  "seconds": 0.5,
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 14"
+  "seconds": 0.53,
+  "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'F1' -Encoding ascii; 'sent'"
 }
