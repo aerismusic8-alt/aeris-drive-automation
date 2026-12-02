@@ -1,10 +1,10 @@
 {
-  "id": "923ce60ac532",
+  "id": "70235b7fcbf1",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T06:39:08Z",
+  "at": "2026-12-02T06:39:44Z",
   "rc": 0,
-  "out": "started 13:39:09\r\n",
+  "out": "2026-12-02T13:39:38.5527378+07:00 << GPIO13 14 00 19 80 AD  checksum OK\r\n2026-12-02T13:39:39.9718381+07:00 << GPIO12 no response (line stays low)\r\n2026-12-02T13:39:41.5625239+07:00 << --- cycle done\r\n2026-12-02T13:39:43.5036467+07:00 << GPIO13 14 00 19 80 AD  checksum OK\r\n",
   "err": "",
-  "seconds": 0.64,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-console.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.55,
+  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 4"
 }
