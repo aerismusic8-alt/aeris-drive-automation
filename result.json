@@ -1,10 +1,10 @@
 {
-  "id": "0996df3502c0",
+  "id": "8b89a2606036",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T02:29:01Z",
+  "at": "2026-12-02T02:29:58Z",
   "rc": 0,
-  "out": "v3 started\r\n",
+  "out": "done: \r\n--- sweep lines\r\n2026-12-02T09:29:48.0552430+07:00 SER RELAY-SWEEP ready: 8 pins, 3 passes, HIGH=OFF, lcd=1\r\n",
   "err": "",
-  "seconds": 0.71,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-run.ps1' -WindowStyle Hidden; 'v3 started'"
+  "seconds": 0.56,
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); '--- sweep lines'; Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER (PASS|J31|V4|SWEEP|RELAY)' } | Select-Object -First 60"
 }
