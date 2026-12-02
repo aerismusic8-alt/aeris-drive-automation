@@ -1,10 +1,10 @@
 {
-  "id": "52e236122f1b",
+  "id": "6bb8023435be",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T03:33:17Z",
+  "at": "2026-12-02T03:46:14Z",
   "rc": 0,
-  "out": "2026-12-02T10:29:16.0979887+07:00 >> F 33\r\n2026-12-02T10:29:30.9295952+07:00 >> N 33\r\n2026-12-02T10:29:46.4674967+07:00 >> F 25\r\n2026-12-02T10:30:01.2630327+07:00 >> N 25\r\n2026-12-02T10:30:16.3064536+07:00 >> F 26\r\n2026-12-02T10:30:31.2992826+07:00 >> N 26\r\n2026-12-02T10:30:46.2738803+07:00 >> F 27\r\n2026-12-02T10:31:01.4383015+07:00 >> N 27\r\n2026-12-02T10:31:16.4959930+07:00 >> F 14\r\n2026-12-02T10:31:32.9773400+07:00 >> N 14\r\n2026-12-02T10:31:48.0783800+07:00 >> F 12\r\n2026-12-02T10:32:03.1533745+07:00 >> N 12\r\n2026-12-02T10:32:18.3059589+07:00 >> F 13\r\n2026-12-02T10:32:33.4754619+07:00 >> N 13\r\n2026-12-02T10:32:48.4304563+07:00 >> F 15\r\n2026-12-02T10:33:03.4950887+07:00 >> N 15\r\n",
+  "out": "killing 5816\r\nbridge stopped\r\n",
   "err": "",
-  "seconds": 0.63,
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Where-Object { $_ -match '>> [FN] ' } | Select-Object -Last 16"
+  "seconds": 6.52,
+  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { 'killing ' + $_.ProcessId; Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 3; 'bridge stopped'"
 }
