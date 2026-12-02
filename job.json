@@ -1,7 +1,6 @@
 {
-  "id": "ccf3d89343df",
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-find.ps1' -WindowStyle Hidden; 'find started ' + (Get-Date -Format HH:mm:ss)",
-  "state": "done",
-  "created": "2026-12-02T02:56:49Z",
-  "doneAt": "2026-12-02T02:56:59Z"
+  "id": "aef2516f221e",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER (GPIO|RELAY-FIND|ALL LOW|idle)' } | Select-Object -First 40",
+  "state": "pending",
+  "created": "2026-12-02T03:01:09Z"
 }
