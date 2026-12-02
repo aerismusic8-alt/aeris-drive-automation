@@ -1,6 +1,7 @@
 {
   "id": "1149602d6676",
   "cmd": "[System.IO.Ports.SerialPort]::getportnames(); '---'; Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'COM\\d+' } | Select-Object -ExpandProperty Name",
-  "state": "pending",
-  "created": "2026-12-02T09:47:21Z"
+  "state": "done",
+  "created": "2026-12-02T09:47:21Z",
+  "doneAt": "2026-12-02T09:47:27Z"
 }
