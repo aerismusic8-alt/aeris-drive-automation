@@ -1,7 +1,6 @@
 {
-  "id": "a757f1f0afe2",
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-v3fixed-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
-  "state": "done",
-  "created": "2026-12-02T04:30:42Z",
-  "doneAt": "2026-12-02T04:30:49Z"
+  "id": "c7c913e22b71",
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 18",
+  "state": "pending",
+  "created": "2026-12-02T04:32:58Z"
 }
