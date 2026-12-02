@@ -1,6 +1,7 @@
 {
   "id": "12625f6d6a5c",
   "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 2; 'com3 cleared'",
-  "state": "pending",
-  "created": "2026-12-02T06:27:06Z"
+  "state": "done",
+  "created": "2026-12-02T06:27:06Z",
+  "doneAt": "2026-12-02T06:27:14Z"
 }
