@@ -1,10 +1,10 @@
 {
-  "id": "8baad21a6abd",
+  "id": "c933ae9a0bc7",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T02:24:11Z",
+  "at": "2026-12-02T02:24:28Z",
   "rc": 0,
-  "out": "Silicon Labs CP210x USB to UART Bridge (COM3) | Silicon Labs | USB\\VID_10C4&PID_EA60\\0001\r\n",
+  "out": "LiquidCrystal_I2C\r\n",
   "err": "",
-  "seconds": 2.69,
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'COM3|COM4' } | ForEach-Object { $_.Name + ' | ' + $_.Manufacturer + ' | ' + $_.DeviceID }"
+  "seconds": 0.76,
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\libraries' -Directory | Where-Object { $_.Name -match 'Liquid|I2C|LCD' } | Select-Object -ExpandProperty Name"
 }
