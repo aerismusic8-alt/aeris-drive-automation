@@ -1,7 +1,6 @@
 {
-  "id": "c52302d00c2e",
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-hammer-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
-  "state": "done",
-  "created": "2026-12-02T04:25:17Z",
-  "doneAt": "2026-12-02T04:25:22Z"
+  "id": "b0be22e3607f",
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 14",
+  "state": "pending",
+  "created": "2026-12-02T04:27:07Z"
 }
