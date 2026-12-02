@@ -1,10 +1,10 @@
 {
-  "id": "bca7aef67daa",
+  "id": "21b3d0b3802a",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T05:40:29Z",
+  "at": "2026-12-02T05:40:55Z",
   "rc": 0,
-  "out": "alive 12:40:29\r\n",
+  "out": "com3 cleared\r\n",
   "err": "",
-  "seconds": 0.73,
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'alive ' + (Get-Date -Format HH:mm:ss); Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo' | Select-Object -ExpandProperty Name"
+  "seconds": 4.08,
+  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 2; 'com3 cleared'"
 }
