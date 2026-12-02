@@ -1,10 +1,10 @@
 {
-  "id": "61ebd109860e",
+  "id": "77b6526b6efd",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T07:49:07Z",
+  "at": "2026-12-02T07:50:04Z",
   "rc": 0,
-  "out": "2026-12-02T14:46:38.5997574+07:00 port open\r\n2026-12-02T14:47:01.8083938+07:00 << KEY GPIO35 pressed\r\n2026-12-02T14:47:01.8083938+07:00 << KEY4 +1 min -> 659 s\r\n2026-12-02T14:47:01.9837426+07:00 << KEY GPIO35 released\r\n2026-12-02T14:47:04.1405340+07:00 >> M1\r\n2026-12-02T14:47:04.1445540+07:00 << set 1 min\r\n2026-12-02T14:47:19.5502649+07:00 >> G\r\n2026-12-02T14:47:19.7081184+07:00 << TIMER start 60 s\r\n2026-12-02T14:47:35.5055541+07:00 >> S\r\n2026-12-02T14:47:35.6658676+07:00 << STATE CH1=ON CH2=off CH3=off CH4=off CH5=off CH6=off  timer=RUN 45 s set=10 min\r\n",
+  "out": "com3 cleared\r\n",
   "err": "",
-  "seconds": 0.83,
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 10"
+  "seconds": 4.2,
+  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 2; 'com3 cleared'"
 }
