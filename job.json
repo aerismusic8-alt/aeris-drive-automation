@@ -1,6 +1,7 @@
 {
   "id": "3bcf34a010f2",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; '--- arduino-cli'; Get-ChildItem 'C:\\Users\\User' -Recurse -Filter arduino-cli.exe -Depth 5 | Select-Object -ExpandProperty FullName; '--- V3 files'; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3' | Select-Object Name,Length | Format-Table -AutoSize | Out-String; '=== V3 relay.h ==='; Get-Content 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\relay.h'; '=== V3 relay.cpp ==='; Get-Content 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\relay.cpp'",
-  "state": "pending",
-  "created": "2026-12-02T02:04:39Z"
+  "state": "done",
+  "created": "2026-12-02T02:04:39Z",
+  "doneAt": "2026-12-02T02:04:47Z"
 }
