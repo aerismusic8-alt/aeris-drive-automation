@@ -1,7 +1,6 @@
 {
-  "id": "8baad21a6abd",
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'COM3|COM4' } | ForEach-Object { $_.Name + ' | ' + $_.Manufacturer + ' | ' + $_.DeviceID }",
-  "state": "done",
-  "created": "2026-12-02T02:24:08Z",
-  "doneAt": "2026-12-02T02:24:11Z"
+  "id": "c933ae9a0bc7",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\libraries' -Directory | Where-Object { $_.Name -match 'Liquid|I2C|LCD' } | Select-Object -ExpandProperty Name",
+  "state": "pending",
+  "created": "2026-12-02T02:24:27Z"
 }
