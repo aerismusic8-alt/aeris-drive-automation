@@ -1,10 +1,10 @@
 {
-  "id": "c7c913e22b71",
+  "id": "08514a1e43c3",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:32:59Z",
+  "at": "2026-12-02T04:34:09Z",
   "rc": 0,
-  "out": "--- done: \r\nWriting at 0x00010000... (10 %)\r\nWriting at 0x0001bb3c... (20 %)\r\nWriting at 0x0002494f... (30 %)\r\nWriting at 0x00029dd9... (40 %)\r\nWriting at 0x0002f2f7... (50 %)\r\nWriting at 0x000347cb... (60 %)\r\nWriting at 0x0003cf05... (70 %)\r\nWriting at 0x00046899... (80 %)\r\nWriting at 0x0004bdfd... (90 %)\r\nWriting at 0x00051376... (100 %)\r\nWrote 281360 bytes (157367 compressed) at 0x00010000 in 2.7 seconds (effective 833.6 kbit/s)...\r\nHash of data verified.\r\n\r\nLeaving...\r\nHard resetting via RTS pin...\r\nNew upload port: COM3 (serial)\r\n2026-12-02T11:32:11.7796178+07:00 upload rc=0\r\n2026-12-02T11:32:12.0850100+07:00 serial open\r\n",
+  "out": "--- done: OK\r\n",
   "err": "",
-  "seconds": 3.35,
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 18"
+  "seconds": 0.75,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER ' }"
 }
