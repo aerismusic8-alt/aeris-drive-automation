@@ -1,10 +1,10 @@
 {
-  "id": "bcca98b5ddbb",
+  "id": "bab25e134fa1",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T09:43:27Z",
+  "at": "2026-12-02T09:47:11Z",
   "rc": 0,
-  "out": "started 16:43:27\r\n",
+  "out": "--- done: FAIL-serial\r\n2026-12-02T16:44:47.6566442+07:00 compile rc=0\r\narduino-cli.exe : Failed uploading: uploading error: exit status 2\r\n2026-12-02T16:44:55.5869284+07:00 upload rc=1\r\n2026-12-02T16:44:55.8871408+07:00 serial error: Exception calling \"Open\" with \"0\" argument(s): \"The port 'COM3' does not exist.\"\r\n",
   "err": "",
-  "seconds": 0.7,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\pro-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.77,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER |error:' } | Select-Object -Last 6"
 }
