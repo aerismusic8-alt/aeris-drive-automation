@@ -1,6 +1,7 @@
 {
   "id": "e8f20e07868e",
   "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-run.ps1' -WindowStyle Hidden; 'v2 started'",
-  "state": "pending",
-  "created": "2026-12-02T02:25:14Z"
+  "state": "done",
+  "created": "2026-12-02T02:25:14Z",
+  "doneAt": "2026-12-02T02:25:24Z"
 }
