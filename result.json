@@ -1,10 +1,10 @@
 {
-  "id": "872a9e930afd",
+  "id": "f55119f55865",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T09:07:04Z",
+  "at": "2026-12-02T09:07:19Z",
   "rc": 0,
-  "out": "--- done: OK\r\n2026-12-02T16:05:48.4348189+07:00 compile rc=0\r\n2026-12-02T16:06:07.3595100+07:00 upload rc=0\r\n2026-12-02T16:06:08.3548351+07:00 SER ????????????????????????????????????????????????????????????????ial: S M<1-5> N<ch> F<ch> A P<min> D<min> T<min> G X K<deg> ON hh:mm OFF hh:mm C hh:mm W ssid|pass\r\n",
+  "out": "started 16:07:20\r\n",
   "err": "",
-  "seconds": 0.82,
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 6"
+  "seconds": 0.64,
+  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-console.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
 }
