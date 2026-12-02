@@ -1,7 +1,6 @@
 {
-  "id": "5a9058bb1618",
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 12",
-  "state": "done",
-  "created": "2026-12-02T06:54:50Z",
-  "doneAt": "2026-12-02T06:54:53Z"
+  "id": "7ebe357af032",
+  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-console.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
+  "state": "pending",
+  "created": "2026-12-02T06:55:04Z"
 }
