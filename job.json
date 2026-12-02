@@ -1,7 +1,6 @@
 {
-  "id": "bac07c3bc6fd",
-  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo\\sensor.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo\\sensor.h', [Convert]::FromBase64String('I2lmbmRlZiBTRU5TT1JfSAojZGVmaW5lIFNFTlNPUl9ICgojaW5jbHVkZSA8QXJkdWluby5oPgoKLy8gVGhlIGJvYXJkIGNhcnJpZXMgZGVkaWNhdGVkIHNlbnNvciBwb3J0cyAoZnJvbSB0aGUgUGFkIEV4cGFuZGVkIG1hbnVhbCk6Ci8vICAgSjE4IC8gSjE3ICAgRFMxOEIyMCAgIFZDQyAvIEdORCAvIERBVEEgPSBHUElPNCAgKFIzIDQuN2sgcHVsbC11cCwgRElQMiBzZWxlY3RzIHRoZSBwb3J0KQovLyAgIEoyMiAgICAgICAgIERIVDIyICAgICBHTkQgLyBEQVRBID0gR1BJTzEyIC8gTkMgLyBWQ0MgIChSNSA0LjdrIHB1bGwtdXApCi8vIEJvdGggYXJlIHByb2JlZCBhdCBib290IHNvIGVpdGhlciBzZW5zb3Igd29ya3Mgd2l0aG91dCBhIHJlYnVpbGQuCiNkZWZpbmUgU0VOU09SX0RTX1BJTiA0CiNkZWZpbmUgU0VOU09SX0RIVF9QSU4gMTIKCmVudW0gU2Vuc29yS2luZCB7IFNFTlNPUl9OT05FLCBTRU5TT1JfRFMxOEIyMCwgU0VOU09SX0RIVDIyLCBTRU5TT1JfREhUMTEgfTsKCnZvaWQgc2Vuc29yQmVnaW4oKTsKU2Vuc29yS2luZCBzZW5zb3JLaW5kKCk7CmNvbnN0IGNoYXIgKnNlbnNvck5hbWUoKTsKYm9vbCBzZW5zb3JSZWFkKGZsb2F0ICZjZWxzaXVzLCBmbG9hdCAmaHVtaWRpdHkpOwoKI2VuZGlmCg==')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo\\sensor.h').Length",
-  "state": "done",
-  "created": "2026-12-02T05:43:40Z",
-  "doneAt": "2026-12-02T05:43:46Z"
+  "id": "a9788300d262",
+  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\thermo-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
+  "state": "pending",
+  "created": "2026-12-02T05:44:02Z"
 }
