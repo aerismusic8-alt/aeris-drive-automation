@@ -33,8 +33,6 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
@@ -53,8 +51,22 @@ SAMPLE_SECONDS = 30.0
 MONO_EPSILON = 1e-6
 
 
-def channels(path: Path, *, seconds: float = SAMPLE_SECONDS, sr: int = 44100) -> np.ndarray:
+def _numpy():
+    """numpy is only needed to judge the *retired engine*, never to name a song.
+
+    `compass.songs()` imports this module on every lane that lists songs, and it
+    only wants `is_bed`. Importing numpy at module scope made a rails runner
+    without numpy die at the listing step (2026-12-02, the affiliate render), so
+    the import moved into the one function that does the arithmetic.
+    """
+    import numpy as np  # noqa: PLC0415
+
+    return np
+
+
+def channels(path: Path, *, seconds: float = SAMPLE_SECONDS, sr: int = 44100) -> "np.ndarray":
     """Decode `seconds` of stereo float samples, interleaved."""
+    np = _numpy()
     proc = subprocess.run(
         ["ffmpeg", "-v", "error", "-i", str(path), "-t", str(seconds),
          "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"],
@@ -67,6 +79,7 @@ def channels(path: Path, *, seconds: float = SAMPLE_SECONDS, sr: int = 44100) ->
 
 def signature(path: Path) -> dict:
     """Sample rate, channel count and how stereo the file actually is."""
+    np = _numpy()
     x = channels(path)
     if x.size < 2048:
         raise RuntimeError(f"{path.name}: too little audio to judge")
@@ -96,6 +109,20 @@ def verdict(path: Path) -> str:
     return "retired" if sig["mono_duplicated"] else "flow"
 
 
+def sample_rate(path: Path) -> str:
+    """The stream's sample rate, or "" when the file cannot be read.
+
+    ffprobe reads the header, so this is what the bed test uses: decoding 30 s of
+    audio to learn a sample rate made every `compass.songs()` call pay for numpy.
+    """
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "stream=sample_rate",
+         "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    if probe.returncode != 0:
+        return ""
+    return (probe.stdout.strip().splitlines() or [""])[0].strip()
+
+
 def is_bed(path: Path) -> bool:
     """True when `path` is our offline real-instrument bed, not a Flow render.
 
@@ -123,11 +150,7 @@ def is_bed(path: Path) -> bool:
     if name.startswith("karaoke-"):
         song = Path(path).parent / f"song-{name[len('karaoke-'):]}"
         return is_bed(song) if song.exists() else False
-    try:
-        sig = signature(path)
-    except Exception:  # noqa: BLE001 - unreadable audio is "not a bed", not a crash
-        return False
-    return sig.get("sample_rate") == str(common.SR)
+    return sample_rate(path) == str(common.SR)
 
 
 def song_slugs() -> list[str]:
