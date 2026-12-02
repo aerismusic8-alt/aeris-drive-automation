@@ -1,10 +1,10 @@
 {
-  "id": "e42f0ee186b9",
+  "id": "91568b61025f",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:23:08Z",
+  "at": "2026-12-02T04:24:32Z",
   "rc": 0,
-  "out": "--- done: \r\n2026-12-02T11:21:46.3592271+07:00 compile start\r\n",
+  "out": "--- done: FAIL-compile\r\n--- log lines: 14\r\narduino-cli.exe : Error during build: fork/exec \r\nC:\\Users\\User\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\2.0.17\\tools\\gen_esp32part.exe: An Application \r\nControl policy has blocked this file.\r\nAt C:\\AX-Runtime\\relay-hammer-flash.ps1:18 char:1\r\n+ & $cli compile --fqbn esp32:esp32:esp32 --config-file $cfg --build-pa ...\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (Error during bu...cked this file.:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n\u001b[93mesp32:esp32\u001b[0m   2.0.17  \u001b[90mC:\\Users\\User\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\2.0.17\u001b[0m\r\n2026-12-02T11:23:41.1761614+07:00 compile rc=1\r\n2026-12-02T11:23:41.1860590+07:00 ABORT\r\n",
   "err": "",
-  "seconds": 7.01,
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 25"
+  "seconds": 3.09,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); '--- log lines: ' + (Get-Content C:\\AX-Runtime\\relay-run.log).Count; Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 12"
 }
