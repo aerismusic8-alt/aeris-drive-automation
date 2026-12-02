@@ -1,7 +1,6 @@
 {
-  "id": "d7878575b22a",
-  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\dht11.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\dht11.h', [Convert]::FromBase64String('I2lmbmRlZiBESFQxMV9ICiNkZWZpbmUgREhUMTFfSAoKI2luY2x1ZGUgPEFyZHVpbm8uaD4KCi8vIERIVDExIG9uIHRoZSBib2FyZCdzIERIVCBwb3J0LiBUaGUgQWRhZnJ1aXQgbGlicmFyeSBtaXMtcmVhZHMgdGhpcyBtb2R1bGU6Ci8vIGl0cyBkZWNpbWFsIGJ5dGUgY2FycmllcyBhIHNwdXJpb3VzIDB4ODAsIHdoaWNoIHRoZSBsaWJyYXJ5IHR1cm5zIGludG8KLy8gLTI1IEMuIFJlYWRpbmcgdGhlIDQwIGJpdHMgYnkgaGFuZCBhbmQgaWdub3JpbmcgdGhhdCBiaXQgZ2l2ZXMgdGhlIHJlYWwKLy8gdmFsdWUsIHNvIHRoZSBmcmFtZSBpcyBkZWNvZGVkIGhlcmUgaW5zdGVhZC4KI2RlZmluZSBESFQxMV9QSU4gMTMKCnZvaWQgZGh0MTFCZWdpbigpOwpib29sIGRodDExUmVhZChmbG9hdCAmY2Vsc2l1cywgZmxvYXQgJmh1bWlkaXR5LCBjaGFyICp3aHkpOwoKI2VuZGlmCg==')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\dht11.h').Length",
-  "state": "done",
-  "created": "2026-12-02T09:00:41Z",
-  "doneAt": "2026-12-02T09:00:51Z"
+  "id": "d97042ac1fe3",
+  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\ds18.cpp') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\ds18.cpp', [Convert]::FromBase64String('I2luY2x1ZGUgImRzMTguaCIKCiNpbmNsdWRlIDxEYWxsYXNUZW1wZXJhdHVyZS5oPgojaW5jbHVkZSA8T25lV2lyZS5oPgoKc3RhdGljIE9uZVdpcmUgKndpcmUgPSBudWxscHRyOwpzdGF0aWMgRGFsbGFzVGVtcGVyYXR1cmUgKnByb2JlID0gbnVsbHB0cjsKCmJvb2wgZHMxOEJlZ2luKCkgewogICAgaWYgKHdpcmUpIHJldHVybiBwcm9iZS0+Z2V0RGV2aWNlQ291bnQoKSA+IDA7CiAgICB3aXJlID0gbmV3IE9uZVdpcmUoRFMxOF9QSU4pOwogICAgcHJvYmUgPSBuZXcgRGFsbGFzVGVtcGVyYXR1cmUod2lyZSk7CiAgICBwcm9iZS0+YmVnaW4oKTsKICAgIHJldHVybiBwcm9iZS0+Z2V0RGV2aWNlQ291bnQoKSA+IDA7Cn0KCmJvb2wgZHMxOFJlYWQoZmxvYXQgJmNlbHNpdXMpIHsKICAgIGlmICghcHJvYmUgfHwgcHJvYmUtPmdldERldmljZUNvdW50KCkgPT0gMCkgcmV0dXJuIGZhbHNlOwogICAgcHJvYmUtPnJlcXVlc3RUZW1wZXJhdHVyZXMoKTsKICAgIGZsb2F0IGMgPSBwcm9iZS0+Z2V0VGVtcENCeUluZGV4KDApOwogICAgaWYgKGMgPT0gREVWSUNFX0RJU0NPTk5FQ1RFRF9DIHx8IGMgPCAtNTUuMGYgfHwgYyA+IDEyNS4wZikgcmV0dXJuIGZhbHNlOwogICAgY2Vsc2l1cyA9IGM7CiAgICByZXR1cm4gdHJ1ZTsKfQo=')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\ds18.cpp').Length",
+  "state": "pending",
+  "created": "2026-12-02T09:00:57Z"
 }
