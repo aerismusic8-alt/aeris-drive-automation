@@ -1,6 +1,7 @@
 {
   "id": "3b98761ea00e",
   "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\AX-Runtime\\relay-log.ps1') | Out-Null; [IO.File]::WriteAllBytes('C:\\AX-Runtime\\relay-log.ps1', [Convert]::FromBase64String('JEVycm9yQWN0aW9uUHJlZmVyZW5jZT0nQ29udGludWUnCiRsb2c9J0M6XEFYLVJ1bnRpbWVccmVsYXktbWFudWFsLmxvZycKUmVtb3ZlLUl0ZW0gJGxvZyAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZQpmdW5jdGlvbiBXKCRtKXsgIiQoR2V0LURhdGUgLUZvcm1hdCBvKSAkbSIgfCBPdXQtRmlsZSAtRmlsZVBhdGggJGxvZyAtQXBwZW5kIC1FbmNvZGluZyB1dGY4IH0KdHJ5IHsKICAkc3AgPSBOZXctT2JqZWN0IFN5c3RlbS5JTy5Qb3J0cy5TZXJpYWxQb3J0IENPTTMsMTE1MjAwLE5vbmUsOCxPbmUKICAkc3AuUmVhZFRpbWVvdXQ9MjAwMAogICRzcC5PcGVuKCkKICBXICdwb3J0IG9wZW4gKGJvYXJkIHJlc2V0cywgc3RhcnRzIGF0IENIMyBHUElPMjYsIGFsbCBvZmYpJwogICRzdz1bRGlhZ25vc3RpY3MuU3RvcHdhdGNoXTo6U3RhcnROZXcoKQogIHdoaWxlICgkc3cuRWxhcHNlZC5Ub3RhbFNlY29uZHMgLWx0IDE1MDApIHsKICAgIHRyeSB7ICRsPSRzcC5SZWFkTGluZSgpOyBpZiAoJGwpIHsgVyAoJzw8ICcgKyAkbC5UcmltKCkpIH0gfSBjYXRjaCB7IH0KICB9CiAgJHNwLkNsb3NlKCkKICBXICdwb3J0IGNsb3NlZCcKfSBjYXRjaCB7IFcgKCdlcnJvcjogJyArICRfLkV4Y2VwdGlvbi5NZXNzYWdlKSB9Cg==')); 'bytes ' + (Get-Item 'C:\\AX-Runtime\\relay-log.ps1').Length",
-  "state": "pending",
-  "created": "2026-12-02T04:02:15Z"
+  "state": "done",
+  "created": "2026-12-02T04:02:15Z",
+  "doneAt": "2026-12-02T04:02:26Z"
 }
