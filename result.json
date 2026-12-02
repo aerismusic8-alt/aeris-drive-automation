@@ -1,10 +1,10 @@
 {
-  "id": "fbbdea15c57e",
+  "id": "02e89add76e2",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T09:38:26Z",
+  "at": "2026-12-02T09:42:10Z",
   "rc": 0,
-  "out": "started 16:38:27\r\n",
+  "out": "--- done: OK\r\n2026-12-02T16:39:39.9133829+07:00 compile rc=0\r\n2026-12-02T16:39:59.3506942+07:00 upload rc=0\r\n2026-12-02T16:40:00.2562224+07:00 SER PRO ready: LCD=1 mode=CLOCK\r\n2026-12-02T16:40:00.3068048+07:00 SER serial: S M<1-5> N<ch> F<ch> A P<min> D<min> T<min> G X K<deg> ON hh:mm OFF hh:mm C hh:mm W ssid|pass\r\n2026-12-02T16:40:00.4942412+07:00 SER ap: RelayPro-4818 / relay1234  http://192.168.4.1\r\n",
   "err": "",
-  "seconds": 0.64,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\pro-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 1.55,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER |error:' } | Select-Object -Last 8"
 }
