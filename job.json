@@ -1,6 +1,7 @@
 {
   "id": "a1e55fa9ab9b",
   "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3_fixed\\relay.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3_fixed\\relay.h', [Convert]::FromBase64String('I2lmbmRlZiBSRUxBWV9ICiNkZWZpbmUgUkVMQVlfSAoKI2luY2x1ZGUgPEFyZHVpbm8uaD4KCmV4dGVybiBjb25zdCB1aW50OF90IHJlbGF5UGluW1JFTEFZX0NPVU5UXTsKCnZvaWQgcmVsYXlCZWdpbigpOwp2b2lkIHJlbGF5T24odWludDhfdCByZWxheSk7CnZvaWQgcmVsYXlPZmYodWludDhfdCByZWxheSk7CnZvaWQgcmVsYXlUb2dnbGUodWludDhfdCByZWxheSk7CmJvb2wgcmVsYXlTdGF0dXModWludDhfdCByZWxheSk7CnZvaWQgcmVsYXlBbGxPZmYoKTsKYm9vbCByZWxheU9uTGV2ZWxIaWdoKCk7CnZvaWQgcmVsYXlGbGlwTGV2ZWwoKTsKCiNlbmRpZgo=')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3_fixed\\relay.h').Length",
-  "state": "pending",
-  "created": "2026-12-02T04:30:11Z"
+  "state": "done",
+  "created": "2026-12-02T04:30:11Z",
+  "doneAt": "2026-12-02T04:30:18Z"
 }
