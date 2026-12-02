@@ -1,6 +1,7 @@
 {
   "id": "75547bf8ddde",
   "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-run.ps1' -WindowStyle Hidden; 'slow sweep started ' + (Get-Date -Format o)",
-  "state": "pending",
-  "created": "2026-12-02T02:32:59Z"
+  "state": "done",
+  "created": "2026-12-02T02:32:59Z",
+  "doneAt": "2026-12-02T02:33:09Z"
 }
