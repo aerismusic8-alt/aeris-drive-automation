@@ -1,7 +1,6 @@
 {
-  "id": "91568b61025f",
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); '--- log lines: ' + (Get-Content C:\\AX-Runtime\\relay-run.log).Count; Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 12",
-  "state": "done",
-  "created": "2026-12-02T04:24:25Z",
-  "doneAt": "2026-12-02T04:24:32Z"
+  "id": "f4c8285245ed",
+  "cmd": "$ErrorActionPreference='Continue'; $t='C:\\Users\\User\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\2.0.17\\tools\\gen_esp32part.exe'; 'exists: ' + (Test-Path $t); if (Test-Path $t) { (Get-Item $t).VersionInfo.FileVersion; & $t 2>&1 | Select-Object -First 3 }; '--- device guard'; $dg = Get-CimInstance -Namespace root\\Microsoft\\Windows\\DeviceGuard -ClassName Win32_DeviceGuard -ErrorAction SilentlyContinue; 'CodeIntegrityEnforcement: ' + $dg.CodeIntegrityPolicyEnforcementStatus; 'UserModeCodeIntegrity: ' + ($dg.UsermodeCodeIntegrityPolicyEnforcementStatus); '--- smart app control'; (Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CI\\Policy' -ErrorAction SilentlyContinue | Out-String)",
+  "state": "pending",
+  "created": "2026-12-02T04:24:51Z"
 }
