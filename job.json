@@ -1,7 +1,6 @@
 {
-  "id": "f953b70720ae",
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-manual.log -Encoding utf8 | Select-Object -Last 20",
-  "state": "done",
-  "created": "2026-12-02T04:04:25Z",
-  "doneAt": "2026-12-02T04:04:33Z"
+  "id": "0a5d65381c05",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; foreach ($f in 'config.h','lcd.h','lcd.cpp') { '=== ' + $f + ' ==='; Get-Content ('C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\' + $f) }",
+  "state": "pending",
+  "created": "2026-12-02T04:20:31Z"
 }
