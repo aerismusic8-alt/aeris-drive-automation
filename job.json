@@ -1,7 +1,6 @@
 {
-  "id": "93a2a2029931",
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; $p1='relay-'+'run.ps1'; $p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and ($_.CommandLine -like \"*$p1*\" -or $_.CommandLine -like \"*$p2*\") } | ForEach-Object { 'killing ' + $_.ProcessId; Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 3; try { $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,One; $sp.Open(); 'COM3 free'; $sp.Close() } catch { 'COM3 busy: ' + $_.Exception.Message }",
-  "state": "done",
-  "created": "2026-12-02T03:14:52Z",
-  "doneAt": "2026-12-02T03:14:56Z"
+  "id": "684f61ffce29",
+  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-console-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
+  "state": "pending",
+  "created": "2026-12-02T03:15:10Z"
 }
