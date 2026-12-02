@@ -1,10 +1,10 @@
 {
-  "id": "6b059b1e9abc",
+  "id": "690dbcdfebe3",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:29:16Z",
+  "at": "2026-12-02T04:29:31Z",
   "rc": 0,
-  "out": "bytes 201\r\n",
+  "out": "bytes 1145\r\n",
   "err": "",
   "seconds": 0.63,
-  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3_fixed\\keys.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3_fixed\\keys.h', [Convert]::FromBase64String('I2lmbmRlZiBLRVlTX0gKI2RlZmluZSBLRVlTX0gKCiNpbmNsdWRlIDxBcmR1aW5vLmg+CiNpbmNsdWRlICJjb25maWcuaCIKCmVudW0gS2V5RXZlbnQgeyBLRVlfTk9ORSwgS0VZRVZfTkVYVCwgS0VZRVZfVE9HR0xFLCBLRVlFVl9BTExPRkYsIEtFWUVWX0ZMSVAgfTsKCnZvaWQga2V5c0JlZ2luKCk7CktleUV2ZW50IGtleXNQb2xsKCk7CgojZW5kaWYK')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3_fixed\\keys.h').Length"
+  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3_fixed\\lcd.cpp') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3_fixed\\lcd.cpp', [Convert]::FromBase64String('I2luY2x1ZGUgPFdpcmUuaD4KI2luY2x1ZGUgPExpcXVpZENyeXN0YWxfSTJDLmg+CiNpbmNsdWRlICJjb25maWcuaCIKI2luY2x1ZGUgInJlbGF5LmgiCiNpbmNsdWRlICJsY2QuaCIKCnN0YXRpYyBMaXF1aWRDcnlzdGFsX0kyQyBsY2QoTENEX0FERFJFU1MsIExDRF9DT0xVTU5TLCBMQ0RfUk9XUyk7CnN0YXRpYyBib29sIHJlYWR5ID0gZmFsc2U7CgpzdGF0aWMgdm9pZCByb3codWludDhfdCByLCBjb25zdCBjaGFyICp0ZXh0KSB7CiAgICBpZiAoIXJlYWR5KSByZXR1cm47CiAgICBjaGFyIGJ1ZltMQ0RfQ09MVU1OUyArIDFdOwogICAgc25wcmludGYoYnVmLCBzaXplb2YoYnVmKSwgIiUtMTZzIiwgdGV4dCk7CiAgICBsY2Quc2V0Q3Vyc29yKDAsIHIpOwogICAgbGNkLnByaW50KGJ1Zik7Cn0KCnZvaWQgbGNkQmVnaW4oKSB7CiAgICBXaXJlLmJlZ2luKEkyQ19TREEsIEkyQ19TQ0wpOwogICAgV2lyZS5iZWdpblRyYW5zbWlzc2lvbihMQ0RfQUREUkVTUyk7CiAgICByZWFkeSA9IChXaXJlLmVuZFRyYW5zbWlzc2lvbigpID09IDApOwogICAgaWYgKCFyZWFkeSkgcmV0dXJuOwogICAgbGNkLmluaXQoKTsKICAgIGxjZC5iYWNrbGlnaHQoKTsKICAgIGxjZC5jbGVhcigpOwp9Cgpib29sIGxjZFJlYWR5KCkgeyByZXR1cm4gcmVhZHk7IH0KCnZvaWQgbGNkUGFpbnQodWludDhfdCBjaGFubmVsLCBib29sIG9uLCBib29sIG9uSGlnaCkgewogICAgY2hhciBsaW5lWzI0XTsKICAgIHJvdygwLCAiU01BUlQgUkVMQVkgVjMiKTsKICAgIHNucHJpbnRmKGxpbmUsIHNpemVvZihsaW5lKSwgIkNIJXUgR1BJTyV1ICAlcyIsIGNoYW5uZWwgKyAxLCByZWxheVBpbltjaGFubmVsXSwKICAgICAgICAgICAgIG9uID8gIk9OIiA6ICJvZmYiKTsKICAgIHJvdygxLCBsaW5lKTsKICAgIHNucHJpbnRmKGxpbmUsIHNpemVvZihsaW5lKSwgIk9OPSVzICBLMSBuZXh0Iiwgb25IaWdoID8gIkhJR0giIDogIkxPVyIpOwogICAgcm93KDIsIGxpbmUpOwogICAgcm93KDMsICJLMiBvbiBLMyBvZmYgSzQiKTsKfQoKdm9pZCBsY2RNZXNzYWdlKGNvbnN0IGNoYXIgKmxpbmUxLCBjb25zdCBjaGFyICpsaW5lMikgewogICAgcm93KDAsIGxpbmUxKTsKICAgIHJvdygxLCBsaW5lMik7CiAgICByb3coMiwgIiIpOwogICAgcm93KDMsICIiKTsKfQo=')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3_fixed\\lcd.cpp').Length"
 }
