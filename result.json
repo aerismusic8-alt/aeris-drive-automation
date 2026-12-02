@@ -1,10 +1,10 @@
 {
-  "id": "fde83599b7a2",
+  "id": "93a2a2029931",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T03:14:41Z",
+  "at": "2026-12-02T03:14:56Z",
   "rc": 0,
-  "out": "done: OK\r\n2026-12-02T10:13:43.3596932+07:00 SER RELAY-CONSOLE ready: 16 pins parked OFF, lcd=1\r\n2026-12-02T10:13:43.3596932+07:00 SER commands: L <pin> | H <pin> | P <pin> <ms> | A | S\r\n",
+  "out": "COM3 free\r\n",
   "err": "",
-  "seconds": 0.62,
-  "cmd": "'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER ' } | Select-Object -First 6"
+  "seconds": 6.32,
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; $p1='relay-'+'run.ps1'; $p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and ($_.CommandLine -like \"*$p1*\" -or $_.CommandLine -like \"*$p2*\") } | ForEach-Object { 'killing ' + $_.ProcessId; Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 3; try { $sp = New-Object System.IO.Ports.SerialPort COM3,115200,None,8,One; $sp.Open(); 'COM3 free'; $sp.Close() } catch { 'COM3 busy: ' + $_.Exception.Message }"
 }
