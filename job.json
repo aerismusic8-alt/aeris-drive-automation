@@ -1,6 +1,7 @@
 {
   "id": "7355fe46c7e2",
   "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Where-Object { $_ -match 'GPIO13' } | Select-Object -Last 12",
-  "state": "pending",
-  "created": "2026-12-02T06:43:16Z"
+  "state": "done",
+  "created": "2026-12-02T06:43:16Z",
+  "doneAt": "2026-12-02T06:43:17Z"
 }
