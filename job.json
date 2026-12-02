@@ -1,6 +1,7 @@
 {
   "id": "eadbc8e29410",
   "cmd": "'still offline check ' + (Get-Date -Format HH:mm:ss)",
-  "state": "pending",
-  "created": "2026-12-02T05:06:51Z"
+  "state": "done",
+  "created": "2026-12-02T05:06:51Z",
+  "doneAt": "2026-12-02T05:39:09Z"
 }
