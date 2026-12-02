@@ -3611,6 +3611,21 @@ def test_provenance() -> None:
              if not provenance.is_bed(p)]
     check("a bed is never labelled a real song",
           all(provenance.verdict(p) != "retired" for p in beds))
+    # Naming a song must not need numpy: every song-based lane reaches
+    # `compass.songs()` -> `provenance.is_bed`, and the rails runner has no numpy
+    # installed, so an import at module scope killed the affiliate render at the
+    # listing step (2026-12-02). `sys.modules['numpy'] = None` makes any import
+    # of it raise, which is exactly what that runner did.
+    sample = next(iter(sorted((common.LIBRARY / "songs").glob("song-*.mp3"))), None)
+    if sample is not None:
+        blocked = subprocess.run(
+            [sys.executable, "-c",
+             "import sys; sys.modules['numpy'] = None;"
+             "sys.path.insert(0, 'scripts'); import provenance;"
+             f"print(provenance.is_bed(__import__('pathlib').Path({str(sample)!r})))"],
+            cwd=str(ROOT), capture_output=True, text=True)
+        check("provenance imports without numpy", blocked.returncode == 0,
+              (blocked.stderr or "").strip()[-160:])
     if beds:
         check("no bed is mistaken for a Flow song",
               all(not provenance.is_bed(p) for p in flows))
@@ -4829,6 +4844,88 @@ def test_volume_series() -> None:
             vs.SERIES_STATE.read_text(encoding="utf-8")).get("volumes", {}))
         check("the next volume is past the published one",
               vs.next_volume() > published, f"next={vs.next_volume()} pub={published}")
+
+
+def test_album_gate_counts_new_songs() -> None:
+    """K's album rule fires on ten *new* songs, counted from the durable ledger.
+
+    K (2026-12-01): "พอเราออกเพลงใหม่ครบ 10 เพลง ก็ทำคลิปรวมอัลบั้ม". The count
+    must come from a file a fresh CI checkout actually has: the gate used to read
+    the runner-only upload ledger, so it counted zero forever and the rule could
+    never fire. "New" is also bounded by the day K set the rule, or the first
+    album would re-package the back catalogue the volume series already covers.
+    """
+    section("album gate (one album per ten new songs)")
+    import tempfile
+
+    import album_gate as ag
+
+    def ledger(slugs: list[str], day: str = "2026-12-05",
+               kind: str = "song", retired: bool = False) -> dict:
+        return {"released": [
+            {"slug": s, "kind": kind, "video_id": f"vid-{i}",
+             "at": f"{day}T00:{i:02d}:00+00:00",
+             **({"retired_at": f"{day}T09:00:00+00:00"} if retired else {})}
+            for i, s in enumerate(slugs)]}
+
+    real_re, real_work = ag.RELEASES, ag.WORK
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            ag.RELEASES = Path(td) / "release-state.json"
+            ag.WORK = Path(td)
+
+            ag.RELEASES.write_text(json.dumps(ledger([f"s{i}" for i in range(9)])))
+            check("nine songs make no album", ag.next_batch() is None)
+
+            # The back catalogue and the other products on the channel are not
+            # "new songs": neither is a song that has been taken down.
+            ag.RELEASES.write_text(json.dumps({
+                "released": ledger([f"old{i}" for i in range(30)], day="2026-11-20")["released"]
+                + ledger(["short1"], kind="short")["released"]
+                + ledger(["gone1"], retired=True)["released"]
+                + ledger([f"s{i}" for i in range(9)])["released"]}))
+            check("only new songs count towards the ten",
+                  ag.published_songs() == [f"s{i}" for i in range(9)],
+                  str(ag.published_songs())[:100])
+            check("the back catalogue alone makes no album", ag.next_batch() is None)
+
+            dup = ledger(["same"])["released"] * 2
+            ag.RELEASES.write_text(json.dumps({"released": dup}))
+            check("one song with two upload rows counts once",
+                  ag.published_songs() == ["same"], str(ag.published_songs()))
+
+            ag.RELEASES.write_text(json.dumps(ledger([f"s{i}" for i in range(10)])))
+            batch = ag.next_batch()
+            check("ten new songs make album #1", batch is not None
+                  and batch["n"] == 1 and len(batch["songs"]) == 10, str(batch)[:80])
+            ag.record(1, batch["songs"], "vidalbum1")
+            _rec = json.loads((ag.WORK / "compilation-state-album-1.json").read_text())
+            check("the album's songs land in the file the rail commits",
+                  _rec.get("songs") == batch["songs"], str(_rec)[:80])
+            check("a recorded album is not due again",
+                  ag.next_batch() is None, str(ag.next_batch()))
+            try:
+                ag.record(1, batch["songs"], "vidalbum1")
+                check("the same album number cannot be recorded twice", False)
+            except SystemExit:
+                check("the same album number cannot be recorded twice", True)
+
+            ag.RELEASES.write_text(json.dumps(ledger([f"s{i}" for i in range(20)])))
+            second = ag.next_batch()
+            check("ten more songs make album #2 from the new ten",
+                  second is not None and second["n"] == 2
+                  and second["songs"] == [f"s{i}" for i in range(10, 20)],
+                  str(second)[:80])
+    finally:
+        ag.RELEASES, ag.WORK = real_re, real_work
+
+    # A gate that reads a file nobody commits counts zero on a fresh checkout.
+    for name in ("release-state.json", "compilation-state-album-1.json"):
+        gi = subprocess.run(["git", "check-ignore", "-q",
+                             f"music938-1/work/{name}"],
+                            cwd=ROOT.parent, capture_output=True)
+        check(f"{name} survives a fresh checkout", gi.returncode == 1,
+              f"git check-ignore rc={gi.returncode}")
 
 
 def test_song_title_search_intent() -> None:
@@ -10680,6 +10777,7 @@ def main() -> int:
     test_compilation_cta_repair()
     test_themed_compilations()
     test_volume_series()
+    test_album_gate_counts_new_songs()
     test_song_title_search_intent()
     test_lyric_in_description()
     test_competitor_scanner_parsers()

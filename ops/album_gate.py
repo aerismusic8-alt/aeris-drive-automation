@@ -3,9 +3,13 @@
 
 Every ten *new* songs become one long-form album: the ten tracks played back to
 back with a chapter list, kept as the channel's continuous-listening asset. The
-count comes from the upload ledger, not from a calendar — a week with three
+count comes from the release ledger, not from a calendar — a week with three
 songs does not make an album, and a week with twelve makes one and leaves two
 towards the next.
+
+"New" means released on or after the day K set the rule, so the albums collect
+what the rule was written for rather than re-packaging the back catalogue (the
+volume series already covers the older songs).
 
     python3 ops/album_gate.py --status
     python3 ops/album_gate.py --next --json      # {"n": 1, "songs": [...]} or empty
@@ -21,8 +25,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-UPLOADS = ROOT / "work" / "yt-uploads-ledger.json"
-ALBUMS = ROOT / "work" / "album-ledger.json"
+RELEASES = ROOT / "work" / "release-state.json"
+WORK = ROOT / "work"
+EPOCH = "2026-12-01"   # K's rule, in UTC days
 BATCH = 10
 
 
@@ -34,24 +39,43 @@ def _load(path: Path, default):
 
 
 def published_songs(ch: str = "ch3") -> list[str]:
-    """Slugs of the songs uploaded to `ch`, oldest first, one entry per song.
+    """Slugs of the songs released since the rule began, oldest first.
 
-    Only uploads stamped with `--song` count: an album needs the audio that is
-    on disk, and a record without a slug cannot be compiled.
+    The source is the release ledger: it is written back through the Contents
+    API by every release run, so a fresh CI checkout has it. The upload ledger
+    (`work/yt-uploads-ledger.json`) is written on the runner and committed by
+    nobody, so counting from it meant counting to zero forever. `ch` is the
+    label only — this ledger is the channel's own record (`music938-1` = ch3).
     """
-    ledger = _load(UPLOADS, {})
+    rows = [r for r in _load(RELEASES, {}).get("released", [])
+            if r.get("kind") == "song" and r.get("slug")
+            and not r.get("retired_at") and r.get("at", "") >= EPOCH]
     seen: list[str] = []
-    for rec in sorted(ledger.values(), key=lambda r: r.get("at", "")):
-        if rec.get("ch") != ch:
-            continue
-        for slug in rec.get("songs") or []:
-            if slug not in seen:
-                seen.append(slug)
+    for r in sorted(rows, key=lambda r: r.get("at", "")):
+        if r["slug"] not in seen:
+            seen.append(r["slug"])
     return seen
 
 
 def albums() -> list[dict]:
-    return _load(ALBUMS, [])
+    """Every album already published, oldest number first.
+
+    The record is the upload rail's own `compilation-state-album-<n>.json`, which
+    the compilation workflow commits with the rest of its state. A separate
+    ledger would have to be added to that commit and to `.gitignore` by hand, and
+    a ledger nobody commits is a ledger that always reads empty on a fresh
+    checkout — which is how the gate silently never fired.
+    """
+    out = []
+    for path in sorted(WORK.glob("compilation-state-album-*.json")):
+        data = _load(path, {})
+        n = data.get("n")
+        if not isinstance(n, int):
+            digits = "".join(c for c in path.stem.rsplit("-", 1)[-1] if c.isdigit())
+            n = int(digits) if digits else None
+        if n is not None:
+            out.append({**data, "n": n})
+    return sorted(out, key=lambda a: a["n"])
 
 
 def archived() -> set[str]:
@@ -68,20 +92,31 @@ def next_batch(ch: str = "ch3") -> dict | None:
 
 
 def record(n: int, songs: list[str], video_id: str) -> None:
-    data = albums()
-    if any(a.get("n") == n for a in data):
+    """Attach the album's songs to its own upload record.
+
+    The upload rail has already written `compilation-state-album-<n>.json` when
+    this runs; writing the songs there keeps one file per album and needs no new
+    path in the rail's commit step.
+    """
+    path = WORK / f"compilation-state-album-{n}.json"
+    data = _load(path, {})
+    if data.get("songs"):
         raise SystemExit(f"album {n} is already recorded")
-    data.append({"n": n, "songs": songs, "video_id": video_id,
-                 "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-    ALBUMS.parent.mkdir(parents=True, exist_ok=True)
-    ALBUMS.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
-                      encoding="utf-8")
+    data.update({
+        "n": n,
+        "songs": list(songs),
+        "video_id": video_id or data.get("video_id"),
+        "at": data.get("at") or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    })
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8")
 
 
 def status(ch: str = "ch3") -> int:
     songs, done = published_songs(ch), archived()
     waiting = [s for s in songs if s not in done]
-    print(f"{ch}: {len(songs)} songs with audio on record, {len(done)} in albums, "
+    print(f"{ch}: {len(songs)} new songs on record, {len(done)} in albums, "
           f"{len(waiting)} waiting")
     for a in albums():
         print(f"  album {a['n']}: {len(a['songs'])} songs  {a.get('video_id', '-')}  {a.get('at', '')[:10]}")

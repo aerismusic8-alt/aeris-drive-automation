@@ -118,6 +118,10 @@ music938-1/work/gemini-calibration/*
 # volume number is published+1, so on a fresh CI checkout the file must survive
 # or the series restarts at Vol.1 and re-publishes it every week.
 !music938-1/work/volume-series-state.json
+# The no-repeat memory behind `yt_no_repeat`: a fresh checkout that cannot see
+# what it already posted would only be saved by the live API list, and the
+# ledger is what carries the check through a quota-exhausted run.
+!music938-1/work/yt-uploads-ledger.json
 # The mood-clip render record. Same reason as the compilation record: the `--once`
 # guard only skips a re-render if the file survives a fresh CI checkout, so an
 # ignored state file means all six clips re-render every 4 hours forever.
