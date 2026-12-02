@@ -143,10 +143,12 @@ def caption(slug: str, platform: str, hook: int = 0, kind: str = "song") -> str:
         # truncate the caption, so the product link and the follow ask sit in the
         # first two lines and the hashtags go last.
         shopee = monetize.link("facebook")
+        offer = monetize.offer_line()
         return (f"{series}\n"
                 f"🎵 {tagline}\n"
                 f"{release.LABEL}\n"
                 f"❤️ กดติดตามเพจ · ของน่าซื้อ 👉 {shopee}\n"
+                + (f"{offer}\n" if offer else "") +
                 f"🎬 ดูใหม่ทุกวัน: YouTube {YOUTUBE_HANDLE} · TikTok {TIKTOK_HANDLE}\n"
                 f"💬 {ask}\n"
                 f"#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI")
@@ -172,10 +174,12 @@ def photo_caption(slug: str, platform: str = "facebook") -> str:
     title = h.get("TITLE", slug)
     tagline = release.TAGLINE.get(h.get("MOOD", "calm"), release.TAGLINE["calm"])
     shopee = monetize.link("facebook")
+    offer = monetize.offer_line()
     return (f"🎨 {title}\n"
             f"🎵 {tagline}\n"
             f"{release.LABEL}\n"
             f"❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n"
+            + (f"{offer}\n" if offer else "") +
             f"🎧 ฟังเต็ม ๆ: YouTube {YOUTUBE_HANDLE} · TikTok {TIKTOK_HANDLE}\n"
             f"🛒 ของน่าซื้อ 👉 {shopee}\n"
             f"#เพลงไทย #เพลงใหม่ #ห้องเพลงของเรา #ค่ายเพลงAI")

@@ -134,6 +134,19 @@ def refresh_description(desc: str, surface: str = "youtube",
     return f"{desc}\n{line}"
 
 
+def offer_line() -> str:
+    """The commission offer as one line, for a surface with no description.
+
+    A Page visitor never opens a video description, so the ฿990 offer had no
+    route to them: the About field carries it, and every Reel and cover post
+    carries it too now. The price is read from the config so it cannot drift.
+    """
+    price = (config().get("commission") or {}).get("price_thb")
+    if not price:
+        return ""
+    return f"🎼 รับทำเพลงสั่งทำ ฿{price}/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย"
+
+
 def commission_block() -> str:
     """The paid custom-song offer, or "" until it is configured.
 

@@ -5927,6 +5927,27 @@ def test_api_posting_route() -> None:
           "graph = page_snapshot_via_graph()" in adm)
 
 
+def test_every_page_post_carries_the_paid_offer() -> None:
+    """The About field is not where a visitor looks; the caption is.
+
+    K's ฿990 commission had one route to a Page visitor — the description — until
+    2026-12-02. Every Reel and cover caption now carries the same line, priced
+    from `monetization.json`, so the offer rides along with the content that is
+    actually seen. A plain status post is a question, not a pitch, so it stays
+    free of it.
+    """
+    import crosspost
+    import monetize
+
+    offer = monetize.offer_line()
+    assert offer and "฿" in offer, "no priced offer to publish"
+    lyric = sorted((ROOT / "lyrics").glob("*.txt"))[0].stem
+    for cap in (crosspost.caption(lyric, "facebook", 1),
+                crosspost.photo_caption(lyric)):
+        assert offer in cap, cap[:120]
+    assert offer not in crosspost.text_caption({"text": "ถามหน่อย"})
+
+
 def test_crosspost_pace_and_captions() -> None:
     """The two defects found on 2026-11-01 must not come back.
 
@@ -10888,6 +10909,7 @@ def main() -> int:
     test_crosspost_blocked_vs_empty()
     test_api_posting_route()
     test_crosspost_pace_and_captions()
+    test_every_page_post_carries_the_paid_offer()
     test_an_uncaptionable_short_is_skipped()
     test_engagement_feedback()
     test_api_post_formats()

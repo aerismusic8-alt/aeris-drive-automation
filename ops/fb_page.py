@@ -143,10 +143,7 @@ def offer_line() -> str:
     """
     import monetize  # noqa: PLC0415
 
-    price = (monetize.config().get("commission") or {}).get("price_thb")
-    if not price:
-        return ""
-    return f"🎼 รับทำเพลงสั่งทำ ฿{price}/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย"
+    return monetize.offer_line()
 
 
 def about_text() -> str:
