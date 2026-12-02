@@ -1,10 +1,10 @@
 {
-  "id": "8cb07f97f17f",
+  "id": "0ea634deaf20",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:35:52Z",
+  "at": "2026-12-02T04:36:07Z",
   "rc": 0,
-  "out": "alloff\r\n",
+  "out": "2026-12-02T11:35:07.6431659+07:00 << off CH3/GPIO26=off CH4/GPIO27=off CH5/GPIO14=off CH6/GPIO12=off  ON=HIGH\r\n2026-12-02T11:35:37.7180493+07:00 >> 1\r\n2026-12-02T11:35:37.8777523+07:00 << ????????????????????????????????????????????????????????????????ON=HIGH)\r\n2026-12-02T11:35:53.4323665+07:00 >> A\r\n2026-12-02T11:35:53.6155779+07:00 << CH1 GPIO33 off  CH2 GPIO25 off  CH3 GPIO26 off  CH4 GPIO27 off  CH5 GPIO14 off  CH6 GPIO12 off  (all off)\r\n2026-12-02T11:35:53.6175857+07:00 << all off -> CH1 GPIO33 off (ON=HIGH)\r\n",
   "err": "",
-  "seconds": 0.54,
-  "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'A' -Encoding ascii; 'alloff'"
+  "seconds": 0.59,
+  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 6"
 }
