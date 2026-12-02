@@ -1,10 +1,10 @@
 {
-  "id": "1f9bb15fdac9",
+  "id": "548dc38fa16e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T06:50:43Z",
+  "at": "2026-12-02T06:50:58Z",
   "rc": 0,
-  "out": "bytes 201\r\n",
+  "out": "bytes 785\r\n",
   "err": "",
-  "seconds": 0.55,
-  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\keys.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\keys.h', [Convert]::FromBase64String('I2lmbmRlZiBLRVlTX0gKI2RlZmluZSBLRVlTX0gKCiNpbmNsdWRlIDxBcmR1aW5vLmg+CiNpbmNsdWRlICJjb25maWcuaCIKCmVudW0gS2V5RXZlbnQgeyBLRVlfTk9ORSwgS0VZRVZfTkVYVCwgS0VZRVZfVE9HR0xFLCBLRVlFVl9BTExPRkYsIEtFWUVWX0ZMSVAgfTsKCnZvaWQga2V5c0JlZ2luKCk7CktleUV2ZW50IGtleXNQb2xsKCk7CgojZW5kaWYK')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\keys.h').Length"
+  "seconds": 0.64,
+  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\lcd.cpp') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\lcd.cpp', [Convert]::FromBase64String('I2luY2x1ZGUgPFdpcmUuaD4KI2luY2x1ZGUgPExpcXVpZENyeXN0YWxfSTJDLmg+CiNpbmNsdWRlICJjb25maWcuaCIKI2luY2x1ZGUgImxjZC5oIgoKc3RhdGljIExpcXVpZENyeXN0YWxfSTJDIGxjZChMQ0RfQUREUkVTUywgTENEX0NPTFVNTlMsIExDRF9ST1dTKTsKc3RhdGljIGJvb2wgcmVhZHkgPSBmYWxzZTsKCnN0YXRpYyB2b2lkIHJvdyh1aW50OF90IHIsIGNvbnN0IGNoYXIgKnRleHQpIHsKICAgIGlmICghcmVhZHkgfHwgIXRleHQpIHJldHVybjsKICAgIGNoYXIgYnVmW0xDRF9DT0xVTU5TICsgMV07CiAgICBzbnByaW50ZihidWYsIHNpemVvZihidWYpLCAiJS0xNnMiLCB0ZXh0KTsKICAgIGxjZC5zZXRDdXJzb3IoMCwgcik7CiAgICBsY2QucHJpbnQoYnVmKTsKfQoKdm9pZCBsY2RCZWdpbigpIHsKICAgIFdpcmUuYmVnaW4oSTJDX1NEQSwgSTJDX1NDTCk7CiAgICBXaXJlLmJlZ2luVHJhbnNtaXNzaW9uKExDRF9BRERSRVNTKTsKICAgIHJlYWR5ID0gKFdpcmUuZW5kVHJhbnNtaXNzaW9uKCkgPT0gMCk7CiAgICBpZiAoIXJlYWR5KSByZXR1cm47CiAgICBsY2QuaW5pdCgpOwogICAgbGNkLmJhY2tsaWdodCgpOwogICAgbGNkLmNsZWFyKCk7Cn0KCmJvb2wgbGNkUmVhZHkoKSB7IHJldHVybiByZWFkeTsgfQoKdm9pZCBsY2RMaW5lcyhjb25zdCBjaGFyICpsMSwgY29uc3QgY2hhciAqbDIsIGNvbnN0IGNoYXIgKmwzLCBjb25zdCBjaGFyICpsNCkgewogICAgcm93KDAsIGwxKTsKICAgIHJvdygxLCBsMik7CiAgICByb3coMiwgbDMpOwogICAgcm93KDMsIGw0KTsKfQo=')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\lcd.cpp').Length"
 }
