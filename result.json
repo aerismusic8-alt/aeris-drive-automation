@@ -1,10 +1,10 @@
 {
-  "id": "a3bcc2408603",
+  "id": "165896bd4422",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T09:32:41Z",
+  "at": "2026-12-02T09:36:25Z",
   "rc": 0,
-  "out": "started 16:32:42\r\n",
+  "out": "--- done: FAIL-compile\r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\SmartRelayPro.ino:477:18: error: 'l0' was not declared in this scope\r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\SmartRelayPro.ino:478:18: error: 'l1' was not declared in this scope\r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\SmartRelayPro.ino:479:18: error: 'l2' was not declared in this scope\r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\SmartRelayPro.ino:480:18: error: 'l3' was not declared in this scope\r\n2026-12-02T16:33:36.8446886+07:00 compile rc=1\r\n",
   "err": "",
-  "seconds": 0.68,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\pro-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.51,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER |error:' } | Select-Object -Last 8"
 }
