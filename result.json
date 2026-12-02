@@ -1,10 +1,10 @@
 {
-  "id": "a5cf8026a838",
+  "id": "9509d403414d",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T03:06:21Z",
+  "at": "2026-12-02T03:07:39Z",
   "rc": 0,
-  "out": "done: \r\n",
+  "out": "done: OK\r\nCompressed 8192 bytes to 47...\r\nWriting at 0x0000e000... (100 %)\r\nWrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 674.1 kbit/s)...\r\nHash of data verified.\r\nCompressed 264672 bytes to 147314...\r\nWriting at 0x00010000... (11 %)\r\nWriting at 0x0001c4dd... (22 %)\r\nWriting at 0x00024d7f... (33 %)\r\nWriting at 0x00029ebd... (44 %)\r\nWriting at 0x0002f3e5... (55 %)\r\nWriting at 0x00034aff... (66 %)\r\nWriting at 0x0003df0b... (77 %)\r\nWriting at 0x00045b26... (88 %)\r\nWriting at 0x0004b079... (100 %)\r\nWrote 264672 bytes (147314 compressed) at 0x00010000 in 2.6 seconds (effective 829.2 kbit/s)...\r\nHash of data verified.\r\n\r\nLeaving...\r\nHard resetting via RTS pin...\r\nNew upload port: COM3 (serial)\r\n2026-12-02T10:06:17.1083356+07:00 upload rc=0\r\n2026-12-02T10:06:19.1331820+07:00 serial open\r\n2026-12-02T10:06:21.0230587+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:06:25.9029962+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:06:30.9227336+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:06:35.9432202+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:06:40.9627114+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:06:45.9871968+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:06:51.0100968+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:06:51.0462300+07:00 serial closed\r\n",
   "err": "",
-  "seconds": 1.26,
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER (GPIO|RELAY-PROBE|pin )' } | Select-Object -First 25"
+  "seconds": 0.66,
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 30"
 }
