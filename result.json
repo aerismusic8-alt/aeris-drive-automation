@@ -1,10 +1,10 @@
 {
-  "id": "0dccb766ce63",
+  "id": "02b6af5cc635",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T07:03:51Z",
+  "at": "2026-12-02T07:06:37Z",
   "rc": 0,
-  "out": "started 14:03:51\r\n",
+  "out": "--- done: \r\n2026-12-02T14:05:52.6099153+07:00 compile rc=0\r\n2026-12-02T14:06:09.9379546+07:00 upload rc=0\r\n2026-12-02T14:06:10.4045096+07:00 SER ????????????????????????????????????????????????????????????????p > 25.0C, LCD=1\r\n2026-12-02T14:06:10.4780419+07:00 SER serial: 1-6 toggle, N/F ch, A, S, T<temp>, M\r\n",
   "err": "",
-  "seconds": 0.72,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\t2-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 1.21,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 8"
 }
