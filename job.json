@@ -1,7 +1,6 @@
 {
-  "id": "febbe7e57000",
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; '--- V3 folder'; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3' | ForEach-Object { $_.Name + ' ' + $_.Length }; '--- docs mentioning relay'; Get-ChildItem 'C:\\Users\\User\\Documents','C:\\Users\\User\\Desktop','C:\\Users\\User\\Downloads' -Recurse -Include *.pdf,*.docx,*.txt,*.md,*.csv -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 2MB } | Select-String -Pattern 'SRD-05|JQC|relay module|5V relay|10A' -List | Select-Object -First 8 | ForEach-Object { $_.Path + ' :: ' + $_.Line.Trim() }",
-  "state": "done",
-  "created": "2026-12-02T02:23:19Z",
-  "doneAt": "2026-12-02T02:23:23Z"
+  "id": "8baad21a6abd",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'COM3|COM4' } | ForEach-Object { $_.Name + ' | ' + $_.Manufacturer + ' | ' + $_.DeviceID }",
+  "state": "pending",
+  "created": "2026-12-02T02:24:08Z"
 }
