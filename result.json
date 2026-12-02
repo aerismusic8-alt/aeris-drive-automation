@@ -1,10 +1,10 @@
 {
-  "id": "5ef4029d180c",
+  "id": "ea09cec4327f",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T07:02:36Z",
+  "at": "2026-12-02T07:03:02Z",
   "rc": 0,
-  "out": "2026-12-02T14:02:06.5099848+07:00 << OK CH1 off\r\n2026-12-02T14:02:06.6673371+07:00 << TEMP 60.1C > 25.0C -> relay 1 ON\r\n2026-12-02T14:02:21.7803593+07:00 >> S\r\n2026-12-02T14:02:21.7845188+07:00 << STATE CH1=ON CH2=off CH3=off CH4=off CH5=off CH6=off  temp=60.1C hum=3% trip=25.0 mode=AUTO\r\n",
+  "out": "com3 cleared\r\n",
   "err": "",
-  "seconds": 0.51,
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 4"
+  "seconds": 2.79,
+  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 2; 'com3 cleared'"
 }
