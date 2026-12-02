@@ -10101,6 +10101,30 @@ def test_clip_lane_is_its_own_job() -> None:
         check(f"{name} body is ASCII for PowerShell", not bad,
               f"{len(bad)} non-ASCII line(s): {bad[:2]}")
 
+def test_paused_lanes_never_ask_k() -> None:
+    """A lane that cannot be revived without a human must not summon K.
+
+    K (2026-12-02): "ตัด k ออกจากลูปให้ได้". Every dead TikTok cookie used to
+    produce an ntfy ping telling K to sign in, which is the loop itself. A lane
+    whose login cannot be rebuilt headlessly is now *paused*: the rail skips it,
+    the other lanes keep posting, and nothing asks K for anything.
+    """
+    sys.path.insert(0, str(ROOT.parent / "ops"))
+    import paused_surfaces  # noqa: PLC0415
+    import session_guard  # noqa: PLC0415
+
+    assert "tiktok" in paused_surfaces.names(), "the paused TikTok lane is gone"
+    # Paused is not "needs a human": the verdict must stay quiet about it.
+    assert session_guard.need_k([".tiktok.com"]) == []
+    # A surface nothing revives and nothing paused still escalates.
+    assert session_guard.need_k([".facebook.com"]) == [".facebook.com"]
+    assert session_guard.need_k([".tiktok.com", ".facebook.com"]) == [".facebook.com"]
+    for name, meta in paused_surfaces.lanes().items():
+        assert meta.get("reason") and meta.get("since"), name
+    wf = (ROOT.parent / ".github/workflows/ax-session-heal.yml").read_text()
+    assert "ntfy.sh" not in wf, "the K ping is back in the heal workflow"
+
+
 def test_memory_guard() -> None:
     """The injected memory index must stay under its cap.
 
@@ -10950,6 +10974,7 @@ def main() -> int:
     test_vault_key_fallback()
     test_fb_page_description()
     test_commission_offer_names_the_live_page()
+    test_paused_lanes_never_ask_k()
     test_memory_guard()
     test_a_bed_never_reaches_a_clip()
     test_clip_lane_is_its_own_job()

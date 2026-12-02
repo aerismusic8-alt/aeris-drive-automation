@@ -1,0 +1,8 @@
+{
+  "_readme": "A surface listed here is off on purpose: its lane is skipped and a dead session is NOT a reason to ask K for anything. Remove the entry when the surface can be revived with no human.",
+  "tiktok": {
+    "since": "2026-12-02",
+    "reason": "TikTok login is a slide puzzle (no headless revive) and the Content Posting API refresh token is dead, so a browser session cannot be rebuilt without K. YouTube and Facebook carry the channel until an OAuth re-consent is possible.",
+    "route_still_live": "ops/tiktok_api.py (needs a fresh refresh token)"
+  }
+}

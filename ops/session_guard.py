@@ -96,6 +96,21 @@ def _domain(name: str) -> str:
             "google": ".google.com", "flow": ".flowmusic.app"}[name]
 
 
+def paused() -> set[str]:
+    """Surfaces whose lane is off on purpose — see `paused_surfaces.py`."""
+    import paused_surfaces  # noqa: PLC0415
+
+    return paused_surfaces.names()
+
+
+def need_k(dead: list[str]) -> list[str]:
+    """Dead surfaces that genuinely need a human: not auto-revivable, not paused."""
+    off = paused()
+    return [d for d in dead
+            if d.lstrip(".").split(".")[0] not in AUTO_REVIVE
+            and d.lstrip(".").split(".")[0] not in off]
+
+
 def run(check_only: bool = False, push: bool = True) -> int:
     try:
         state = _surfaces()
@@ -132,10 +147,12 @@ def run(check_only: bool = False, push: bool = True) -> int:
 
     still_dead = [d for d, ok in state.items() if not ok]
     if still_dead:
-        need_k = [d for d in still_dead
-                  if d.lstrip(".").split(".")[0] not in AUTO_REVIVE]
+        still_dead = need_k(still_dead)
+        if not still_dead:
+            print("every surface is alive or paused — nothing for K to do")
+            return 0
         print(f"still dead: {', '.join(still_dead)} — these need K")
-        return 1 if need_k else 0
+        return 1
     print("all surfaces alive after the revive" if revived else "all surfaces alive")
     return 0
 
@@ -367,12 +384,16 @@ def run_headless() -> int:
     for d, ok in sorted(alive.items()):
         print(f"  {d:22} {'alive' if ok else 'DEAD'}")
 
+    off = paused()
     dead = [d for d, ok in alive.items() if not ok]
-    need_k = [d for d in dead if d.lstrip(".").split(".")[0] not in AUTO_REVIVE]
+    for d in dead:
+        if d.lstrip(".").split(".")[0] in off:
+            print(f"  {d:22} PAUSED (lane off — no human needed)")
+    humans = need_k(dead)
     if dead:
         print(f"still dead: {', '.join(dead)}"
-              + (" — these need K" if need_k else " (auto-revivable)"))
-    return 1 if need_k else 0
+              + (" — these need K" if humans else " (auto-revivable or paused)"))
+    return 1 if humans else 0
 
 
 def watch(interval: int = 600, push: bool = False) -> int:

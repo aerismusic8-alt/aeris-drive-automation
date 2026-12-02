@@ -50,7 +50,7 @@ jobs:
       - name: Install Playwright + Chromium
         run: |
           set -euo pipefail
-          pip install --quiet playwright
+          pip install --quiet playwright pynacl
           python3 -m playwright install --with-deps chromium
 
       - name: Heal the session (check every surface, revive Facebook if dead)
@@ -69,19 +69,12 @@ jobs:
           python3 ops/session_guard.py --headless 2>&1 | tee /tmp/heal.log || rc=${PIPESTATUS[0]}
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
 
-      - name: Ping K only when a surface genuinely needs a human
-        if: steps.heal.outputs.rc == '1'
-        env:
-          AX_NTFY_TOPIC: ${{ vars.AX_NTFY_TOPIC }}
+      - name: Record the paused lanes (no K ping)
+        if: always()
         run: |
           set -uo pipefail
-          [ -z "${AX_NTFY_TOPIC:-}" ] && { echo "no ntfy topic"; exit 0; }
-          # Name only the surfaces that are actually dead: Google, Flow Music and
-          # Gemini revive themselves from the vault, and telling K to sign those in
-          # again is what made him sign in more often than he had to. The live view
-          # (work-2 host) is the tab K can actually see; noVNC shows a frozen X.
-          dead=$(grep -oE '[A-Za-z0-9.]+[[:space:]]+DEAD' /tmp/heal.log \
-                   | awk '{print $1}' | paste -sd, - || true)
-          curl -s -o /dev/null \
-            -d "ต้องล็อกอินด้วยมือ: ${dead:-surface}. เปิด live view (work-2 host ของ session นี้) ไม่ใช่ noVNC แล้วล็อกอินเฉพาะตัวที่แจ้ง — Google/Flow Music/Gemini ระบบกู้จาก vault เองได้" \
-            "https://ntfy.sh/${AX_NTFY_TOPIC}" || true
+          # K's rule (2026-12-02): he is out of the loop. A surface that cannot be
+          # revived without a human is *paused* — its lane is skipped and the rest
+          # of the account keeps posting. Nothing here asks K to sign in; the ntfy
+          # ping that used to do exactly that was the loop he complained about.
+          python3 ops/paused_surfaces.py --report
