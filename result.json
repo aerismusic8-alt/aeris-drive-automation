@@ -1,10 +1,10 @@
 {
-  "id": "5734068f2e2f",
+  "id": "12d12b95dfb8",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T08:35:02Z",
+  "at": "2026-12-02T08:35:28Z",
   "rc": 0,
-  "out": "\r\narduino-cli.exe : C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:33:7: error: 'Setup setup' \r\n    + FullyQualifiedErrorId : NativeCommandError\r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:55:15: error: no match for 'operator!=' (operand \r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:56:50: error: no match for 'operator==' (operand \r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:57:54: error: no match for 'operator==' (operand \r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:58:41: error: no match for 'operator==' (operand \r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:132:15: error: no match for 'operator==' (operand \r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:138:22: error: no match for 'operator==' (operand \r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:144:47: error: no match for 'operator==' (operand \r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:145:42: error: no match for 'operator==' (operand \r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:192:15: error: no match for 'operator!=' (operand \r\nC:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\SmartRelayAuto.ino:196:28: error: no match for 'operator==' (operand \r\n\r\n\r\n",
+  "out": "com3 cleared\r\n",
   "err": "",
-  "seconds": 1.04,
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-String -Pattern 'error' | Select-Object -First 12"
+  "seconds": 2.72,
+  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 2; 'com3 cleared'"
 }
