@@ -1,10 +1,10 @@
 {
-  "id": "900868e41797",
+  "id": "1d257bc12166",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:34:26Z",
+  "at": "2026-12-02T04:34:52Z",
   "rc": 0,
-  "out": "started 11:34:26\r\n",
+  "out": "2026-12-02T11:34:27.3635723+07:00 port open\r\n",
   "err": "",
-  "seconds": 0.79,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-console.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.54,
+  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 8"
 }
