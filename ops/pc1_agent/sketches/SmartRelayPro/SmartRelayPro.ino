@@ -13,6 +13,7 @@
 // The bottom two LCD rows always say what the keys do on that screen.
 
 #include <Preferences.h>
+#include <WebServer.h>
 #include <WiFi.h>
 #include <time.h>
 
@@ -22,13 +23,14 @@
 #include "keyspro.h"
 #include "dht11.h"
 #include "ds18.h"
+#include "webui.h"
 
 #define CONTROL_RELAY 0
 #define TZ_OFFSET (7 * 3600)
-#define MENU_COUNT 6
+#define MENU_COUNT 7
 
 enum Mode { MODE_MANUAL, MODE_TIMER, MODE_CYCLE, MODE_CLOCK, MODE_THERMO, MODE_COUNT };
-enum Screen { SCR_BOOT, SCR_MAIN, SCR_MENU, SCR_SETTIME };
+enum Screen { SCR_BOOT, SCR_MAIN, SCR_MENU, SCR_SETTIME, SCR_WIFI };
 
 Preferences prefs;
 Screen screen = SCR_BOOT;
@@ -68,9 +70,13 @@ char wifiSsid[33] = "";
 char wifiPass[65] = "";
 bool ntpTried = false;
 uint32_t lastPaint = 0;
+WebServer server(80);
+char apSsid[24] = "RelayPro";
+char apPass[16] = "relay1234";
+uint8_t clients = 0;
 
 const char *MODE_NAMES[MODE_COUNT] = {"MANUAL", "TIMER", "CYCLE", "CLOCK", "THERMO"};
-const char *MENU_NAMES[MENU_COUNT] = {"MANUAL", "TIMER", "CYCLE", "CLOCK", "THERMO", "SET TIME"};
+const char *MENU_NAMES[MENU_COUNT] = {"MANUAL", "TIMER", "CYCLE", "CLOCK", "THERMO", "SET TIME", "WIFI"};
 
 void saveSettings() {
     prefs.putUChar("mode", (uint8_t)currentMode);
@@ -229,6 +235,15 @@ void paint() {
                      MENU_NAMES[idx]);
         }
         lcdLines(l0, l1, l2, "K3=ok   K4=back");
+        return;
+    }
+
+    if (screen == SCR_WIFI) {
+        snprintf(l0, sizeof(l0), "WIFI  %s", apSsid);
+        snprintf(l1, sizeof(l1), "pass %s", apPass);
+        snprintf(l2, sizeof(l2), "http://%s", WiFi.softAPIP().toString().c_str());
+        snprintf(l3, sizeof(l3), "K4=back");
+        lcdLines(l0, l1, l2, l3);
         return;
     }
 
@@ -419,7 +434,22 @@ void setTimeBy(int minutes) {
     clockValid = true;
 }
 
+// Printed so a mis-wired key is identified from the log rather than guessed at.
+void keyDiagnostics() {
+    static bool last[KEY_TOTAL] = {false, false, false, false};
+    const uint8_t pins[KEY_TOTAL] = {KEY_NEXT, KEY_TOGGLE, KEY_ALLOFF, KEY_FLIP};
+    for (uint8_t i = 0; i < KEY_TOTAL; i++) {
+        bool low = (digitalRead(pins[i]) == LOW);
+        if (low != last[i]) {
+            Serial.printf("KEY%u GPIO%u %s\n", i + 1, pins[i], low ? "down" : "up");
+            last[i] = low;
+        }
+    }
+}
+
 void handleKey(const KeyPress &press) {
+    Serial.printf("EVENT KEY%u %s screen=%d mode=%s\n", press.key + 1,
+                  press.longPress ? "long" : "short", (int)screen, MODE_NAMES[currentMode]);
     if (press.key == KEY_4 && press.longPress) {
         allOff();
         screen = SCR_MAIN;
@@ -430,13 +460,21 @@ void handleKey(const KeyPress &press) {
         if (press.key == KEY_1) menuIndex = (menuIndex + MENU_COUNT - 1) % MENU_COUNT;
         else if (press.key == KEY_2) menuIndex = (menuIndex + 1) % MENU_COUNT;
         else if (press.key == KEY_3) {
-            if (menuIndex == MENU_COUNT - 1) {
+            if (menuIndex == MENU_COUNT - 2) {
                 screen = SCR_SETTIME;
+            } else if (menuIndex == MENU_COUNT - 1) {
+                screen = SCR_WIFI;
             } else {
                 enterMode((Mode)menuIndex);
                 return;
             }
         } else if (press.key == KEY_4) screen = SCR_MAIN;
+        paint();
+        return;
+    }
+
+    if (screen == SCR_WIFI) {
+        if (press.key == KEY_4) screen = SCR_MENU;
         paint();
         return;
     }
@@ -576,6 +614,142 @@ void serialCommands() {
     paint();
 }
 
+// ---------------------------------------------------------------- web
+
+void startAccessPoint() {
+    uint8_t mac[6];
+    WiFi.macAddress(mac);
+    snprintf(apSsid, sizeof(apSsid), "RelayPro-%02X%02X", mac[4], mac[5]);
+    WiFi.mode(strlen(wifiSsid) ? WIFI_AP_STA : WIFI_AP);
+    WiFi.softAP(apSsid, apPass);
+    Serial.printf("ap: %s / %s  http://%s\n", apSsid, apPass,
+                  WiFi.softAPIP().toString().c_str());
+}
+
+void handleRoot() { server.send_P(200, "text/html; charset=utf-8", WEBUI_HTML); }
+
+void handleState() {
+    char buf[512];
+    char clockStr[12];
+    time_t t = time(nullptr);
+    struct tm lt;
+    localtime_r(&t, &lt);
+    if (clockValid) snprintf(clockStr, sizeof(clockStr), "%02d:%02d:%02d", lt.tm_hour, lt.tm_min, lt.tm_sec);
+    else snprintf(clockStr, sizeof(clockStr), "--:--:--");
+
+    uint32_t cycleLeft = 0;
+    if (cycleRunning) {
+        uint32_t phase = (millis() - cycleStart) / 1000UL % (cyclePeriod ? cyclePeriod : 1);
+        cycleLeft = (phase < cycleRun) ? cycleRun - phase : cyclePeriod - phase;
+    }
+    float tv = isnan(tempC) ? -999.0f : tempC;
+
+    snprintf(buf, sizeof(buf),
+             "{\"mode\":\"%s\",\"clock\":\"%s\",\"valid\":%d,"
+             "\"relays\":[%d,%d,%d,%d,%d,%d],"
+             "\"timer\":{\"set\":%lu,\"left\":%lu,\"run\":%d},"
+             "\"cycle\":{\"p\":%lu,\"r\":%lu,\"run\":%d,\"left\":%lu},"
+             "\"clockCfg\":{\"on\":%d,\"off\":%d,\"en\":%d},"
+             "\"thermo\":{\"t\":%.1f,\"thr\":%.1f,\"auto\":%d,\"sensor\":%d}}",
+             MODE_NAMES[currentMode], clockStr, clockValid ? 1 : 0,
+             relayStatus(0) ? 1 : 0, relayStatus(1) ? 1 : 0, relayStatus(2) ? 1 : 0,
+             relayStatus(3) ? 1 : 0, relayStatus(4) ? 1 : 0, relayStatus(5) ? 1 : 0,
+             (unsigned long)timerSet, (unsigned long)timerLeft, timerRunning ? 1 : 0,
+             (unsigned long)cyclePeriod, (unsigned long)cycleRun, cycleRunning ? 1 : 0,
+             (unsigned long)cycleLeft, onMinute, offMinute, scheduleOn ? 1 : 0, tv, threshold,
+             thermoAuto ? 1 : 0, (int)sensorKind);
+    server.send(200, "application/json", buf);
+}
+
+int parseClockArg(const String &v) {
+    int h = 0, m = 0;
+    if (sscanf(v.c_str(), "%d:%d", &h, &m) != 2) return -1;
+    if (h < 0 || h > 23 || m < 0 || m > 59) return -1;
+    return h * 60 + m;
+}
+
+void handleCmd() {
+    if (server.hasArg("relay")) {
+        int ch = server.arg("relay").toInt();
+        if (ch >= 1 && ch <= RELAY_COUNT) relayToggle(ch - 1);
+    }
+    if (server.hasArg("alloff")) allOff();
+    if (server.hasArg("mode")) {
+        String m = server.arg("mode");
+        for (uint8_t i = 0; i < MODE_COUNT; i++)
+            if (m.equalsIgnoreCase(MODE_NAMES[i])) { enterMode((Mode)i); break; }
+    }
+    if (server.hasArg("timer_set")) {
+        long minutes = server.arg("timer_set").toInt();
+        if (minutes < 1) minutes = 1;
+        if (minutes > 600) minutes = 600;
+        timerSet = (uint32_t)minutes * 60UL;
+        timerLeft = timerSet;
+        saveSettings();
+    }
+    if (server.hasArg("timer_start")) {
+        if (timerLeft == 0) timerLeft = timerSet;
+        timerRunning = true;
+        timerTickAt = millis();
+        relayOn(CONTROL_RELAY);
+    }
+    if (server.hasArg("timer_stop")) {
+        timerRunning = false;
+        relayOff(CONTROL_RELAY);
+    }
+    if (server.hasArg("cycle_set")) {
+        long p = server.arg("period").toInt();
+        long r = server.arg("run").toInt();
+        if (p >= 1 && p <= 1440) cyclePeriod = (uint32_t)p * 60UL;
+        if (r >= 1 && r <= 1440) cycleRun = (uint32_t)r * 60UL;
+        if (cycleRun > cyclePeriod) cycleRun = cyclePeriod;
+        saveSettings();
+    }
+    if (server.hasArg("cycle_start")) {
+        cycleRunning = true;
+        cycleStart = millis();
+        cycleOn = false;
+    }
+    if (server.hasArg("cycle_stop")) {
+        cycleRunning = false;
+        cycleOn = false;
+        relayOff(CONTROL_RELAY);
+    }
+    if (server.hasArg("clock_set")) {
+        int on = parseClockArg(server.arg("on"));
+        int off = parseClockArg(server.arg("off"));
+        if (on >= 0) onMinute = on;
+        if (off >= 0) offMinute = off;
+        haveWindow = false;
+        saveSettings();
+    }
+    if (server.hasArg("clock_toggle")) {
+        scheduleOn = !scheduleOn;
+        if (!scheduleOn) relayOff(CONTROL_RELAY);
+        haveWindow = false;
+        saveSettings();
+    }
+    if (server.hasArg("thermo_set")) {
+        float v = server.arg("thr").toFloat();
+        if (v >= 5 && v <= 40) threshold = v;
+        saveSettings();
+    }
+    if (server.hasArg("thermo_toggle")) {
+        thermoAuto = !thermoAuto;
+        saveSettings();
+    }
+    paint();
+    server.send(200, "application/json", "{\"ok\":1}");
+}
+
+void startServer() {
+    server.on("/", handleRoot);
+    server.on("/api/state", handleState);
+    server.on("/api/cmd", handleCmd);
+    server.onNotFound(handleRoot);
+    server.begin();
+}
+
 void setup() {
     Serial.begin(115200);
     delay(300);
@@ -587,6 +761,8 @@ void setup() {
     Serial.printf("PRO ready: LCD=%d mode=%s\n", lcdReady() ? 1 : 0, MODE_NAMES[currentMode]);
     Serial.println("serial: S M<1-5> N<ch> F<ch> A P<min> D<min> T<min> G X K<deg> ON hh:mm OFF hh:mm C hh:mm W ssid|pass");
     paint();
+    startAccessPoint();
+    startServer();
     startNtp();
 }
 
@@ -597,6 +773,8 @@ void loop() {
     }
 
     runModes();
+    server.handleClient();
+    keyDiagnostics();
 
     KeyPress press;
     if (keysProPoll(press)) handleKey(press);
