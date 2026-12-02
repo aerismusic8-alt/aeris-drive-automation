@@ -9575,6 +9575,29 @@ def test_vault_key_fallback() -> None:
           got == "anchor-from-secret" and not called["list"])
 
 
+def test_commission_offer_names_the_live_page() -> None:
+    """The one paid offer must name the Page a buyer can actually find.
+
+    The offer used to hardcode the pre-rename name ("AERIS Music"), so a viewer
+    who read it and searched Facebook landed nowhere. The name now comes from
+    `branding.py` through a `{brand}` placeholder, and this pins that no copied
+    name creeps back into the config.
+    """
+    section("the commission offer names the live page")
+    import monetize  # noqa: PLC0415
+    from branding import NAME  # noqa: PLC0415
+
+    offer = monetize.commission_block()
+    check("the offer names the current Page", NAME in offer)
+    check("the offer carries no stale brand", "AERIS Music" not in offer)
+    check("the offer links a Page profile",
+          "facebook.com/profile.php?id=" in offer)
+
+    cfg = (ROOT / "channel" / "monetization.json").read_text(encoding="utf-8")
+    check("the config holds a placeholder, not a copied name",
+          "{brand}" in cfg and "AERIS Music" not in cfg)
+
+
 def test_fb_page_description() -> None:
     """The Page description is written through the Graph API, never a browser.
 
@@ -10844,6 +10867,7 @@ def main() -> int:
     test_k_free_status()
     test_vault_key_fallback()
     test_fb_page_description()
+    test_commission_offer_names_the_live_page()
     test_memory_guard()
     test_a_bed_never_reaches_a_clip()
     test_clip_lane_is_its_own_job()

@@ -143,7 +143,15 @@ def commission_block() -> str:
     there is no way for an interested viewer to pay, and this creates one.
     """
     text = (config().get("commission") or {}).get("text", "").strip()
-    return f"\n\n{text}" if text else ""
+    if not text:
+        return ""
+    # The offer names the Page a buyer must message. The name lives in
+    # `branding.py`, so it is substituted here rather than copied into the
+    # config: a rename that leaves this line saying the old name sends a paying
+    # customer to a Page that does not exist.
+    from branding import NAME
+
+    return "\n\n" + text.replace("{brand}", NAME)
 
 
 def block(kind: str = "song") -> str:
