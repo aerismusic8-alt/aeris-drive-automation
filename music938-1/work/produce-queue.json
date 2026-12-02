@@ -639,6 +639,14 @@
       "offline_rc": 0,
       "remaster_rc": 0,
       "instrumental": true
+    },
+    {
+      "slug": "70-fan-yai-nai-mueang-yai",
+      "title": "จากศูนย์สู่ร้อย",
+      "genre": "alternative",
+      "mood": "mystic",
+      "result": "no-lyric",
+      "needs": "lyrics/inbox/fan-yai-nai-mueang-yai.txt"
     }
   ],
   "total_made": 22
