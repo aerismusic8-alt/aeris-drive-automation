@@ -172,6 +172,22 @@ def main() -> int:
     proc = subprocess.run(cmd, text=True, capture_output=True)
     sys.stdout.write(proc.stdout)
     sys.stderr.write(proc.stderr)
+    if proc.returncode == 6 or "ALREADY_PUBLISHED" in proc.stdout:
+        # The channel already carries this compilation. Record it, so the
+        # "already live — skipping" guard stops rebuilding it on every run, and
+        # treat it as done: a duplicate is not a failure. The ambient-sleep step
+        # went red on rc 6 the moment `yt_publish` started using that code.
+        hit = re.search(r"already on \w+: (\S+)", proc.stderr + proc.stdout)
+        state.write_text(json.dumps({
+            "video_id": hit.group(1) if hit else None,
+            "stem": args.stem,
+            "title": title,
+            "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "minutes": round(dur / 60, 1),
+            "already_live": True,
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"already live: {args.stem} — recorded in {state.name}, nothing uploaded")
+        return 0
     if proc.returncode != 0:
         return proc.returncode
     m = re.search(r"video id (\S+)", proc.stdout)

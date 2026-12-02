@@ -125,6 +125,19 @@ def test_every_upload_route_checks_for_repeats() -> None:
     assert "yt_no_repeat.stamp" in src
 
 
+def test_an_already_live_compilation_is_recorded_not_retried() -> None:
+    """The ambient-sleep step went red on rc 6 the moment yt_publish used it.
+
+    A duplicate has to settle the item everywhere it can occur: `upload_compilation`
+    records the live video id, so the next run's "already live — skipping" guard
+    fires instead of rebuilding a 60-minute loop to be refused again.
+    """
+    src = (ROOT / "scripts" / "upload_compilation.py").read_text(encoding="utf-8")
+    assert '"ALREADY_PUBLISHED" in proc.stdout' in src
+    assert '"already_live": True' in src
+    assert "already on " in src, "the live video id must be recovered from the refusal"
+
+
 def test_the_album_is_normalised_before_it_is_encoded() -> None:
     """K's album lane could not ship at all: the built compilation was refused.
 
