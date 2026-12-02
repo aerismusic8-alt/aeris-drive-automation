@@ -1,6 +1,7 @@
 {
   "id": "94beb079076e",
   "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 12",
-  "state": "pending",
-  "created": "2026-12-02T06:53:15Z"
+  "state": "done",
+  "created": "2026-12-02T06:53:15Z",
+  "doneAt": "2026-12-02T06:53:24Z"
 }
