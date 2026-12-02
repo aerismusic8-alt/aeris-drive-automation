@@ -1,10 +1,10 @@
 {
-  "id": "c52302d00c2e",
+  "id": "b0be22e3607f",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:25:22Z",
+  "at": "2026-12-02T04:27:11Z",
   "rc": 0,
-  "out": "started 11:25:22\r\n",
+  "out": "--- done: \r\nWriting at 0x0004b0f2... (100 %)\r\nWrote 264368 bytes (146987 compressed) at 0x00010000 in 2.5 seconds (effective 830.7 kbit/s)...\r\nHash of data verified.\r\n\r\nLeaving...\r\nHard resetting via RTS pin...\r\nNew upload port: COM3 (serial)\r\n2026-12-02T11:26:36.2804462+07:00 upload rc=0\r\n2026-12-02T11:26:36.4128681+07:00 serial open\r\n2026-12-02T11:26:41.4456285+07:00 SER HAMMER start (control = GPIO33, target = GPIO26)\r\n2026-12-02T11:26:41.4476199+07:00 SER control GPIO33: 5 bursts\r\n2026-12-02T11:26:42.6349766+07:00 SER target GPIO26: 20 bursts\r\n2026-12-02T11:26:43.9621258+07:00 SER target GPIO26: hold ON 3s\r\n2026-12-02T11:26:46.9631472+07:00 SER HAMMER done - both pins LOW (OFF)\r\n",
   "err": "",
-  "seconds": 0.86,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-hammer-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.54,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Select-Object -Last 14"
 }
