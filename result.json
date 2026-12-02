@@ -1,10 +1,10 @@
 {
-  "id": "232fde51ef87",
+  "id": "7b889bc94ca0",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:03:10Z",
+  "at": "2026-12-02T04:04:07Z",
   "rc": 0,
-  "out": "2026-12-02T11:03:02.9634510+07:00 << CH3 GPIO26 off  (ON=HIGH)\r\n2026-12-02T11:03:03.6410858+07:00 << CH3 GPIO26 ON  (ON=HIGH)\r\n2026-12-02T11:03:04.5615600+07:00 << CH3 GPIO26 off  (ON=HIGH)\r\n2026-12-02T11:03:05.3578383+07:00 << CH3 GPIO26 ON  (ON=HIGH)\r\n2026-12-02T11:03:06.3110440+07:00 << CH3 GPIO26 off  (ON=HIGH)\r\n",
+  "out": "2026-12-02T11:02:45.5167817+07:00 port open (board resets, starts at CH3 GPIO26, all off)\r\n2026-12-02T11:02:56.5042088+07:00 << CH4 GPIO27 off  (ON=HIGH)\r\n2026-12-02T11:02:57.6366770+07:00 << CH5 GPIO14 off  (ON=HIGH)\r\n2026-12-02T11:02:58.1965892+07:00 << CH6 GPIO12 off  (ON=HIGH)\r\n2026-12-02T11:02:59.8080807+07:00 << CH1 GPIO33 off  (ON=HIGH)\r\n2026-12-02T11:03:00.8077255+07:00 << CH2 GPIO25 off  (ON=HIGH)\r\n2026-12-02T11:03:02.9634510+07:00 << CH3 GPIO26 off  (ON=HIGH)\r\n2026-12-02T11:03:03.6410858+07:00 << CH3 GPIO26 ON  (ON=HIGH)\r\n2026-12-02T11:03:04.5615600+07:00 << CH3 GPIO26 off  (ON=HIGH)\r\n2026-12-02T11:03:05.3578383+07:00 << CH3 GPIO26 ON  (ON=HIGH)\r\n2026-12-02T11:03:06.3110440+07:00 << CH3 GPIO26 off  (ON=HIGH)\r\n",
   "err": "",
-  "seconds": 0.65,
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-manual.log -Encoding utf8 | Select-Object -Last 5"
+  "seconds": 0.61,
+  "cmd": "Get-Content C:\\AX-Runtime\\relay-manual.log -Encoding utf8 | Where-Object { $_ -match 'CH|ON level|ALL OFF' }"
 }
