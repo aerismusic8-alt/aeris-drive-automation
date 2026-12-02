@@ -1,6 +1,7 @@
 {
   "id": "48d3e4d24780",
   "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\config.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\config.h', [Convert]::FromBase64String('I2lmbmRlZiBDT05GSUdfSAojZGVmaW5lIENPTkZJR19ICgojaW5jbHVkZSA8QXJkdWluby5oPgoKLy8gUmVsYXkgaGVhZGVyIG9uIHRoZSBQYWQgRXhwYW5kZWQgYm9hcmQsIGluIHRoZSBtYW51YWwncyBKMzEvSjQwIG9yZGVyOgovLyBjaGFubmVsIDEuLjYgPSBHUElPIDMzLCAyNSwgMjYsIDI3LCAxNCwgMTIuCi8vIEsncyBtb2R1bGUgaXMgQUNUSVZFIEhJR0g6IEhJR0ggPSByZWxheSBPTi4KI2RlZmluZSBSRUxBWV9DT1VOVCA2CiNkZWZpbmUgUkVMQVlfT05fTEVWRUwgSElHSAojZGVmaW5lIFJFTEFZX09GRl9MRVZFTCBMT1cKCi8vIEJvYXJkIGtleXM7IGlucHV0LW9ubHkgcGlucyB3aXRoIGV4dGVybmFsIHB1bGwtdXBzLCBzbyBwcmVzc2VkID0gTE9XLgojZGVmaW5lIEtFWV9DT1VOVCA0CiNkZWZpbmUgS0VZX05FWFQgICAzNgojZGVmaW5lIEtFWV9UT0dHTEUgMzkKI2RlZmluZSBLRVlfQUxMT0ZGIDM0CiNkZWZpbmUgS0VZX0ZMSVAgICAzNQoKLy8gTENEIDE2eDQgb24gSTJDCiNkZWZpbmUgTENEX0FERFJFU1MgMHgyNwojZGVmaW5lIExDRF9DT0xVTU5TIDE2CiNkZWZpbmUgTENEX1JPV1MgNAojZGVmaW5lIEkyQ19TREEgMjEKI2RlZmluZSBJMkNfU0NMIDIyCgojZW5kaWYK')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\config.h').Length",
-  "state": "pending",
-  "created": "2026-12-02T08:29:35Z"
+  "state": "done",
+  "created": "2026-12-02T08:29:35Z",
+  "doneAt": "2026-12-02T08:29:40Z"
 }
