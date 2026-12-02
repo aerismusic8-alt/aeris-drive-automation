@@ -1,10 +1,10 @@
 {
-  "id": "14f783976355",
+  "id": "5240d6fd25ae",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T09:21:58Z",
+  "at": "2026-12-02T09:23:16Z",
   "rc": 0,
-  "out": "--- done: OK\r\n2026-12-02T16:19:34.0893522+07:00 compile rc=0\r\n2026-12-02T16:19:52.0865419+07:00 upload rc=0\r\n2026-12-02T16:19:52.9058251+07:00 SER PRO ready: LCD=1 mode=CLOCK\r\n2026-12-02T16:19:52.9058251+07:00 SER serial: S M<1-5> N<ch> F<ch> A P<min> D<min> T<min> G X K<deg> ON hh:mm OFF hh:mm C hh:mm W ssid|pass\r\n",
+  "out": "com3 cleared\r\n",
   "err": "",
-  "seconds": 0.59,
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 4"
+  "seconds": 2.75,
+  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 2; 'com3 cleared'"
 }
