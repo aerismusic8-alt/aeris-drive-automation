@@ -3401,7 +3401,73 @@
      "sha1": "120bebd9443fb79c11d443b13cbb8aba6736ec72"
     }
    ]
+  },
+  "mv-04-saeng-chao-wan-mai": {
+   "built": "2026-12-02T00:51:48Z",
+   "count": 12,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/nature/s000.jpg",
+     "sha1": "de8f80f447167db1edff85e2b4a67d4d30eca0d6"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/nature/s001.jpg",
+     "sha1": "cf4d51a574e7e69e1178272c315f75e26618298e"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/nature/s002.jpg",
+     "sha1": "108f6016b85c2b45ab000156b86f0af21ba4c9b6"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/nature/s003.jpg",
+     "sha1": "ed0f70430de0661080d51559b0b9ccd662ac4c23"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/covers/cover-04-saeng-chao-wan-mai.jpg",
+     "sha1": "ebd48397a0e4ec848187c709e90530b4a9127ef7"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/stories/story-04-saeng-chao-wan-mai.jpg",
+     "sha1": "f053c1cd71342adb458419618521ffb5c9d2be33"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/nature/s004.jpg",
+     "sha1": "ab7405ee4aa2d400a4b95bf2a7fe4bc483fd9450"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/nature/s005.jpg",
+     "sha1": "e3793911ca54a3f1b5b303e0d26b62cd6787d9bb"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/nature/s006.jpg",
+     "sha1": "d85ef212a883b0f9a3bf39dd362e8c67fb05df93"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/nature/s007.jpg",
+     "sha1": "3ee443e96f2f5cb3717338a454c1116335e95c4d"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/nature/s008.jpg",
+     "sha1": "980b2126b612987dba39038df496dbf63b5b08a3"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/pictures/nature/s009.jpg",
+     "sha1": "9618c039b7408789deeec8dab6786710bb39d794"
+    }
+   ]
   }
  },
- "updated": "2026-11-30T17:46:48Z"
+ "updated": "2026-12-02T00:51:48Z"
 }
