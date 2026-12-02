@@ -1,10 +1,10 @@
 {
-  "id": "bab25e134fa1",
+  "id": "1149602d6676",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T09:47:11Z",
+  "at": "2026-12-02T09:47:27Z",
   "rc": 0,
-  "out": "--- done: FAIL-serial\r\n2026-12-02T16:44:47.6566442+07:00 compile rc=0\r\narduino-cli.exe : Failed uploading: uploading error: exit status 2\r\n2026-12-02T16:44:55.5869284+07:00 upload rc=1\r\n2026-12-02T16:44:55.8871408+07:00 serial error: Exception calling \"Open\" with \"0\" argument(s): \"The port 'COM3' does not exist.\"\r\n",
+  "out": "COM1\r\n---\r\nCommunications Port (COM1)\r\n",
   "err": "",
-  "seconds": 0.77,
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER |error:' } | Select-Object -Last 6"
+  "seconds": 1.89,
+  "cmd": "[System.IO.Ports.SerialPort]::getportnames(); '---'; Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'COM\\d+' } | Select-Object -ExpandProperty Name"
 }
