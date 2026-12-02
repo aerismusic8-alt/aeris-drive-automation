@@ -1,6 +1,7 @@
 {
   "id": "8baad21a6abd",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'COM3|COM4' } | ForEach-Object { $_.Name + ' | ' + $_.Manufacturer + ' | ' + $_.DeviceID }",
-  "state": "pending",
-  "created": "2026-12-02T02:24:08Z"
+  "state": "done",
+  "created": "2026-12-02T02:24:08Z",
+  "doneAt": "2026-12-02T02:24:11Z"
 }
