@@ -1,10 +1,10 @@
 {
-  "id": "e5d8ce730602",
+  "id": "a5cf8026a838",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T03:04:31Z",
+  "at": "2026-12-02T03:06:21Z",
   "rc": 0,
-  "out": "probe 10:04:32\r\n",
+  "out": "done: \r\n",
   "err": "",
-  "seconds": 1.25,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-probe.ps1' -WindowStyle Hidden; 'probe ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 1.26,
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER (GPIO|RELAY-PROBE|pin )' } | Select-Object -First 25"
 }
