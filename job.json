@@ -1,6 +1,7 @@
 {
   "id": "796a4eedb9f3",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; 'cli exists: ' + (Test-Path $cli); & $cli version; 'cfg: ' + (Test-Path 'C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml'); '--- board list'; & $cli board list",
-  "state": "pending",
-  "created": "2026-12-02T02:15:35Z"
+  "state": "done",
+  "created": "2026-12-02T02:15:35Z",
+  "doneAt": "2026-12-02T02:15:38Z"
 }
