@@ -1,10 +1,10 @@
 {
-  "id": "a6f927991c86",
+  "id": "0620ef1b43e3",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T03:47:06Z",
+  "at": "2026-12-02T03:48:45Z",
   "rc": 0,
-  "out": "started 10:47:07\r\n",
+  "out": "done: \r\n2026-12-02T10:48:36.5208943+07:00 SER RELAY-MANUAL ready: 6 channels, all OFF, lcd=1\r\n2026-12-02T10:48:36.5975527+07:00 SER CH3 GPIO26 off  (ON=HIGH)\r\n",
   "err": "",
-  "seconds": 0.96,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-manual-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.56,
+  "cmd": "'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER ' } | Select-Object -First 5"
 }
