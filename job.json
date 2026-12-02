@@ -1,6 +1,7 @@
 {
   "id": "ca3c06271f71",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; 'file time: ' + (Get-Item C:\\AX-Runtime\\relay-run.log).LastWriteTime.ToString('o'); 'lines: ' + (Get-Content C:\\AX-Runtime\\relay-run.log).Count; Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -notmatch 'idle - all relays OFF' } | Select-Object -Last 30",
-  "state": "pending",
-  "created": "2026-12-02T02:55:44Z"
+  "state": "done",
+  "created": "2026-12-02T02:55:44Z",
+  "doneAt": "2026-12-02T02:55:52Z"
 }
