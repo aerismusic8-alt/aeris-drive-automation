@@ -1,10 +1,10 @@
 {
-  "id": "cb87037f3190",
+  "id": "45be34932d3b",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T08:31:44Z",
+  "at": "2026-12-02T08:34:47Z",
   "rc": 0,
-  "out": "started 15:31:44\r\n",
+  "out": "--- done: FAIL-compile\r\n2026-12-02T15:32:09.7782189+07:00 compile rc=1\r\n",
   "err": "",
-  "seconds": 0.65,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\auto-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.53,
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 5"
 }
