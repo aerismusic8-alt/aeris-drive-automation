@@ -1,10 +1,10 @@
 {
-  "id": "d674e4fbdbe5",
+  "id": "633b53236991",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T08:30:42Z",
+  "at": "2026-12-02T08:30:58Z",
   "rc": 0,
-  "out": "bytes 172\r\n",
+  "out": "bytes 1441\r\n",
   "err": "",
-  "seconds": 0.53,
-  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\lcd.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\lcd.h', [Convert]::FromBase64String('I2lmbmRlZiBMQ0RfSAojZGVmaW5lIExDRF9ICgojaW5jbHVkZSA8QXJkdWluby5oPgoKdm9pZCBsY2RCZWdpbigpOwpib29sIGxjZFJlYWR5KCk7CnZvaWQgbGNkTGluZXMoY29uc3QgY2hhciAqbDEsIGNvbnN0IGNoYXIgKmwyLCBjb25zdCBjaGFyICpsMywgY29uc3QgY2hhciAqbDQpOwoKI2VuZGlmCg==')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\lcd.h').Length"
+  "seconds": 0.57,
+  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\relay.cpp') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\relay.cpp', [Convert]::FromBase64String('I2luY2x1ZGUgImNvbmZpZy5oIgojaW5jbHVkZSAicmVsYXkuaCIKCi8vIEozMS9KNDAgaGVhZGVyIG9yZGVyIGZyb20gdGhlIGJvYXJkIG1hbnVhbDsgb24gdGhlIGJlbmNoIGNoYW5uZWwgMSAoR1BJTzMzKQovLyBhbmQgY2hhbm5lbCAyIChHUElPMjUpIGNsaWNrIGEgcmVhbCByZWxheSwgc28gdGhlIG9yZGVyIGlzIGNvbmZpcm1lZC4KY29uc3QgdWludDhfdCByZWxheVBpbltSRUxBWV9DT1VOVF0gPSB7MzMsIDI1LCAyNiwgMjcsIDE0LCAxMn07CgpzdGF0aWMgYm9vbCBzdGF0ZVtSRUxBWV9DT1VOVF0gPSB7ZmFsc2UsIGZhbHNlLCBmYWxzZSwgZmFsc2UsIGZhbHNlLCBmYWxzZX07CnN0YXRpYyBib29sIG9uSGlnaCA9IChSRUxBWV9PTl9MRVZFTCA9PSBISUdIKTsKCnN0YXRpYyB1aW50OF90IGxldmVsRm9yKGJvb2wgb24pIHsgcmV0dXJuIChvbiA9PSBvbkhpZ2gpID8gSElHSCA6IExPVzsgfQoKdm9pZCByZWxheUJlZ2luKCkgewogICAgZm9yICh1aW50OF90IGkgPSAwOyBpIDwgUkVMQVlfQ09VTlQ7IGkrKykgewogICAgICAgIHBpbk1vZGUocmVsYXlQaW5baV0sIE9VVFBVVCk7CiAgICAgICAgZGlnaXRhbFdyaXRlKHJlbGF5UGluW2ldLCBsZXZlbEZvcihmYWxzZSkpOwogICAgICAgIHN0YXRlW2ldID0gZmFsc2U7CiAgICB9Cn0KCnZvaWQgcmVsYXlPbih1aW50OF90IHJlbGF5KSB7CiAgICBpZiAocmVsYXkgPj0gUkVMQVlfQ09VTlQpIHJldHVybjsKICAgIGRpZ2l0YWxXcml0ZShyZWxheVBpbltyZWxheV0sIGxldmVsRm9yKHRydWUpKTsKICAgIHN0YXRlW3JlbGF5XSA9IHRydWU7Cn0KCnZvaWQgcmVsYXlPZmYodWludDhfdCByZWxheSkgewogICAgaWYgKHJlbGF5ID49IFJFTEFZX0NPVU5UKSByZXR1cm47CiAgICBkaWdpdGFsV3JpdGUocmVsYXlQaW5bcmVsYXldLCBsZXZlbEZvcihmYWxzZSkpOwogICAgc3RhdGVbcmVsYXldID0gZmFsc2U7Cn0KCnZvaWQgcmVsYXlUb2dnbGUodWludDhfdCByZWxheSkgewogICAgaWYgKHJlbGF5ID49IFJFTEFZX0NPVU5UKSByZXR1cm47CiAgICBpZiAoc3RhdGVbcmVsYXldKSByZWxheU9mZihyZWxheSk7IGVsc2UgcmVsYXlPbihyZWxheSk7Cn0KCmJvb2wgcmVsYXlTdGF0dXModWludDhfdCByZWxheSkgewogICAgcmV0dXJuIHJlbGF5IDwgUkVMQVlfQ09VTlQgPyBzdGF0ZVtyZWxheV0gOiBmYWxzZTsKfQoKdm9pZCByZWxheUFsbE9mZigpIHsKICAgIGZvciAodWludDhfdCBpID0gMDsgaSA8IFJFTEFZX0NPVU5UOyBpKyspIHJlbGF5T2ZmKGkpOwp9Cgpib29sIHJlbGF5T25MZXZlbEhpZ2goKSB7IHJldHVybiBvbkhpZ2g7IH0KCnZvaWQgcmVsYXlGbGlwTGV2ZWwoKSB7CiAgICBvbkhpZ2ggPSAhb25IaWdoOwogICAgZm9yICh1aW50OF90IGkgPSAwOyBpIDwgUkVMQVlfQ09VTlQ7IGkrKykgZGlnaXRhbFdyaXRlKHJlbGF5UGluW2ldLCBsZXZlbEZvcihzdGF0ZVtpXSkpOwp9Cg==')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\relay.cpp').Length"
 }
