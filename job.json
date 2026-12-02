@@ -1,6 +1,7 @@
 {
   "id": "10d63cc6d43c",
   "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayClock\\relay.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayClock\\relay.h', [Convert]::FromBase64String('I2lmbmRlZiBSRUxBWV9ICiNkZWZpbmUgUkVMQVlfSAoKI2luY2x1ZGUgPEFyZHVpbm8uaD4KCmV4dGVybiBjb25zdCB1aW50OF90IHJlbGF5UGluW1JFTEFZX0NPVU5UXTsKCnZvaWQgcmVsYXlCZWdpbigpOwp2b2lkIHJlbGF5T24odWludDhfdCByZWxheSk7CnZvaWQgcmVsYXlPZmYodWludDhfdCByZWxheSk7CnZvaWQgcmVsYXlUb2dnbGUodWludDhfdCByZWxheSk7CmJvb2wgcmVsYXlTdGF0dXModWludDhfdCByZWxheSk7CnZvaWQgcmVsYXlBbGxPZmYoKTsKYm9vbCByZWxheU9uTGV2ZWxIaWdoKCk7CnZvaWQgcmVsYXlGbGlwTGV2ZWwoKTsKCiNlbmRpZgo=')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayClock\\relay.h').Length",
-  "state": "pending",
-  "created": "2026-12-02T07:52:00Z"
+  "state": "done",
+  "created": "2026-12-02T07:52:00Z",
+  "doneAt": "2026-12-02T07:52:11Z"
 }
