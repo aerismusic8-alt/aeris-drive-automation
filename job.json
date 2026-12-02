@@ -1,7 +1,6 @@
 {
-  "id": "232fde51ef87",
-  "cmd": "Get-Content C:\\AX-Runtime\\relay-manual.log -Encoding utf8 | Select-Object -Last 5",
-  "state": "done",
-  "created": "2026-12-02T04:03:01Z",
-  "doneAt": "2026-12-02T04:03:10Z"
+  "id": "7b889bc94ca0",
+  "cmd": "Get-Content C:\\AX-Runtime\\relay-manual.log -Encoding utf8 | Where-Object { $_ -match 'CH|ON level|ALL OFF' }",
+  "state": "pending",
+  "created": "2026-12-02T04:04:05Z"
 }
