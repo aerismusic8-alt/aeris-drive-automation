@@ -1,10 +1,10 @@
 {
-  "id": "abff76202813",
+  "id": "8085310192d1",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T06:55:34Z",
+  "at": "2026-12-02T06:55:50Z",
   "rc": 0,
-  "out": "sent\r\n",
+  "out": "2026-12-02T13:55:10.0113279+07:00 port open\r\n2026-12-02T13:55:35.0021101+07:00 >> S\r\n2026-12-02T13:55:35.1735182+07:00 << STATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  temp=25.0C hum=20% trip=25.0 mode=AUTO\r\n",
   "err": "",
-  "seconds": 0.5,
-  "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'S' -Encoding ascii; 'sent'"
+  "seconds": 0.51,
+  "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 5"
 }
