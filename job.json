@@ -1,6 +1,7 @@
 {
   "id": "6e64af01d128",
   "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-run.ps1' -WindowStyle Hidden; 'safe flash started'",
-  "state": "pending",
-  "created": "2026-12-02T02:37:09Z"
+  "state": "done",
+  "created": "2026-12-02T02:37:09Z",
+  "doneAt": "2026-12-02T02:37:17Z"
 }
