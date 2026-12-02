@@ -1,7 +1,6 @@
 {
-  "id": "5d19c731ee0c",
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-probe.ps1' -WindowStyle Hidden; 'probe2 ' + (Get-Date -Format HH:mm:ss)",
-  "state": "done",
-  "created": "2026-12-02T03:08:13Z",
-  "doneAt": "2026-12-02T03:08:24Z"
+  "id": "02705d092658",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER ' } | Select-Object -First 30",
+  "state": "pending",
+  "created": "2026-12-02T03:11:02Z"
 }
