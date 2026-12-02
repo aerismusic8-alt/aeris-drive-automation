@@ -1,10 +1,10 @@
 {
-  "id": "5d19c731ee0c",
+  "id": "02705d092658",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T03:08:24Z",
+  "at": "2026-12-02T03:11:06Z",
   "rc": 0,
-  "out": "probe2 10:08:25\r\n",
+  "out": "done: OK\r\n2026-12-02T10:09:29.1842913+07:00 SER RELAY-PROBE start: 16 pins, no relay is switched\r\n2026-12-02T10:09:29.1895816+07:00 SER pin  float  pullup\r\n2026-12-02T10:09:29.1945013+07:00 SER GPIO26 LOW    HIGH\r\n2026-12-02T10:09:29.3204288+07:00 SER GPIO27 LOW    HIGH\r\n2026-12-02T10:09:29.4363421+07:00 SER GPIO14 LOW    HIGH\r\n2026-12-02T10:09:29.5816757+07:00 SER GPIO12 LOW    HIGH\r\n2026-12-02T10:09:29.6779097+07:00 SER GPIO13 HIGH   HIGH\r\n2026-12-02T10:09:29.7986624+07:00 SER GPIO15 HIGH   HIGH\r\n2026-12-02T10:09:29.9192953+07:00 SER GPIO33 LOW    LOW\r\n2026-12-02T10:09:30.0318294+07:00 SER GPIO25 LOW    LOW\r\n2026-12-02T10:09:30.1516422+07:00 SER GPIO32 LOW    LOW\r\n2026-12-02T10:09:30.2713864+07:00 SER GPIO4  LOW    HIGH\r\n2026-12-02T10:09:30.3987761+07:00 SER GPIO16 LOW    HIGH\r\n2026-12-02T10:09:30.5199056+07:00 SER GPIO17 LOW    HIGH\r\n2026-12-02T10:09:30.6348854+07:00 SER GPIO18 LOW    HIGH\r\n2026-12-02T10:09:30.7591438+07:00 SER GPIO19 LOW    HIGH\r\n2026-12-02T10:09:30.8716200+07:00 SER GPIO23 LOW    HIGH\r\n2026-12-02T10:09:30.9988070+07:00 SER GPIO5  HIGH   HIGH\r\n2026-12-02T10:09:31.0415385+07:00 SER RELAY-PROBE done - all pins parked OUTPUT HIGH (OFF)\r\n2026-12-02T10:09:31.0415385+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:09:36.0615695+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:09:41.0814715+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:09:46.1133347+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:09:51.1208816+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:09:56.1351841+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:10:01.1512279+07:00 SER idle - probe finished, no relay switched\r\n2026-12-02T10:10:06.1799602+07:00 SER idle - probe finished, no relay switched\r\n",
   "err": "",
-  "seconds": 0.91,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-probe.ps1' -WindowStyle Hidden; 'probe2 ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.57,
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER ' } | Select-Object -First 30"
 }
