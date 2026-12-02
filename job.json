@@ -1,6 +1,7 @@
 {
   "id": "24aa1b7ba19c",
   "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Where-Object { $_ -match '<<' } | Select-Object -Last 3",
-  "state": "pending",
-  "created": "2026-12-02T08:24:14Z"
+  "state": "done",
+  "created": "2026-12-02T08:24:14Z",
+  "doneAt": "2026-12-02T08:24:20Z"
 }
