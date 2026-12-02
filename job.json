@@ -1,6 +1,7 @@
 {
   "id": "14daff6fbfc0",
   "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-hammer-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
-  "state": "pending",
-  "created": "2026-12-02T04:21:38Z"
+  "state": "done",
+  "created": "2026-12-02T04:21:38Z",
+  "doneAt": "2026-12-02T04:21:45Z"
 }
