@@ -1,10 +1,10 @@
 {
-  "id": "34626e288cdc",
+  "id": "eadbc8e29410",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T04:41:34Z",
+  "at": "2026-12-02T05:39:09Z",
   "rc": 0,
-  "out": "--- OneWire\r\nAlready installed OneWire@2.3.8\r\n--- DallasTemperature\r\nAlready installed DallasTemperature@4.0.6\r\n--- DHT sensor library\r\nAlready installed DHT sensor library@1.4.7\r\nAlready installed Adafruit Unified Sensor@1.1.15\r\n=== installed\r\nName                    Installed Available Location Description\r\nAdafruit BusIO          1.17.4    -         user     -\r\nAdafruit GFX Library    1.12.6    2.0.0     user     Adafruit GFX graphics core library, t...\r\nAdafruit SSD1306        2.5.17    2.5.18    user     SSD1306 oled driver library for monoc...\r\nAdafruit Unified Sensor 1.1.15    -         user     -\r\nArduinoJson             7.4.3     -         user     -\r\nAsync TCP               3.5.0     3.6.1     user     Async TCP Library for ESP32\r\nAsyncTCP                1.1.4     -         user     -\r\nDallasTemperature       4.0.6     -         user     -\r\nDHT sensor library      1.4.7     -         user     -\r\nElegantOTA              3.1.7     4.0.0     user     OTA updates made slick and simple for...\r\nESP Async WebServer     3.12.0    3.12.1    user     Asynchronous HTTP and WebSocket Serve...\r\n",
+  "out": "still offline check 12:39:10\r\n",
   "err": "",
-  "seconds": 22.97,
-  "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; $cfg='C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml'; foreach ($l in 'OneWire','DallasTemperature','DHT sensor library') {   $o = & $cli lib install $l --config-file $cfg 2>&1 | Select-Object -Last 2;   '--- ' + $l; $o }; '=== installed'; & $cli lib list --config-file $cfg 2>&1 | Select-Object -First 12"
+  "seconds": 1.79,
+  "cmd": "'still offline check ' + (Get-Date -Format HH:mm:ss)"
 }
