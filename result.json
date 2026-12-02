@@ -1,10 +1,10 @@
 {
-  "id": "4811d40faec6",
+  "id": "f171b5e8f84a",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T08:06:02Z",
+  "at": "2026-12-02T08:06:19Z",
   "rc": 0,
-  "out": "--- done: OK\r\n2026-12-02T15:04:07.8713415+07:00 SER serial: C<HH:MM-14:58, sched on\r\n2026-12-02T15:04:07.8733490+07:00 SER serial: C<HH:MM-14:58, sched on\r\n2026-12-02T15:04:07.8753574+07:00 SER serial: C<HH:MM-14:58, sched on\r\n2026-12-02T15:04:07.8773653+07:00 SER serial: C<HH:MM-14:58, sched on\r\n2026-12-02T15:04:07.8793712+07:00 SER serial: C<HH:MM> ON<HH:MM> OFF<HH:MM> W<ssid>|<pass> E S N1 F1 A\r\n",
+  "out": "started 15:06:20\r\n",
   "err": "",
-  "seconds": 2.66,
-  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 5"
+  "seconds": 0.61,
+  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-console.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
 }
