@@ -1,6 +1,7 @@
 {
   "id": "887937927858",
   "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\tmr-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
-  "state": "pending",
-  "created": "2026-12-02T07:43:29Z"
+  "state": "done",
+  "created": "2026-12-02T07:43:29Z",
+  "doneAt": "2026-12-02T07:43:39Z"
 }
