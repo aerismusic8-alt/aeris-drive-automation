@@ -1,6 +1,7 @@
 {
   "id": "b8cf7575d1bc",
   "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\keys.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\keys.h', [Convert]::FromBase64String('I2lmbmRlZiBLRVlTX0gKI2RlZmluZSBLRVlTX0gKCiNpbmNsdWRlIDxBcmR1aW5vLmg+CiNpbmNsdWRlICJjb25maWcuaCIKCmVudW0gS2V5RXZlbnQgeyBLRVlfTk9ORSwgS0VZRVZfTkVYVCwgS0VZRVZfVE9HR0xFLCBLRVlFVl9BTExPRkYsIEtFWUVWX0ZMSVAgfTsKCnZvaWQga2V5c0JlZ2luKCk7CktleUV2ZW50IGtleXNQb2xsKCk7CgojZW5kaWYK')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayAuto\\keys.h').Length",
-  "state": "pending",
-  "created": "2026-12-02T08:30:05Z"
+  "state": "done",
+  "created": "2026-12-02T08:30:05Z",
+  "doneAt": "2026-12-02T08:30:12Z"
 }
