@@ -1,7 +1,6 @@
 {
-  "id": "54f1e0521e99",
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\t3-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
-  "state": "done",
-  "created": "2026-12-02T07:26:12Z",
-  "doneAt": "2026-12-02T07:26:22Z"
+  "id": "d6606aa25be9",
+  "cmd": "'--- done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'rc=|SER ' } | Select-Object -Last 5",
+  "state": "pending",
+  "created": "2026-12-02T07:29:17Z"
 }
