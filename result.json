@@ -1,10 +1,10 @@
 {
-  "id": "684f61ffce29",
+  "id": "b7685b73d29b",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T03:15:17Z",
+  "at": "2026-12-02T03:16:55Z",
   "rc": 0,
-  "out": "started 10:15:17\r\n",
+  "out": "done: OK\r\n2026-12-02T10:16:04.0787737+07:00 SER RELAY-CONSOLE ready: 16 pins quiet (active HIGH), lcd=1\r\n2026-12-02T10:16:04.0787737+07:00 SER commands: N <pin> | F <pin> | P <pin> <ms> | A | S\r\n",
   "err": "",
-  "seconds": 0.66,
-  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\relay-console-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
+  "seconds": 0.61,
+  "cmd": "'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done -ErrorAction SilentlyContinue); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER ' } | Select-Object -First 6"
 }
