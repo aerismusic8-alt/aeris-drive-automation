@@ -1,6 +1,7 @@
 {
   "id": "b8cf4523d639",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; '=== cli ==='; @('C:\\Users\\User\\AppData\\Local\\arduino-cli\\arduino-cli.exe','C:\\Program Files\\Arduino CLI\\arduino-cli.exe','C:\\Users\\User\\AppData\\Local\\Programs\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe') | ForEach-Object { if (Test-Path $_) { 'FOUND ' + $_ } }; Get-ChildItem 'C:\\Users\\User\\AppData\\Local\\Programs\\Arduino IDE' -Recurse -Filter arduino-cli.exe -ErrorAction SilentlyContinue | Select-Object -First 3 -ExpandProperty FullName; '=== relay.cpp pins (V3) ==='; Select-String -Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\relay.cpp','C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\config.h' -Pattern 'relayPin|ledPin|RELAY_COUNT|LED_COUNT|GPIO|const' | Select-Object -First 30 | ForEach-Object { $_.Line }; '=== docs ==='; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino' -Recurse -Include *.pdf,*.png,*.jpg,*.md,*.txt -ErrorAction SilentlyContinue | Select-Object -First 20 -ExpandProperty FullName",
-  "state": "pending",
-  "created": "2026-12-02T02:05:59Z"
+  "state": "done",
+  "created": "2026-12-02T02:05:59Z",
+  "doneAt": "2026-12-02T02:06:04Z"
 }
