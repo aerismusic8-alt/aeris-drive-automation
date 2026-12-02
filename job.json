@@ -1,7 +1,6 @@
 {
-  "id": "c212334fc8d7",
-  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\keys.cpp') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\keys.cpp', [Convert]::FromBase64String('I2luY2x1ZGUgImtleXMuaCIKCnN0YXRpYyBjb25zdCB1aW50OF90IGtleVBpbltLRVlfQ09VTlRdID0ge0tFWV9ORVhULCBLRVlfVE9HR0xFLCBLRVlfQUxMT0ZGLCBLRVlfRkxJUH07CnN0YXRpYyBjb25zdCBLZXlFdmVudCBldmVudE9mW0tFWV9DT1VOVF0gPSB7S0VZRVZfTkVYVCwgS0VZRVZfVE9HR0xFLCBLRVlFVl9BTExPRkYsIEtFWUVWX0ZMSVB9OwpzdGF0aWMgYm9vbCBoZWxkW0tFWV9DT1VOVF0gPSB7ZmFsc2UsIGZhbHNlLCBmYWxzZSwgZmFsc2V9OwpzdGF0aWMgdWludDMyX3QgbGFzdEF0ID0gMDsKCnZvaWQga2V5c0JlZ2luKCkgewogICAgZm9yICh1aW50OF90IGkgPSAwOyBpIDwgS0VZX0NPVU5UOyBpKyspIHBpbk1vZGUoa2V5UGluW2ldLCBJTlBVVCk7ICAvLyBleHRlcm5hbCBwdWxsLXVwCn0KCktleUV2ZW50IGtleXNQb2xsKCkgewogICAgZm9yICh1aW50OF90IGkgPSAwOyBpIDwgS0VZX0NPVU5UOyBpKyspIHsKICAgICAgICBib29sIG5vdyA9IChkaWdpdGFsUmVhZChrZXlQaW5baV0pID09IExPVyk7CiAgICAgICAgYm9vbCBlZGdlID0gbm93ICYmICFoZWxkW2ldOwogICAgICAgIGhlbGRbaV0gPSBub3c7CiAgICAgICAgaWYgKGVkZ2UgJiYgbWlsbGlzKCkgLSBsYXN0QXQgPiA0MDApIHsKICAgICAgICAgICAgbGFzdEF0ID0gbWlsbGlzKCk7CiAgICAgICAgICAgIHJldHVybiBldmVudE9mW2ldOwogICAgICAgIH0KICAgIH0KICAgIHJldHVybiBLRVlfTk9ORTsKfQo=')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\keys.cpp').Length",
-  "state": "done",
-  "created": "2026-12-02T07:19:22Z",
-  "doneAt": "2026-12-02T07:19:32Z"
+  "id": "e67e7c51def5",
+  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\keys.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\keys.h', [Convert]::FromBase64String('I2lmbmRlZiBLRVlTX0gKI2RlZmluZSBLRVlTX0gKCiNpbmNsdWRlIDxBcmR1aW5vLmg+CiNpbmNsdWRlICJjb25maWcuaCIKCmVudW0gS2V5RXZlbnQgeyBLRVlfTk9ORSwgS0VZRVZfTkVYVCwgS0VZRVZfVE9HR0xFLCBLRVlFVl9BTExPRkYsIEtFWUVWX0ZMSVAgfTsKCnZvaWQga2V5c0JlZ2luKCk7CktleUV2ZW50IGtleXNQb2xsKCk7CgojZW5kaWYK')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo3\\keys.h').Length",
+  "state": "pending",
+  "created": "2026-12-02T07:19:41Z"
 }
