@@ -1,7 +1,6 @@
 {
-  "id": "33c436dabb3d",
-  "cmd": "$b=[Convert]::FromBase64String('IHNlcnZlci5vbigiLyIsIGhhbmRsZVJvb3QpOwogICAgc2VydmVyLm9uKCIvYXBpL3N0YXRlIiwgaGFuZGxlU3RhdGUpOwogICAgc2VydmVyLm9uKCIvYXBpL2NtZCIsIGhhbmRsZUNtZCk7CiAgICBzZXJ2ZXIub25Ob3RGb3VuZChoYW5kbGVSb290KTsKICAgIHNlcnZlci5iZWdpbigpOwp9Cgp2b2lkIHNldHVwKCkgewogICAgU2VyaWFsLmJlZ2luKDExNTIwMCk7CiAgICBkZWxheSgzMDApOwogICAgcmVsYXlCZWdpbigpOwogICAga2V5c1Byb0JlZ2luKCk7CiAgICBsY2RCZWdpbigpOwogICAgbG9hZFNldHRpbmdzKCk7CiAgICBib290QXQgPSBtaWxsaXMoKTsKICAgIFNlcmlhbC5wcmludGYoIlBSTyByZWFkeTogTENEPSVkIG1vZGU9JXNcbiIsIGxjZFJlYWR5KCkgPyAxIDogMCwgTU9ERV9OQU1FU1tjdXJyZW50TW9kZV0pOwogICAgU2VyaWFsLnByaW50bG4oInNlcmlhbDogUyBNPDEtNT4gTjxjaD4gRjxjaD4gQSBQPG1pbj4gRDxtaW4+IFQ8bWluPiBHIFggSzxkZWc+IE9OIGhoOm1tIE9GRiBoaDptbSBDIGhoOm1tIFcgc3NpZHxwYXNzIik7CiAgICBwYWludCgpOwogICAgc3RhcnRBY2Nlc3NQb2ludCgpOwogICAgc3RhcnRTZXJ2ZXIoKTsKICAgIHN0YXJ0TnRwKCk7Cn0KCnZvaWQgbG9vcCgpIHsKICAgIGlmIChzY3JlZW4gPT0gU0NSX0JPT1QpIHsKICAgICAgICBpZiAobWlsbGlzKCkgLSBib290QXQgPiAxNTAwKSB7IHNjcmVlbiA9IFNDUl9NQUlOOyBwYWludCgpOyB9CiAgICAgICAgcmV0dXJuOwogICAgfQoKICAgIHJ1bk1vZGVzKCk7CiAgICBzZXJ2ZXIuaGFuZGxlQ2xpZW50KCk7CiAgICBrZXlEaWFnbm9zdGljcygpOwoKICAgIEtleVByZXNzIHByZXNzOwogICAgaWYgKGtleXNQcm9Qb2xsKHByZXNzKSkgaGFuZGxlS2V5KHByZXNzKTsKICAgIHVpbnQ4X3QgcmVwID0ga2V5c1Byb1JlcGVhdCgpOwogICAgaWYgKHJlcCA9PSAxKSB7IGlmIChzY3JlZW4gPT0gU0NSX01BSU4pIGFkanVzdE1vZGUoLTEpOyBlbHNlIGlmIChzY3JlZW4gPT0gU0NSX1NFVFRJTUUpIHNldFRpbWVCeSgtMSk7IH0KICAgIGVsc2UgaWYgKHJlcCA9PSAyKSB7IGlmIChzY3JlZW4gPT0gU0NSX01BSU4pIGFkanVzdE1vZGUoKzEpOyBlbHNlIGlmIChzY3JlZW4gPT0gU0NSX1NFVFRJTUUpIHNldFRpbWVCeSgxKTsgfQoKICAgIHNlcmlhbENvbW1hbmRzKCk7CgogICAgaWYgKG1pbGxpcygpIC0gbGFzdFBhaW50ID4gNDAwKSB7IGxhc3RQYWludCA9IG1pbGxpcygpOyBwYWludCgpOyB9CiAgICBkZWxheSg1KTsKfQo='); $fs=[IO.File]::Open('C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\SmartRelayPro.ino',[IO.FileMode]::Append); $fs.Write($b,0,$b.Length); $fs.Close(); 'part 4/5'",
-  "state": "done",
-  "created": "2026-12-02T09:31:42Z",
-  "doneAt": "2026-12-02T09:31:51Z"
+  "id": "a91a7de2d85a",
+  "cmd": "'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\SmartRelayPro.ino').Length",
+  "state": "pending",
+  "created": "2026-12-02T09:31:57Z"
 }
