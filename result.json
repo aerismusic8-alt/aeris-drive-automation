@@ -1,10 +1,10 @@
 {
-  "id": "aca1691a5071",
+  "id": "07c6a90a5c47",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T07:56:57Z",
+  "at": "2026-12-02T07:57:12Z",
   "rc": 0,
   "out": "ok\r\n",
   "err": "",
-  "seconds": 0.52,
-  "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'OFF 14:58' -Encoding ascii; 'ok'"
+  "seconds": 0.54,
+  "cmd": "Set-Content -Path C:\\AX-Runtime\\relay-cmd.txt -Value 'S' -Encoding ascii; 'ok'"
 }
