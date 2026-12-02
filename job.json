@@ -1,7 +1,6 @@
 {
-  "id": "c9dca7059780",
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; @('C:\\Users\\User\\AppData\\Local\\Programs\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe','C:\\Users\\User\\AppData\\Local\\Arduino15\\arduino-cli.exe','C:\\Users\\User\\Arduino\\arduino-cli.exe','C:\\AX-Runtime\\arduino-cli.exe','C:\\tools\\arduino-cli.exe','C:\\Users\\User\\scoop\\shims\\arduino-cli.exe') | ForEach-Object { if (Test-Path $_) { 'FOUND ' + $_ } }; 'done'",
-  "state": "done",
-  "created": "2026-12-02T02:10:05Z",
-  "doneAt": "2026-12-02T02:14:15Z"
+  "id": "d08f42e2fd8d",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'P: ' + ((Get-ChildItem 'C:\\Users\\User\\AppData\\Local\\Programs' -Directory).Name -join ','); $c = Get-ChildItem 'C:\\Users\\User\\AppData\\Local\\Programs' -Recurse -Filter arduino-cli.exe -ErrorAction SilentlyContinue | Select-Object -First 2 -ExpandProperty FullName; 'CLI: ' + ($c -join ';'); 'PF: ' + ((Get-ChildItem 'C:\\Program Files' -Directory).Name -join ',')",
+  "state": "pending",
+  "created": "2026-12-02T02:14:52Z"
 }
