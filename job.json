@@ -1,6 +1,7 @@
 {
   "id": "1d257bc12166",
   "cmd": "Get-Content C:\\AX-Runtime\\relay-console.log -Encoding utf8 | Select-Object -Last 8",
-  "state": "pending",
-  "created": "2026-12-02T04:34:46Z"
+  "state": "done",
+  "created": "2026-12-02T04:34:46Z",
+  "doneAt": "2026-12-02T04:34:52Z"
 }
