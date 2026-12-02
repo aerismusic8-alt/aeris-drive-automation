@@ -72,7 +72,10 @@ jobs:
       - name: Render
         env:
           SLUG: ${{ github.event.inputs.slug }}
-          COUNT: ${{ github.event.inputs.count || '1' }}
+          # K (2026-12-01) wants two new songs a day. The release rail cannot
+          # publish a song that has no video, so the videos are the cadence: two
+          # MVs per scheduled run keeps the queue ahead of the release.
+          COUNT: ${{ github.event.inputs.count || '2' }}
           HEIGHT: ${{ github.event.inputs.height || '3840' }}
           # `shelve()` parks a finished MV on the media-home shelf, which
           # `publish_media` does not scan — the same two-halves-disagree bug that
@@ -92,7 +95,15 @@ jobs:
           import compass
           import release
           todo = [s for s in compass.songs("mv") if not release.has_mv(s)]
-          print("\n".join(todo[: int(os.environ.get("COUNT", "1"))]))
+          # An MV for a song already on the channel adds no new release, so the
+          # songs that are *not* published yet lead the queue. Without this the
+          # rail walked the catalogue alphabetically, one old song a day, while
+          # every new song waited with no video and `release.py --next` reported
+          # "plan: 0 pending" (2026-12-02).
+          published = {r["slug"] for r in
+                       release.merge_ledger(release.load_state())["released"]}
+          todo.sort(key=lambda name: (name in published, name))
+          print("\n".join(todo[: int(os.environ.get("COUNT", "2"))]))
           PY
             )
           else

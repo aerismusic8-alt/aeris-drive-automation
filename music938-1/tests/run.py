@@ -10315,6 +10315,12 @@ def test_render_workflow_deps() -> None:
     check("the MV rail rebases its ledger commit before pushing",
           "git pull --rebase --autostash" in mv_rail
           and mv_rail.index("git pull --rebase") < mv_rail.rindex("git push"))
+    # K's two-songs-a-day cadence is carried by the videos: `release.py` cannot
+    # plan a song that has no video, so a rail that renders one old song a day
+    # leaves every new song unpublishable ("plan: 0 pending", 2026-12-02).
+    check("the MV rail renders two songs per run", "inputs.count || '2'" in mv_rail)
+    check("unpublished songs lead the MV queue",
+          "todo.sort(key=lambda name: (name in published, name))" in mv_rail)
 
 
 def test_ax_team_is_well_formed() -> None:
