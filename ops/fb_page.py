@@ -134,11 +134,29 @@ def diagnose(report: dict, plan: dict) -> list[str]:
     return notes
 
 
+def offer_line() -> str:
+    """The paid custom-song offer, on one line, for the About field.
+
+    A Page visitor never opens a video description, so the ฿990 commission had no
+    route to them at all. The price is read from `monetization.json` so it cannot
+    drift from the offer the descriptions carry.
+    """
+    import monetize  # noqa: PLC0415
+
+    price = (monetize.config().get("commission") or {}).get("price_thb")
+    if not price:
+        return ""
+    return f"🎼 รับทำเพลงสั่งทำ ฿{price}/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย"
+
+
 def about_text() -> str:
     from branding import DESCRIPTION, FOLLOW_ASK, FOLLOW_PROMISE  # noqa: PLC0415
 
-    text = f"{DESCRIPTION}\n{FOLLOW_ASK} · {FOLLOW_PROMISE}"
-    return text[:ABOUT_MAX]
+    parts = [DESCRIPTION, f"{FOLLOW_ASK} · {FOLLOW_PROMISE}"]
+    offer = offer_line()
+    if offer:
+        parts.append(offer)
+    return "\n".join(parts)[:ABOUT_MAX]
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -1289,6 +1289,10 @@ def test_the_fb_page_never_plans_a_repeat() -> None:
     check("the page description fits the field", len(about) <= fp.ABOUT_MAX)
     from branding import NAME  # noqa: PLC0415
     check("the description carries the brand", NAME in about)
+    # A Page visitor never opens a video description, so the one paid offer has
+    # to be reachable from the Page itself.
+    check("the description carries the paid offer", "฿990" in about)
+    check("the offer is not truncated away", about.rstrip().endswith("ทักแชทได้เลย"))
 
     notes = fp.diagnose({"reachable": False}, {"unused": 0, "short": 0})
     check("an unread page is reported as unread",
