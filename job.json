@@ -1,6 +1,7 @@
 {
   "id": "34626e288cdc",
   "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; $cli='C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe'; $cfg='C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml'; foreach ($l in 'OneWire','DallasTemperature','DHT sensor library') {   $o = & $cli lib install $l --config-file $cfg 2>&1 | Select-Object -Last 2;   '--- ' + $l; $o }; '=== installed'; & $cli lib list --config-file $cfg 2>&1 | Select-Object -First 12",
-  "state": "pending",
-  "created": "2026-12-02T04:41:26Z"
+  "state": "done",
+  "created": "2026-12-02T04:41:26Z",
+  "doneAt": "2026-12-02T04:41:34Z"
 }
