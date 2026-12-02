@@ -1,7 +1,6 @@
 {
-  "id": "ac3a01317e47",
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'host: ' + $env:COMPUTERNAME + ' / ' + (Get-Date -Format o); '--- ports'; Get-PnpDevice -Class Ports | Select-Object -ExpandProperty FriendlyName; '--- arduino-cli'; (Get-Command arduino-cli).Source; '--- sketches'; Get-ChildItem C:\\Users\\User\\Documents\\Arduino -Directory | Select-Object -ExpandProperty Name",
-  "state": "done",
-  "created": "2026-12-02T02:04:14Z",
-  "doneAt": "2026-12-02T02:04:20Z"
+  "id": "3bcf34a010f2",
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; '--- arduino-cli'; Get-ChildItem 'C:\\Users\\User' -Recurse -Filter arduino-cli.exe -Depth 5 | Select-Object -ExpandProperty FullName; '--- V3 files'; Get-ChildItem 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3' | Select-Object Name,Length | Format-Table -AutoSize | Out-String; '=== V3 relay.h ==='; Get-Content 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\relay.h'; '=== V3 relay.cpp ==='; Get-Content 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayESP32_V3\\relay.cpp'",
+  "state": "pending",
+  "created": "2026-12-02T02:04:39Z"
 }
