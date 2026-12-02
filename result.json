@@ -1,10 +1,10 @@
 {
-  "id": "4d555d31a066",
+  "id": "ac3a01317e47",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-01T10:27:27Z",
+  "at": "2026-12-02T02:04:20Z",
   "rc": 0,
-  "out": "serial-loggers running: 0\r\n",
+  "out": "host: DESKTOP-RGK6JKB / 2026-12-02T09:04:21.9476396+07:00\r\n--- ports\r\nSilicon Labs CP210x USB to UART Bridge (COM3)\r\nCommunications Port (COM1)\r\nECP Printer Port (LPT1)\r\nUSB Serial Device (COM4)\r\n--- arduino-cli\r\n--- sketches\r\nBlink\r\nButtonScan\r\nLCDMarquee\r\nlibraries\r\nsketch_jul27a\r\nSmartRelayESP32\r\nSmartRelayESP32_V3\r\nSmartRelayESP32_V4\r\n",
   "err": "",
-  "seconds": 1.94,
-  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'serial-loggers running: ' + @(Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -match 'btnl.g\\.ps1' }).Count"
+  "seconds": 11.8,
+  "cmd": "$ErrorActionPreference='SilentlyContinue'; 'host: ' + $env:COMPUTERNAME + ' / ' + (Get-Date -Format o); '--- ports'; Get-PnpDevice -Class Ports | Select-Object -ExpandProperty FriendlyName; '--- arduino-cli'; (Get-Command arduino-cli).Source; '--- sketches'; Get-ChildItem C:\\Users\\User\\Documents\\Arduino -Directory | Select-Object -ExpandProperty Name"
 }
