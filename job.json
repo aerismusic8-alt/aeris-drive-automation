@@ -1,6 +1,7 @@
 {
   "id": "f08855658aa3",
   "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\sw-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
-  "state": "pending",
-  "created": "2026-12-02T06:27:52Z"
+  "state": "done",
+  "created": "2026-12-02T06:27:52Z",
+  "doneAt": "2026-12-02T06:28:02Z"
 }
