@@ -1,10 +1,10 @@
 {
-  "id": "421eb4364b14",
+  "id": "149828c4d455",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T06:50:11Z",
+  "at": "2026-12-02T06:50:26Z",
   "rc": 0,
-  "out": "bytes 439\r\n",
+  "out": "bytes 734\r\n",
   "err": "",
-  "seconds": 0.61,
-  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\dht11.h') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\dht11.h', [Convert]::FromBase64String('I2lmbmRlZiBESFQxMV9ICiNkZWZpbmUgREhUMTFfSAoKI2luY2x1ZGUgPEFyZHVpbm8uaD4KCi8vIERIVDExIG9uIHRoZSBib2FyZCdzIERIVCBwb3J0LiBUaGUgQWRhZnJ1aXQgbGlicmFyeSBtaXMtcmVhZHMgdGhpcyBtb2R1bGU6Ci8vIGl0cyBkZWNpbWFsIGJ5dGUgY2FycmllcyBhIHNwdXJpb3VzIDB4ODAsIHdoaWNoIHRoZSBsaWJyYXJ5IHR1cm5zIGludG8KLy8gLTI1IEMuIFJlYWRpbmcgdGhlIDQwIGJpdHMgYnkgaGFuZCBhbmQgaWdub3JpbmcgdGhhdCBiaXQgZ2l2ZXMgdGhlIHJlYWwKLy8gdmFsdWUsIHNvIHRoZSBmcmFtZSBpcyBkZWNvZGVkIGhlcmUgaW5zdGVhZC4KI2RlZmluZSBESFQxMV9QSU4gMTMKCnZvaWQgZGh0MTFCZWdpbigpOwpib29sIGRodDExUmVhZChmbG9hdCAmY2Vsc2l1cywgZmxvYXQgJmh1bWlkaXR5LCBjaGFyICp3aHkpOwoKI2VuZGlmCg==')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\dht11.h').Length"
+  "seconds": 0.63,
+  "cmd": "New-Item -ItemType Directory -Force -Path (Split-Path 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\keys.cpp') | Out-Null; [IO.File]::WriteAllBytes('C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\keys.cpp', [Convert]::FromBase64String('I2luY2x1ZGUgImtleXMuaCIKCnN0YXRpYyBjb25zdCB1aW50OF90IGtleVBpbltLRVlfQ09VTlRdID0ge0tFWV9ORVhULCBLRVlfVE9HR0xFLCBLRVlfQUxMT0ZGLCBLRVlfRkxJUH07CnN0YXRpYyBjb25zdCBLZXlFdmVudCBldmVudE9mW0tFWV9DT1VOVF0gPSB7S0VZRVZfTkVYVCwgS0VZRVZfVE9HR0xFLCBLRVlFVl9BTExPRkYsIEtFWUVWX0ZMSVB9OwpzdGF0aWMgYm9vbCBoZWxkW0tFWV9DT1VOVF0gPSB7ZmFsc2UsIGZhbHNlLCBmYWxzZSwgZmFsc2V9OwpzdGF0aWMgdWludDMyX3QgbGFzdEF0ID0gMDsKCnZvaWQga2V5c0JlZ2luKCkgewogICAgZm9yICh1aW50OF90IGkgPSAwOyBpIDwgS0VZX0NPVU5UOyBpKyspIHBpbk1vZGUoa2V5UGluW2ldLCBJTlBVVCk7ICAvLyBleHRlcm5hbCBwdWxsLXVwCn0KCktleUV2ZW50IGtleXNQb2xsKCkgewogICAgZm9yICh1aW50OF90IGkgPSAwOyBpIDwgS0VZX0NPVU5UOyBpKyspIHsKICAgICAgICBib29sIG5vdyA9IChkaWdpdGFsUmVhZChrZXlQaW5baV0pID09IExPVyk7CiAgICAgICAgYm9vbCBlZGdlID0gbm93ICYmICFoZWxkW2ldOwogICAgICAgIGhlbGRbaV0gPSBub3c7CiAgICAgICAgaWYgKGVkZ2UgJiYgbWlsbGlzKCkgLSBsYXN0QXQgPiA0MDApIHsKICAgICAgICAgICAgbGFzdEF0ID0gbWlsbGlzKCk7CiAgICAgICAgICAgIHJldHVybiBldmVudE9mW2ldOwogICAgICAgIH0KICAgIH0KICAgIHJldHVybiBLRVlfTk9ORTsKfQo=')); 'bytes ' + (Get-Item 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayThermo2\\keys.cpp').Length"
 }
