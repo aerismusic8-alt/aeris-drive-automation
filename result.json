@@ -1,10 +1,10 @@
 {
-  "id": "edcbb0bd67b0",
+  "id": "bcca98b5ddbb",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T09:43:09Z",
+  "at": "2026-12-02T09:43:27Z",
   "rc": 0,
-  "out": "cleared\r\n",
+  "out": "started 16:43:27\r\n",
   "err": "",
-  "seconds": 3.64,
-  "cmd": "$p2='relay-'+'console.ps1'; Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine -like \"*$p2*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep -Seconds 2; 'cleared'"
+  "seconds": 0.7,
+  "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\pro-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)"
 }
