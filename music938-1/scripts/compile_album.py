@@ -220,7 +220,14 @@ def render(name: str, slugs: list[str], *, out_name: str | None = None,
         prev = label
     # A single track needs no filter, and `-map [0:a]` would fail: brackets name
     # a filter output, not an input stream. Map the stream directly instead.
-    audio_map = prev if parts else "0:a"
+    src = prev if parts else "[0:a]"
+    # The masters are normalised one by one, but joining them and encoding to AAC
+    # pushes inter-sample peaks back over the ceiling: the built album measured
+    # -0.7 dBTP and the clip gate refused the upload (2026-11-30), so K's album
+    # lane could not ship at all. Normalise the joined chain and aim the true peak
+    # at -2.0 dBTP, which leaves room for the ~0.3-0.5 dB an AAC encode adds.
+    parts.append(f"{src}loudnorm=I=-14:TP=-2.0:LRA=11[aout]")
+    audio_map = "[aout]"
 
     # The still is the last input, after all the audio.
     still_idx = len(slugs)

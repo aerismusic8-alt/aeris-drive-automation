@@ -125,6 +125,24 @@ def test_every_upload_route_checks_for_repeats() -> None:
     assert "yt_no_repeat.stamp" in src
 
 
+def test_the_album_is_normalised_before_it_is_encoded() -> None:
+    """K's album lane could not ship at all: the built compilation was refused.
+
+    2026-11-30: `compile_album` joined the normalised masters and encoded to AAC
+    with no loudness stage, the build measured -0.7 dBTP against a -1.0 dBTP
+    floor, and `yt_publish` refused it — every compilation run ended red. The
+    joined chain now normalises with a true-peak target low enough to absorb the
+    overshoot an AAC encode adds.
+    """
+    src = (ROOT / "scripts" / "compile_album.py").read_text(encoding="utf-8")
+    m = re.search(r"loudnorm=I=(-?\d+(?:\.\d+)?):TP=(-?\d+(?:\.\d+)?)", src)
+    assert m, "the album render must normalise the joined audio"
+    assert -16 <= float(m.group(1)) <= -12, f"target {m.group(1)} LUFS is off the floor"
+    assert float(m.group(2)) <= -1.5, (
+        f"true peak {m.group(2)} dBTP leaves no room for AAC overshoot")
+    assert '"[aout]"' in src, "the normalised stream must be what gets mapped"
+
+
 def test_a_duplicate_upload_is_a_skip_not_a_failure() -> None:
     """2026-12-02: the daily release went red and shipped 1 of 2 planned items.
 
