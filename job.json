@@ -1,6 +1,7 @@
 {
   "id": "e6e3691a7948",
   "cmd": "$ErrorActionPreference='SilentlyContinue'; 'done: ' + (Get-Content C:\\AX-Runtime\\relay-run.done); Get-Content C:\\AX-Runtime\\relay-run.log -Encoding utf8 | Where-Object { $_ -match 'SER (PASS|J31|V4|SWEEP|RELAY|all relays)' } | Select-Object -First 45",
-  "state": "pending",
-  "created": "2026-12-02T02:36:16Z"
+  "state": "done",
+  "created": "2026-12-02T02:36:16Z",
+  "doneAt": "2026-12-02T02:36:21Z"
 }
