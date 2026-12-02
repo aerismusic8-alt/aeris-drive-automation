@@ -1,6 +1,7 @@
 {
   "id": "f53100cea7d5",
   "cmd": "Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\\AX-Runtime\\scan3-flash.ps1' -WindowStyle Hidden; 'started ' + (Get-Date -Format HH:mm:ss)",
-  "state": "pending",
-  "created": "2026-12-02T06:12:26Z"
+  "state": "done",
+  "created": "2026-12-02T06:12:26Z",
+  "doneAt": "2026-12-02T06:12:33Z"
 }
