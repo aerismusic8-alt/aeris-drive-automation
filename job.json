@@ -1,7 +1,6 @@
 {
-  "id": "6469c38af823",
-  "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:HOMEDRIVE='C:'; $env:HOMEPATH='\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; & 'C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe' upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir C:\\AX-Runtime\\build-pro --config-file C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml 2>&1 | Select-Object -Last 15",
-  "state": "done",
-  "created": "2026-12-03T01:07:43Z",
-  "doneAt": "2026-12-03T01:07:50Z"
+  "id": "c0c1b1c2fc6e",
+  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 400; $p.RtsEnable=$true; Start-Sleep -Milliseconds 150; $p.RtsEnable=$false; $sb=''; $end=(Get-Date).AddSeconds(7); while((Get-Date) -lt $end){ if($p.BytesToRead -gt 0){ $sb += $p.ReadExisting() }; Start-Sleep -Milliseconds 80 }; $p.Close(); $sb | Set-Content -Path C:\\AX-Runtime\\boot-pro.log -Encoding UTF8; $sb",
+  "state": "pending",
+  "created": "2026-12-03T01:08:20Z"
 }
