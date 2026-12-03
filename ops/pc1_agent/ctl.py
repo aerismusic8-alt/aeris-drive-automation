@@ -59,6 +59,24 @@ class Repo:
         return json.loads(base64.b64decode(data["content"])), data["sha"]
 
     def put(self, path: str, payload: dict, sha: str | None, message: str) -> None:
+        """Write a file, retrying the conflict the worker itself creates.
+
+        The worker rewrites `job.json` while the agent is PUTting it, so a single
+        attempt dies with 409 (and 500 under load) and the job is silently never
+        queued. Each retry re-reads the sha and sends a fresh commit.
+        """
+        for attempt in range(6):
+            try:
+                self._put_once(path, payload, sha, message)
+                return
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (409, 500) or attempt == 5:
+                    raise
+                time.sleep(1.0 + attempt)
+                current, sha = self.get(path)
+                sha = sha if current is not None else None
+
+    def _put_once(self, path: str, payload: dict, sha: str | None, message: str) -> None:
         body = {"message": message,
                 "content": base64.b64encode(json.dumps(payload, indent=2).encode()).decode(),
                 "branch": BRANCH}

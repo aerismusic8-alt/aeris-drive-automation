@@ -10101,6 +10101,55 @@ def test_clip_lane_is_its_own_job() -> None:
         check(f"{name} body is ASCII for PowerShell", not bad,
               f"{len(bad)} non-ASCII line(s): {bad[:2]}")
 
+def test_pc1_put_retries_conflict() -> None:
+    """`Repo.put` must survive the 409 the worker itself creates.
+
+    The PC1 worker rewrites `job.json` every 10 s while the agent is PUTting it,
+    so a single attempt returns 409 (500 under load) and the job is silently
+    never queued — which is how a firmware push half-wrote a sketch twice on
+    2026-12-02. Retry is the fix; this drives it against a real HTTP server that
+    answers 409 once.
+    """
+    import base64
+    import http.server
+    import threading
+
+    sys.path.insert(0, str(ROOT.parent / "ops/pc1_agent"))
+    import ctl  # noqa: PLC0415
+
+    seen: list[int] = []
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_PUT(self) -> None:  # noqa: N802
+            seen.append(1)
+            self.send_response(409 if len(seen) == 1 else 201)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b"{}")
+
+        def do_GET(self) -> None:  # noqa: N802
+            body = json.dumps({"content": base64.b64encode(b"{}").decode(),
+                               "sha": "abc"}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args) -> None:
+            pass
+
+    srv = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    old = ctl.API
+    ctl.API = f"http://127.0.0.1:{srv.server_port}"
+    try:
+        ctl.Repo("t").put("job.json", {"cmd": "x"}, None, "m")
+    finally:
+        ctl.API = old
+        srv.shutdown()
+    assert len(seen) >= 2, f"put gave up after {len(seen)} attempt(s)"
+
+
 def test_paused_lanes_never_ask_k() -> None:
     """A lane that cannot be revived without a human must not summon K.
 
@@ -10974,6 +11023,7 @@ def main() -> int:
     test_vault_key_fallback()
     test_fb_page_description()
     test_commission_offer_names_the_live_page()
+    test_pc1_put_retries_conflict()
     test_paused_lanes_never_ask_k()
     test_memory_guard()
     test_a_bed_never_reaches_a_clip()
