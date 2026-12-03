@@ -1,7 +1,6 @@
 {
-  "id": "9a338d54a765",
-  "cmd": "$p='C:/Users/User/Documents/Arduino/SmartRelayPro/lcd.h'; $d=Split-Path $p; if(!(Test-Path $d)){New-Item -ItemType Directory -Force -Path $d | Out-Null}; $b=[Convert]::FromBase64String('I2lmbmRlZiBMQ0RfSAojZGVmaW5lIExDRF9ICgojaW5jbHVkZSA8QXJkdWluby5oPgoKLy8gR2x5cGggc2xvdHMsIGRlZmluZWQgb25jZSBpbiBsY2RCZWdpbigpLiBBIHJvdyBzdHJpbmcgbWF5IGVtYmVkIHRoZSBieXRlCi8vIHZhbHVlIG9mIGEgc2xvdCB0byBkcmF3IHRoZSBpY29uIGlubGluZS4KI2RlZmluZSBHTFlQSF9PTiAgICAwCiNkZWZpbmUgR0xZUEhfT0ZGICAgMQojZGVmaW5lIEdMWVBIX1VQICAgIDIKI2RlZmluZSBHTFlQSF9ET1dOICAzCiNkZWZpbmUgR0xZUEhfVEhFUk0gNAojZGVmaW5lIEdMWVBIX0NMT0NLIDUKI2RlZmluZSBHTFlQSF9CVUxCICA2CiNkZWZpbmUgR0xZUEhfU0VMICAgNwoKdm9pZCBsY2RCZWdpbigpOwpib29sIGxjZFJlYWR5KCk7CnZvaWQgbGNkTGluZXMoY29uc3QgY2hhciAqbDEsIGNvbnN0IGNoYXIgKmwyLCBjb25zdCBjaGFyICpsMywgY29uc3QgY2hhciAqbDQpOwp2b2lkIGxjZEdseXBoKHVpbnQ4X3QgZ2x5cGgsIHVpbnQ4X3QgY29sLCB1aW50OF90IHJvdyk7CnZvaWQgbGNkRmlsbCh1aW50OF90IGNvbCwgdWludDhfdCByb3csIHVpbnQ4X3QgY291bnQsIHVpbnQ4X3QgZ2x5cGgpOwp2b2lkIGxjZEF0KHVpbnQ4X3QgY29sLCB1aW50OF90IHJvdywgY2hhciBjKTsKCiNlbmRpZgo='); $fs=[IO.File]::Open($p,[IO.FileMode]::Create); $fs.Write($b,0,$b.Length); $fs.Close(); (Get-Item $p).Length",
-  "state": "done",
-  "created": "2026-12-03T01:28:40Z",
-  "doneAt": "2026-12-03T01:28:50Z"
+  "id": "db8c8b0aac96",
+  "cmd": "(Get-FileHash -Algorithm SHA256 -Path 'C:/Users/User/Documents/Arduino/SmartRelayPro/lcd.h').Hash",
+  "state": "pending",
+  "created": "2026-12-03T01:28:56Z"
 }
