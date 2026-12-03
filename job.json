@@ -1,6 +1,7 @@
 {
   "id": "2a892aeecb92",
   "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:HOMEDRIVE='C:'; $env:HOMEPATH='\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; & 'C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe' compile --fqbn esp32:esp32:esp32 --build-path C:\\AX-Runtime\\build-pro --config-file C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro' 2>&1 | Select-Object -Last 20",
-  "state": "pending",
-  "created": "2026-12-03T01:05:02Z"
+  "state": "done",
+  "created": "2026-12-03T01:05:02Z",
+  "doneAt": "2026-12-03T01:05:08Z"
 }
