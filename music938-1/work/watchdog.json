@@ -1,17 +1,11 @@
 {
- "at": "2026-12-03T09:21:20+00:00",
+ "at": "2026-12-03T18:51:46+00:00",
  "findings": [
-  {
-   "key": "rails:failed:AX Music Daily Release (Actions fallback)",
-   "severity": 0,
-   "what": "AX Music Daily Release (Actions fallback) failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/46818887911 at 2026-12-02T05:41:47Z"
-  },
   {
    "key": "silence:no-publish",
    "severity": 0,
-   "what": "nothing published for 163h",
-   "detail": "newest video 2026-11-26T14:37:54Z; PUBLISH-HOLD is not set"
+   "what": "nothing published for 29h",
+   "detail": "newest video 2026-12-02T14:14:48Z; PUBLISH-HOLD is not set"
   }
  ],
  "green": false
