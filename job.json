@@ -1,7 +1,6 @@
 {
-  "id": "3b89b8d15a2f",
-  "cmd": "$p='C:/Users/User/Documents/Arduino/SmartRelayPro/SmartRelayPro.ino'; $d=Split-Path $p; if(!(Test-Path $d)){New-Item -ItemType Directory -Force -Path $d | Out-Null}; $b=[Convert]::FromBase64String('ICAgU2VyaWFsLnByaW50ZigiUFJPIHJlYWR5OiBMQ0Q9JWQgbW9kZT0lc1xuIiwgbGNkUmVhZHkoKSA/IDEgOiAwLCBNT0RFX05BTUVTW2N1cnJlbnRNb2RlXSk7CiAgICBTZXJpYWwucHJpbnRsbigic2VyaWFsOiBTIE08MS01PiBOPGNoPiBGPGNoPiBBIFA8bWluPiBEPG1pbj4gVDxtaW4+IEcgWCBLPGRlZz4gT04gaGg6bW0gT0ZGIGhoOm1tIEMgaGg6bW0gVyBzc2lkfHBhc3MiKTsKICAgIHBhaW50KCk7CiAgICBzdGFydEFjY2Vzc1BvaW50KCk7CiAgICBzdGFydFNlcnZlcigpOwogICAgc3RhcnROdHAoKTsKfQoKdm9pZCBsb29wKCkgewogICAgaWYgKHNjcmVlbiA9PSBTQ1JfQk9PVCkgewogICAgICAgIGlmIChtaWxsaXMoKSAtIGJvb3RBdCA+IDE1MDApIHsgc2NyZWVuID0gU0NSX01BSU47IHBhaW50KCk7IH0KICAgICAgICByZXR1cm47CiAgICB9CgogICAgcnVuTW9kZXMoKTsKICAgIHNlcnZlci5oYW5kbGVDbGllbnQoKTsKICAgIGtleURpYWdub3N0aWNzKCk7CgogICAgS2V5UHJlc3MgcHJlc3M7CiAgICBpZiAoa2V5c1Byb1BvbGwocHJlc3MpKSBoYW5kbGVLZXkocHJlc3MpOwogICAgdWludDhfdCByZXAgPSBrZXlzUHJvUmVwZWF0KCk7CiAgICBpZiAocmVwID09IDEpIHsgaWYgKHNjcmVlbiA9PSBTQ1JfTUFJTikgYWRqdXN0TW9kZSgtMSk7IGVsc2UgaWYgKHNjcmVlbiA9PSBTQ1JfU0VUVElNRSkgc2V0VGltZUJ5KC0xKTsgfQogICAgZWxzZSBpZiAocmVwID09IDIpIHsgaWYgKHNjcmVlbiA9PSBTQ1JfTUFJTikgYWRqdXN0TW9kZSgrMSk7IGVsc2UgaWYgKHNjcmVlbiA9PSBTQ1JfU0VUVElNRSkgc2V0VGltZUJ5KDEpOyB9CgogICAgc2VyaWFsQ29tbWFuZHMoKTsKCiAgICBpZiAobWlsbGlzKCkgLSBsYXN0UGFpbnQgPiA0MDApIHsgbGFzdFBhaW50ID0gbWlsbGlzKCk7IHBhaW50KCk7IH0KICAgIGRlbGF5KDUpOwp9Cg=='); $fs=[IO.File]::Open($p,[IO.FileMode]::Append); $fs.Write($b,0,$b.Length); $fs.Close(); (Get-Item $p).Length",
-  "state": "done",
-  "created": "2026-12-03T00:55:16Z",
-  "doneAt": "2026-12-03T00:55:25Z"
+  "id": "cbd5fdcd17c5",
+  "cmd": "(Get-FileHash -Algorithm SHA256 -Path 'C:/Users/User/Documents/Arduino/SmartRelayPro/SmartRelayPro.ino').Hash",
+  "state": "pending",
+  "created": "2026-12-03T00:55:33Z"
 }
