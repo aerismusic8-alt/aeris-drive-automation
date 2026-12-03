@@ -29,12 +29,12 @@
   },
   "board-dark": {
    "id": "board-dark",
-   "status": "verified",
-   "evidence": "heartbeat: the board itself was dark for 714.09h",
+   "status": "reopened",
+   "evidence": "heartbeat: the board itself was dark for 9.44h",
    "first_seen": "2026-12-03T04:19:03+00:00",
-   "last_seen": "2026-12-03T04:20:36+00:00",
-   "seen": 3,
-   "reopened": 1,
+   "last_seen": "2026-12-03T18:51:21+00:00",
+   "seen": 4,
+   "reopened": 2,
    "attempts": [
     {
      "at": "2026-12-03T04:20:33+00:00",
@@ -56,7 +56,7 @@
    "verified_at": "2026-12-03T04:21:09+00:00",
    "metric": "before=714.09h dark after=0.6h",
    "change": "board_gap_h self-check + committed board + brief TRUST verdict",
-   "reopened_at": "2026-12-03T04:20:36+00:00"
+   "reopened_at": "2026-12-03T18:51:21+00:00"
   },
   "repair-pending": {
    "id": "repair-pending",
@@ -185,6 +185,16 @@
    "verified_at": "2026-12-03T09:24:14+00:00",
    "metric": "before=44 after=0",
    "change": "audited 43 no-id rows against 62 live ch3 uploads: backfilled 4 live song rows (K7NjtW5YrzE/_MntwwVwBhU/0odhiX5ZS94/mdnRFGciK9w), retired 32 deleted Shorts/duplicates; heartbeat._unconfirmed_rows now skips done/retired/duplicate rows"
+  },
+  "refused:facebook-page-mood-epic": {
+   "id": "refused:facebook-page-mood-epic",
+   "status": "open",
+   "evidence": "facebook-page:mood-epic: clip below the standard: no wasted black bars (tallest black band 7.5% of height (max 6%))",
+   "first_seen": "2026-12-03T18:51:21+00:00",
+   "last_seen": "2026-12-03T18:51:21+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": []
   }
  },
  "closed": [

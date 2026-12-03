@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-03T09:24:54.168051+00:00",
-  "board_gap_h": 0.01,
+  "checked_at": "2026-12-03T18:51:14.766867+00:00",
+  "board_gap_h": 9.44,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-03T04:22:32Z",
-      "last_conclusion": "success",
+      "last_at": "2026-12-03T18:51:06Z",
+      "last_conclusion": null,
       "fresh": true,
       "max_age_h": 14,
-      "last_scheduled_at": "2026-12-02T16:51:58Z"
+      "last_scheduled_at": "2026-12-03T18:51:06Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-03T04:10:46Z",
+      "last_at": "2026-12-03T15:18:22Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
-      "last_scheduled_at": "2026-12-02T11:27:10Z"
+      "last_scheduled_at": "2026-12-03T14:03:24Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -24,18 +24,18 @@
       "last_scheduled_at": null
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-02T12:46:38Z",
+      "last_at": "2026-12-03T10:06:19Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
-      "last_scheduled_at": "2026-12-02T05:40:56Z"
+      "last_scheduled_at": "2026-12-03T10:06:19Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-02T05:59:16Z",
+      "last_at": "2026-12-03T12:51:34Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
-      "last_scheduled_at": "2026-12-02T05:59:16Z"
+      "last_scheduled_at": "2026-12-03T10:29:24Z"
     },
     "AX Music Repairs": {
       "pending": 0,
@@ -43,12 +43,12 @@
     }
   },
   "red_last_24h": [
-    "AX Music Compilation Release @ 2026-12-02T13:09:45Z",
-    "AX Music Compilation Release @ 2026-12-02T12:51:16Z"
+    "AX Brain Wake @ 2026-12-03T12:13:54Z"
   ],
   "alerts": [
     "AX Roblox Live State: cron has never fired (only manual runs)",
-    "AX Roblox Live State: never ran"
+    "AX Roblox Live State: never ran",
+    "heartbeat: the board itself was dark for 9.44h"
   ],
   "ok": false
 }
