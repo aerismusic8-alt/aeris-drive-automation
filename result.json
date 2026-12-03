@@ -1,10 +1,10 @@
 {
-  "id": "bfc92e0596f3",
+  "id": "aaf4453db3a1",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T02:47:53Z",
+  "at": "2026-12-03T02:48:12Z",
   "rc": 0,
-  "out": "RAW-A[period 2\n]\r\nRAW-B[STATE CH1=ON CH2=off CH3=off CH4=off CH5=off CH6=off  mode=CYCLE screen=1 timer=STOP 60/60 cycle=RUN 120/60 clock=unset thr=25.0 auto=1\n]\r\n",
+  "out": "t=21s CH1=ON\nt=41s CH1=ON\nt=62s CH1=off\nt=83s CH1=off\nt=103s CH1=?\nt=124s CH1=ON\nt=144s CH1=ON\nt=165s CH1=?\n\r\n",
   "err": "",
-  "seconds": 4.03,
-  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $p.WriteLine('P2'); Start-Sleep -Seconds 2; $a=$p.ReadExisting(); $p.WriteLine('S'); Start-Sleep -Seconds 1; $b=$p.ReadExisting(); $p.Close(); 'RAW-A[' + $a + ']'; 'RAW-B[' + $b + ']'"
+  "seconds": 166.95,
+  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 400; $p.ReadExisting() | Out-Null; $p.WriteLine('X'); Start-Sleep -Milliseconds 300; $p.WriteLine('P2'); Start-Sleep -Milliseconds 300; $p.WriteLine('D1'); Start-Sleep -Milliseconds 300; $t0=Get-Date; $p.WriteLine('M3'); $log=''; for($i=0; $i -lt 8; $i++){ Start-Sleep -Seconds 20; $p.ReadExisting() | Out-Null; $p.WriteLine('S'); Start-Sleep -Milliseconds 600; $s=$p.ReadExisting(); $ch='?'; if($s -match 'CH1=(\\w+)'){ $ch=$Matches[1] }; $log += ('t=' + [int]((Get-Date)-$t0).TotalSeconds + 's CH1=' + $ch + \"`n\") }; $p.Close(); $log"
 }
