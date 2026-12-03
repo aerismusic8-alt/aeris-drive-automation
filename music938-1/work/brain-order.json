@@ -1,11 +1,11 @@
 {
- "wake": "2026-12-03T09:14:03+00:00",
- "gap": "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con",
- "status": "open",
- "evidence": "music: 44 ledger row(s) with no video_id — a publish/replacement never confirmed (e.g. short-song-h1-01-khon-di-thi-chak-pai)",
- "seen": 1,
- "attempts": 0,
- "acceptance": "re-run the board command that produced the evidence line and show the count changed, or say plainly that it cannot change and why",
+ "wake": "2026-12-03T12:14:00+00:00",
+ "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa",
+ "status": "verified",
+ "evidence": "facebook-page:short-song-h2-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
+ "seen": 6,
+ "attempts": 1,
+ "acceptance": "render the refused clip again with the current code and run `python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
  "rules": [
   "free only — no paid API, no credits",
   "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
