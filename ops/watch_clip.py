@@ -61,6 +61,34 @@ def grab(path: str, t: float, w: int = CELL_W) -> Image.Image | None:
         Path(tmp).unlink(missing_ok=True)
 
 
+def changes(path: str, fps: float = 1.0) -> int:
+    """How many times the picture actually changes — crossfades included.
+
+    ffmpeg's `scene` score only fires on a hard cut, so a render that crossfades
+    between stills scores 0 and reads as one frozen shot (measured on
+    short-song-29, 2026-12-03: 0 at every threshold from 0.30 down to 0.06, while
+    the sampled frames were plainly different pictures). This compares 1 fps
+    frames instead, so a dissolve counts.
+    """
+    import numpy as np  # noqa: PLC0415
+    w, h = 64, 114
+    raw = subprocess.run(
+        ["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-vf", f"fps={fps},scale={w}:{h}",
+         "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+        capture_output=True, stdin=subprocess.DEVNULL, check=False).stdout
+    n = len(raw) // (w * h)
+    if n < 3:
+        return 0
+    frames = np.frombuffer(raw[:n * w * h], dtype=np.uint8).reshape(n, h, w).astype(np.float32)
+    diff = np.abs(np.diff(frames, axis=0)).mean(axis=(1, 2))
+    base = float(np.median(diff))
+    peaks = 0
+    for i in range(1, len(diff) - 1):
+        if diff[i] > max(2.0, base * 4) and diff[i] >= diff[i - 1] and diff[i] >= diff[i + 1]:
+            peaks += 1
+    return peaks
+
+
 def sharpness_blocks(img: Image.Image, block: int = 24) -> tuple[float, float]:
     """(median block sharpness, share of blocks far below it).
 

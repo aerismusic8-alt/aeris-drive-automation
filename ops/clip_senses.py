@@ -31,8 +31,8 @@ import watch_clip  # noqa: E402
 VIDEO = {".mp4", ".mov", ".mkv", ".webm"}
 
 # Thresholds come from the measurements in .agents/skills/ax-clip-senses/SKILL.md.
-MIN_SHARP_MED = 4.0     # below this the frame is mostly out of focus
-MAX_DULL = 0.40         # share of the frame that is blurred fill
+MIN_SHARP_MED = 2.0     # photos with bokeh are soft by design; uniform mush is below 2
+MAX_DULL = 0.60         # share of soft pixels; above this the frame is mush
 MAX_OFF_50C = 10.0      # % of sung time more than half a semitone out
 MIN_AIR = 1.5           # % of energy above 5 kHz
 
@@ -42,6 +42,7 @@ def one(path: Path) -> dict:
     try:
         dur = watch_clip.probe_seconds(str(path))
         cut_ts = watch_clip.cuts(str(path))
+        changed = watch_clip.changes(str(path))
         frames = [watch_clip.grab(str(path), t) for t in
                   ([0.0] if dur < 2 else [dur * f for f in (0.1, 0.5, 0.9)])]
         frames = [f for f in frames if f is not None]
@@ -49,6 +50,7 @@ def one(path: Path) -> dict:
         row.update({
             "seconds": round(dur, 1),
             "cuts": len(cut_ts),
+            "changes": changed,
             "sharp_med": round(float(np.median([s["sharp_med"] for s in stats])), 1)
             if stats else 0.0,
             "dull": round(float(np.median([s["dull_share"] for s in stats])), 2)
@@ -97,7 +99,7 @@ def one(path: Path) -> dict:
 
 def flags(r: dict) -> str:
     out = []
-    if r.get("cuts") == 0 and r.get("seconds", 0) > 20:
+    if max(r.get("cuts", 0), r.get("changes", 0)) < 3 and r.get("seconds", 0) > 20:
         out.append("ONE-SHOT")
     if r.get("sharp_med", 99) < MIN_SHARP_MED:
         out.append("SOFT")

@@ -254,8 +254,8 @@ YCbCr Matrix: TV.709
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Hook,{FONT},88,{PRIMARY},{SECONDARY},{OUTLINE},&H80000000,1,0,0,0,100,100,0.5,0,1,6,3,2,70,70,430,1
 Style: HookCard,{FONT},104,{PRIMARY},{PRIMARY},{OUTLINE},&H64000000,1,0,0,0,100,100,0.5,0,1,7,3,5,50,50,0,1
-Style: Cap,{FONT},38,&H00FFFFFF,&H00FFFFFF,{OUTLINE},&H80000000,1,0,0,0,100,100,1,0,1,4,2,8,70,70,310,1
-Style: Lyric,{FONT},54,&H00FFFFFF,&H00FFFFFF,{OUTLINE},&H90000000,1,0,0,0,100,100,0.6,0,1,5,3,2,90,90,330,1
+Style: Cap,{FONT},60,&H00FFFFFF,&H00FFFFFF,{OUTLINE},&H80000000,1,0,0,0,100,100,1,0,1,4,2,8,70,70,310,1
+Style: Lyric,{FONT},76,&H00FFFFFF,&H00FFFFFF,{OUTLINE},&H90000000,1,0,0,0,100,100,0.6,0,1,5,3,2,90,90,330,1
 Style: Brand,{FONT},40,&H00DDFFFF,&H00DDFFFF,{OUTLINE},&H80000000,1,0,0,0,100,100,1,0,1,4,2,7,44,44,40,1
 Style: Title,{FONT},64,&H00FFFFFF,&H00FFFFFF,{OUTLINE},&H80000000,1,0,0,0,100,100,1,0,1,5,2,7,44,44,34,1
 Style: Follow,{FONT},72,&H0020E0FF,&H0020E0FF,{OUTLINE},&H00000000,1,0,0,0,100,100,0.5,0,1,8,4,2,60,60,260,1
@@ -373,8 +373,55 @@ def vertical_art(slug: str, count: int = 12) -> list[Path]:
     import clip_art  # noqa: PLC0415  local drawing, no network
 
     meta = ai_covers._meta(slug)
+    shots = scene_stills(slug, meta.get("genre", ""), count)
+    if len(shots) >= MIN_SHOTS:
+        return shots
     return clip_art.stills(slug, meta.get("mood"), count, VERT,
                            log=lambda m: print(m, file=sys.stderr))
+
+
+SCENE_DIR = ROOT / "library" / "scenes"
+
+
+def scene_stills(slug: str, genre: str, count: int = 12) -> list[Path]:
+    """9:16 crops of the real 2560x1440 scene pictures, one per shot.
+
+    `clip_art` draws procedural abstractions; measured on a fresh render they are
+    dark brown swirls (luma 30-55) with nothing in them to look at, and every
+    channel that gets views has a subject. These are photographs. The genre
+    folder comes first and the rest fill in, so a song still opens on its own
+    shelf when that shelf is deep enough.
+    """
+    from PIL import Image  # noqa: PLC0415  only needed on a render
+
+    if not SCENE_DIR.is_dir():
+        return []
+    folders = [d for d in sorted(x.name for x in SCENE_DIR.iterdir() if x.is_dir())]
+    order = ([genre] if genre in folders else []) + [d for d in folders if d != genre]
+    files: list[Path] = []
+    for d in order:
+        files += sorted((SCENE_DIR / d).glob("*.png"))
+    if len(files) < MIN_SHOTS:
+        return []
+
+    import hashlib  # noqa: PLC0415
+    seed = int(hashlib.sha1(slug.encode()).hexdigest()[:8], 16)
+    picked = [files[(seed + i * 7) % len(files)] for i in range(min(count, len(files)))]
+
+    out_dir = ROOT / "work" / slug / "art"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    made: list[Path] = []
+    for i, src in enumerate(picked):
+        dst = out_dir / f"v{i:02d}-{src.stem}.jpg"
+        if not dst.exists():
+            im = Image.open(src).convert("RGB")
+            w, h = im.size
+            tw = min(w, int(h * 9 / 16))
+            x = (w - tw) // 2
+            im.crop((x, 0, x + tw, h)).resize((1080, 1920), Image.LANCZOS).save(
+                dst, quality=92)
+        made.append(dst)
+    return made
 
 
 def _scrim_png() -> Path:
@@ -582,7 +629,11 @@ def render(slug: str, *, mix: str = "song", out_dir: Path | None = None,
         args = [*inputs,
                 "-ss", f"{start:.3f}", "-i", str(audio),
                 "-filter_complex", graph
-                + f";[{audio_idx}:a]loudnorm=I=-14:TP=-2.0:LRA=11,"
+                # Every master measures 0.3-1.0% of its energy above 5 kHz, so
+                # the mix reads as dark and closed. A shelf before the limiter
+                # opens it; measured on 29-takorn-kong-fa, 2026-12-03.
+                + f";[{audio_idx}:a]treble=g=6:f=6000,"
+                  f"loudnorm=I=-14:TP=-2.0:LRA=11,"
                   f"alimiter=limit=0.7:level=0[aout]",
                 "-map", "[v]", "-map", "[aout]",
                 "-t", f"{length:.3f}",
