@@ -1,6 +1,7 @@
 {
   "id": "969ce94f1f96",
   "cmd": "netsh wlan disconnect interface='Wi-Fi' | Out-Null; netsh interface ip set address name='Wi-Fi' source=dhcp | Out-Null; netsh wlan delete profile name='RelayPro-4818' interface='Wi-Fi' | Out-Null; Start-Sleep -Seconds 2; 'wifi: ' + ((netsh wlan show interfaces | Select-String 'State').Line.Trim()); 'ip: ' + ((Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress -join ',')",
-  "state": "pending",
-  "created": "2026-12-03T01:44:49Z"
+  "state": "done",
+  "created": "2026-12-03T01:44:49Z",
+  "doneAt": "2026-12-03T01:44:55Z"
 }
