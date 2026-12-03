@@ -1,7 +1,6 @@
 {
-  "id": "65d99ea9f7b9",
-  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 400; $p.ReadExisting() | Out-Null; $t0=Get-Date; $p.WriteLine('M3'); Start-Sleep -Milliseconds 300; $p.WriteLine('P2'); Start-Sleep -Milliseconds 200; $p.WriteLine('D1'); Start-Sleep -Milliseconds 300; $p.WriteLine('G'); $end=(Get-Date).AddSeconds(200); $buf=''; while((Get-Date) -lt $end){ if($p.BytesToRead -gt 0){ $buf += $p.ReadExisting() }; Start-Sleep -Milliseconds 100 }; $p.Close(); $buf -replace '[?]{3,}',''",
-  "state": "done",
-  "created": "2026-12-03T02:21:48Z",
-  "doneAt": "2026-12-03T02:21:57Z"
+  "id": "323364c38663",
+  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 400; $p.ReadExisting() | Out-Null; $t0=Get-Date; $p.WriteLine('X'); Start-Sleep -Milliseconds 500; $p.WriteLine('M3'); $end=(Get-Date).AddSeconds(140); $buf=''; while((Get-Date) -lt $end){ if($p.BytesToRead -gt 0){ $chunk=$p.ReadExisting(); foreach($ln in ($chunk -split \"`n\")){ if($ln.Trim()){ $buf += ('[' + [int]((Get-Date)-$t0).TotalSeconds + 's] ' + $ln.Trim() + \"`n\") } } }; Start-Sleep -Milliseconds 100 }; $p.Close(); $buf -replace '[?]{3,}',''",
+  "state": "pending",
+  "created": "2026-12-03T02:25:53Z"
 }
