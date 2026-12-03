@@ -1,10 +1,10 @@
 {
-  "id": "bd58abed6145",
+  "id": "7ec7a14f7db0",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T00:52:51Z",
+  "at": "2026-12-03T00:53:07Z",
   "rc": 0,
-  "out": "272\r\n",
+  "out": "91116C499CA5B0EA46B2ED067491F8A2871BD4B849A69E1257C4A85D951FB068\r\n",
   "err": "",
-  "seconds": 0.56,
-  "cmd": "$p='C:/Users/User/Documents/Arduino/SmartRelayPro/ds18.h'; $d=Split-Path $p; if(!(Test-Path $d)){New-Item -ItemType Directory -Force -Path $d | Out-Null}; $b=[Convert]::FromBase64String('I2lmbmRlZiBEUzE4X0gKI2RlZmluZSBEUzE4X0gKCiNpbmNsdWRlIDxBcmR1aW5vLmg+CgovLyBEUzE4QjIwIG9uIHRoZSBib2FyZCdzIDEtV2lyZSBwb3J0IChKMTcgLyBKMTgpLiBUaGUgYm9hcmQgY2FycmllcyB0aGUgNC43awovLyBwdWxsLXVwIGFscmVhZHksIHNvIHRoZSBzZW5zb3IgcGx1Z3MgaW4gd2l0aCBubyBleHRyYSBwYXJ0cy4KI2RlZmluZSBEUzE4X1BJTiA0Cgpib29sIGRzMThCZWdpbigpOwpib29sIGRzMThSZWFkKGZsb2F0ICZjZWxzaXVzKTsKCiNlbmRpZgo='); $fs=[IO.File]::Open($p,[IO.FileMode]::Create); $fs.Write($b,0,$b.Length); $fs.Close(); (Get-Item $p).Length"
+  "seconds": 0.61,
+  "cmd": "(Get-FileHash -Algorithm SHA256 -Path 'C:/Users/User/Documents/Arduino/SmartRelayPro/ds18.h').Hash"
 }
