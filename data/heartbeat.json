@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-03T09:24:02.762177+00:00",
-  "board_gap_h": 5.02,
+  "checked_at": "2026-12-03T09:24:54.168051+00:00",
+  "board_gap_h": 0.01,
   "rails": {
     "AX Rail Watchdog": {
       "last_at": "2026-12-03T04:22:32Z",
@@ -48,8 +48,7 @@
   ],
   "alerts": [
     "AX Roblox Live State: cron has never fired (only manual runs)",
-    "AX Roblox Live State: never ran",
-    "heartbeat: the board itself was dark for 5.02h"
+    "AX Roblox Live State: never ran"
   ],
   "ok": false
 }
