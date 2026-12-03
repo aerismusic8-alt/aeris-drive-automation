@@ -1,7 +1,6 @@
 {
-  "id": "de21400708fa",
-  "cmd": "ipconfig /release 'Wi-Fi' | Out-Null; New-NetIPAddress -InterfaceAlias 'Wi-Fi' -IPAddress 192.168.4.50 -PrefixLength 24 -ErrorAction SilentlyContinue | Out-Null; Start-Sleep -Seconds 2; (Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress; '--- state ---'; (Invoke-WebRequest -Uri http://192.168.4.1/api/state -UseBasicParsing -TimeoutSec 10).Content",
-  "state": "done",
-  "created": "2026-12-03T01:43:42Z",
-  "doneAt": "2026-12-03T01:43:47Z"
+  "id": "b405260e45c7",
+  "cmd": "Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4 -ErrorAction SilentlyContinue | Remove-NetIPAddress -Confirm:$false -ErrorAction SilentlyContinue; netsh interface ip set address name='Wi-Fi' source=static address=192.168.4.50 mask=255.255.255.0 gateway=none | Out-Null; Start-Sleep -Seconds 3; (Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress; '--- ping ---'; (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet); '--- state ---'; (Invoke-WebRequest -Uri http://192.168.4.1/api/state -UseBasicParsing -TimeoutSec 10).Content",
+  "state": "pending",
+  "created": "2026-12-03T01:44:15Z"
 }
