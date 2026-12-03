@@ -18,7 +18,7 @@ name: AX Brain Wake
 
 on:
   schedule:
-    - cron: '*/5 * * * *'  # TEST 2026-12-03: every 5 min, 6 runs, then hourly
+    - cron: '0 * * * *'    # hourly — the watch
     - cron: '0 1 * * *'    # 08:00 ICT — audit the night's output
     - cron: '0 7 * * *'    # 14:00 ICT — one deep gap
     - cron: '0 14 * * *'   # 21:00 ICT — verify the day, write memory
@@ -52,7 +52,7 @@ concurrency:
 jobs:
   watch:
     if: >
-      (github.event_name == 'schedule' && github.event.schedule == '*/5 * * * *') ||
+      (github.event_name == 'schedule' && github.event.schedule == '0 * * * *') ||
       github.event_name == 'workflow_run' ||
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'watch')
     runs-on: ubuntu-latest
@@ -87,7 +87,7 @@ jobs:
 
   think:
     if: >
-      (github.event_name == 'schedule' && github.event.schedule != '*/5 * * * *') ||
+      (github.event_name == 'schedule' && github.event.schedule != '0 * * * *') ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure') ||
       (github.event_name == 'workflow_dispatch' && inputs.mode != 'watch')
     runs-on: ubuntu-latest
