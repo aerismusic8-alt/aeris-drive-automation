@@ -1,10 +1,10 @@
 {
-  "id": "a2a56323b752",
+  "id": "2effbe52245c",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T02:04:23Z",
+  "at": "2026-12-03T02:04:59Z",
   "rc": 0,
-  "out": "\r\nLeaving...\r\nHard resetting via RTS pin...\r\nNew upload port: COM3 (serial)\r\n",
+  "out": "STATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=MANUAL screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n\r\n",
   "err": "",
-  "seconds": 21.15,
-  "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:HOMEDRIVE='C:'; $env:HOMEPATH='\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; & 'C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe' upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir C:\\AX-Runtime\\build-pro --config-file C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml 2>&1 | Select-Object -Last 4"
+  "seconds": 2.47,
+  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $p.WriteLine('S'); Start-Sleep -Milliseconds 900; $s=$p.ReadExisting(); $p.Close(); $s -replace '[?]{3,}',''"
 }
