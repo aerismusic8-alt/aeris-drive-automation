@@ -1,6 +1,7 @@
 {
   "id": "aaf4453db3a1",
   "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 400; $p.ReadExisting() | Out-Null; $p.WriteLine('X'); Start-Sleep -Milliseconds 300; $p.WriteLine('P2'); Start-Sleep -Milliseconds 300; $p.WriteLine('D1'); Start-Sleep -Milliseconds 300; $t0=Get-Date; $p.WriteLine('M3'); $log=''; for($i=0; $i -lt 8; $i++){ Start-Sleep -Seconds 20; $p.ReadExisting() | Out-Null; $p.WriteLine('S'); Start-Sleep -Milliseconds 600; $s=$p.ReadExisting(); $ch='?'; if($s -match 'CH1=(\\w+)'){ $ch=$Matches[1] }; $log += ('t=' + [int]((Get-Date)-$t0).TotalSeconds + 's CH1=' + $ch + \"`n\") }; $p.Close(); $log",
-  "state": "pending",
-  "created": "2026-12-03T02:48:09Z"
+  "state": "done",
+  "created": "2026-12-03T02:48:09Z",
+  "doneAt": "2026-12-03T02:48:12Z"
 }
