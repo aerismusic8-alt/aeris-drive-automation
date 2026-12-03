@@ -33,6 +33,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SELF_DEV = ROOT / "music938-1" / "work" / "self-dev.json"
 ORDER = ROOT / "music938-1" / "work" / "brain-order.json"
 LOG = ROOT / "music938-1" / "work" / "brain-log.jsonl"
+WATCH_STATE = ROOT / "music938-1" / "work" / "watchdog-state.json"
+# an unresolved finding escalates once, then waits: a silence that lasts six
+# hours must not start six conversations
+COOLDOWN = {0: 6.0, 1: 12.0, 2: 24.0}
 API = "https://app.all-hands.dev/api/v1/app-conversations"
 START_TASKS = "https://app.all-hands.dev/api/v1/app-conversations/start-tasks"
 REPO = "aerismusic8-alt/aeris-drive-automation"
@@ -134,37 +138,18 @@ closes a gap on a guess.
 def write_order(order: dict) -> None:
     ORDER.write_text(json.dumps(order, ensure_ascii=False, indent=1) + "\n")
     LOG.parent.mkdir(parents=True, exist_ok=True)
-    # POST answers with a start task, not a conversation. Poll it until it is
-    # READY and record the real app_conversation_id — passing a start-task id to
-    # the conversation endpoints returns [null], which reads like a failed wake.
-    if not started.get("app_conversation_id") and started.get("id"):
-        for _ in range(40):
-            time.sleep(5)
-            poll = urllib.request.Request(
-                f"{START_TASKS}?ids={started['id']}",
-                headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
-            try:
-                with urllib.request.urlopen(poll, timeout=60) as resp:
-                    body = json.loads(resp.read() or b"[]")
-            except urllib.error.HTTPError:
-                continue
-            items = body if isinstance(body, list) else body.get("items", [])
-            if items and items[0]:
-                started.update(items[0])
-                if started.get("app_conversation_id") or started.get("status") == "READY":
-                    break
-
     with LOG.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps({"at": order["wake"], "event": "ordered",
                              "gap": order["gap"]}, ensure_ascii=False) + "\n")
 
 
-def start(order: dict) -> dict:
+def start(order: dict, prompt: str | None = None) -> dict:
     key = os.environ.get("OPENHANDS_CLOUD_API_KEY") or os.environ.get("OPENHANDS_API_KEY")
     if not key:
         raise SystemExit("no OPENHANDS_API_KEY in the environment")
     body = json.dumps({
-        "initial_message": {"content": [{"type": "text", "text": prompt_for(order)}]},
+        "initial_message": {"content": [{"type": "text",
+                                         "text": prompt or prompt_for(order)}]},
         "selected_repository": REPO,
         "selected_branch": "main",
         "title": f"AR wake: {order['gap']}"[:80],
@@ -206,6 +191,55 @@ def start(order: dict) -> dict:
     return started
 
 
+def watch_order(findings: list[dict]) -> dict:
+    lines = "\n".join(f"- [{('HIGH','MED','LOW')[min(f['severity'], 2)]}] {f['what']}"
+                       f"\n  {f['detail']}" for f in findings)
+    top = findings[0]
+    return {
+        "wake": now(), "gap": top["key"], "status": "watch",
+        "evidence": top["what"], "seen": 1, "attempts": 0,
+        "findings": findings,
+        "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the "
+                      "next run — fixed at the cause, not silenced",
+        "rules": [
+            "free only — no paid API, no credits",
+            "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do "
+            "not publish, render or enable anything",
+            "never ask K for a Google login; recover the session from the vault",
+            "fix the cause; never disable, rename or weaken the check that found it",
+            "one finding per wake — take the highest severity and leave the rest "
+            "for the next one",
+        ],
+    }
+
+
+def watch_prompt(order: dict) -> str:
+    findings = "\n".join(f"- [{('HIGH','MED','LOW')[min(f['severity'], 2)]}] "
+                          f"{f['what']}\n  {f['detail']}" for f in order["findings"])
+    rules = "\n".join(f"- {r}" for r in order["rules"])
+    return f"""You are AR, woken by the hourly watchdog in aeris-drive-automation.
+
+The watchdog found this:
+{findings}
+
+Fix the highest-severity one. Acceptance: it stops appearing in
+`python3 ops/watchdog.py` because the cause is gone — not because the check was
+weakened, disabled or renamed.
+
+Start by reading .openhands/CHARTER.md, running `python3 ops/brief.py`, and
+reading `.agents/skills/ax-account/SKILL.md`. Then find out *why* from the
+artifact (the run log, the workflow file, the ledger) — never from memory.
+
+Rules:
+{rules}
+
+When done: record what you found and did in music938-1/work/self-dev.json and in
+today's .openhands/memory/YYYY-MM-DD.md, commit and push. If the cause is outside
+our control (for example GitHub not firing a schedule), say so plainly and write
+down what would have to change — that is a complete answer, not a failure.
+"""
+
+
 def last_wake_age_hours() -> float:
     if not LOG.exists():
         return 1e9
@@ -240,12 +274,43 @@ def main() -> int:
     ap.add_argument("--order", action="store_true", help="write the order only")
     ap.add_argument("--wake", action="store_true", help="write the order and start it")
     ap.add_argument("--log", action="store_true", help="show past wakes")
+    ap.add_argument("--watch", action="store_true",
+                    help="hourly watch: check, and wake only for something wrong")
     ap.add_argument("--gap", help="force a gap id instead of choosing")
+    ap.add_argument("--dry-run", action="store_true", help="decide but do not start")
     ap.add_argument("--min-gap-hours", type=float, default=4.0,
                     help="refuse to wake if the last wake was this recent")
     a = ap.parse_args()
     if a.log:
         return show_log()
+
+    if a.watch:
+        import watchdog  # noqa: PLC0415  local module
+
+        doc = watchdog.check()
+        if doc["green"]:
+            print(f"{doc['at']}  green — nothing dead, nothing silent")
+            return 0
+        state = json.loads(WATCH_STATE.read_text(encoding="utf-8")) if WATCH_STATE.exists() else {}
+        fresh = [f for f in doc["findings"]
+                 if last_wake_age_hours() >= COOLDOWN.get(f["severity"], 12.0)
+                 or f["key"] not in state]
+        for f in doc["findings"]:
+            print(f"{('HIGH','MED','LOW')[min(f['severity'], 2)]:<5} {f['what']}")
+        if not fresh:
+            print("all findings are inside their cooldown — not waking again")
+            return 0
+        order = watch_order(fresh)
+        order["prompt_kind"] = "watch"
+        write_order(order)
+        if a.dry_run:
+            print("dry run — not starting a conversation")
+            return 0
+        started = start(order, watch_prompt(order))
+        state.update({f["key"]: now() for f in fresh})
+        WATCH_STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n")
+        print(f"started:    {started.get('app_conversation_id') or started.get('id')}")
+        return 0
 
     if not SELF_DEV.exists():
         raise SystemExit(f"no {SELF_DEV} — nothing to wake for")

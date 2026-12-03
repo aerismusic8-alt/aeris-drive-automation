@@ -248,3 +248,5 @@ music938-1/library/aiart/*.jpg
 !music938-1/work/reference-profiles/*.json
 !music938-1/work/brain-order.json
 !music938-1/work/brain-log.jsonl
+!music938-1/work/watchdog.json
+!music938-1/work/watchdog-state.json

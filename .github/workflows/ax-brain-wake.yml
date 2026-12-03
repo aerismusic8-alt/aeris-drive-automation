@@ -1,17 +1,21 @@
 name: AX Brain Wake
 
-# The brain's alarm clock. Three fixed wakes a day plus one when a rail fails.
+# Two kinds of waking, because they have different jobs and different costs.
 #
-# Why three and not twenty-four: a wake is a cold start — a new conversation that
-# re-reads CHARTER, the brief and the skill card before it can think — and it buys
-# at most one closed gap. Waking more often than one gap takes produces half-done
-# work, competing sandboxes and no continuity. Waking less lets a gap rot for a
-# day. 08:00 reads what the overnight rails produced, 14:00 is the deep one,
-# 21:00 verifies the day and writes the memory. A failure is the fourth wake,
-# because that is the moment the brain is actually needed.
+# WATCH — every hour, on K's instruction (2026-12-03): catch the death, the
+# silence and the things we did not expect. It runs `ops/watchdog.py`, which is a
+# script, and only starts a conversation when something is actually wrong. A
+# green hour costs one 40-second job. An unresolved finding escalates once and
+# then waits out its cooldown, so a six-hour silence cannot start six
+# conversations.
+#
+# THINK — three times a day: 08:00 reads what the overnight rails produced,
+# 14:00 takes one deep gap, 21:00 verifies the day. The count follows how long one
+# gap takes (~30-60 min), not how often a timer can fire.
 
 on:
   schedule:
+    - cron: '0 * * * *'    # hourly — the watch
     - cron: '0 1 * * *'    # 08:00 ICT — audit the night's output
     - cron: '0 7 * * *'    # 14:00 ICT — one deep gap
     - cron: '0 14 * * *'   # 21:00 ICT — verify the day, write memory
@@ -34,23 +38,52 @@ concurrency:
   cancel-in-progress: false    # never kill a wake mid-thought
 
 jobs:
-  wake:
-    # a scheduled or manual wake always runs; an event wake only when the rail failed
+  watch:
+    if: github.event_name == 'schedule' && github.event.schedule == '0 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Is anything dead or silent?
+        env:
+          AX_GH_TOKEN: ${{ secrets.AX_GH_TOKEN }}
+          OPENHANDS_API_KEY: ${{ secrets.OPENHANDS_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # a green hour must not need the OpenHands key; a red one must not run
+          # without it, or the alarm fires into an empty room
+          python3 ops/brain.py --watch
+      - name: Keep the record
+        if: always()
+        run: |
+          git config user.name openhands
+          git config user.email openhands@all-hands.dev
+          git add -f music938-1/work/watchdog.json music938-1/work/watchdog-state.json \
+                     music938-1/work/brain-order.json music938-1/work/brain-log.jsonl || true
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "brain: watchdog record ($(date -u +%FT%TZ))"
+            git push
+          fi
+
+  think:
     if: >
-      github.event_name != 'workflow_run' ||
-      github.event.workflow_run.conclusion == 'failure'
+      (github.event_name == 'schedule' && github.event.schedule != '0 * * * *') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure') ||
+      github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
       - name: Decide what is worth waking for
         run: python3 ops/brain.py --order
-
       - name: Wake
         env:
           OPENHANDS_API_KEY: ${{ secrets.OPENHANDS_API_KEY }}
@@ -60,7 +93,6 @@ jobs:
             exit 0
           fi
           python3 ops/brain.py --wake
-
       - name: Keep the record of what woke and why
         if: always()
         run: |

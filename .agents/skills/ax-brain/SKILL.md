@@ -40,6 +40,28 @@ measured session on 2026-12-03 closed one gap in 30-60 minutes of wall clock.
 `--min-gap-hours 4` refuses a wake that arrives before the previous one could
 have finished. That guard is the difference between a brain and a twitch.
 
+## The hourly watch (K, 2026-12-03)
+
+K asked for a wake every hour, to catch "the death, the silence and the things we
+did not expect". That is a different job from closing a gap, so it is a different
+wake:
+
+- **`ops/watchdog.py`** runs every hour and is a *script*, not a conversation: a
+  rail that failed, a rail that has gone quiet for 3x its own observed cadence,
+  nothing published for 26 h, an artifact gone stale, an open gap older than 48 h.
+- **`ops/brain.py --watch`** starts a conversation only when there is a finding,
+  and each finding escalates once then waits out a cooldown (HIGH 6 h, MED 12 h,
+  LOW 24 h). A six-hour silence must not start six conversations.
+- The hourly path costs a 40-second job on a green hour.
+
+Two calibration lessons, both found by running it:
+
+- **The cron is not a promise.** GitHub fires schedules best-effort; this repo's
+  `0 */4 * * *` produce rail actually ran every 9-23 h. Judging "dead" against the
+  YAML flagged 8 healthy rails. The test is the rail's own recent median gap.
+- **A weekly job is not a dead job.** Comparing everything against 26 h made every
+  weekly audit a false alarm, which is how an alarm becomes wallpaper.
+
 ## Commands
 
 ```bash
@@ -47,6 +69,9 @@ python3 ops/brain.py --order      # decide, write music938-1/work/brain-order.js
 python3 ops/brain.py --wake       # decide and start the conversation
 python3 ops/brain.py --log        # how many wakes, and what they ordered
 python3 ops/brain.py --gap <id>   # force one gap (for testing)
+python3 ops/watchdog.py           # the hourly check, on demand
+python3 ops/brain.py --watch      # check, and wake only for something wrong
+python3 ops/brain.py --watch --dry-run
 ```
 
 `work/brain-log.jsonl` is the evidence. It records every order and every started
