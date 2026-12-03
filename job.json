@@ -1,7 +1,6 @@
 {
-  "id": "3e16a2f15891",
-  "cmd": "$w = netsh wlan show interfaces | Out-String; (($w -split \"`n\") | Where-Object { $_ -match 'SSID|Signal|Channel|State|Receive rate' }) -join ' | '; 'nb: ' + ((Get-NetNeighbor -IPAddress 192.168.4.1 -ErrorAction SilentlyContinue | ForEach-Object { $_.State + '/' + $_.LinkLayerAddress }) -join ','); 'arp: ' + ((arp -a 192.168.4.1 | Select-String '192.168.4.1').Line)",
-  "state": "done",
-  "created": "2026-12-03T03:12:22Z",
-  "doneAt": "2026-12-03T03:12:25Z"
+  "id": "faa06b59068b",
+  "cmd": "((Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' } | ForEach-Object { $_.InterfaceAlias + '=' + $_.IPAddress }) -join ' ; '); 'rt: ' + ((Get-NetRoute -DestinationPrefix '192.168.4.0/24' | ForEach-Object { $_.InterfaceAlias }) -join ',')",
+  "state": "pending",
+  "created": "2026-12-03T03:12:42Z"
 }
