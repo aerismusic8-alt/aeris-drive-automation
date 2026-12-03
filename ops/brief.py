@@ -17,8 +17,10 @@ row is data, and a guess is how a session decides on stale facts.
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -88,6 +90,29 @@ def compass_state() -> str:
     return out.splitlines()[-1].strip() if ok and out else f"unknown ({out[:60]})"
 
 
+def board_state() -> str:
+    """The watchdog's own age — a green board that stopped writing is not green.
+
+    On 2026-12-03 the committed board was 714 h old and still said `ok: true`,
+    because the runner wrote it and never committed it. A cold session that
+    trusts the file without its age would repeat that mistake.
+    """
+    path = ROOT / "data" / "heartbeat.json"
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "missing (no board has ever been committed)"
+    try:
+        at = datetime.fromisoformat(str(d.get("checked_at", "")).replace("Z", "+00:00"))
+        age_h = (datetime.now(timezone.utc) - at).total_seconds() / 3600
+    except ValueError:
+        return "unreadable checked_at"
+    alerts = d.get("alerts") or []
+    state = "ok" if d.get("ok") else f"{len(alerts)} alert(s)"
+    verdict = "TRUST" if age_h <= 4 else "DO NOT TRUST — the board is dark"
+    return f"{age_h:.1f}h old, {state} — {verdict}"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -101,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"publish hold: {hold_state()}")
     print(f"compass     : {compass_state()}")
     print(f"login vault : {vault_state()}")
+    print(f"watchdog    : {board_state()}")
     print("catalogue   :")
     for line in catalogue(a.full):
         print(f"  {line}")

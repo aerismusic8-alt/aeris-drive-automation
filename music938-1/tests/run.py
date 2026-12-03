@@ -10172,6 +10172,39 @@ def test_relaypro_tab_colour_persists() -> None:
     assert res.returncode == 0, f"{res.stdout}\n{res.stderr}"
 
 
+def test_brief_refuses_a_dark_board() -> None:
+    """A board that stopped writing must not read as healthy.
+
+    On 2026-12-03 the committed `data/heartbeat.json` was 714 h old and still said
+    `ok: true`, because the runner wrote the board and never committed it. The
+    brief is what a cold session reads first, so it has to print the board's age
+    and refuse to trust a stale one.
+    """
+    import brief  # noqa: PLC0415
+    import tempfile  # noqa: PLC0415
+    from datetime import datetime, timedelta, timezone
+
+    now = datetime.now(timezone.utc)
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "data").mkdir()
+        old_root, brief.ROOT = brief.ROOT, root
+        try:
+            board = root / "data" / "heartbeat.json"
+            board.write_text(json.dumps({"checked_at": (now - timedelta(hours=30)).isoformat(),
+                                         "ok": True, "alerts": []}))
+            stale = brief.board_state()
+            assert "DO NOT TRUST" in stale, stale
+            assert "30" in stale, stale
+            board.write_text(json.dumps({"checked_at": now.isoformat(),
+                                         "ok": True, "alerts": []}))
+            assert "TRUST" in brief.board_state().split("—")[-1], brief.board_state()
+            board.unlink()
+            assert "missing" in brief.board_state()
+        finally:
+            brief.ROOT = old_root
+
+
 def test_fb_page_spends_its_slots_on_video() -> None:
     """The Page posts its Reels before its stills.
 
@@ -11078,6 +11111,7 @@ def main() -> int:
     test_commission_offer_names_the_live_page()
     test_pc1_put_retries_conflict()
     test_relaypro_tab_colour_persists()
+    test_brief_refuses_a_dark_board()
     test_fb_page_spends_its_slots_on_video()
     test_paused_lanes_never_ask_k()
     test_memory_guard()

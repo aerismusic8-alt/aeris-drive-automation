@@ -74,17 +74,21 @@ jobs:
       # The cooldown has to outlive the runner, or a long outage pages every hour.
       # A committed file is used rather than actions/cache because the repo's other
       # hourly job already commits its state and a cache entry can be evicted.
-      - name: Record the alert cooldown
+      # The board has to be committed, not just written: the runner's copy dies
+      # with the job, and on 2026-12-03 the committed file was a month old while
+      # still claiming `ok: true`. `ops/brief.py` now prints its age, so a stale
+      # board reads as "do not trust", and this step keeps that age small.
+      - name: Record the alert cooldown and the board
         if: always()
         run: |
           set -euo pipefail
-          if git diff --quiet -- data/ax-watchdog-state.json; then
+          if git diff --quiet -- data/ax-watchdog-state.json data/heartbeat.json; then
             echo "no change to record"
             exit 0
           fi
           git config user.name  "ax-watchdog"
           git config user.email "ax-watchdog@users.noreply.github.com"
-          git add data/ax-watchdog-state.json
-          git commit -m "data(watchdog): alert cooldown $(date -u +%Y-%m-%dT%H:%MZ)"
+          git add data/ax-watchdog-state.json data/heartbeat.json
+          git commit -m "data(watchdog): board $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push

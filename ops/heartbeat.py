@@ -150,6 +150,22 @@ def _pending_repairs() -> int:
                if r.get("thumb_ok") is False or r.get("playlist_ok") is False)
 
 
+BOARD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                      "data", "heartbeat.json")
+# The board is meant to be written hourly. Twice that is the point at which a
+# missing file stops being "a late run" and starts being "the monitor is off".
+BOARD_GAP_H = 2.0
+
+
+def _previous_checked_at() -> str:
+    """When the committed board was last written, or "" when there is none."""
+    try:
+        with open(BOARD, encoding="utf-8") as f:
+            return json.load(f).get("checked_at", "") or ""
+    except (OSError, ValueError):
+        return ""
+
+
 def collect() -> dict:
     now = datetime.now(timezone.utc)
     rails: dict[str, dict] = {}
@@ -220,6 +236,22 @@ def collect() -> dict:
     # The repair script records `thumb_ok`/`playlist_ok` on each ledger row; a
     # row still false is a real defect the run history cannot show, so the board
     # reports it and a pending repair cannot sit unnoticed for days.
+    # The board is the one thing that says "everything else is awake", so its own
+    # silence is the worst failure it can have: on 2026-12-03 the committed file
+    # was a month old and still said `ok: true`, because the runner wrote it but
+    # never committed it. A gap wider than two cron intervals is an alert in its
+    # own right, not a footnote.
+    prev = _previous_checked_at()
+    gap_h = None
+    if prev:
+        try:
+            gap_h = round((now - datetime.fromisoformat(
+                prev.replace("Z", "+00:00"))).total_seconds() / 3600, 2)
+        except ValueError:
+            gap_h = None
+    if gap_h is not None and gap_h > BOARD_GAP_H:
+        alerts.append(f"heartbeat: the board itself was dark for {gap_h}h")
+
     pending = _pending_repairs()
     if pending:
         alerts.append(f"music: {pending} release(s) waiting on a thumbnail/playlist repair")
@@ -236,6 +268,7 @@ def collect() -> dict:
 
     return {
         "checked_at": now.isoformat(),
+        "board_gap_h": gap_h,
         "rails": rails,
         "red_last_24h": red24,
         "alerts": alerts,
