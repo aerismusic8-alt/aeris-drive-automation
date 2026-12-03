@@ -1,12 +1,23 @@
 {
-  "at": "2026-12-02T05:59:59+00:00",
+  "at": "2026-12-03T10:30:00+00:00",
   "channel": "ch3",
   "channel_stats": {
     "subs": 15,
-    "views": 3861,
+    "views": 3893,
     "videos": 62
   },
   "videos": {
+    "K7NjtW5YrzE": {
+      "video_id": "K7NjtW5YrzE",
+      "slug": "01-khon-di-thi-chak-pai",
+      "kind": "song",
+      "public": true,
+      "title": "คนดีที่จากไป 💔 | MV เต็มเพลง",
+      "published": "2026-11-29T12:02:43Z",
+      "views": 68,
+      "likes": 0,
+      "comments": 0
+    },
     "msgz1QSlw6s": {
       "video_id": "msgz1QSlw6s",
       "slug": "02-rak-thi-mai-mi-wan-chop",
@@ -16,6 +27,17 @@
       "published": "2026-11-04T07:54:50Z",
       "views": 50,
       "likes": 0,
+      "comments": 0
+    },
+    "_MntwwVwBhU": {
+      "video_id": "_MntwwVwBhU",
+      "slug": "03-khit-thueng-thoe-thuk-khuen",
+      "kind": "song",
+      "public": true,
+      "title": "คิดถึงเธอทุกคืน 💔 | MV เต็มเพลง",
+      "published": "2026-11-30T17:52:33Z",
+      "views": 49,
+      "likes": 1,
       "comments": 0
     },
     "5jkqF21D5i4": {
@@ -62,6 +84,17 @@
       "likes": 0,
       "comments": 0
     },
+    "A1IR-b8ZCcI": {
+      "video_id": "A1IR-b8ZCcI",
+      "slug": "06-doen-khon-diao",
+      "kind": "short",
+      "public": true,
+      "title": "เดินคนเดียว | ร้องต่อไหม? #Shorts",
+      "published": "2026-11-19T18:23:02Z",
+      "views": 1316,
+      "likes": 5,
+      "comments": 0
+    },
     "XMbDw6ggVe4": {
       "video_id": "XMbDw6ggVe4",
       "slug": "spk-bedroom-03",
@@ -80,7 +113,7 @@
       "public": true,
       "title": "ตะโกนก้องฟ้า — ซิมโฟนิกร็อก อลังการ ดุดัน ทรงพลัง",
       "published": "2026-11-08T14:59:40Z",
-      "views": 9,
+      "views": 10,
       "likes": 0,
       "comments": 0
     },
@@ -147,6 +180,28 @@
       "title": "สาวนาคอยพี่ — เพลงให้กำลังใจ เริ่มวันใหม่",
       "published": "2026-11-12T00:03:35Z",
       "views": 2,
+      "likes": 0,
+      "comments": 0
+    },
+    "0odhiX5ZS94": {
+      "video_id": "0odhiX5ZS94",
+      "slug": "24-yut-mai-yom",
+      "kind": "song",
+      "public": true,
+      "title": "ยืนหยัดไม่ยอม — เพลงปลุกใจ ออกกำลังกาย",
+      "published": "2026-11-12T04:03:38Z",
+      "views": 2,
+      "likes": 0,
+      "comments": 0
+    },
+    "mdnRFGciK9w": {
+      "video_id": "mdnRFGciK9w",
+      "slug": "07-huachai-si-thao",
+      "kind": "song",
+      "public": true,
+      "title": "หัวใจสีเทา — มิวสิควีดีโอ เพลงเศร้าอกหัก ฟังตอนดึก",
+      "published": "2026-11-22T05:30:03Z",
+      "views": 3,
       "likes": 0,
       "comments": 0
     },
@@ -315,6 +370,17 @@
       "likes": 0,
       "comments": 0
     },
+    "gmsfqVjSsTo": {
+      "video_id": "gmsfqVjSsTo",
+      "slug": "ambient-sleep",
+      "kind": "compilation",
+      "public": true,
+      "title": "เพลงกล่อมนอน 8 ชั่วโมง | เพลงผ่อนคลายหลับสบาย AERIS Music",
+      "published": "2026-11-09T14:17:39Z",
+      "views": 14,
+      "likes": 0,
+      "comments": 0
+    },
     "1HBzZv9J-2g": {
       "video_id": "1HBzZv9J-2g",
       "slug": "compilation-chill",
@@ -389,6 +455,17 @@
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.3 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-11-26T14:37:54Z",
       "views": 1,
+      "likes": 0,
+      "comments": 0
+    },
+    "pXXOuHVca80": {
+      "video_id": "pXXOuHVca80",
+      "slug": "volume-004",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.4 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-02T14:14:48Z",
+      "views": 65,
       "likes": 0,
       "comments": 0
     }
