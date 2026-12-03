@@ -40,7 +40,7 @@ THUMBS = ROOT / "library" / "thumbs"
 STATE = ROOT / "work" / "mood-clips-state.json"
 # Bump to force a re-render after a renderer change; `--once` skips a mood whose
 # clip is already on disk at this version.
-STATE_VERSION = 3
+STATE_VERSION = 4
 
 W, H, FPS = 1080, 1920, 30
 # Well under the 60 s Shorts ceiling; long enough to hear the harmony turn once.
