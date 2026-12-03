@@ -1,10 +1,10 @@
 {
-  "id": "4a1e1116a703",
+  "id": "de21400708fa",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T01:43:21Z",
+  "at": "2026-12-03T01:43:47Z",
   "rc": 0,
-  "out": "\r\nThere is 1 interface on the system: \r\n\r\n    Name                   : Wi-Fi\r\n    Description            : Realtek RTL8192CU Wireless LAN 802.11n USB 2.0 Network Adapter\r\n    GUID                   : 15a523d1-362e-47f6-b974-7a53d70c23ec\r\n    Physical address       : 5c:f3:70:51:9a:36\r\n    Interface type         : Primary\r\n    State                  : connected\r\n    SSID                   : RelayPro-4818\r\n    AP BSSID               : e4:65:b8:e7:48:19\r\n    Band                   : 2.4 GHz\r\n    Channel                : 1\r\n    Network type           : Infrastructure\r\n    Radio type             : 802.11n\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Connection mode        : Profile\r\n    Receive rate (Mbps)    : 300\r\n    Transmit rate (Mbps)   : 150\r\n    Signal                 : 100% \r\n    Profile                : RelayPro-4818 \r\n    QoS MSCS Configured         : 0\r\n    QoS Map Configured          : 0\r\n    QoS Map Allowed by Policy   : 0\r\n\r\n\r\n169.254.255.6\r\n--- ping ---\r\nFalse\r\n",
+  "out": "The operation has timed out. 192.168.4.50\r\n169.254.255.6\r\n--- state ---\r\n",
   "err": "",
-  "seconds": 11.18,
-  "cmd": "netsh wlan show interfaces | Out-String; (Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress; '--- ping ---'; (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet)"
+  "seconds": 15.03,
+  "cmd": "ipconfig /release 'Wi-Fi' | Out-Null; New-NetIPAddress -InterfaceAlias 'Wi-Fi' -IPAddress 192.168.4.50 -PrefixLength 24 -ErrorAction SilentlyContinue | Out-Null; Start-Sleep -Seconds 2; (Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress; '--- state ---'; (Invoke-WebRequest -Uri http://192.168.4.1/api/state -UseBasicParsing -TimeoutSec 10).Content"
 }
