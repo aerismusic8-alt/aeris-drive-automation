@@ -1,6 +1,7 @@
 {
   "id": "d0db9fb4e7ca",
   "cmd": "Get-NetRoute -DestinationPrefix '0.0.0.0/0' | ForEach-Object { $_.InterfaceAlias + ' metric=' + $_.RouteMetric + ' ifIndex=' + $_.ifIndex }; '--- ip ---'; Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' } | ForEach-Object { $_.InterfaceAlias + ' = ' + $_.IPAddress }",
-  "state": "pending",
-  "created": "2026-12-03T01:42:00Z"
+  "state": "done",
+  "created": "2026-12-03T01:42:00Z",
+  "doneAt": "2026-12-03T01:42:08Z"
 }
