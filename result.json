@@ -1,10 +1,10 @@
 {
-  "id": "f48e066a192a",
+  "id": "96a70c516afa",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T03:20:44Z",
+  "at": "2026-12-03T03:23:35Z",
   "rc": 0,
-  "out": "591C0731776D66942FD90B42A1D107742C707A9196F6AB4E720FE4327D6D6775\r\n",
+  "out": "WARNING: library LiquidCrystal_I2C claims to run on all architecture(s) and may be incompatible with your current board which runs on esp32 architecture(s).\r\nSketch uses 869389 bytes (66%) of program storage space. Maximum is 1310720 bytes.\r\nGlobal variables use 48084 bytes (14%) of dynamic memory, leaving 279596 bytes for local variables. Maximum is 327680 bytes.\r\n",
   "err": "",
-  "seconds": 0.68,
-  "cmd": "(Get-FileHash -Algorithm SHA256 -Path 'C:/Users/User/Documents/Arduino/SmartRelayPro/webui.h').Hash"
+  "seconds": 115.05,
+  "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:HOMEDRIVE='C:'; $env:HOMEPATH='\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; & 'C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe' compile --fqbn esp32:esp32:esp32 --build-path C:\\AX-Runtime\\build-pro --config-file C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro' 2>&1 | Select-Object -Last 3"
 }
