@@ -2,16 +2,19 @@ name: AX Brain Wake
 
 # Two kinds of waking, because they have different jobs and different costs.
 #
-# WATCH — every hour, on K's instruction (2026-12-03): catch the death, the
-# silence and the things we did not expect. It runs `ops/watchdog.py`, which is a
-# script, and only starts a conversation when something is actually wrong. A
-# green hour costs one 40-second job. An unresolved finding escalates once and
-# then waits out its cooldown, so a six-hour silence cannot start six
+# WATCH — the hourly check K asked for (2026-12-03): catch the death, the silence
+# and the things we did not expect. `ops/watchdog.py` is a script; a conversation
+# starts only when something is actually wrong, and each finding escalates once
+# then waits out a cooldown (6/12/24 h), so a six-hour silence cannot start six
 # conversations.
 #
-# THINK — three times a day: 08:00 reads what the overnight rails produced,
-# 14:00 takes one deep gap, 21:00 verifies the day. The count follows how long one
-# gap takes (~30-60 min), not how often a timer can fire.
+# THINK — three times a day: 08:00 reads what the overnight rails produced, 14:00
+# takes one deep gap, 21:00 verifies the day.
+#
+# The hourly cron alone is not enough: this workflow had zero runs in its first
+# three hours on `0 * * * *` while other rails fired, because GitHub schedules are
+# best-effort. So the watch also runs on every rail completion — the rails fire
+# many times a day, and each one is a moment worth checking.
 
 on:
   schedule:
@@ -27,8 +30,17 @@ on:
       - AX Music MV (มิวสิควีดีโอ 4K)
       - AX Trivia Publish
       - AX Clip Lane
+      - AX Music Daily Dashboard
+      - AX Session Heal (keep FB/TikTok posting alive)
+      - AX Rail Watchdog
     types: [completed]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'watch = check for death/silence; think = take one gap'
+        type: choice
+        options: [think, watch]
+        default: think
 
 permissions:
   contents: write
@@ -39,7 +51,10 @@ concurrency:
 
 jobs:
   watch:
-    if: github.event_name == 'schedule' && github.event.schedule == '0 * * * *'
+    if: >
+      (github.event_name == 'schedule' && github.event.schedule == '0 * * * *') ||
+      github.event_name == 'workflow_run' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'watch')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -49,14 +64,9 @@ jobs:
           python-version: '3.12'
       - name: Is anything dead or silent?
         env:
-          # the repo has no AX_GH_TOKEN secret; watchdog.py falls back to
-          # GITHUB_TOKEN, which must be passed under that exact name
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENHANDS_API_KEY: ${{ secrets.OPENHANDS_API_KEY }}
-        run: |
-          # a green hour must not need the OpenHands key; a red one must not run
-          # without it, or the alarm fires into an empty room
-          python3 ops/brain.py --watch
+        run: python3 ops/brain.py --watch
       - name: Keep the record
         if: always()
         run: |
@@ -66,16 +76,20 @@ jobs:
                      music938-1/work/brain-order.json music938-1/work/brain-log.jsonl || true
           if git diff --cached --quiet; then
             echo "no change"
-          else
-            git commit -m "brain: watchdog record ($(date -u +%FT%TZ))"
-            git push
+            exit 0
           fi
+          git commit -m "brain: watchdog record ($(date -u +%FT%TZ))"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            sleep 5
+          done
+          echo "could not push after 3 tries — the record stays local to this run"
 
   think:
     if: >
       (github.event_name == 'schedule' && github.event.schedule != '0 * * * *') ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure') ||
-      github.event_name == 'workflow_dispatch'
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'watch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -102,7 +116,11 @@ jobs:
           git add -f music938-1/work/brain-order.json music938-1/work/brain-log.jsonl || true
           if git diff --cached --quiet; then
             echo "no change"
-          else
-            git commit -m "brain: record the wake ($(date -u +%FT%TZ))"
-            git push
+            exit 0
           fi
+          git commit -m "brain: record the wake ($(date -u +%FT%TZ))"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            sleep 5
+          done
+          echo "could not push after 3 tries — the record stays local to this run"
