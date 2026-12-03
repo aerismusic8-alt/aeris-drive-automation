@@ -1,6 +1,7 @@
 {
   "id": "b20861fc2596",
   "cmd": "(Get-FileHash -Algorithm SHA256 -Path 'C:/Users/User/Documents/Arduino/SmartRelayPro/SmartRelayPro.ino').Hash",
-  "state": "pending",
-  "created": "2026-12-03T01:24:18Z"
+  "state": "done",
+  "created": "2026-12-03T01:24:18Z",
+  "doneAt": "2026-12-03T01:24:30Z"
 }
