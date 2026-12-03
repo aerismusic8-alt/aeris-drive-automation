@@ -1,6 +1,7 @@
 {
   "id": "0c93220e522f",
   "cmd": "'ping: ' + (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet); 'tcp80: ' + (Test-NetConnection -ComputerName 192.168.4.1 -Port 80 -InformationLevel Quiet -WarningAction SilentlyContinue); 'route: ' + ((Get-NetRoute -DestinationPrefix '192.168.4.0/24' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty NextHop) -join ',')",
-  "state": "pending",
-  "created": "2026-12-03T03:11:30Z"
+  "state": "done",
+  "created": "2026-12-03T03:11:30Z",
+  "doneAt": "2026-12-03T03:11:35Z"
 }
