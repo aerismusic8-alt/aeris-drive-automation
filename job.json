@@ -1,6 +1,7 @@
 {
   "id": "bb1c62dc0dbb",
   "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 400; $p.ReadExisting() | Out-Null; $p.RtsEnable=$true; Start-Sleep -Milliseconds 150; $p.RtsEnable=$false; Start-Sleep -Seconds 9; $boot=$p.ReadExisting(); $p.WriteLine('W no-such-ap|badpass'); Start-Sleep -Seconds 22; $after=$p.ReadExisting(); $p.WriteLine('W |'); Start-Sleep -Milliseconds 600; $p.WriteLine('S'); Start-Sleep -Milliseconds 800; $st=$p.ReadExisting(); $p.Close(); 'BOOT>>>' + ($boot -replace '[?]{3,}',''); 'JOIN>>>' + ($after -replace '[?]{3,}',''); 'STATE>>>' + $st",
-  "state": "pending",
-  "created": "2026-12-03T03:09:20Z"
+  "state": "done",
+  "created": "2026-12-03T03:09:20Z",
+  "doneAt": "2026-12-03T03:09:25Z"
 }
