@@ -1,45 +1,56 @@
 {
-  "checked_at": "2026-11-03T10:05:30.017891+00:00",
+  "checked_at": "2026-12-03T04:10:54.833158+00:00",
+  "board_gap_h": 714.09,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-11-03T06:48:32Z",
-      "last_conclusion": "success",
+      "last_at": "2026-12-03T04:10:45Z",
+      "last_conclusion": null,
       "fresh": true,
       "max_age_h": 14,
-      "last_scheduled_at": "2026-11-03T06:48:32Z"
+      "last_scheduled_at": "2026-12-02T16:51:58Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-11-03T08:55:13Z",
-      "last_conclusion": "success",
+      "last_at": "2026-12-03T04:10:46Z",
+      "last_conclusion": null,
       "fresh": true,
       "max_age_h": 16,
-      "last_scheduled_at": "2026-11-03T08:55:13Z"
+      "last_scheduled_at": "2026-12-02T11:27:10Z"
     },
     "AX Roblox Live State": {
-      "last_at": "2026-11-03T02:01:44Z",
-      "last_conclusion": "success",
-      "fresh": true,
+      "last_at": null,
+      "last_conclusion": null,
+      "fresh": false,
       "max_age_h": 16,
-      "last_scheduled_at": "2026-11-03T02:01:44Z"
+      "last_scheduled_at": null
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-11-03T09:57:32Z",
+      "last_at": "2026-12-02T12:46:38Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
-      "last_scheduled_at": null
+      "last_scheduled_at": "2026-12-02T05:40:56Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-11-03T02:18:27Z",
+      "last_at": "2026-12-02T05:59:16Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
-      "last_scheduled_at": null
+      "last_scheduled_at": "2026-12-02T05:59:16Z"
+    },
+    "AX Music Repairs": {
+      "pending": 1
     }
   },
   "red_last_24h": [
-    "AX Music Daily Dashboard @ 2026-11-02T17:15:38Z"
+    "AX Music Compilation Release @ 2026-12-02T13:09:45Z",
+    "AX Music Compilation Release @ 2026-12-02T12:51:16Z",
+    "AX Music Daily Release (Actions fallback) @ 2026-12-02T05:40:56Z"
   ],
-  "alerts": [],
-  "ok": true
+  "alerts": [
+    "AX Roblox Live State: cron has never fired (only manual runs)",
+    "AX Roblox Live State: never ran",
+    "heartbeat: the board itself was dark for 714.09h",
+    "music: 1 release(s) waiting on a thumbnail/playlist repair"
+  ],
+  "ok": false
 }
