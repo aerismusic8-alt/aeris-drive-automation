@@ -1,10 +1,10 @@
 {
-  "id": "339edebaf7d5",
+  "id": "ca5e244c5390",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T03:06:34Z",
+  "at": "2026-12-03T03:08:46Z",
   "rc": 0,
-  "out": "WARNING: library LiquidCrystal_I2C claims to run on all architecture(s) and may be incompatible with your current board which runs on esp32 architecture(s).\r\nSketch uses 869221 bytes (66%) of program storage space. Maximum is 1310720 bytes.\r\nGlobal variables use 48084 bytes (14%) of dynamic memory, leaving 279596 bytes for local variables. Maximum is 327680 bytes.\r\n",
+  "out": "Leaving...\r\nHard resetting via RTS pin...\r\nNew upload port: COM3 (serial)\r\n",
   "err": "",
-  "seconds": 116.52,
-  "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:HOMEDRIVE='C:'; $env:HOMEPATH='\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; & 'C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe' compile --fqbn esp32:esp32:esp32 --build-path C:\\AX-Runtime\\build-pro --config-file C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro' 2>&1 | Select-Object -Last 5"
+  "seconds": 24.48,
+  "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:HOMEDRIVE='C:'; $env:HOMEPATH='\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; & 'C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe' upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir C:\\AX-Runtime\\build-pro --config-file C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml 2>&1 | Select-Object -Last 3"
 }
