@@ -1,6 +1,7 @@
 {
   "id": "a05f233da78d",
   "cmd": "$hh=(Get-Date).ToString('HH:mm'); $p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $p.WriteLine('C ' + $hh); Start-Sleep -Milliseconds 800; $a=$p.ReadExisting(); $p.WriteLine('S'); Start-Sleep -Milliseconds 800; $b=$p.ReadExisting(); $p.Close(); 'sent C ' + $hh + \"`n\" + $a + $b",
-  "state": "pending",
-  "created": "2026-12-03T01:09:46Z"
+  "state": "done",
+  "created": "2026-12-03T01:09:46Z",
+  "doneAt": "2026-12-03T01:09:53Z"
 }
