@@ -1,12 +1,5 @@
 {
- "at": "2026-12-03T18:51:46+00:00",
- "findings": [
-  {
-   "key": "silence:no-publish",
-   "severity": 0,
-   "what": "nothing published for 29h",
-   "detail": "newest video 2026-12-02T14:14:48Z; PUBLISH-HOLD is not set"
-  }
- ],
- "green": false
+ "at": "2026-12-03T18:56:19+00:00",
+ "findings": [],
+ "green": true
 }

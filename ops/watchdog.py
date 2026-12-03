@@ -21,7 +21,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -34,6 +36,11 @@ HOLD = ROOT / "ops" / "PUBLISH-HOLD"
 REPO = "aerismusic8-alt/aeris-drive-automation"
 
 HIGH, MED, LOW = 0, 1, 2
+SILENCE_HOURS = 26
+# The dashboard rewrites the snapshot at 08:30/14:30/20:30 UTC, so a reading is
+# up to 12 h old by design. Past that, the fallback cannot see a newer publish
+# and says so instead of guessing.
+STALE_READING_HOURS = 16
 
 
 def now() -> datetime:
@@ -46,6 +53,15 @@ def hours_since(iso: str) -> float:
     except ValueError:
         return 1e9
     return (now() - then).total_seconds() / 3600
+
+
+def hours_between(later: str, earlier: str) -> float:
+    try:
+        a = datetime.fromisoformat(later.replace("Z", "+00:00"))
+        b = datetime.fromisoformat(earlier.replace("Z", "+00:00"))
+    except ValueError:
+        return 1e9
+    return (a - b).total_seconds() / 3600
 
 
 def gh(path: str) -> dict | list | None:
@@ -175,9 +191,88 @@ def check_rails() -> list[dict]:
     return out
 
 
-def check_silence() -> list[dict]:
-    if HOLD.exists():
-        return []
+def _secret(name: str) -> str:
+    """A YouTube credential, from the environment or the sandbox settings API.
+
+    An automation sandbox does not export secrets to the process, so reading
+    `os.environ` alone would make the live read unavailable on every wake.
+    """
+    value = os.environ.get(name, "")
+    if value:
+        return value
+    try:
+        sys.path.insert(0, str(ROOT / "ops"))
+        from ax_secrets import get_secret  # noqa: PLC0415
+        return get_secret(name) or ""
+    except Exception:                                  # noqa: BLE001
+        return ""
+
+
+def _yt_get(path: str, token: str, **params) -> dict:
+    url = (f"https://www.googleapis.com/youtube/v3/{path}?"
+           + urllib.parse.urlencode(params))
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read() or b"{}")
+
+
+def newest_live_upload() -> tuple[str | None, str]:
+    """Newest PUBLIC upload on ch3, read live; (None, reason) when unavailable.
+
+    The market snapshot is a reading taken at one instant, and the dashboard
+    rewrites it only three times a day. Comparing that reading's newest publish
+    against `now()` counted the reading's own age as channel silence: on
+    2026-12-03 Vol.5 went public at 12:59, the snapshot was taken at 12:52, and
+    the hourly check reported "nothing published for 29h" about a channel that
+    had published seven minutes after the reading. Reading the channel costs
+    three quota units and answers the question the check is actually asking.
+    """
+    cid = _secret("YT_CLIENT_ID")
+    csec = _secret("YT_CLIENT_SECRET")
+    refresh = _secret("YT_CH3_REFRESH_TOKEN")
+    if not (cid and csec and refresh):
+        return None, "no YouTube credentials in this sandbox"
+    try:
+        body = urllib.parse.urlencode({
+            "client_id": cid, "client_secret": csec,
+            "refresh_token": refresh, "grant_type": "refresh_token"}).encode()
+        with urllib.request.urlopen(
+                urllib.request.Request("https://oauth2.googleapis.com/token",
+                                       data=body), timeout=30) as resp:
+            token = json.loads(resp.read())["access_token"]
+        chans = _yt_get("channels", token, part="contentDetails", mine="true")
+        items = chans.get("items") or []
+        if not items:
+            return None, "the token's channel could not be read"
+        uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        page = _yt_get("playlistItems", token, part="contentDetails",
+                       playlistId=uploads, maxResults=10)
+        ids = [i["contentDetails"]["videoId"] for i in page.get("items", [])]
+        if not ids:
+            return None, "the uploads playlist is empty"
+        vids = _yt_get("videos", token, part="snippet,status", id=",".join(ids))
+        newest = None
+        for v in vids.get("items", []):
+            if (v.get("status") or {}).get("privacyStatus") != "public":
+                continue
+            at = (v.get("snippet") or {}).get("publishedAt")
+            if at and (newest is None or at > newest):
+                newest = at
+        if not newest:
+            return None, "no public upload among the newest ten"
+        return newest, "live"
+    except Exception as exc:                           # noqa: BLE001
+        return None, f"{type(exc).__name__}: {exc}"[:120]
+
+
+def _silence_from_snapshot(why: str) -> list[dict]:
+    """Judge silence from the last market reading, measured from its own time.
+
+    A reading taken at `at` says what the channel looked like at `at`; how long
+    ago `at` was is the reading's age, not the channel's silence. When the
+    reading is too old to see a newer publish, that is reported as a blind spot
+    rather than turned into a claim of fact.
+    """
     if not SNAPSHOT.exists():
         return [{"key": "silence:no-snapshot", "severity": MED,
                  "what": "no market snapshot to judge silence from",
@@ -197,12 +292,34 @@ def check_silence() -> list[dict]:
         return [{"key": "silence:no-videos", "severity": HIGH,
                  "what": "no published video in the snapshot",
                  "detail": "the channel has nothing to be silent about — it has no output"}]
-    age = hours_since(newest)
-    if age > 26:
-        return [{"key": "silence:no-publish", "severity": HIGH,
-                 "what": f"nothing published for {age:.0f}h",
-                 "detail": f"newest video {newest}; PUBLISH-HOLD is not set"}]
-    return []
+    taken = doc.get("at")
+    age = hours_between(taken, newest) if taken else hours_since(newest)
+    out: list[dict] = []
+    if taken and hours_since(taken) > STALE_READING_HOURS:
+        out.append({"key": "silence:stale-reading", "severity": MED,
+                    "what": f"the silence check is reading a {hours_since(taken):.0f}h-old snapshot",
+                    "detail": f"a publish after {taken} is invisible here; "
+                              f"live read unavailable ({why})"})
+    if age > SILENCE_HOURS:
+        out.append({"key": "silence:no-publish", "severity": HIGH,
+                    "what": f"nothing published for {age:.0f}h",
+                    "detail": f"newest video {newest} as of {taken or 'now'}; "
+                              f"live read unavailable ({why})"})
+    return out
+
+
+def check_silence() -> list[dict]:
+    if HOLD.exists():
+        return []
+    newest, why = newest_live_upload()
+    if newest:
+        age = hours_since(newest)
+        if age > SILENCE_HOURS:
+            return [{"key": "silence:no-publish", "severity": HIGH,
+                     "what": f"nothing published for {age:.0f}h",
+                     "detail": f"newest public upload {newest}, read live from ch3"}]
+        return []
+    return _silence_from_snapshot(why)
 
 
 def check_stale() -> list[dict]:

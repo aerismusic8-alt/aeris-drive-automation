@@ -10553,6 +10553,66 @@ def test_watchdog() -> None:
     check("the k-free audit is not an alert", "problems.append" not in src.split("k_free_status")[1].split("now = datetime")[0])
 
 
+def test_watchdog_silence_reads_a_current_reading() -> None:
+    """Silence must be judged from a current reading, not a stale snapshot.
+
+    2026-12-03: Vol.5 went public at 12:59 while the market snapshot had been
+    taken at 12:52. The hourly check compared that 12:52 reading against `now`
+    and reported "nothing published for 29h" about a channel that had published
+    seven minutes after the reading. So: the check reads the live channel first,
+    and when it must fall back to the snapshot it measures from the instant the
+    snapshot was taken. A real silence must still be a HIGH.
+    """
+    section("watchdog silence (a stale reading is not a silent channel)")
+    import importlib.util
+    from datetime import datetime, timedelta, timezone
+    import tempfile
+
+    spec = importlib.util.spec_from_file_location(
+        "ax_watchdog", ROOT.parent / "ops" / "watchdog.py")
+    wd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wd)
+
+    tmp = Path(tempfile.mkdtemp())
+    wd.HOLD = tmp / "PUBLISH-HOLD"          # does not exist: the hold is lifted
+    wd.SNAPSHOT = tmp / "market-snapshot.json"
+
+    def at(hours_ago: float) -> str:
+        return (datetime.now(timezone.utc) - timedelta(hours=hours_ago)).isoformat()
+
+    def snap(taken_hours_ago: float, newest_hours_before_taken: float) -> None:
+        wd.SNAPSHOT.write_text(json.dumps({
+            "at": at(taken_hours_ago),
+            "videos": {"v1": {"published": at(taken_hours_ago
+                                              + newest_hours_before_taken)}},
+        }), encoding="utf-8")
+
+    wd.newest_live_upload = lambda: (at(2), "live")
+    check("a fresh live publish is silent-free", wd.check_silence() == [])
+
+    wd.newest_live_upload = lambda: (at(30), "live")
+    got = wd.check_silence()
+    check("a live read past the limit is still a HIGH",
+          any(f["key"] == "silence:no-publish" and f["severity"] == wd.HIGH for f in got))
+
+    wd.newest_live_upload = lambda: (None, "test: no credentials")
+    snap(taken_hours_ago=10, newest_hours_before_taken=2)
+    check("the reading's own age is not channel silence",
+          not any(f["key"] == "silence:no-publish" for f in wd.check_silence()))
+
+    snap(taken_hours_ago=2, newest_hours_before_taken=28)
+    check("the fallback still catches a real silence",
+          any(f["key"] == "silence:no-publish" and f["severity"] == wd.HIGH
+              for f in wd.check_silence()))
+
+    snap(taken_hours_ago=30, newest_hours_before_taken=1)
+    got = wd.check_silence()
+    check("an old reading is reported as a blind spot",
+          any(f["key"] == "silence:stale-reading" and f["severity"] == wd.MED for f in got))
+    check("an old reading is not turned into a silence claim",
+          not any(f["key"] == "silence:no-publish" for f in got))
+
+
 def test_fill_playlists() -> None:
     """Playlists must cover every video and stay idempotent.
 
@@ -11449,6 +11509,7 @@ def main() -> int:
     test_clip_lane_is_its_own_job()
     test_brand_identity()
     test_watchdog()
+    test_watchdog_silence_reads_a_current_reading()
     test_fill_playlists()
     test_playlist_patch_is_idempotent()
     test_affiliate_short()

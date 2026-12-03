@@ -195,6 +195,28 @@
    "seen": 1,
    "reopened": 0,
    "attempts": []
+  },
+  "silence:no-publish": {
+   "id": "silence:no-publish",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-03T18:56:15+00:00",
+   "last_seen": "2026-12-03T18:56:15+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-03T18:56:19+00:00",
+     "change": "the hourly silence check now reads the live ch3 uploads (3 quota units) instead of judging a 3x/day market snapshot against now(); the snapshot fallback measures from its own capture time and reports an old reading as a MED blind spot",
+     "metric": "before=29h-silent-false-alarm after=0-silence-findings newest=2026-12-03T12:59:46Z",
+     "verify": "python3 ops/watchdog.py >/dev/null 2>&1; python3 -c \"import json,sys;d=json.load(open(\\\"music938-1/work/watchdog.json\\\"));sys.exit(0 if not any(f[\\\"key\\\"]==\\\"silence:no-publish\\\" for f in d[\\\"findings\\\"]) else 1)\"",
+     "verify_rc": 0,
+     "verify_tail": []
+    }
+   ],
+   "verified_at": "2026-12-03T18:56:19+00:00",
+   "metric": "before=29h-silent-false-alarm after=0-silence-findings newest=2026-12-03T12:59:46Z",
+   "change": "the hourly silence check now reads the live ch3 uploads (3 quota units) instead of judging a 3x/day market snapshot against now(); the snapshot fallback measures from its own capture time and reports an old reading as a MED blind spot"
   }
  },
  "closed": [
@@ -227,6 +249,12 @@
    "at": "2026-12-03T09:24:14+00:00",
    "metric": "before=44 after=0",
    "change": "audited 43 no-id rows against 62 live ch3 uploads: backfilled 4 live song rows (K7NjtW5YrzE/_MntwwVwBhU/0odhiX5ZS94/mdnRFGciK9w), retired 32 deleted Shorts/duplicates; heartbeat._unconfirmed_rows now skips done/retired/duplicate rows"
+  },
+  {
+   "id": "silence:no-publish",
+   "at": "2026-12-03T18:56:19+00:00",
+   "metric": "before=29h-silent-false-alarm after=0-silence-findings newest=2026-12-03T12:59:46Z",
+   "change": "the hourly silence check now reads the live ch3 uploads (3 quota units) instead of judging a 3x/day market snapshot against now(); the snapshot fallback measures from its own capture time and reports an old reading as a MED blind spot"
   }
  ]
 }

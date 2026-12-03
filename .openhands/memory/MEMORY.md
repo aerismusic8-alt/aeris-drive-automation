@@ -44,10 +44,13 @@ watch-hours/12 mo; clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
 QC is mechanical — **Gemini review is OUT**. **A gate nothing can pass is broken.**
+**A trimmed master's first sample step is a click** — no limiter can cap it
+(-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
 
 ## Accounts (K 2026-11-14): AR's OWN mail, never K's
-Flow Music/Gemini use K's `aerismusic8`; after a QR tap run `login_vault.py save`
-**at once**. **Audit the live surface**; a report counts artifacts, not inputs.
+Flow Music/Gemini run on K's `aerismusic8`; K taps a QR, then `login_vault.py
+save` **at once**. **Audit the live surface**; **a report counts artifacts, not
+inputs**.
 
 
 ## Environment + platform risks
@@ -65,8 +68,10 @@ Flow Music/Gemini use K's `aerismusic8`; after a QR tap run `login_vault.py save
   `OPENHANDS_RISK_REGISTER.json` + `ops/risk_audit.py --strict`.
 - **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
   = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
-- **TikTok** = paused surface; app unaudited → 403 (detail in archive).
-- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`.
+- **TikTok**: token LIVE but the app is unaudited → `init` 403
+  (`unaudited_client_can_only_post_to_private_accounts`), `post_video` returns None.
+- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
+  deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
 - **A local `import` shadows the global**: `clip_lane.render` had
   `import tempfile`, so no clip could render (fixed 11-29).
 
@@ -79,21 +84,16 @@ every MV: audio SHA-256, lyric shingle ≥90%, picture SHA-1 vs `picture-ledger.
 `music938-1/tests/run.py` green.
 
 ## Standing orders (K, 2026-11-26) — never re-ask
-**Clip length is FREE (K 11-29)**: the 90–600 s band and `duration_verdict()` are
-deleted — never reintroduce (detail in archive).
+**Clip length is FREE (K 2026-11-29): "กฏเรื่องคลิปลบทิ้งไปเลย"** — the 90–600 s
+band, `duration_verdict()` and the special-release registry are deleted; a clip of
+any length ships. Never reintroduce them. A `SOURCE: k-master` lyric is also
+exempt from the 18–45 line brief and from `provenance.is_bed`.
 **Vol.4: hold to 2026-12-15** or ≥5 new songs → `volume_series.deadline_decision()`;
 **overlap >0.8 = absolute veto**. New single ships ≤60 s at once. **A/B ends
 2026-12-18** (<20% gap = noise → round 2). **TikTok = pipeline test only**;
 `TT_POLICY_EMAIL` absent = never publish. Weekly audit unasked; report a pod
 recycling >3×/day. **K 11-29: cut work that earns nothing** (karaoke checks,
 hourly Roblox ledger).
-
-## Self-development (K 2026-12-03)
-`ops/self_dev.py`: `--scan` → `--next` → `--record <id> --metric before= after=
---verify <cmd>` (closes **only** if verify exits 0) → `--status`; `--abandon`
-for a parked lane. Ledger `work/self-dev.json` (un-ignored, scanned hourly). A
-verified gap reopens **only from newer evidence**; abandoned never reopens. A
-release row with `video_id: ""` is **not** a thumbnail repair (44 of 92 on 12-03).
 
 ## Recovery
 `ops/ax_vault.py` / `axvault:readme`; details in archive.
