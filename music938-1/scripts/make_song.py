@@ -220,6 +220,23 @@ def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> 
                                  "start": round(line_start, 3),
                                  "end": round(cursor, 3), "tokens": tok_rows})
 
+    # A silent vocal must never reach a master. Each syllable's synthesis is
+    # wrapped in `except Exception` (a missing Piper model, a bad phoneme), so a
+    # total failure used to be swallowed one note at a time and the song shipped
+    # as an instrumental — nine masters did, and six of them went out inside a
+    # compilation album before anyone heard it (K, 2026-12-03).
+    sung = [t for ln in timing_lines for t in ln["tokens"] if not t["space"]]
+    voiced = [t for t in sung if t["rms"] > 0.0]
+    vocal_rms = float(np.sqrt((vocal.astype(np.float64) ** 2).mean()))
+    if not sung:
+        raise SystemExit(f"{slug}: the lyric produced no notes — nothing to sing")
+    if vocal_rms < 1e-4 or len(voiced) < 0.5 * len(sung):
+        raise SystemExit(
+            f"{slug}: REFUSED — the vocal did not render "
+            f"({len(voiced)}/{len(sung)} syllables voiced, rms {vocal_rms:.2e}).\n"
+            "  A song without its voice is an instrumental, not a song. Fix the "
+            "TTS (Piper voice/model present?) and render again.")
+
     # --- backing ---
     backing = _backing(sections, chords, spb, total, mood, rng)
 
@@ -301,6 +318,8 @@ def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> 
         "mood": mood, "tempo": tempo, "voice": voice,
         "integrated_lufs": common.integrated_lufs(song_mp3),
         "source": "offline-engine", "seed": seed,
+        "vocal_rms": round(vocal_rms, 6),
+        "syllables_sung": len(voiced), "syllables": len(sung),
         "karaoke_file": str(kara_mp3.relative_to(common.ROOT)),
         "cover_file": str(cover.relative_to(common.ROOT)) if cover else None,
     }

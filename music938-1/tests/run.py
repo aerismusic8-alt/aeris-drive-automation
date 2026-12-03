@@ -11163,6 +11163,72 @@ def test_nothing_uploads_before_the_thumbnail_is_measured() -> None:
           "pillow" in wf.lower())
 
 
+def test_vocal_gate_listens() -> None:
+    """A song without its voice is not a song (K, 2026-12-03).
+
+    Nine masters were rendered with a silent vocal — the per-syllable TTS call is
+    wrapped in `except Exception`, so a total failure was swallowed one note at a
+    time — and six of them shipped inside compilation Vol.5. Every technical rule
+    passed: 48 kHz, -14 LUFS, no clipping. Only listening finds this.
+
+    The gate compares a master against its own karaoke (same backing, voice
+    removed): with a voice r = 0.53..0.79, without one r = 0.998. This pins the
+    decision, the fail-closed branch, and that both compass forms refuse a
+    quarantined slug.
+    """
+    section("vocal gate (a song without a voice is not a song)")
+    import importlib.util
+    ops = ROOT.parent / "ops"
+    spec = importlib.util.spec_from_file_location("vocal_gate", ops / "vocal_gate.py")
+    vg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vg)
+
+    twin, man = vg.twin_correlation, vg.manifest_entry
+    try:
+        vg.manifest_entry = lambda p: None
+        vg.twin_correlation = lambda p: 0.998      # the master *is* the karaoke
+        assert vg.measure("song-x.mp3")["has_voice"] is False
+        vg.twin_correlation = lambda p: 0.61       # a voice sits on the backing
+        assert vg.measure("song-x.mp3")["has_voice"] is True
+        vg.twin_correlation = lambda p: None       # no twin: fall back to the manifest
+        vg.manifest_entry = lambda p: {"vocal_rms": 0.021}
+        assert vg.measure("song-x.mp3")["has_voice"] is True
+        vg.manifest_entry = lambda p: None         # nothing known: refuse
+        assert vg.measure("song-x.mp3")["has_voice"] is False
+        try:
+            vg.assert_voice("song-x.mp3")
+        except SystemExit as exc:
+            assert "instrumental" in str(exc), exc
+        else:
+            raise AssertionError("assert_voice let an unproven master through")
+    finally:
+        vg.twin_correlation, vg.manifest_entry = twin, man
+
+    # Both compass forms must agree about a quarantined slug.
+    import compass  # noqa: PLC0415  (ops/)
+    ledger = vg.QUARANTINE
+    original = ledger.read_text(encoding="utf-8") if ledger.exists() else None
+    slug = "51-wan-di-thi-dai-choe"
+    try:
+        import json as _json
+        ledger.write_text(_json.dumps({"slugs": [slug], "unproven": []}), encoding="utf-8")
+        assert slug in vg.quarantined()
+        ok, why = compass.is_publishable(slug)
+        assert not ok and "no voice" in why, (ok, why)
+        listed = compass.songs("compilation")
+        assert slug not in listed, "the list form still offers a quarantined song"
+    finally:
+        if original is None:
+            ledger.unlink(missing_ok=True)
+        else:
+            ledger.write_text(original, encoding="utf-8")
+
+    # And the render refuses to write such a master in the first place.
+    src = (ROOT / "scripts" / "make_song.py").read_text(encoding="utf-8")
+    assert "the vocal did not render" in src, "make_song no longer refuses a silent vocal"
+    assert '"vocal_rms"' in src, "make_song no longer records the vocal in the manifest"
+    print("    twin 0.998 -> instrumental, 0.61 -> song, no evidence -> refused")
+
 def test_publish_paths_bind_every_gate_they_name() -> None:
     """A gate named in an `except` clause must be imported in that function.
 
@@ -11283,6 +11349,7 @@ def main() -> int:
     test_the_page_spends_its_slots_on_reels_not_photos()
     test_pc1_reads_the_users_chrome_not_systems()
     test_publish_paths_bind_every_gate_they_name()
+    test_vocal_gate_listens()
     test_nothing_uploads_before_the_thumbnail_is_measured()
     test_eq_overlay_is_drawn_from_the_song()
     test_mv_shots_cannot_freeze()
