@@ -1,10 +1,10 @@
 {
-  "id": "b283d5edf9b4",
+  "id": "896e988bbb6c",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T03:25:45Z",
+  "at": "2026-12-03T03:26:22Z",
   "rc": 0,
-  "out": "Leaving...\r\nHard resetting via RTS pin...\r\nNew upload port: COM3 (serial)\r\n",
+  "out": "ping: False\r\nHTTP FAIL The operation has timed out.\r\nmdns FAIL\r\n",
   "err": "",
-  "seconds": 22.36,
-  "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:HOMEDRIVE='C:'; $env:HOMEPATH='\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; & 'C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe' upload -p COM3 --fqbn esp32:esp32:esp32 --input-dir C:\\AX-Runtime\\build-pro --config-file C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml 2>&1 | Select-Object -Last 3"
+  "seconds": 26.44,
+  "cmd": "'ping: ' + (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet); try { $r=Invoke-WebRequest -Uri http://192.168.4.1/api/state -UseBasicParsing -TimeoutSec 10; 'HTTP ' + $r.StatusCode + ' len=' + $r.Content.Length } catch { 'HTTP FAIL ' + $_.Exception.Message }; try { 'mdns: ' + ((Resolve-DnsName relaypro.local -ErrorAction Stop).IPAddress -join ',') } catch { 'mdns FAIL' }"
 }
