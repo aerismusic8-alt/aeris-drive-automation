@@ -1,7 +1,6 @@
 {
-  "id": "fa54f5c5af3e",
-  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $out=''; $hh=(Get-Date).ToString('HH:mm'); foreach($c in @('S','M4','C '+$hh,'S','M1','A','S')){ $p.WriteLine($c); Start-Sleep -Milliseconds 900; $out += '>> ' + $c + \"`n\" + ($p.ReadExisting() -replace '[?]{3,}','') }; $p.Close(); $out",
-  "state": "done",
-  "created": "2026-12-03T01:45:10Z",
-  "doneAt": "2026-12-03T01:45:18Z"
+  "id": "fc0a90db241d",
+  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $hh=(Get-Date).ToString('HH:mm'); $line='C '+$hh; $p.WriteLine($line); Start-Sleep -Milliseconds 900; $a=$p.ReadExisting(); $p.WriteLine('S'); Start-Sleep -Milliseconds 900; $b=$p.ReadExisting(); $p.Close(); ('sent: '+$line) + \"`n\" + $a + ($b -replace '[?]{3,}','')",
+  "state": "pending",
+  "created": "2026-12-03T01:45:39Z"
 }
