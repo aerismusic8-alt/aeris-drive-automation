@@ -1,0 +1,157 @@
+{
+ "version": 1,
+ "gaps": {
+  "cron-never:ax-roblox-live-state": {
+   "id": "cron-never:ax-roblox-live-state",
+   "status": "abandoned",
+   "evidence": "AX Roblox Live State: cron has never fired (only manual runs)",
+   "first_seen": "2026-12-03T04:19:03+00:00",
+   "last_seen": "2026-12-03T04:21:09+00:00",
+   "seen": 4,
+   "reopened": 1,
+   "attempts": [],
+   "abandoned_at": "2026-12-03T04:21:09+00:00",
+   "reason": "Roblox goals PARKED by K (2026-11-09)",
+   "reopened_at": "2026-12-03T04:20:36+00:00"
+  },
+  "never-ran:ax-roblox-live-state": {
+   "id": "never-ran:ax-roblox-live-state",
+   "status": "abandoned",
+   "evidence": "AX Roblox Live State: never ran",
+   "first_seen": "2026-12-03T04:19:03+00:00",
+   "last_seen": "2026-12-03T04:21:09+00:00",
+   "seen": 4,
+   "reopened": 1,
+   "attempts": [],
+   "abandoned_at": "2026-12-03T04:21:09+00:00",
+   "reason": "Roblox goals PARKED by K (2026-11-09)",
+   "reopened_at": "2026-12-03T04:20:36+00:00"
+  },
+  "board-dark": {
+   "id": "board-dark",
+   "status": "verified",
+   "evidence": "heartbeat: the board itself was dark for 714.09h",
+   "first_seen": "2026-12-03T04:19:03+00:00",
+   "last_seen": "2026-12-03T04:20:36+00:00",
+   "seen": 3,
+   "reopened": 1,
+   "attempts": [
+    {
+     "at": "2026-12-03T04:20:33+00:00",
+     "change": "heartbeat.py records board_gap_h and alerts past 2h; ax-rail-watchdog.yml commits data/heartbeat.json; brief.py prints TRUST/DO NOT TRUST",
+     "metric": "before=714.09h dark after=0.6h",
+     "verify": "python3 -c \"import json,sys;from datetime import datetime,timezone;d=json.load(open('data/heartbeat.json'));a=(datetime.now(timezone.utc)-datetime.fromisoformat(d['checked_at'])).total_seconds()/3600;sys.exit(0 if a<=4 else 1)\"",
+     "verify_rc": 0,
+     "verify_tail": []
+    },
+    {
+     "at": "2026-12-03T04:21:09+00:00",
+     "change": "board_gap_h self-check + committed board + brief TRUST verdict",
+     "metric": "before=714.09h dark after=0.6h",
+     "verify": "python3 -c \"import json,sys;from datetime import datetime,timezone;d=json.load(open('data/heartbeat.json'));a=(datetime.now(timezone.utc)-datetime.fromisoformat(d['checked_at'])).total_seconds()/3600;sys.exit(0 if a<=4 else 1)\"",
+     "verify_rc": 0,
+     "verify_tail": []
+    }
+   ],
+   "verified_at": "2026-12-03T04:21:09+00:00",
+   "metric": "before=714.09h dark after=0.6h",
+   "change": "board_gap_h self-check + committed board + brief TRUST verdict",
+   "reopened_at": "2026-12-03T04:20:36+00:00"
+  },
+  "repair-pending": {
+   "id": "repair-pending",
+   "status": "open",
+   "evidence": "music: 1 release(s) waiting on a thumbnail/playlist repair",
+   "first_seen": "2026-12-03T04:19:03+00:00",
+   "last_seen": "2026-12-03T04:21:09+00:00",
+   "seen": 5,
+   "reopened": 0,
+   "attempts": []
+  },
+  "refused:facebook-page-short-song-h2-29-takorn-kong-fa": {
+   "id": "refused:facebook-page-short-song-h2-29-takorn-kong-fa",
+   "status": "open",
+   "evidence": "facebook-page:short-song-h2-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
+   "first_seen": "2026-12-03T04:19:03+00:00",
+   "last_seen": "2026-12-03T04:21:09+00:00",
+   "seen": 5,
+   "reopened": 0,
+   "attempts": []
+  },
+  "refused:facebook-page-short-song-h3-29-takorn-kong-fa": {
+   "id": "refused:facebook-page-short-song-h3-29-takorn-kong-fa",
+   "status": "open",
+   "evidence": "facebook-page:short-song-h3-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
+   "first_seen": "2026-12-03T04:19:03+00:00",
+   "last_seen": "2026-12-03T04:21:09+00:00",
+   "seen": 5,
+   "reopened": 0,
+   "attempts": []
+  },
+  "refused:tiktok-short-song-h2-01-khon-di-thi-chak-pai": {
+   "id": "refused:tiktok-short-song-h2-01-khon-di-thi-chak-pai",
+   "status": "abandoned",
+   "evidence": "tiktok:short-song-h2-01-khon-di-thi-chak-pai: clip below the standard: readable file (No module named 'imageio_ffmpeg')",
+   "first_seen": "2026-12-03T04:19:03+00:00",
+   "last_seen": "2026-12-03T04:21:09+00:00",
+   "seen": 4,
+   "reopened": 1,
+   "attempts": [],
+   "abandoned_at": "2026-12-03T04:21:09+00:00",
+   "reason": "TikTok is a paused surface (ops/paused_surfaces.py)",
+   "reopened_at": "2026-12-03T04:20:36+00:00"
+  },
+  "refused:tiktok-mood-calm": {
+   "id": "refused:tiktok-mood-calm",
+   "status": "abandoned",
+   "evidence": "tiktok:mood-calm: GENRE GATE: refusing to publish mood-calm.mp4 — its name matches no lyric file, so its genre is unknowable",
+   "first_seen": "2026-12-03T04:19:03+00:00",
+   "last_seen": "2026-12-03T04:21:09+00:00",
+   "seen": 4,
+   "reopened": 1,
+   "attempts": [],
+   "abandoned_at": "2026-12-03T04:21:09+00:00",
+   "reason": "TikTok is a paused surface (ops/paused_surfaces.py)",
+   "reopened_at": "2026-12-03T04:20:36+00:00"
+  },
+  "refused:tiktok-short-song-h3-01-khon-di-thi-chak-pai": {
+   "id": "refused:tiktok-short-song-h3-01-khon-di-thi-chak-pai",
+   "status": "abandoned",
+   "evidence": "tiktok:short-song-h3-01-khon-di-thi-chak-pai: clip below the standard: readable file ([Errno 2] No such file or directory: 'ffprobe')",
+   "first_seen": "2026-12-03T04:19:03+00:00",
+   "last_seen": "2026-12-03T04:21:09+00:00",
+   "seen": 4,
+   "reopened": 1,
+   "attempts": [],
+   "abandoned_at": "2026-12-03T04:21:09+00:00",
+   "reason": "TikTok is a paused surface (ops/paused_surfaces.py)",
+   "reopened_at": "2026-12-03T04:20:36+00:00"
+  },
+  "refused:tiktok-mood-epic": {
+   "id": "refused:tiktok-mood-epic",
+   "status": "abandoned",
+   "evidence": "tiktok:mood-epic: clip below the standard: no wasted black bars (tallest black band 7.5% of height (max 6%))",
+   "first_seen": "2026-12-03T04:19:03+00:00",
+   "last_seen": "2026-12-03T04:21:28+00:00",
+   "seen": 5,
+   "reopened": 0,
+   "attempts": [],
+   "abandoned_at": "2026-12-03T04:21:28+00:00",
+   "reason": "TikTok is a paused surface (ops/paused_surfaces.py)"
+  }
+ },
+ "closed": [
+  {
+   "id": "board-dark",
+   "at": "2026-12-03T04:20:33+00:00",
+   "metric": "before=714.09h dark after=0.6h",
+   "change": "heartbeat.py records board_gap_h and alerts past 2h; ax-rail-watchdog.yml commits data/heartbeat.json; brief.py prints TRUST/DO NOT TRUST"
+  },
+  {
+   "id": "board-dark",
+   "at": "2026-12-03T04:21:09+00:00",
+   "metric": "before=714.09h dark after=0.6h",
+   "change": "board_gap_h self-check + committed board + brief TRUST verdict"
+  }
+ ]
+}

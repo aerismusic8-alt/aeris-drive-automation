@@ -6696,3 +6696,20 @@ runner = PS 5.1 only; `ax-pc1-heal.yml` restarts the worker from the outside.
 **A blank picture can still have ink** — `picture_std_min` 3.0/4.0 catches a
 grey panel that passes a naive variance check; a well-formed intermediate still
 must never pass the gate (`music938-1/tests/run.py::test_clip_standard_is_a_floor`).
+
+## Folded out of MEMORY.md on 2026-12-03 (cap 6 KB)
+
+**A trimmed master's first sample step is a click** — no limiter can cap it
+(-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
+- **TikTok**: token LIVE but the app is unaudited → `init` 403
+  (`unaudited_client_can_only_post_to_private_accounts`), `post_video` returns None.
+- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
+  deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
+Flow Music/Gemini run on K's `aerismusic8`; K taps a QR, then `login_vault.py
+save` **at once**. **Audit the live surface**; **a report counts artifacts, not
+inputs**.
+
+**Clip length is FREE (K 2026-11-29): "กฏเรื่องคลิปลบทิ้งไปเลย"** — the 90–600 s
+band, `duration_verdict()` and the special-release registry are deleted; a clip of
+any length ships. Never reintroduce them. A `SOURCE: k-master` lyric is also
+exempt from the 18–45 line brief and from `provenance.is_bed`.

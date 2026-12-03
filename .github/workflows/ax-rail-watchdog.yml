@@ -78,17 +78,26 @@ jobs:
       # with the job, and on 2026-12-03 the committed file was a month old while
       # still claiming `ok: true`. `ops/brief.py` now prints its age, so a stale
       # board reads as "do not trust", and this step keeps that age small.
+      # The board says what is broken; the ledger remembers what was tried about
+      # it and whether the fix held. Scanning here keeps that memory current
+      # without a second schedule.
+      - name: Fold the evidence into AR's development ledger
+        if: always()
+        run: python3 ops/self_dev.py --scan || true
+
       - name: Record the alert cooldown and the board
         if: always()
         run: |
           set -euo pipefail
-          if git diff --quiet -- data/ax-watchdog-state.json data/heartbeat.json; then
+          if git diff --quiet -- data/ax-watchdog-state.json data/heartbeat.json \
+               music938-1/work/self-dev.json; then
             echo "no change to record"
             exit 0
           fi
           git config user.name  "ax-watchdog"
           git config user.email "ax-watchdog@users.noreply.github.com"
-          git add data/ax-watchdog-state.json data/heartbeat.json
+          git add data/ax-watchdog-state.json data/heartbeat.json \
+                  music938-1/work/self-dev.json
           git commit -m "data(watchdog): board $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push

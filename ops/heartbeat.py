@@ -133,21 +133,41 @@ def _dispatch(workflow_file: str) -> bool:
         return False
 
 
-def _pending_repairs() -> int:
-    """How many releases are still missing a thumbnail or a playlist slot.
-
-    The ledger is committed, so this reads it from the API rather than the local
-    tree: the heartbeat may run before the repair step on a checkout that is
-    behind. A missing or unreadable ledger is 0, not an alert — this is a
-    quality signal, and a network hiccup must not page the phone.
-    """
+def _ledger_rows() -> list[dict]:
+    """The committed release ledger, read from the API so a stale checkout is fine."""
     try:
         blob = _get(f"{API}/repos/{REPO}/contents/music938-1/work/release-state.json")
         data = json.loads(base64.b64decode(blob["content"]).decode("utf-8"))
     except Exception:
-        return 0
-    return sum(1 for r in data.get("released", [])
-               if r.get("thumb_ok") is False or r.get("playlist_ok") is False)
+        return []
+    return data.get("released", []) or []
+
+
+def _pending_repairs(rows: list[dict] | None = None) -> int:
+    """Releases whose thumbnail/playlist can actually be repaired.
+
+    A row with an empty `video_id` cannot be repaired — there is no video to set
+    a thumbnail on — and counting it here made a permanent red: on 2026-12-03 the
+    board alerted "1 release waiting on a thumbnail repair" every hour for a row
+    that no repair script could touch. It is a *ledger* defect, counted apart.
+    """
+    rows = _ledger_rows() if rows is None else rows
+    return sum(1 for r in rows
+               if r.get("video_id") and (r.get("thumb_ok") is False
+                                         or r.get("playlist_ok") is False))
+
+
+def _unconfirmed_rows(rows: list[dict] | None = None) -> list[str]:
+    """Rows that claim a publish or a replacement but carry no video id.
+
+    The ledger records a re-release as a row with `replaces` and an empty
+    `video_id`; 44 of the 92 rows were like that on 2026-12-03. That is not a
+    thumbnail repair — no script can act on a row with no video — so it is
+    counted and reported apart, or the board shows a red that can never clear.
+    """
+    rows = _ledger_rows() if rows is None else rows
+    return [str(r.get("variant") or r.get("slug") or "?")
+            for r in rows if not r.get("video_id")]
 
 
 BOARD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
@@ -255,7 +275,13 @@ def collect() -> dict:
     pending = _pending_repairs()
     if pending:
         alerts.append(f"music: {pending} release(s) waiting on a thumbnail/playlist repair")
-    rails["AX Music Repairs"] = {"pending": pending}
+    unconfirmed = _unconfirmed_rows()
+    if unconfirmed:
+        alerts.append(f"music: {len(unconfirmed)} ledger row(s) with no video_id "
+                      f"— a publish/replacement never confirmed "
+                      f"(e.g. {unconfirmed[0]})")
+    rails["AX Music Repairs"] = {"pending": pending,
+                                 "unconfirmed": len(unconfirmed)}
 
     # A red run in the last 24h is a softer signal (a retry may have fixed it),
     # so it is recorded but only alerted on when the rail is also the latest run.

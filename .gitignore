@@ -33,6 +33,9 @@ aeris938-1/dist/
 # Ignore the contents, not the directory: git cannot re-include a file inside an
 # ignored directory, and the release ledger below must survive a clone.
 music938-1/work/*
+# AR's development ledger is the memory of what was tried and whether it held;
+# an ignored ledger is re-derived (and re-litigated) every session.
+!music938-1/work/self-dev.json
 # The AI-written lyric candidates are the reviewable artifact for a re-render:
 # keep them so K can read what will replace the current lyrics before it ships.
 !music938-1/work/lyric-candidates/

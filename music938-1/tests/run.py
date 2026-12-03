@@ -10172,6 +10172,71 @@ def test_relaypro_tab_colour_persists() -> None:
     assert res.returncode == 0, f"{res.stdout}\n{res.stderr}"
 
 
+def test_self_dev_ledger_needs_evidence_to_reopen() -> None:
+    """A fixed gap may only reopen from evidence newer than the fix.
+
+    Without this the ledger thrashed: the board file still carried the alert it
+    had raised before the fix, so every scan reopened `board-dark` minutes after
+    it was verified, and an abandoned (parked) gap reopened every hour and buried
+    the gaps that can actually be worked.
+    """
+    import self_dev  # noqa: PLC0415
+
+    d = {"version": 1, "gaps": {
+        "board-dark": {"id": "board-dark", "status": "verified", "seen": 2,
+                       "reopened": 0, "verified_at": "2026-12-03T05:00:00+00:00",
+                       "attempts": []},
+        "parked": {"id": "parked", "status": "abandoned", "seen": 2,
+                   "reopened": 0, "attempts": []},
+    }, "closed": []}
+
+    old = [("board-dark", "stale alert", "2026-12-03T04:10:00+00:00"),
+           ("parked", "still there", "2026-12-03T06:00:00+00:00"),
+           ("brand-new", "fresh", "2026-12-03T06:00:00+00:00")]
+    real = self_dev.scan_evidence
+    self_dev.scan_evidence = lambda: old
+    try:
+        new, reopened = self_dev.scan(d)
+    finally:
+        self_dev.scan_evidence = real
+
+    assert new == 1 and reopened == 0, (new, reopened)
+    assert d["gaps"]["board-dark"]["status"] == "verified"
+    assert d["gaps"]["parked"]["status"] == "abandoned"
+    assert d["gaps"]["brand-new"]["status"] == "open"
+
+    newer = [("board-dark", "the board is dark again", "2026-12-03T09:00:00+00:00")]
+    self_dev.scan_evidence = lambda: newer
+    try:
+        _, reopened = self_dev.scan(d)
+    finally:
+        self_dev.scan_evidence = real
+    assert reopened == 1, reopened
+    assert d["gaps"]["board-dark"]["status"] == "reopened"
+    assert d["gaps"]["board-dark"]["reopened"] == 1
+
+
+def test_heartbeat_separates_unrepairable_rows() -> None:
+    """A ledger row with no video id is not a repairable thumbnail.
+
+    On 2026-12-03 the board alerted "1 release waiting on a thumbnail repair"
+    every hour for a row `fix_thumbnails.py` could never touch, so a red that can
+    never clear sat on the phone. The count must split: repairable rows (have a
+    video) and unconfirmed rows (no video id, a publish that was never proven).
+    """
+    import heartbeat  # noqa: PLC0415
+
+    rows = [
+        {"variant": "a", "video_id": "abc", "thumb_ok": False},   # repairable
+        {"variant": "b", "video_id": "def", "playlist_ok": False},  # repairable
+        {"variant": "c", "video_id": "ghi", "thumb_ok": True},    # clean
+        {"variant": "d", "video_id": "", "thumb_ok": False},      # unconfirmed
+        {"variant": "e", "video_id": "", "replaces": "x"},        # unconfirmed
+    ]
+    assert heartbeat._pending_repairs(rows) == 2
+    assert heartbeat._unconfirmed_rows(rows) == ["d", "e"]
+
+
 def test_brief_refuses_a_dark_board() -> None:
     """A board that stopped writing must not read as healthy.
 
@@ -11111,6 +11176,8 @@ def main() -> int:
     test_commission_offer_names_the_live_page()
     test_pc1_put_retries_conflict()
     test_relaypro_tab_colour_persists()
+    test_self_dev_ledger_needs_evidence_to_reopen()
+    test_heartbeat_separates_unrepairable_rows()
     test_brief_refuses_a_dark_board()
     test_fb_page_spends_its_slots_on_video()
     test_paused_lanes_never_ask_k()
