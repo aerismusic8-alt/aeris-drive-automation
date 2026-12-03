@@ -69,6 +69,7 @@ uint8_t menuIndex = 0;
 char wifiSsid[33] = "";
 char wifiPass[65] = "";
 bool ntpTried = false;
+bool ntpWanted = false;  // set by the phone UI; startNtp() blocks ~15 s so never run it inside a request
 uint32_t lastPaint = 0;
 WebServer server(80);
 char apSsid[24] = "RelayPro";
@@ -520,6 +521,32 @@ void startNtp() {
     Serial.printf("ntp: %s\n", clockValid ? "synced" : "no answer");
 }
 
+// Shared by the serial parser and the phone UI: one implementation, so the two
+// paths cannot drift apart the way the V3 pin lists did.
+void setClockHM(int h, int mi) {
+    if (h < 0 || h > 23 || mi < 0 || mi > 59) return;
+    time_t t = time(nullptr);
+    struct tm lt;
+    localtime_r(&t, &lt);
+    lt.tm_hour = h;
+    lt.tm_min = mi;
+    lt.tm_sec = 0;
+    time_t newT = mktime(&lt);
+    struct timeval tv = {newT, 0};
+    settimeofday(&tv, nullptr);
+    clockValid = true;
+    haveWindow = false;
+    Serial.printf("clock %02d:%02d\n", h, mi);
+}
+
+void applyWifi(const String &ssid, const String &pass) {
+    prefs.putString("ssid", ssid);
+    prefs.putString("pass", pass);
+    ssid.toCharArray(wifiSsid, sizeof(wifiSsid));
+    pass.toCharArray(wifiPass, sizeof(wifiPass));
+    ntpWanted = true;
+}
+
 void serialCommands() {
     if (!Serial.available()) return;
     String line = Serial.readStringUntil('\n');
@@ -584,28 +611,14 @@ void serialCommands() {
         else Serial.println("ERR");
     } else if (up.startsWith("C ")) {
         int h, mi;
-        if (sscanf(up.c_str() + 2, "%d:%d", &h, &mi) == 2) {
-            time_t t = time(nullptr);
-            struct tm lt;
-            localtime_r(&t, &lt);
-            lt.tm_hour = h;
-            lt.tm_min = mi;
-            lt.tm_sec = 0;
-            time_t newT = mktime(&lt);
-            struct timeval tv = {newT, 0};
-            settimeofday(&tv, nullptr);
-            clockValid = true;
-            Serial.printf("clock %02d:%02d\n", h, mi);
-        } else Serial.println("ERR");
+        if (sscanf(up.c_str() + 2, "%d:%d", &h, &mi) == 2) setClockHM(h, mi);
+        else Serial.println("ERR");
     } else if (up.startsWith("W ")) {
         String body = line.substring(2);
         int bar = body.indexOf('|');
-        String ssid = bar < 0 ? body : body.substring(0, bar);
-        String pass = bar < 0 ? "" : body.substring(bar + 1);
-        prefs.putString("ssid", ssid);
-        prefs.putString("pass", pass);
-        ssid.toCharArray(wifiSsid, sizeof(wifiSsid));
-        pass.toCharArray(wifiPass, sizeof(wifiPass));
+        applyWifi(bar < 0 ? body : body.substring(0, bar),
+                  bar < 0 ? "" : body.substring(bar + 1));
+        ntpWanted = false;
         ntpTried = false;
         startNtp();
     } else {
@@ -629,7 +642,7 @@ void startAccessPoint() {
 void handleRoot() { server.send_P(200, "text/html; charset=utf-8", WEBUI_HTML); }
 
 void handleState() {
-    char buf[512];
+    char buf[768];
     char clockStr[12];
     time_t t = time(nullptr);
     struct tm lt;
@@ -650,14 +663,16 @@ void handleState() {
              "\"timer\":{\"set\":%lu,\"left\":%lu,\"run\":%d},"
              "\"cycle\":{\"p\":%lu,\"r\":%lu,\"run\":%d,\"left\":%lu},"
              "\"clockCfg\":{\"on\":%d,\"off\":%d,\"en\":%d},"
-             "\"thermo\":{\"t\":%.1f,\"thr\":%.1f,\"auto\":%d,\"sensor\":%d}}",
+             "\"thermo\":{\"t\":%.1f,\"thr\":%.1f,\"auto\":%d,\"sensor\":%d},"
+             "\"wifi\":{\"ssid\":\"%s\",\"ip\":\"%s\"}}",
              MODE_NAMES[currentMode], clockStr, clockValid ? 1 : 0,
              relayStatus(0) ? 1 : 0, relayStatus(1) ? 1 : 0, relayStatus(2) ? 1 : 0,
              relayStatus(3) ? 1 : 0, relayStatus(4) ? 1 : 0, relayStatus(5) ? 1 : 0,
              (unsigned long)timerSet, (unsigned long)timerLeft, timerRunning ? 1 : 0,
              (unsigned long)cyclePeriod, (unsigned long)cycleRun, cycleRunning ? 1 : 0,
              (unsigned long)cycleLeft, onMinute, offMinute, scheduleOn ? 1 : 0, tv, threshold,
-             thermoAuto ? 1 : 0, (int)sensorKind);
+             thermoAuto ? 1 : 0, (int)sensorKind, wifiSsid,
+             WiFi.status() == WL_CONNECTED ? WiFi.localIP().toString().c_str() : "");
     server.send(200, "application/json", buf);
 }
 
@@ -738,6 +753,13 @@ void handleCmd() {
         thermoAuto = !thermoAuto;
         saveSettings();
     }
+    if (server.hasArg("time_set")) {
+        setClockHM(server.arg("h").toInt(), server.arg("m").toInt());
+    }
+    if (server.hasArg("wifi_set")) {
+        applyWifi(server.arg("ssid"), server.arg("pass"));
+    }
+    if (server.hasArg("ntp_now")) ntpWanted = true;
     paint();
     server.send(200, "application/json", "{\"ok\":1}");
 }
@@ -774,6 +796,7 @@ void loop() {
 
     runModes();
     server.handleClient();
+    if (ntpWanted) { ntpWanted = false; ntpTried = false; startNtp(); }
     keyDiagnostics();
 
     KeyPress press;
