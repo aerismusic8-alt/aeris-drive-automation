@@ -1,6 +1,7 @@
 {
   "id": "c497bdd64f29",
   "cmd": "netsh wlan show interfaces | Select-String -Pattern 'Name|State|SSID|Radio|Signal|Authentication'; '--- networks ---'; (netsh wlan show networks mode=bssid | Select-String -Pattern 'SSID') -join \"`n\"",
-  "state": "pending",
-  "created": "2026-12-03T01:42:59Z"
+  "state": "done",
+  "created": "2026-12-03T01:42:59Z",
+  "doneAt": "2026-12-03T01:43:05Z"
 }
