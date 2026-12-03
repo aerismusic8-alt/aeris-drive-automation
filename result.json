@@ -1,10 +1,10 @@
 {
-  "id": "896e988bbb6c",
+  "id": "280d97fdb6b9",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T03:26:22Z",
+  "at": "2026-12-03T03:27:14Z",
   "rc": 0,
-  "out": "ping: False\r\nHTTP FAIL The operation has timed out.\r\nmdns FAIL\r\n",
+  "out": " ; There is 1 interface on the system: ; ; Name : Wi-Fi ; Description : Realtek RTL8192CU Wireless LAN 802.11n USB 2.0 Network Adapter ; GUID : 15a523d1-362e-47f6-b974-7a53d70c23ec ; Physical address : 5c:f3:70:51:9a:36 ; Interface type : Primary ; State : disconnected ; Radio status : Hardware On ; Software On ; \r\n---\r\n\r\n",
   "err": "",
-  "seconds": 26.44,
-  "cmd": "'ping: ' + (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet); try { $r=Invoke-WebRequest -Uri http://192.168.4.1/api/state -UseBasicParsing -TimeoutSec 10; 'HTTP ' + $r.StatusCode + ' len=' + $r.Content.Length } catch { 'HTTP FAIL ' + $_.Exception.Message }; try { 'mdns: ' + ((Resolve-DnsName relaypro.local -ErrorAction Stop).IPAddress -join ',') } catch { 'mdns FAIL' }"
+  "seconds": 2.37,
+  "cmd": "((netsh wlan show interfaces) -join ' ; ') -replace '\\s+',' '; '---'; (arp -a | Select-String '192.168.4') -join ' ; '"
 }
