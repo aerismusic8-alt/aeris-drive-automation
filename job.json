@@ -1,7 +1,6 @@
 {
-  "id": "b405260e45c7",
-  "cmd": "Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4 -ErrorAction SilentlyContinue | Remove-NetIPAddress -Confirm:$false -ErrorAction SilentlyContinue; netsh interface ip set address name='Wi-Fi' source=static address=192.168.4.50 mask=255.255.255.0 gateway=none | Out-Null; Start-Sleep -Seconds 3; (Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress; '--- ping ---'; (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet); '--- state ---'; (Invoke-WebRequest -Uri http://192.168.4.1/api/state -UseBasicParsing -TimeoutSec 10).Content",
-  "state": "done",
-  "created": "2026-12-03T01:44:15Z",
-  "doneAt": "2026-12-03T01:44:17Z"
+  "id": "969ce94f1f96",
+  "cmd": "netsh wlan disconnect interface='Wi-Fi' | Out-Null; netsh interface ip set address name='Wi-Fi' source=dhcp | Out-Null; netsh wlan delete profile name='RelayPro-4818' interface='Wi-Fi' | Out-Null; Start-Sleep -Seconds 2; 'wifi: ' + ((netsh wlan show interfaces | Select-String 'State').Line.Trim()); 'ip: ' + ((Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress -join ',')",
+  "state": "pending",
+  "created": "2026-12-03T01:44:49Z"
 }
