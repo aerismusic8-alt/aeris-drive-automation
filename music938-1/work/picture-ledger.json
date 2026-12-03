@@ -3263,7 +3263,129 @@
      "sha1": "286d8c0c6a56ee99f4ece5885cd966c51b4ea18f"
     }
    ]
+  },
+  "mv-52-phuean-kan-talot-pai": {
+   "built": "2026-12-03T06:10:52Z",
+   "count": 11,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/covers/cover-52-phuean-kan-talot-pai.jpg",
+     "sha1": "4b90f2775527110bce3fd4d0314f4d01f8aca64c"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/city/s000.jpg",
+     "sha1": "18835af870e1effb2b2d1c65fd217ab912279487"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/city/s001.jpg",
+     "sha1": "545abcd982fc413e8a85f356bab53fa77f76e005"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/city/s002.jpg",
+     "sha1": "7196eb21910276808fbd24dc339b1110f60f730d"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/city/s003.jpg",
+     "sha1": "d1b27359463fe714673e8bde554c57bae8faddbc"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/city/s004.jpg",
+     "sha1": "d6d01a5a7f88ef0ecf72c8a84c2819b68639d36f"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/city/s005.jpg",
+     "sha1": "b6a8e07ed2b058742001d1eb8f2ecb4823a8d854"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/city/s006.jpg",
+     "sha1": "570670b67443f17bbc4c6bb53b32332c5e25cd7c"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/city/s007.jpg",
+     "sha1": "74df4d92feea16b57080c365bbe3c9dcca98ad33"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/city/s008.jpg",
+     "sha1": "1dbb47a0aca237623dec4f863a57b415d2abdb6f"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/city/s009.jpg",
+     "sha1": "3427a962be8d023bb84d5daf66de20d2b485d4cc"
+    }
+   ]
+  },
+  "mv-55-yang-khit-thueng": {
+   "built": "2026-12-03T06:41:34Z",
+   "count": 11,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/lesson/s000.jpeg",
+     "sha1": "b4f9289582d9af564dee7577dd21ae949ec54dad"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/lesson/s003.jpg",
+     "sha1": "f1d31ff5745d81f32cf8b38cf1452ff2481acf17"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/covers/cover-55-yang-khit-thueng.jpg",
+     "sha1": "4169086ca7ee0ee0ba72af16decb568a10eecc22"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/lesson/s001.jpg",
+     "sha1": "f080999203172e446edcc139ceed65f6d0757ee4"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/lesson/s002.jpg",
+     "sha1": "62b3eff61d1f640e86260f73a1821036e6596b6b"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/lesson/s004.jpg",
+     "sha1": "2c3f9cfbe153201c02ddca3ba1f5ef8653e28f36"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/lesson/s005.jpg",
+     "sha1": "b9117bbef84857681fa72fee7ddeb5fa99c822d2"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/lesson/s006.jpg",
+     "sha1": "f6ccef76bb92969af4c2826cb504e5b8072575a3"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/lesson/s007.jpg",
+     "sha1": "f462fcb7ee374dbd61241b45b86db0b5a4a029bf"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/lesson/s008.jpg",
+     "sha1": "5c3f74c7c6420d94957ddb462715738f36e4b47b"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/lesson/s009.jpg",
+     "sha1": "11c698fb281d7adec362f4d3259e98f85505c355"
+    }
+   ]
   }
  },
- "updated": "2026-12-02T03:12:08Z"
+ "updated": "2026-12-03T06:41:34Z"
 }
