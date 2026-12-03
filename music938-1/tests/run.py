@@ -10172,6 +10172,37 @@ def test_relaypro_tab_colour_persists() -> None:
     assert res.returncode == 0, f"{res.stdout}\n{res.stderr}"
 
 
+def test_fb_page_spends_its_slots_on_video() -> None:
+    """The Page posts its Reels before its stills.
+
+    Measured 2026-12-03: the Page has 3 followers and 96 views in 28 days. A photo
+    reaches the three people who already follow; only a Reel is shown to anyone
+    else, so the queue must offer the videos first while it still has them — and
+    the photos must remain in the list, or a day with no fresh video goes dark.
+    """
+    import crosspost  # noqa: PLC0415
+
+    queue = [
+        {"id": "facebook-page:photo-a", "platform": "facebook", "kind": "photo",
+         "slug": "a", "image": "library/covers/cover-a.jpg"},
+        {"id": "facebook-page:short-song-b", "platform": "facebook", "kind": "song",
+         "slug": "b", "video": "library/shorts/short-b.mp4"},
+        {"id": "tiktok:short-song-a", "platform": "tiktok", "kind": "song",
+         "slug": "a", "video": "library/shorts/short-a.mp4"},
+        {"id": "tiktok:photo-a", "platform": "tiktok", "kind": "photo",
+         "slug": "a", "image": "library/covers/cover-a.jpg"},
+    ]
+    fb = crosspost.pending(queue, {}, "facebook")
+    assert [i["kind"] for i in fb] == ["song", "photo"], fb
+    assert len(fb) == 2, "a still is dropped instead of kept as filler"
+    tk = crosspost.pending(queue, {}, "tiktok")
+    assert [i["kind"] for i in tk] == ["song", "photo"], "TikTok order must not move"
+    # a spent song takes its photo with it, which is the existing no-repeat rule
+    spent = {"posted": {"facebook-page:short-song-b": {"at": "2026-12-03T00:00:00Z"}}}
+    assert [i["id"] for i in crosspost.pending(queue, spent, "facebook")] == [
+        "facebook-page:photo-a"]
+
+
 def test_paused_lanes_never_ask_k() -> None:
     """A lane that cannot be revived without a human must not summon K.
 
@@ -11047,6 +11078,7 @@ def main() -> int:
     test_commission_offer_names_the_live_page()
     test_pc1_put_retries_conflict()
     test_relaypro_tab_colour_persists()
+    test_fb_page_spends_its_slots_on_video()
     test_paused_lanes_never_ask_k()
     test_memory_guard()
     test_a_bed_never_reaches_a_clip()

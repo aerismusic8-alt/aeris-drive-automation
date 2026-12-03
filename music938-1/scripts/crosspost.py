@@ -716,6 +716,22 @@ def order_for(platform: str, todo: list[dict]) -> list[dict]:
                   in ("photo", "link", "text"))
 
 
+# The Page's own numbers decided this (2026-12-03): 3 followers, 96 views in 28
+# days. A photo post reaches the three people who already follow it; a Reel is the
+# one format Facebook still shows to people who do not. So the Page spends its
+# daily slots on video first and keeps the photos as the filler that stops a dark
+# day, rather than the other way round.
+VIDEO_KINDS = {"song", "mood", "karaoke", "surreal"}
+
+
+def video_first(items: list[dict], platform: str | None) -> list[dict]:
+    """Put the Page's videos ahead of its stills; every other surface keeps order."""
+    if platform != "facebook":
+        return items
+    return ([it for it in items if it.get("kind") in VIDEO_KINDS]
+            + [it for it in items if it.get("kind") not in VIDEO_KINDS])
+
+
 def pending(queue: list[dict], state: dict, platform: str | None) -> list[dict]:
     done = state.get("posted", {})
     # A refused item stays pending (the gate is not bypassed), but it must not
@@ -732,8 +748,8 @@ def pending(queue: list[dict], state: dict, platform: str | None) -> list[dict]:
             if it["id"] not in done
             and (platform is None or it["platform"] == platform)
             and (it["platform"], it.get("slug")) not in spent]
-    return ([it for it in live if it["id"] not in refused]
-            + [it for it in live if it["id"] in refused])
+    return video_first([it for it in live if it["id"] not in refused]
+                       + [it for it in live if it["id"] in refused], platform)
 
 
 # --- cadence ----------------------------------------------------------------
