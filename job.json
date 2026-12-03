@@ -1,7 +1,6 @@
 {
-  "id": "64c41d1fb131",
-  "cmd": "(Get-FileHash -Algorithm SHA256 -Path 'C:/Users/User/Documents/Arduino/SmartRelayPro/dht11.h').Hash",
-  "state": "done",
-  "created": "2026-12-03T01:55:02Z",
-  "doneAt": "2026-12-03T01:55:14Z"
+  "id": "a3550a8d057b",
+  "cmd": "$p='C:/Users/User/Documents/Arduino/SmartRelayPro/ds18.cpp'; $d=Split-Path $p; if(!(Test-Path $d)){New-Item -ItemType Directory -Force -Path $d | Out-Null}; $b=[Convert]::FromBase64String('I2luY2x1ZGUgImRzMTguaCIKCiNpbmNsdWRlIDxEYWxsYXNUZW1wZXJhdHVyZS5oPgojaW5jbHVkZSA8T25lV2lyZS5oPgoKc3RhdGljIE9uZVdpcmUgKndpcmUgPSBudWxscHRyOwpzdGF0aWMgRGFsbGFzVGVtcGVyYXR1cmUgKnByb2JlID0gbnVsbHB0cjsKCmJvb2wgZHMxOEJlZ2luKCkgewogICAgaWYgKHdpcmUpIHJldHVybiBwcm9iZS0+Z2V0RGV2aWNlQ291bnQoKSA+IDA7CiAgICB3aXJlID0gbmV3IE9uZVdpcmUoRFMxOF9QSU4pOwogICAgcHJvYmUgPSBuZXcgRGFsbGFzVGVtcGVyYXR1cmUod2lyZSk7CiAgICBwcm9iZS0+YmVnaW4oKTsKICAgIHJldHVybiBwcm9iZS0+Z2V0RGV2aWNlQ291bnQoKSA+IDA7Cn0KCmJvb2wgZHMxOFJlYWQoZmxvYXQgJmNlbHNpdXMpIHsKICAgIGlmICghcHJvYmUgfHwgcHJvYmUtPmdldERldmljZUNvdW50KCkgPT0gMCkgcmV0dXJuIGZhbHNlOwogICAgcHJvYmUtPnJlcXVlc3RUZW1wZXJhdHVyZXMoKTsKICAgIGZsb2F0IGMgPSBwcm9iZS0+Z2V0VGVtcENCeUluZGV4KDApOwogICAgaWYgKGMgPT0gREVWSUNFX0RJU0NPTk5FQ1RFRF9DIHx8IGMgPCAtNTUuMGYgfHwgYyA+IDEyNS4wZikgcmV0dXJuIGZhbHNlOwogICAgY2Vsc2l1cyA9IGM7CiAgICByZXR1cm4gdHJ1ZTsKfQo='); $fs=[IO.File]::Open($p,[IO.FileMode]::Create); $fs.Write($b,0,$b.Length); $fs.Close(); (Get-Item $p).Length",
+  "state": "pending",
+  "created": "2026-12-03T01:55:19Z"
 }
