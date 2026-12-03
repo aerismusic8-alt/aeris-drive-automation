@@ -23,6 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SKETCHES = HERE / "sketches"
 CHUNK = 12000  # base64 chars per job; keeps every command well under the cap
+SOURCES = {".ino", ".h", ".hpp", ".cpp", ".c"}  # the Arduino IDE compiles these
 
 
 def run(ps: str, timeout: float = 180) -> tuple[int, str]:
@@ -69,7 +70,8 @@ def main(argv: list[str]) -> int:
         raise SystemExit(f"no such sketch: {src}")
     target = f"{args.dest.rstrip('/')}/{args.sketch}"
     bad = [f.name for f in sorted(src.iterdir())
-           if f.is_file() and not push_file(f, f"{target}/{f.name}")]
+           if f.is_file() and f.suffix.lower() in SOURCES
+           and not push_file(f, f"{target}/{f.name}")]
     if bad:
         print(f"failed: {', '.join(bad)}")
         return 1

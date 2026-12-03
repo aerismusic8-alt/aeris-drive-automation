@@ -30,6 +30,8 @@ h2{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim)
 .tab.active{background:var(--acc);border-color:#388bfd;color:#fff;font-weight:700;box-shadow:0 0 0 2px rgba(31,111,235,.45),0 0 16px rgba(31,111,235,.4)}
 .tab.active::after{content:"✓";position:absolute;top:3px;right:7px;font-size:10px;opacity:.9}
 .tab.active.running{background:var(--on);border-color:#2ea043;box-shadow:0 0 0 2px rgba(46,160,67,.45),0 0 16px rgba(46,160,67,.45)}
+.tab.bg{border-color:#2ea043;color:#3fb950;font-weight:600}
+.tab.bg::after{content:"●";position:absolute;top:3px;right:7px;font-size:9px;color:#3fb950}
 .row{display:flex;gap:10px;align-items:center;margin:10px 0}
 .row label{flex:0 0 96px;font-size:13px;color:var(--dim)}
 input{flex:1;background:#0d1117;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font-size:15px;width:100%}
@@ -78,6 +80,7 @@ const MODES=[["manual","แมนนวล"],["timer","นับถอยหล�
 const RUN={timer:s=>s.timer.run,cycle:s=>s.cycle.run,clock:s=>s.clockCfg.en,thermo:s=>s.thermo.auto,manual:()=>false};
 let st=null,built=null,toastT=0;
 const $=id=>document.getElementById(id);
+const norm=m=>String(m||"").toLowerCase();
 const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 const hhmm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 function toast(msg){const t=$("toast");t.textContent=msg;t.className="show";clearTimeout(toastT);toastT=setTimeout(()=>t.className="",1400)}
@@ -91,14 +94,17 @@ function buildRelays(){
   for(let i=0;i<6;i++){const b=document.createElement("button");b.className="relay";b.onclick=()=>cmd("relay="+(i+1));g.appendChild(b)}
 }
 function paintTabs(sel){
+  const cur=norm(sel);
   [...$("tabs").children].forEach(b=>{
-    const on=b.dataset.k===sel;
+    const on=b.dataset.k===cur;
     const run=st?!!RUN[b.dataset.k](st):false;
-    b.className="tab"+(on?" active":"")+(on&&run?" running":"");
+    // The colour must stay: blue while selected, green while the function is
+    // actually working, and it does not depend on the casing the board sends.
+    b.className="tab"+(on?" active":"")+(on&&run?" running":"")+(!on&&run?" bg":"");
   });
-  const name=(MODES.find(m=>m[0]===sel)||["","--"])[1];
-  const b=$("modeNow");b.textContent=name;b.className=(st&&RUN[sel](st))?"run":"";
-  $("modeRun").textContent=(st&&RUN[sel](st))?"· กำลังทำงาน":"";
+  const name=(MODES.find(m=>m[0]===cur)||["","--"])[1];
+  const b=$("modeNow");b.textContent=name;b.className=(st&&RUN[cur]&&RUN[cur](st))?"run":"";
+  $("modeRun").textContent=(st&&RUN[cur]&&RUN[cur](st))?"· กำลังทำงาน":"";
 }
 function selectMode(k){
   paintTabs(k);
@@ -138,14 +144,15 @@ function render(){
   const g=$("relays");
   st.relays.forEach((v,i)=>{const b=g.children[i];b.className="relay"+(v?" on":"");b.innerHTML="CH"+(i+1)+"<small>"+(v?"ON":"OFF")+"</small>"});
   paintTabs(st.mode);
-  if(built!==st.mode){$("panel").innerHTML=panelFor(st.mode);built=st.mode;setInputs()}
-  if(st.mode==="timer"&&$("tLeft"))$("tLeft").textContent=mmss(st.timer.left)+(st.timer.run?"":" ⏸");
-  if(st.mode==="cycle"&&$("cLeft"))$("cLeft").textContent=mmss(st.cycle.left)+(st.cycle.run?"":" ⏸");
-  if(st.mode==="thermo"&&$("thNow"))$("thNow").textContent=st.thermo.t>-100?st.thermo.t.toFixed(1)+"°C":"-- °C";
+  const cur=norm(st.mode);
+  if(built!==cur){$("panel").innerHTML=panelFor(cur);built=cur;setInputs()}
+  if(cur==="timer"&&$("tLeft"))$("tLeft").textContent=mmss(st.timer.left)+(st.timer.run?"":" ⏸");
+  if(cur==="cycle"&&$("cLeft"))$("cLeft").textContent=mmss(st.cycle.left)+(st.cycle.run?"":" ⏸");
+  if(cur==="thermo"&&$("thNow"))$("thNow").textContent=st.thermo.t>-100?st.thermo.t.toFixed(1)+"°C":"-- °C";
   $("wifiInfo").textContent=st.wifi.ssid?(st.wifi.ip?"ต่อ WiFi "+st.wifi.ssid+" แล้ว · IP "+st.wifi.ip:"ตั้ง WiFi "+st.wifi.ssid+" แล้ว แต่ยังไม่เชื่อมต่อ"):"ยังไม่ได้ตั้ง WiFi (NTP ใช้ไม่ได้)";
   $("status").innerHTML=`<span class="pill ${st.valid?"ok":"bad"}">${st.valid?"นาฬิกาตั้งแล้ว":"ยังไม่ตั้งนาฬิกา"}</span>`+
     `<span class="pill">เซนเซอร์: ${["ไม่มี","DS18B20","DHT11"][st.thermo.sensor]}</span>`+
-    `<span class="pill">โหมด: ${st.mode}</span>`+
+    `<span class="pill">โหมด: ${(MODES.find(m=>m[0]===cur)||[0,st.mode])[1]}</span>`+
     `<div style="margin-top:8px">ตารางเวลา ${hhmm(st.clockCfg.on)} - ${hhmm(st.clockCfg.off)} (${st.clockCfg.en?"เปิด":"ปิด"})</div>`;
 }
 function setInputs(){

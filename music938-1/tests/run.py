@@ -10150,6 +10150,28 @@ def test_pc1_put_retries_conflict() -> None:
     assert len(seen) >= 2, f"put gave up after {len(seen)} attempt(s)"
 
 
+def test_relaypro_tab_colour_persists() -> None:
+    """The mode you tap keeps its colour, even though the board shouts in caps.
+
+    K (2026-12-03): "ตอนใช้งานให้มีสีค้างไว้เลย". `handleState` reports the mode
+    as `MODE_NAMES` ("TIMER") while the UI keys its tabs "timer", so a direct
+    comparison painted the tab on the tap and wiped it on the next 1.2 s poll.
+    `ui_modes.test.mjs` drives the real page script against a fake DOM, so this
+    fails on the old comparison instead of trusting the constants.
+    """
+    import shutil
+    import subprocess
+
+    sketch = ROOT.parent / "ops/pc1_agent/sketches/SmartRelayPro"
+    node = shutil.which("node")
+    if not node:
+        print("      (skipped: node not installed)")
+        return
+    res = subprocess.run([node, "ui_modes.test.mjs"], cwd=sketch,
+                         capture_output=True, text=True, timeout=120)
+    assert res.returncode == 0, f"{res.stdout}\n{res.stderr}"
+
+
 def test_paused_lanes_never_ask_k() -> None:
     """A lane that cannot be revived without a human must not summon K.
 
@@ -11024,6 +11046,7 @@ def main() -> int:
     test_fb_page_description()
     test_commission_offer_names_the_live_page()
     test_pc1_put_retries_conflict()
+    test_relaypro_tab_colour_persists()
     test_paused_lanes_never_ask_k()
     test_memory_guard()
     test_a_bed_never_reaches_a_clip()
