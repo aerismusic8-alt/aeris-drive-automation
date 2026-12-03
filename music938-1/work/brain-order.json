@@ -1,0 +1,16 @@
+{
+ "wake": "2026-12-03T09:14:03+00:00",
+ "gap": "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con",
+ "status": "open",
+ "evidence": "music: 44 ledger row(s) with no video_id — a publish/replacement never confirmed (e.g. short-song-h1-01-khon-di-thi-chak-pai)",
+ "seen": 1,
+ "attempts": 0,
+ "acceptance": "re-run the board command that produced the evidence line and show the count changed, or say plainly that it cannot change and why",
+ "rules": [
+  "free only — no paid API, no credits",
+  "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
+  "never ask K for a Google login; recover the session from the vault",
+  "one gap per wake; if it cannot be finished, write down why in self_dev so the next wake does not re-derive it",
+  "measure before claiming done; a gap closes on a command's output"
+ ]
+}

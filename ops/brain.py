@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""The wake: pick exactly one thing to do, then start a conversation that does it.
+
+A cron that runs a script is a reflex, not a brain — it repeats what it was told.
+This is the other half: read what the system found out about itself, choose the
+single most useful gap, and hand a fresh conversation an order it can finish in
+one sitting.
+
+Three fixed wakes a day (08:00, 14:00, 21:00 ICT) plus one on a rail failure.
+The reasoning is in `.agents/skills/ax-brain/SKILL.md`; the short version is that
+a wake costs a cold start and buys at most one closed gap, so the cadence is set
+by how long one gap takes, not by how often a timer can fire.
+
+Usage:
+  python3 ops/brain.py --order          # decide and write work/brain-order.json
+  python3 ops/brain.py --wake           # decide and start the conversation
+  python3 ops/brain.py --log            # what have the wakes done?
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SELF_DEV = ROOT / "music938-1" / "work" / "self-dev.json"
+ORDER = ROOT / "music938-1" / "work" / "brain-order.json"
+LOG = ROOT / "music938-1" / "work" / "brain-log.jsonl"
+API = "https://app.all-hands.dev/api/v1/app-conversations"
+START_TASKS = "https://app.all-hands.dev/api/v1/app-conversations/start-tasks"
+REPO = "aerismusic8-alt/aeris-drive-automation"
+
+# open first: someone said this is not done. verified next: the check passed once
+# and must not silently rot. abandoned gaps are only worth a wake if new evidence
+# arrived, which the caller cannot know, so they are skipped.
+RANK = {"open": 0, "reopened": 1, "verified": 2}
+
+ACCEPTANCE = {
+    "board:": "re-run the board command that produced the evidence line and show "
+              "the count changed, or say plainly that it cannot change and why",
+    "refused:": "render the refused clip again with the current code and run "
+                "`python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
+    "cron-never:": "trigger the workflow once by hand and show the run URL, then "
+                   "check the schedule block is on the default branch",
+    "never-ran:": "run the rail once and paste the command, the exit code and the "
+                  "artifact it wrote",
+    "repair-pending": "re-run the repair and show the release no longer lists it",
+}
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def acceptance_for(gap_id: str) -> str:
+    for prefix, test in ACCEPTANCE.items():
+        if gap_id.startswith(prefix):
+            return test
+    return ("re-run whatever produced the evidence and show the new output; a gap "
+            "does not close on an opinion")
+
+
+def candidates(doc: dict) -> list[dict]:
+    out = []
+    for gap in doc.get("gaps", {}).values():
+        status = gap.get("status", "")
+        if status not in RANK:
+            continue
+        out.append(gap)
+    out.sort(key=lambda g: (RANK[g["status"]], -int(g.get("seen", 1)),
+                            g.get("last_seen", "")))
+    return out
+
+
+def order_for(gap: dict) -> dict:
+    return {
+        "wake": now(),
+        "gap": gap["id"],
+        "status": gap.get("status"),
+        "evidence": gap.get("evidence", ""),
+        "seen": gap.get("seen", 1),
+        "attempts": len(gap.get("attempts", [])),
+        "acceptance": acceptance_for(gap["id"]),
+        "rules": [
+            "free only — no paid API, no credits",
+            "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do "
+            "not publish, render or enable anything",
+            "never ask K for a Google login; recover the session from the vault",
+            "one gap per wake; if it cannot be finished, write down why in "
+            "self_dev so the next wake does not re-derive it",
+            "measure before claiming done; a gap closes on a command's output",
+        ],
+    }
+
+
+def prompt_for(order: dict) -> str:
+    rules = "\n".join(f"- {r}" for r in order["rules"])
+    return f"""You are AR, waking on a schedule in aeris-drive-automation (K's account).
+
+First: read .openhands/CHARTER.md, then run `python3 ops/brief.py`, then read
+`.agents/skills/ax-account/SKILL.md`. The system's own record says this gap is
+the most useful thing to do right now:
+
+  gap:        {order['gap']}
+  status:     {order['status']} (seen {order['seen']}x, {order['attempts']} attempts)
+  evidence:   {order['evidence']}
+
+Acceptance — this is how the gap closes, not a summary:
+  {order['acceptance']}
+
+Rules:
+{rules}
+
+Work in this order: understand the gap from the artifact that produced it (never
+from memory), make the smallest change that addresses it, run the test or command
+that proves it, then record the result in music938-1/work/self-dev.json (status
+verified/cleared with the command output as evidence) and append a short entry to
+today's .openhands/memory/YYYY-MM-DD.md. Commit and push.
+
+If the gap is genuinely not closable in this session, set its status to
+"abandoned" with a `reason` that names what would have to change, and say so
+plainly. A wake that reports honestly and closes nothing is better than one that
+closes a gap on a guess.
+"""
+
+
+def write_order(order: dict) -> None:
+    ORDER.write_text(json.dumps(order, ensure_ascii=False, indent=1) + "\n")
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    # POST answers with a start task, not a conversation. Poll it until it is
+    # READY and record the real app_conversation_id — passing a start-task id to
+    # the conversation endpoints returns [null], which reads like a failed wake.
+    if not started.get("app_conversation_id") and started.get("id"):
+        for _ in range(40):
+            time.sleep(5)
+            poll = urllib.request.Request(
+                f"{START_TASKS}?ids={started['id']}",
+                headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
+            try:
+                with urllib.request.urlopen(poll, timeout=60) as resp:
+                    body = json.loads(resp.read() or b"[]")
+            except urllib.error.HTTPError:
+                continue
+            items = body if isinstance(body, list) else body.get("items", [])
+            if items and items[0]:
+                started.update(items[0])
+                if started.get("app_conversation_id") or started.get("status") == "READY":
+                    break
+
+    with LOG.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"at": order["wake"], "event": "ordered",
+                             "gap": order["gap"]}, ensure_ascii=False) + "\n")
+
+
+def start(order: dict) -> dict:
+    key = os.environ.get("OPENHANDS_CLOUD_API_KEY") or os.environ.get("OPENHANDS_API_KEY")
+    if not key:
+        raise SystemExit("no OPENHANDS_API_KEY in the environment")
+    body = json.dumps({
+        "initial_message": {"content": [{"type": "text", "text": prompt_for(order)}]},
+        "selected_repository": REPO,
+        "selected_branch": "main",
+        "title": f"AR wake: {order['gap']}"[:80],
+    }).encode()
+    req = urllib.request.Request(API, data=body, method="POST", headers={
+        "Authorization": f"Bearer {key}", "Content-Type": "application/json",
+        "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            started = json.loads(resp.read() or b"{}")
+    except urllib.error.HTTPError as exc:
+        detail = exc.read()[:400].decode("utf-8", "replace")
+        raise SystemExit(f"start failed: HTTP {exc.code} {detail}")
+    # POST answers with a start task, not a conversation. Poll it until it is
+    # READY and record the real app_conversation_id — passing a start-task id to
+    # the conversation endpoints returns [null], which reads like a failed wake.
+    if not started.get("app_conversation_id") and started.get("id"):
+        for _ in range(40):
+            time.sleep(5)
+            poll = urllib.request.Request(
+                f"{START_TASKS}?ids={started['id']}",
+                headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
+            try:
+                with urllib.request.urlopen(poll, timeout=60) as resp:
+                    body = json.loads(resp.read() or b"[]")
+            except urllib.error.HTTPError:
+                continue
+            items = body if isinstance(body, list) else body.get("items", [])
+            if items and items[0]:
+                started.update(items[0])
+                if started.get("app_conversation_id") or started.get("status") == "READY":
+                    break
+
+    with LOG.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"at": now(), "event": "started", "gap": order["gap"],
+                             "start_task": started.get("id"),
+                             "conversation": started.get("app_conversation_id")},
+                            ensure_ascii=False) + "\n")
+    return started
+
+
+def last_wake_age_hours() -> float:
+    if not LOG.exists():
+        return 1e9
+    newest = None
+    for line in LOG.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row.get("event") == "started":
+            newest = row["at"]
+    if not newest:
+        return 1e9
+    then = datetime.fromisoformat(newest)
+    return (datetime.now(timezone.utc) - then).total_seconds() / 3600
+
+
+def show_log() -> int:
+    if not LOG.exists():
+        print("no wakes yet")
+        return 0
+    rows = [json.loads(x) for x in LOG.read_text(encoding="utf-8").splitlines() if x.strip()]
+    started = [r for r in rows if r.get("event") == "started"]
+    print(f"{len(started)} wake(s), {len(rows) - len(started)} order(s) written")
+    for r in rows[-10:]:
+        print(f"  {r['at']}  {r['event']:<8} {r.get('gap', '')[:56]}")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--order", action="store_true", help="write the order only")
+    ap.add_argument("--wake", action="store_true", help="write the order and start it")
+    ap.add_argument("--log", action="store_true", help="show past wakes")
+    ap.add_argument("--gap", help="force a gap id instead of choosing")
+    ap.add_argument("--min-gap-hours", type=float, default=4.0,
+                    help="refuse to wake if the last wake was this recent")
+    a = ap.parse_args()
+    if a.log:
+        return show_log()
+
+    if not SELF_DEV.exists():
+        raise SystemExit(f"no {SELF_DEV} — nothing to wake for")
+    doc = json.loads(SELF_DEV.read_text(encoding="utf-8"))
+    if a.gap:
+        gap = doc.get("gaps", {}).get(a.gap)
+        if not gap:
+            raise SystemExit(f"no gap {a.gap}")
+    else:
+        picks = candidates(doc)
+        if not picks:
+            print("no open or verified gaps — the brain has nothing to do")
+            return 0
+        gap = picks[0]
+
+    order = order_for(gap)
+    write_order(order)
+    print(f"gap:        {order['gap']}")
+    print(f"status:     {order['status']}  seen {order['seen']}x  "
+          f"attempts {order['attempts']}")
+    print(f"evidence:   {order['evidence'][:110]}")
+    print(f"acceptance: {order['acceptance'][:110]}")
+    if a.wake:
+        age = last_wake_age_hours()
+        if age < a.min_gap_hours:
+            print(f"skipped: last wake {age:.1f}h ago (min {a.min_gap_hours:.0f}h) — "
+                  "a wake that fires before the last one finished is thrash")
+            return 0
+        started = start(order)
+        print(f"started:    {started.get('app_conversation_id') or started.get('id')}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
