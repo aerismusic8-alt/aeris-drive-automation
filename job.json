@@ -1,6 +1,7 @@
 {
   "id": "4a1e1116a703",
   "cmd": "netsh wlan show interfaces | Out-String; (Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress; '--- ping ---'; (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet)",
-  "state": "pending",
-  "created": "2026-12-03T01:43:15Z"
+  "state": "done",
+  "created": "2026-12-03T01:43:15Z",
+  "doneAt": "2026-12-03T01:43:21Z"
 }
