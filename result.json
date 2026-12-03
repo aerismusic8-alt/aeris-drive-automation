@@ -1,10 +1,10 @@
 {
-  "id": "8225f66e548a",
+  "id": "a05f233da78d",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T01:08:48Z",
+  "at": "2026-12-03T01:09:53Z",
   "rc": 0,
-  "out": ">> S\nSTATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=CLOCK screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n>> N1\nOK CH1 ON\n>> S\nSTATE CH1=ON CH2=off CH3=off CH4=off CH5=off CH6=off  mode=CLOCK screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n>> F1\nOK CH1 off\n>> S\n????????????????????????????????????????????????????????????????4=off CH5=off CH6=off  mode=CLOCK screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n>> A\nall off\r\n>> S\nSTATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=CLOCK screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n\r\n",
+  "out": "sent C 08:09\nclock 08:09\n????????????????????????????????????????????????????????????????4=off CH5=off CH6=off  mode=CLOCK screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=set thr=25.0 auto=1\n\r\n",
   "err": "",
-  "seconds": 8.62,
-  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 600; $p.ReadExisting() | Out-Null; $out=''; foreach($c in @('S','N1','S','F1','S','A','S')){ $p.WriteLine($c); Start-Sleep -Milliseconds 900; $out += '>> ' + $c + \"`n\" + $p.ReadExisting() }; $p.Close(); $out"
+  "seconds": 3.29,
+  "cmd": "$hh=(Get-Date).ToString('HH:mm'); $p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $p.WriteLine('C ' + $hh); Start-Sleep -Milliseconds 800; $a=$p.ReadExisting(); $p.WriteLine('S'); Start-Sleep -Milliseconds 800; $b=$p.ReadExisting(); $p.Close(); 'sent C ' + $hh + \"`n\" + $a + $b"
 }
