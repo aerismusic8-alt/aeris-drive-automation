@@ -1,6 +1,7 @@
 {
   "id": "1d2081b3a1dd",
   "cmd": "$n = netsh wlan show networks mode=bssid | Out-String; if($n -match 'RelayPro-4818'){ 'AP VISIBLE after a failed join' } else { 'AP GONE' }; ((netsh wlan show interfaces | Select-String 'State').Line.Trim())",
-  "state": "pending",
-  "created": "2026-12-03T03:10:07Z"
+  "state": "done",
+  "created": "2026-12-03T03:10:07Z",
+  "doneAt": "2026-12-03T03:10:14Z"
 }
