@@ -1,6 +1,7 @@
 {
   "id": "0f2d31a82355",
   "cmd": "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'relay-console|host-bridge' } | ForEach-Object { $_.ProcessId.ToString() + ' ' + $_.Name + ' ' + $_.CommandLine.Substring(0,[Math]::Min(90,$_.CommandLine.Length)) }",
-  "state": "pending",
-  "created": "2026-12-03T00:42:37Z"
+  "state": "done",
+  "created": "2026-12-03T00:42:37Z",
+  "doneAt": "2026-12-03T00:42:48Z"
 }
