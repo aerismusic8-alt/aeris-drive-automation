@@ -1,10 +1,10 @@
 {
-  "id": "e75c56a25bd5",
+  "id": "2a892aeecb92",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T01:04:52Z",
+  "at": "2026-12-03T01:05:08Z",
   "rc": 0,
-  "out": "config.h|618|64D1B7651A802E54DC8780067D1E8C35AC212C2BAE4FF9DE1F4C228D3A09C1DE\r\ndht11.cpp|1963|20B2AAA1E23C20EA6063A9E21F432C378C29BA9057CBABC8F3C0CA38E0CCEF2A\r\ndht11.h|439|2A90B8C1A826CBF03EDEE4B4209E99BEFB3B335D77EAD2FEC4910F8C449ED249\r\nds18.cpp|638|DED178CD6FB24699419C2A9A43316DE0E04B7220D2D7B12E3D8EB0CED1D332C1\r\nds18.h|272|91116C499CA5B0EA46B2ED067491F8A2871BD4B849A69E1257C4A85D951FB068\r\nkeyspro.cpp|1894|3906012B9DDB7F0B91B367013C66035A9C7D6F9047AB5160412BEAA8C7E8D546\r\nkeyspro.h|578|E9A02BFBA06F888E5E0EB6E55D90B2E269A3D1F2E132D2E996134E00B26AF724\r\nlcd.cpp|1949|2D601C148F4CD3C67E61FEEBA4ABE7AB63A90684A5673BD68BF3D4F8F6539F01\r\nlcd.h|641|3998064D1359D4D2197398D54EE27FC85CA0C025A7855E68DF33F78508F91621\r\nrelay.cpp|1441|2CA2144E80B0F3C57EDF12327EF5D054552BDA77417517A33DEAB7A5DBE346E8\r\nrelay.h|320|C3ECF6BFD99AB3C874291AE4734E0D020BCE6597D3F88BB4CDC32FF99FEC01D6\r\nSmartRelayPro.ino|27931|09FACD575D7D656452979826EF402E4D35433DBE559C24334B5137C1214C786C\r\nwebui.h|8638|6560D03C3ACFC0997663569DFE33344BA53FE2BF76F8C1A4A69F86CB8E62DCF5\r\n",
+  "out": "WARNING: library LiquidCrystal_I2C claims to run on all architecture(s) and may be incompatible with your current board which runs on esp32 architecture(s).\r\nSketch uses 835889 bytes (63%) of program storage space. Maximum is 1310720 bytes.\r\nGlobal variables use 46156 bytes (14%) of dynamic memory, leaving 281524 bytes for local variables. Maximum is 327680 bytes.\r\n",
   "err": "",
-  "seconds": 0.69,
-  "cmd": "$d='C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro'; Get-ChildItem $d | ForEach-Object { $_.Name + '|' + $_.Length + '|' + (Get-FileHash -Algorithm SHA256 $_.FullName).Hash }"
+  "seconds": 146.95,
+  "cmd": "$env:USERPROFILE='C:\\Users\\User'; $env:HOME='C:\\Users\\User'; $env:HOMEDRIVE='C:'; $env:HOMEPATH='\\Users\\User'; $env:APPDATA='C:\\Users\\User\\AppData\\Roaming'; $env:LOCALAPPDATA='C:\\Users\\User\\AppData\\Local'; & 'C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe' compile --fqbn esp32:esp32:esp32 --build-path C:\\AX-Runtime\\build-pro --config-file C:\\Users\\User\\.arduinoIDE\\arduino-cli.yaml 'C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro' 2>&1 | Select-Object -Last 20"
 }
