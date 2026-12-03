@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-03T04:10:54.833158+00:00",
-  "board_gap_h": 714.09,
+  "checked_at": "2026-12-03T04:22:47.156265+00:00",
+  "board_gap_h": 0.2,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-03T04:10:45Z",
+      "last_at": "2026-12-03T04:22:32Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 14,
@@ -11,7 +11,7 @@
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
       "last_at": "2026-12-03T04:10:46Z",
-      "last_conclusion": null,
+      "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "last_scheduled_at": "2026-12-02T11:27:10Z"
@@ -38,7 +38,8 @@
       "last_scheduled_at": "2026-12-02T05:59:16Z"
     },
     "AX Music Repairs": {
-      "pending": 1
+      "pending": 0,
+      "unconfirmed": 44
     }
   },
   "red_last_24h": [
@@ -49,8 +50,7 @@
   "alerts": [
     "AX Roblox Live State: cron has never fired (only manual runs)",
     "AX Roblox Live State: never ran",
-    "heartbeat: the board itself was dark for 714.09h",
-    "music: 1 release(s) waiting on a thumbnail/playlist repair"
+    "music: 44 ledger row(s) with no video_id — a publish/replacement never confirmed (e.g. short-song-h1-01-khon-di-thi-chak-pai)"
   ],
   "ok": false
 }

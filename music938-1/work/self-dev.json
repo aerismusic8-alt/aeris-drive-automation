@@ -60,21 +60,22 @@
   },
   "repair-pending": {
    "id": "repair-pending",
-   "status": "open",
+   "status": "cleared",
    "evidence": "music: 1 release(s) waiting on a thumbnail/playlist repair",
    "first_seen": "2026-12-03T04:19:03+00:00",
    "last_seen": "2026-12-03T04:21:09+00:00",
    "seen": 5,
    "reopened": 0,
-   "attempts": []
+   "attempts": [],
+   "cleared_at": "2026-12-03T04:22:51+00:00"
   },
   "refused:facebook-page-short-song-h2-29-takorn-kong-fa": {
    "id": "refused:facebook-page-short-song-h2-29-takorn-kong-fa",
    "status": "open",
    "evidence": "facebook-page:short-song-h2-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
    "first_seen": "2026-12-03T04:19:03+00:00",
-   "last_seen": "2026-12-03T04:21:09+00:00",
-   "seen": 5,
+   "last_seen": "2026-12-03T04:22:51+00:00",
+   "seen": 6,
    "reopened": 0,
    "attempts": []
   },
@@ -83,8 +84,8 @@
    "status": "open",
    "evidence": "facebook-page:short-song-h3-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
    "first_seen": "2026-12-03T04:19:03+00:00",
-   "last_seen": "2026-12-03T04:21:09+00:00",
-   "seen": 5,
+   "last_seen": "2026-12-03T04:22:51+00:00",
+   "seen": 6,
    "reopened": 0,
    "attempts": []
   },
@@ -138,6 +139,16 @@
    "attempts": [],
    "abandoned_at": "2026-12-03T04:21:28+00:00",
    "reason": "TikTok is a paused surface (ops/paused_surfaces.py)"
+  },
+  "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con": {
+   "id": "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con",
+   "status": "open",
+   "evidence": "music: 44 ledger row(s) with no video_id — a publish/replacement never confirmed (e.g. short-song-h1-01-khon-di-thi-chak-pai)",
+   "first_seen": "2026-12-03T04:22:51+00:00",
+   "last_seen": "2026-12-03T04:22:51+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": []
   }
  },
  "closed": [
