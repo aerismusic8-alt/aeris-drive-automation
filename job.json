@@ -1,6 +1,7 @@
 {
   "id": "2c62a064e403",
   "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $p.WriteLine('S'); Start-Sleep -Milliseconds 900; $r=$p.ReadExisting(); $p.Close(); $r -replace '[?]{3,}',''",
-  "state": "pending",
-  "created": "2026-12-03T03:27:40Z"
+  "state": "done",
+  "created": "2026-12-03T03:27:40Z",
+  "doneAt": "2026-12-03T03:27:46Z"
 }
