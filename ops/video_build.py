@@ -180,6 +180,14 @@ def make_thumbnail(still, out, title, sub=""):
     font_path = thai_font_path()
     img = Image.open(still).convert("RGB")
     img = img.resize((1280, 720), Image.LANCZOS)
+
+    # A cover already carries its title, so drawing ours on top produced two
+    # overlapping titles (measured on cover-61, 2026-12-03). Edge density cannot
+    # tell a baked title from a detailed photo — a rain still measures 17, the
+    # same as the cover — so the source path decides instead.
+    if "/covers/" in str(still).replace("\\", "/"):
+        img.save(out, quality=92)
+        return out
     # Darken the lower half so the text is readable over any photo.
     ov = Image.new("L", img.size, 0)
     d = ImageDraw.Draw(ov)
@@ -188,8 +196,10 @@ def make_thumbnail(still, out, title, sub=""):
     img = Image.composite(Image.new("RGB", img.size, (0, 0, 0)), img, ov)
 
     d = ImageDraw.Draw(img)
-    f1 = ImageFont.truetype(font_path, 64)
-    f2 = ImageFont.truetype(font_path, 34)
+    # The channels that win put the title at 20-35% of the frame height. 64 px on
+    # 720 is 9%, which is a caption, not a thumbnail.
+    f1 = ImageFont.truetype(font_path, 104)
+    f2 = ImageFont.truetype(font_path, 40)
 
     def wrap(text, font, maxw):
         words, lines, cur = text.split(" "), [], ""
@@ -204,11 +214,11 @@ def make_thumbnail(still, out, title, sub=""):
             lines.append(cur)
         return lines[:3]
 
-    y = 470
+    y = 430
     for line in wrap(title, f1, 1160):
         d.text((60, y), line, font=f1, fill=(255, 245, 225),
-               stroke_width=3, stroke_fill=(20, 12, 0))
-        y += 78
+               stroke_width=5, stroke_fill=(20, 12, 0))
+        y += 120
     if sub:
         d.text((62, y + 6), sub, font=f2, fill=(255, 214, 150),
                stroke_width=2, stroke_fill=(20, 12, 0))
