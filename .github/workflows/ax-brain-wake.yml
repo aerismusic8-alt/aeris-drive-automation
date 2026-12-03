@@ -49,9 +49,10 @@ jobs:
           python-version: '3.12'
       - name: Is anything dead or silent?
         env:
-          AX_GH_TOKEN: ${{ secrets.AX_GH_TOKEN }}
+          # the repo has no AX_GH_TOKEN secret; watchdog.py falls back to
+          # GITHUB_TOKEN, which must be passed under that exact name
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENHANDS_API_KEY: ${{ secrets.OPENHANDS_API_KEY }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # a green hour must not need the OpenHands key; a red one must not run
           # without it, or the alarm fires into an empty room
