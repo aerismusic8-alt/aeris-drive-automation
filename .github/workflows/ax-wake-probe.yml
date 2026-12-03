@@ -1,0 +1,22 @@
+name: AX Wake Probe
+
+# TEMPORARY (2026-12-03): does GitHub schedule this workflow at all?
+# The brain workflow has had zero scheduled runs since it was created while other
+# rails fire on time, so this isolates "schedules are broken here" from "that file
+# is the problem". Delete it once the answer is known.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report the trigger
+        run: |
+          echo "event=${{ github.event_name }}"
+          echo "schedule=${{ github.event.schedule }}"
+          date -u
