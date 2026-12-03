@@ -15,6 +15,7 @@
 #include <Preferences.h>
 #include <WebServer.h>
 #include <WiFi.h>
+#include <ESPmDNS.h>
 #include <time.h>
 
 #include "config.h"
@@ -69,7 +70,9 @@ uint8_t menuIndex = 0;
 char wifiSsid[33] = "";
 char wifiPass[65] = "";
 bool ntpTried = false;
-bool ntpWanted = false;  // set by the phone UI; startNtp() blocks ~15 s so never run it inside a request
+bool ntpWanted = false;   // set by the phone UI; startNtp() blocks ~15 s so never run it inside a request
+bool mdnsOn = false;
+uint32_t staDownAt = 0;
 uint32_t lastPaint = 0;
 WebServer server(80);
 char apSsid[24] = "RelayPro";
@@ -241,7 +244,10 @@ void paint() {
 
     if (screen == SCR_WIFI) {
         snprintf(l0, sizeof(l0), "WIFI  %s", apSsid);
-        snprintf(l1, sizeof(l1), "pass %s", apPass);
+        if (WiFi.status() == WL_CONNECTED)
+            snprintf(l1, sizeof(l1), "sta %s", WiFi.localIP().toString().c_str());
+        else
+            snprintf(l1, sizeof(l1), "pass %s", apPass);
         snprintf(l2, sizeof(l2), "http://%s", WiFi.softAPIP().toString().c_str());
         snprintf(l3, sizeof(l3), "K4=back");
         lcdLines(l0, l1, l2, l3);
@@ -508,19 +514,47 @@ void handleKey(const KeyPress &press) {
 
 // ---------------------------------------------------------------- serial
 
+// The AP is how the phone finds the board the first time; the house network is
+// how a computer finds it afterwards. Both must stay up at once, so every
+// mode switch goes through ensureAp() and the name is re-published after join.
+void ensureAp() {
+    if (WiFi.softAPIP() == IPAddress(0, 0, 0, 0)) {
+        WiFi.softAP(apSsid, apPass);
+        Serial.printf("ap: %s / %s  http://%s\n", apSsid, apPass,
+                      WiFi.softAPIP().toString().c_str());
+    }
+}
+
+void announce() {
+    if (!mdnsOn) {
+        if (!MDNS.begin("relaypro")) { Serial.println("mdns: failed"); return; }
+        MDNS.addService("http", "tcp", 80);
+        mdnsOn = true;
+    }
+    Serial.println("mdns: http://relaypro.local");
+}
+
 void startNtp() {
     if (ntpTried || strlen(wifiSsid) == 0) return;
     ntpTried = true;
     Serial.printf("wifi: joining %s\n", wifiSsid);
-    WiFi.mode(WIFI_STA);
+    WiFi.mode(WIFI_AP_STA);   // WIFI_STA alone drops the AP and the page with it
+    ensureAp();
     WiFi.begin(wifiSsid, wifiPass);
     uint32_t t0 = millis();
     while (WiFi.status() != WL_CONNECTED && millis() - t0 < 15000) delay(200);
     if (WiFi.status() != WL_CONNECTED) {
+        // A station stuck retrying a network that is not there keeps the radio
+        // busy and the access point stops passing traffic, so drop the station.
         Serial.println("wifi: failed");
+        WiFi.disconnect(false, false);
+        WiFi.mode(WIFI_AP);
+        ensureAp();
         return;
     }
     Serial.printf("wifi: %s\n", WiFi.localIP().toString().c_str());
+    staDownAt = 0;
+    announce();
     configTime(TZ_OFFSET, 0, "pool.ntp.org", "time.google.com");
     for (uint8_t i = 0; i < 40 && time(nullptr) < 1600000000L; i++) delay(250);
     clockValid = time(nullptr) > 1600000000L;
@@ -791,6 +825,7 @@ void setup() {
     paint();
     startAccessPoint();
     startServer();
+    announce();
     startNtp();
 }
 
@@ -802,6 +837,18 @@ void loop() {
 
     runModes();
     server.handleClient();
+    if (WiFi.getMode() == WIFI_AP_STA && WiFi.status() != WL_CONNECTED) {
+        if (!staDownAt) staDownAt = millis();
+        else if (millis() - staDownAt > 60000) {
+            Serial.println("wifi: gave up, AP only");
+            WiFi.disconnect(false, false);
+            WiFi.mode(WIFI_AP);
+            ensureAp();
+            staDownAt = 0;
+        }
+    } else if (WiFi.status() == WL_CONNECTED) {
+        staDownAt = 0;
+    }
     if (ntpWanted) { ntpWanted = false; ntpTried = false; startNtp(); }
     keyDiagnostics();
 

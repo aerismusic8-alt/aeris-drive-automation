@@ -68,6 +68,8 @@ button.wide{width:100%;padding:15px;border-radius:12px;border:none;background:va
   <div class="row"><label>รหัสผ่าน</label><input id="wPass" type="password" placeholder="รหัส WiFi" autocomplete="off"></div>
   <div class="row"><button class="act" onclick="saveWifi()">เชื่อมต่อ + NTP</button><button class="act ghost" onclick="cmd('ntp_now=1')">ซิงค์เวลา NTP</button></div>
   <div class="dim" id="wifiInfo">—</div>
+  <div class="dim" id="netInfo" style="margin-top:6px"></div>
+  <div class="dim" style="margin-top:6px">เปิดจากคอมพิวเตอร์: ให้คอมต่อ WiFi <b>RelayPro</b> แล้วเปิด http://192.168.4.1 หรือให้บอร์ดเข้าบ้าน WiFi ด้านบน แล้วเปิด http://relaypro.local</div>
 </section>
 <section class="card">
   <h2>สถานะอุปกรณ์</h2>
@@ -161,6 +163,7 @@ function render(){
   }
   if(cur==="thermo"&&$("thNow"))$("thNow").textContent=st.thermo.t>-100?st.thermo.t.toFixed(1)+"°C":"-- °C";
   $("wifiInfo").textContent=st.wifi.ssid?(st.wifi.ip?"ต่อ WiFi "+st.wifi.ssid+" แล้ว · IP "+st.wifi.ip:"ตั้ง WiFi "+st.wifi.ssid+" แล้ว แต่ยังไม่เชื่อมต่อ"):"ยังไม่ได้ตั้ง WiFi (NTP ใช้ไม่ได้)";
+  $("netInfo").textContent=st.wifi.ip?"ในวง WiFi เดียวกันเปิด: http://relaypro.local หรือ http://"+st.wifi.ip:"";
   $("status").innerHTML=`<span class="pill ${st.valid?"ok":"bad"}">${st.valid?"นาฬิกาตั้งแล้ว":"ยังไม่ตั้งนาฬิกา"}</span>`+
     `<span class="pill">เซนเซอร์: ${["ไม่มี","DS18B20","DHT11"][st.thermo.sensor]}</span>`+
     `<span class="pill">โหมด: ${(MODES.find(m=>m[0]===cur)||[0,st.mode])[1]}</span>`+
