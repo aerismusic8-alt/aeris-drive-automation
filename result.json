@@ -1,10 +1,10 @@
 {
-  "id": "323364c38663",
+  "id": "794f75f4819e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T02:25:55Z",
+  "at": "2026-12-03T02:28:52Z",
   "rc": 0,
-  "out": "[1s] stopped\n[1s] mode CYCLE\n[1s] CYCLE relay ON at 0 s\n[61s] CYCLE relay off at 60 s\n\r\n",
+  "out": "[1s] stopped\n[1s] period 3\n[1s] run 1\n[1s] mode CYCLE\n[1s] CYCLE relay ON at 0 s\n[181s] ????????????????????????????????????????????????????????????????CYCLE relay ON at 180 s\nSTATE CH1=ON CH2=off CH3=off CH4=off CH5=off CH6=off  mode=CYCLE screen=1 timer=STOP 35/60 cycle=RUN 180/60 clock=unset thr=25.0 auto=1\n\r\n",
   "err": "",
-  "seconds": 141.57,
-  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 400; $p.ReadExisting() | Out-Null; $t0=Get-Date; $p.WriteLine('X'); Start-Sleep -Milliseconds 500; $p.WriteLine('M3'); $end=(Get-Date).AddSeconds(140); $buf=''; while((Get-Date) -lt $end){ if($p.BytesToRead -gt 0){ $chunk=$p.ReadExisting(); foreach($ln in ($chunk -split \"`n\")){ if($ln.Trim()){ $buf += ('[' + [int]((Get-Date)-$t0).TotalSeconds + 's] ' + $ln.Trim() + \"`n\") } } }; Start-Sleep -Milliseconds 100 }; $p.Close(); $buf -replace '[?]{3,}',''"
+  "seconds": 197.81,
+  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 400; $p.ReadExisting() | Out-Null; $t0=Get-Date; $p.WriteLine('X'); Start-Sleep -Milliseconds 400; $p.WriteLine('P3'); Start-Sleep -Milliseconds 300; $p.WriteLine('D1'); Start-Sleep -Milliseconds 300; $p.WriteLine('M3'); $end=(Get-Date).AddSeconds(195); $buf=''; while((Get-Date) -lt $end){ if($p.BytesToRead -gt 0){ $chunk=$p.ReadExisting(); foreach($ln in ($chunk -split \"`n\")){ if($ln.Trim()){ $buf += ('[' + [int]((Get-Date)-$t0).TotalSeconds + 's] ' + $ln.Trim() + \"`n\") } } }; Start-Sleep -Milliseconds 100 }; $p.WriteLine('S'); Start-Sleep -Milliseconds 800; $buf += $p.ReadExisting(); $p.Close(); $buf"
 }
