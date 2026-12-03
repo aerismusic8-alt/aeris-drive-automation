@@ -1,10 +1,10 @@
 {
-  "id": "1149602d6676",
+  "id": "dfea1fc0a810",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-02T09:47:27Z",
+  "at": "2026-12-03T00:41:59Z",
   "rc": 0,
-  "out": "COM1\r\n---\r\nCommunications Port (COM1)\r\n",
+  "out": "COM1\r\nCOM3\r\n---\r\nSilicon Labs CP210x USB to UART Bridge (COM3)\r\nCommunications Port (COM1)\r\n",
   "err": "",
-  "seconds": 1.89,
+  "seconds": 3.73,
   "cmd": "[System.IO.Ports.SerialPort]::getportnames(); '---'; Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'COM\\d+' } | Select-Object -ExpandProperty Name"
 }
