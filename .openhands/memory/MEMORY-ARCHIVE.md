@@ -6713,3 +6713,8 @@ inputs**.
 band, `duration_verdict()` and the special-release registry are deleted; a clip of
 any length ships. Never reintroduce them. A `SOURCE: k-master` lyric is also
 exempt from the 18–45 line brief and from `provenance.is_bed`.
+
+## 2026-12-03 — push route and silence check (moved from MEMORY.md)
+- Old MEMORY line: "**Writes:** `GITHUB_TOKEN` is 403; push via KV `axsecrets:gh-workflow-token` (workflow files need its `workflow` scope). Reads work with `$AX_GH_TOKEN`."
+- Measured 2026-12-03: the KV route returned 401 ("cannot list automations: Authentication required") because the automation API has no key in this pod; `git push` with `$AX_GH_TOKEN` succeeded (`fe9d588..1f4f427 main -> main`). So `$AX_GH_TOKEN` is a writer, not only a reader. Workflow-file pushes still need the `workflow` scope.
+- The watchdog silence check used to compare the newest publish in market-snapshot.json against now(); the snapshot is only rewritten 3x/day, so its own age read as channel silence. Fixed: live ch3 read, snapshot fallback measured from `at`.

@@ -58,8 +58,8 @@ inputs**.
   (`ops/mv_page.py --all`).
 - **FB = Graph API only**. **Vault = truth**; a secret injects only if the
   command *names* it.
-- **Writes:** `GITHUB_TOKEN` is 403; push via KV `axsecrets:gh-workflow-token`
-  (workflow files need its `workflow` scope). Reads work with `$AX_GH_TOKEN`.
+- **Writes:** `GITHUB_TOKEN` is 403; KV token 401s; `$AX_GH_TOKEN` pushes (12-03).
+  Workflow files need `workflow` scope.
 - **A `work/*` ledger must be un-ignored (`!…`) or a rail re-posts each tick.**
 - **A green run is not a finished job**; rc 4 + `UPLOAD_LIMIT_EXCEEDED` = daily
   cap = **retry**, not failure.
