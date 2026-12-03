@@ -44,14 +44,13 @@ watch-hours/12 mo; clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
 QC is mechanical — **Gemini review is OUT**. **A gate nothing can pass is broken.**
-**A trimmed master's first sample step is a click** — no limiter can cap it
-(-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
+**A trimmed master's first sample step is a click** — no limiter caps it;
+fade 20 ms at render and in `repair_audio`.
 
 ## Accounts (K 2026-11-14): AR's OWN mail, never K's
 Flow Music/Gemini run on K's `aerismusic8`; K taps a QR, then `login_vault.py
 save` **at once**. **Audit the live surface**; **a report counts artifacts, not
 inputs**.
-
 
 ## Environment + platform risks
 - **Fresh pod: `scripts/bootstrap-pod.sh`**; MV links durable
@@ -79,16 +78,17 @@ inputs**.
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the
 **release** is the catalogue.
 **NO REPEATS, EVER (K 2026-11-21) — content, not names.** `ops/no_repeat.py` gates
-every MV: audio SHA-256, lyric shingle ≥90%, picture SHA-1 vs `picture-ledger.json`;
-<8 unused → refuse (fill the library). One palette per MV from 8. Keep
-`music938-1/tests/run.py` green.
+every MV (audio SHA-256, lyric ≥90%, picture SHA-1); <8 unused → refuse. One
+palette per MV from 8. Keep `music938-1/tests/run.py` green.
+
+**A written master ≠ a vocal** (K 12-03): Flow returns instrumentals;
+`flow_song._require_voice()` → rc 6; `vocal_gate` holds 9 slugs.
 
 ## Standing orders (K, 2026-11-26) — never re-ask
 **Clip length is FREE (K 2026-11-29): "กฏเรื่องคลิปลบทิ้งไปเลย"** — the 90–600 s
 band, `duration_verdict()` and the special-release registry are deleted; a clip of
 any length ships. Never reintroduce them. A `SOURCE: k-master` lyric is also
 exempt from the 18–45 line brief and from `provenance.is_bed`.
-**Vol.4: hold to 2026-12-15** or ≥5 new songs → `volume_series.deadline_decision()`;
 **overlap >0.8 = absolute veto**. New single ships ≤60 s at once. **A/B ends
 2026-12-18** (<20% gap = noise → round 2). **TikTok = pipeline test only**;
 `TT_POLICY_EMAIL` absent = never publish. Weekly audit unasked; report a pod
@@ -96,4 +96,4 @@ recycling >3×/day. **K 11-29: cut work that earns nothing** (karaoke checks,
 hourly Roblox ledger).
 
 ## Recovery
-`ops/ax_vault.py` / `axvault:readme`; details in archive.
+`$AX_VAULT_BOOTSTRAP` → `ops/ax_vault.py`; a lost `work/*.json` is in the event log.
