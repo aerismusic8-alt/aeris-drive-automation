@@ -11163,6 +11163,63 @@ def test_nothing_uploads_before_the_thumbnail_is_measured() -> None:
           "pillow" in wf.lower())
 
 
+def test_publish_paths_bind_every_gate_they_name() -> None:
+    """A gate named in an `except` clause must be imported in that function.
+
+    On 2026-12-03 the crosspost rail died every tick with
+    `NameError: name 'clip_standard' is not defined` at the `except
+    clip_standard.GateUnavailable` line, and the wrapper printed the friendly
+    "facebook: nothing posted this run (cadence hold or signed out)" — so 75
+    Facebook posts sat in the queue while every run reported success. A missing
+    import is invisible to `py_compile` and to a test that only checks that the
+    gate exists.
+    """
+    section("publish paths (every gate they name is bound)")
+    import ast
+
+    gates = {"clip_standard", "genre_gate", "thumb_standard"}
+    checked = 0
+    for rel in ("music938-1/scripts/crosspost.py", "ops/yt_publish.py",
+                "ops/bank_publish.py", "ops/trivia_publish.py", "ops/fb_graph.py",
+                "ops/tiktok_api.py"):
+        path = ROOT.parent / rel
+        if not path.exists():
+            continue
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        module_bound = set()
+        for node in tree.body:
+            if isinstance(node, ast.Import):
+                module_bound.update(a.asname or a.name.split(".")[0] for a in node.names)
+            elif isinstance(node, ast.ImportFrom):
+                module_bound.update(a.asname or a.name for a in node.names)
+            elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                for t in targets:
+                    if isinstance(t, ast.Name):
+                        module_bound.add(t.id)
+
+        for fn in [n for n in ast.walk(tree)
+                   if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]:
+            used, bound = set(), set()
+            for node in ast.walk(fn):
+                if isinstance(node, ast.Name) and node.id in gates:
+                    if isinstance(node.ctx, ast.Load):
+                        used.add(node.id)
+                    else:
+                        bound.add(node.id)
+                elif isinstance(node, (ast.Import, ast.ImportFrom)):
+                    for a in node.names:
+                        bound.add(a.asname or a.name.split(".")[0])
+                elif isinstance(node, ast.arg):
+                    bound.add(node.arg)
+            missing = used - bound - module_bound
+            checked += 1
+            assert not missing, (
+                f"{rel}:{fn.name} names {sorted(missing)} but never imports it — "
+                "the run would die with NameError at the moment the gate is needed")
+    assert checked > 50, f"only {checked} functions scanned — the walker is broken"
+    print(f"    {checked} publish-path functions name their gates only after binding them")
+
 def test_pc1_reads_the_users_chrome_not_systems() -> None:
     """The worker runs as SYSTEM; SYSTEM has never opened a browser.
 
@@ -11225,6 +11282,7 @@ def main() -> int:
     test_peak_window()
     test_the_page_spends_its_slots_on_reels_not_photos()
     test_pc1_reads_the_users_chrome_not_systems()
+    test_publish_paths_bind_every_gate_they_name()
     test_nothing_uploads_before_the_thumbnail_is_measured()
     test_eq_overlay_is_drawn_from_the_song()
     test_mv_shots_cannot_freeze()

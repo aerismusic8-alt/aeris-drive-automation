@@ -1334,6 +1334,8 @@ def _publish_api(platform: str, it: dict, media, api) -> str | None:
 
 
 def post(platform: str, limit: int, only: str | None = None) -> int:
+    import clip_standard  # noqa: F401  (ops/ is on sys.path; the except clause below names it)
+
     if platform in _paused():
         # channel.json status=paused. Refuse at the source, not only in the rail:
         # a re-enabled workflow or a manual `grow.py facebook --post` must not be
