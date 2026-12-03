@@ -1,10 +1,10 @@
 {
-  "id": "f9b59428190f",
+  "id": "2afb909d8dc4",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T02:34:51Z",
+  "at": "2026-12-03T02:35:06Z",
   "rc": 0,
-  "out": "D688D73AAFB827B5310F76921C7AAA590EDEC8687D6269616551FAEB0BACBD84\r\n",
+  "out": "618\r\n",
   "err": "",
-  "seconds": 0.87,
-  "cmd": "(Get-FileHash -Algorithm SHA256 -Path 'C:/Users/User/Documents/Arduino/SmartRelayPro/SmartRelayPro.ino').Hash"
+  "seconds": 0.53,
+  "cmd": "$p='C:/Users/User/Documents/Arduino/SmartRelayPro/config.h'; $d=Split-Path $p; if(!(Test-Path $d)){New-Item -ItemType Directory -Force -Path $d | Out-Null}; $b=[Convert]::FromBase64String('I2lmbmRlZiBDT05GSUdfSAojZGVmaW5lIENPTkZJR19ICgojaW5jbHVkZSA8QXJkdWluby5oPgoKLy8gUmVsYXkgaGVhZGVyIG9uIHRoZSBQYWQgRXhwYW5kZWQgYm9hcmQsIGluIHRoZSBtYW51YWwncyBKMzEvSjQwIG9yZGVyOgovLyBjaGFubmVsIDEuLjYgPSBHUElPIDMzLCAyNSwgMjYsIDI3LCAxNCwgMTIuCi8vIEsncyBtb2R1bGUgaXMgQUNUSVZFIEhJR0g6IEhJR0ggPSByZWxheSBPTi4KI2RlZmluZSBSRUxBWV9DT1VOVCA2CiNkZWZpbmUgUkVMQVlfT05fTEVWRUwgSElHSAojZGVmaW5lIFJFTEFZX09GRl9MRVZFTCBMT1cKCi8vIEJvYXJkIGtleXM7IGlucHV0LW9ubHkgcGlucyB3aXRoIGV4dGVybmFsIHB1bGwtdXBzLCBzbyBwcmVzc2VkID0gTE9XLgojZGVmaW5lIEtFWV9DT1VOVCA0CiNkZWZpbmUgS0VZX05FWFQgICAzNgojZGVmaW5lIEtFWV9UT0dHTEUgMzkKI2RlZmluZSBLRVlfQUxMT0ZGIDM0CiNkZWZpbmUgS0VZX0ZMSVAgICAzNQoKLy8gTENEIDE2eDQgb24gSTJDCiNkZWZpbmUgTENEX0FERFJFU1MgMHgyNwojZGVmaW5lIExDRF9DT0xVTU5TIDE2CiNkZWZpbmUgTENEX1JPV1MgNAojZGVmaW5lIEkyQ19TREEgMjEKI2RlZmluZSBJMkNfU0NMIDIyCgojZW5kaWYK'); $fs=[IO.File]::Open($p,[IO.FileMode]::Create); $fs.Write($b,0,$b.Length); $fs.Close(); (Get-Item $p).Length"
 }
