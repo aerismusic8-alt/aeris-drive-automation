@@ -1,10 +1,10 @@
 {
-  "id": "fa54f5c5af3e",
+  "id": "fc0a90db241d",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T01:45:18Z",
+  "at": "2026-12-03T01:45:43Z",
   "rc": 0,
-  "out": ">> S\nSTATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=TIMER screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n>> M4\nmode CLOCK\n>> C \nERR 'C'\n>> 08:45\nERR '08:45'\n>> S\nSTATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=CLOCK screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n>> M1\nmode MANUAL\n>> A\nall off\r\n>> S\nSTATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=MANUAL screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n\r\n",
+  "out": "sent: C 08:45\nclock 08:45\nSTATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=MANUAL screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=set thr=25.0 auto=1\n\r\n",
   "err": "",
-  "seconds": 10.46,
-  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $out=''; $hh=(Get-Date).ToString('HH:mm'); foreach($c in @('S','M4','C '+$hh,'S','M1','A','S')){ $p.WriteLine($c); Start-Sleep -Milliseconds 900; $out += '>> ' + $c + \"`n\" + ($p.ReadExisting() -replace '[?]{3,}','') }; $p.Close(); $out"
+  "seconds": 4.87,
+  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $hh=(Get-Date).ToString('HH:mm'); $line='C '+$hh; $p.WriteLine($line); Start-Sleep -Milliseconds 900; $a=$p.ReadExisting(); $p.WriteLine('S'); Start-Sleep -Milliseconds 900; $b=$p.ReadExisting(); $p.Close(); ('sent: '+$line) + \"`n\" + $a + ($b -replace '[?]{3,}','')"
 }
