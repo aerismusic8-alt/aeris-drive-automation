@@ -11223,6 +11223,62 @@ def test_nothing_uploads_before_the_thumbnail_is_measured() -> None:
           "pillow" in wf.lower())
 
 
+def test_song_rail_refuses_an_instrumental_take() -> None:
+    """Flow can hand back an instrumental, and the rail must not call it a song.
+
+    This is the real leak (K, 2026-12-03): the Flow rail switches Instrumental
+    mode off, but the model can still return a vocal-less take, and the karaoke
+    is built from the same stems — so the "song" is byte-for-byte its own
+    karaoke. Nine masters were written that way and six shipped inside a
+    compilation album.
+
+    The rail now asks twice: is the vocal stem carrying energy, and does the
+    finished master differ from its karaoke at all. A refusal exits 6, and
+    `build_songs` regenerates instead of cataloguing it.
+    """
+    section("song rail (an instrumental take is not a song)")
+    src = (ROOT / "scripts" / "flow_song.py").read_text(encoding="utf-8")
+    assert "_require_voice(out, kar, slug, stems)" in src, \
+        "flow_song no longer asks whether the take has a voice"
+    assert 'raise SystemExit(6)' in src, "a no-vocal take must be a retryable refusal"
+    rail = (ROOT / "scripts" / "build_songs.py").read_text(encoding="utf-8")
+    assert 'return "NO_VOCAL", data' in rail and '[no-vocal]' in rail, \
+        "build_songs must retry a no-vocal take instead of skipping the slug forever"
+
+    # Behaviour, on the real files when the catalogue is on disk.
+    import shutil, tempfile
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("flow_song", ROOT / "scripts" / "flow_song.py")
+    try:
+        fs = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(fs)
+    except BaseException as exc:  # playwright missing on a bare pod
+        print(f"    rail module not loadable here ({type(exc).__name__}); source checks only")
+        return
+    songs = ROOT / "library" / "songs"
+    pairs = {"instrumental": "66-wan-di-thi-dai-choe", "song": "51-wan-di-thi-dai-choe"}
+    for slug in pairs.values():
+        if not (songs / f"song-{slug}.mp3").exists() or not (songs / f"karaoke-{slug}.mp3").exists():
+            print("    catalogue not on disk; source checks only")
+            return
+    with tempfile.TemporaryDirectory() as tmp:
+        for kind, slug in pairs.items():
+            song = Path(tmp) / f"song-{kind}.mp3"
+            kara = Path(tmp) / f"karaoke-{kind}.mp3"
+            shutil.copy(songs / f"song-{slug}.mp3", song)
+            shutil.copy(songs / f"karaoke-{slug}.mp3", kara)
+            try:
+                fs._require_voice(song, kara, kind, None)
+            except SystemExit as exc:
+                assert kind == "instrumental", f"a real song was refused ({exc})"
+                assert exc.code == 6, exc.code
+                assert not song.exists() and not kara.exists(), \
+                    "a refused take must leave nothing behind"
+            else:
+                assert kind == "song", "an instrumental take was accepted"
+                assert song.exists() and kara.exists()
+    print("    instrumental take refused (rc 6, files removed); a sung take passes")
+
 def test_vocal_gate_listens() -> None:
     """A song without its voice is not a song (K, 2026-12-03).
 
@@ -11410,6 +11466,7 @@ def main() -> int:
     test_pc1_reads_the_users_chrome_not_systems()
     test_publish_paths_bind_every_gate_they_name()
     test_vocal_gate_listens()
+    test_song_rail_refuses_an_instrumental_take()
     test_nothing_uploads_before_the_thumbnail_is_measured()
     test_eq_overlay_is_drawn_from_the_song()
     test_mv_shots_cannot_freeze()

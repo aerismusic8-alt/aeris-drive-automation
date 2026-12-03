@@ -114,6 +114,28 @@ def _voice_obj():
     return _voice
 
 
+def available() -> tuple[bool, str]:
+    """Can this machine actually sing? Asked *before* a song is rendered.
+
+    Nine masters were written with no voice because the render ran where the
+    Piper voice was not installed: every syllable raised, `make_song` swallowed
+    it per note, and the master came out as the backing alone (K, 2026-12-03).
+    A render that cannot sing must not start, not start and produce silence.
+    """
+    if not MODEL.exists():
+        return False, f"Piper Thai voice missing at {MODEL} — run scripts/setup-env.sh"
+    try:
+        import piper  # noqa: F401, PLC0415
+    except Exception as exc:  # noqa: BLE001 — any import failure is the same answer
+        return False, f"piper is not installed ({exc}) — run scripts/setup-env.sh"
+    try:
+        if not _voice_obj().phonemize("ทดสอบ"):
+            return False, "Piper phonemised nothing for Thai — tltk is missing?"
+    except Exception as exc:  # noqa: BLE001
+        return False, f"Piper cannot phonemise Thai ({exc})"
+    return True, "ok"
+
+
 def _trim(x: np.ndarray, thresh: float = 0.012, pad_ms: int = 12) -> np.ndarray:
     """Drop leading/trailing silence so a syllable's length is its voiced length."""
     if x.size == 0:

@@ -141,6 +141,13 @@ def pitched(syllable: str, semitones: float, target_s: float) -> np.ndarray:
 # --- song assembly ---------------------------------------------------------
 
 def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> dict:
+    # A machine that cannot sing must not render a song at all. Without this the
+    # per-syllable failure below is swallowed and the master is written as the
+    # backing alone — nine did, and six reached a compilation album.
+    ok, why = tts.available()
+    if not ok:
+        raise SystemExit(f"{lyric_path.stem}: REFUSED before rendering — {why}")
+
     meta = parse_lyrics(lyric_path)
     slug = lyric_path.stem
     key = meta.get("key", "Am")
@@ -295,6 +302,20 @@ def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> 
     _apply_loudnorm(inst_wav, kara_wav, km, target=kara_target)
     common.ffmpeg(["-i", str(song_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(song_mp3)])
     common.ffmpeg(["-i", str(kara_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(kara_mp3)])
+
+    # Last line of defence: listen to the two files that were just written. The
+    # karaoke is this same backing with the voice removed, so a master that
+    # matches it has no voice in it, whatever the code above believes.
+    sys.path.insert(0, str(common.ROOT / "ops"))
+    import vocal_gate  # noqa: PLC0415
+
+    twin = vocal_gate.twin_correlation(song_mp3)
+    if twin is not None and twin > vocal_gate.LIMITS["twin_max"]:
+        for leftover in (song_mp3, kara_mp3, song_wav, kara_wav):
+            Path(leftover).unlink(missing_ok=True)
+        raise SystemExit(
+            f"{slug}: REFUSED — the written master is the karaoke "
+            f"(correlation {twin:.3f}); it has no voice. Nothing was kept.")
 
     timing = {
         "slug": slug, "title": title, "subtitle": subtitle, "key": key, "mood": mood,

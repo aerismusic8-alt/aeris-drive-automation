@@ -1,5 +1,12 @@
 {
- "at": "2026-12-03T18:56:19+00:00",
- "findings": [],
- "green": true
+ "at": "2026-12-03T14:58:30+00:00",
+ "findings": [
+  {
+   "key": "rails:unreadable",
+   "severity": 1,
+   "what": "the run history could not be read",
+   "detail": "GitHub API did not answer — this is a blind spot, not a green"
+  }
+ ],
+ "green": false
 }
