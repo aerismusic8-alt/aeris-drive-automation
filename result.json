@@ -1,10 +1,10 @@
 {
-  "id": "0c93220e522f",
+  "id": "3e16a2f15891",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T03:11:35Z",
+  "at": "2026-12-03T03:12:25Z",
   "rc": 0,
-  "out": "ping: False\r\ntcp80: False\r\nroute: 0.0.0.0\r\n",
+  "out": "Cannot convert value \"/\" to type \"Microsoft.PowerShell.Cmdletization.GeneratedTypes.NetNeighbor.State\". Error: \"Unable to match the identifier name / to a valid enumerator name. Specify one of the following enumerator names and try again:\r\nUnreachable, Incomplete, Probe, Delay, Stale, Reachable, Permanent\"     State                  : connected\r |     SSID                   : RelayPro-4818\r |     AP BSSID               : e4:65:b8:e7:48:19\r |     Channel                : 1\r |     Receive rate (Mbps)    : 300\r |     Signal                 : 100% \r\r\narp: \r\n",
   "err": "",
-  "seconds": 33.3,
-  "cmd": "'ping: ' + (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet); 'tcp80: ' + (Test-NetConnection -ComputerName 192.168.4.1 -Port 80 -InformationLevel Quiet -WarningAction SilentlyContinue); 'route: ' + ((Get-NetRoute -DestinationPrefix '192.168.4.0/24' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty NextHop) -join ',')"
+  "seconds": 2.14,
+  "cmd": "$w = netsh wlan show interfaces | Out-String; (($w -split \"`n\") | Where-Object { $_ -match 'SSID|Signal|Channel|State|Receive rate' }) -join ' | '; 'nb: ' + ((Get-NetNeighbor -IPAddress 192.168.4.1 -ErrorAction SilentlyContinue | ForEach-Object { $_.State + '/' + $_.LinkLayerAddress }) -join ','); 'arp: ' + ((arp -a 192.168.4.1 | Select-String '192.168.4.1').Line)"
 }
