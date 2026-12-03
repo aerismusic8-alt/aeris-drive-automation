@@ -1,10 +1,10 @@
 {
-  "id": "280d97fdb6b9",
+  "id": "33f84adb3880",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T03:27:14Z",
+  "at": "2026-12-03T03:27:31Z",
   "rc": 0,
-  "out": " ; There is 1 interface on the system: ; ; Name : Wi-Fi ; Description : Realtek RTL8192CU Wireless LAN 802.11n USB 2.0 Network Adapter ; GUID : 15a523d1-362e-47f6-b974-7a53d70c23ec ; Physical address : 5c:f3:70:51:9a:36 ; Interface type : Primary ; State : disconnected ; Radio status : Hardware On ; Software On ; \r\n---\r\n\r\n",
+  "out": "profile removed\r\ncleaned\r\n",
   "err": "",
-  "seconds": 2.37,
-  "cmd": "((netsh wlan show interfaces) -join ' ; ') -replace '\\s+',' '; '---'; (arp -a | Select-String '192.168.4') -join ' ; '"
+  "seconds": 0.76,
+  "cmd": "netsh wlan delete profile name='RelayPro-4818' | Out-Null; 'profile removed'; Remove-Item C:\\AX-Runtime\\relay-ap.xml -ErrorAction SilentlyContinue; 'cleaned'"
 }
