@@ -1,10 +1,10 @@
 {
-  "id": "a1db5fac3637",
+  "id": "05f879e04446",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T00:48:46Z",
+  "at": "2026-12-03T00:49:13Z",
   "rc": 0,
-  "out": "6560D03C3ACFC0997663569DFE33344BA53FE2BF76F8C1A4A69F86CB8E62DCF5\r\n",
+  "out": "config.h 618 64D1B7651A802E54\r\ndht11.cpp 1963 20B2AAA1E23C20EA\r\ndht11.h 439 2A90B8C1A826CBF0\r\nds18.cpp 638 DED178CD6FB24699\r\nds18.h 272 91116C499CA5B0EA\r\nkeyspro.cpp 1894 3906012B9DDB7F0B\r\nkeyspro.h 578 E9A02BFBA06F888E\r\nlcd.cpp 1949 2D601C148F4CD3C6\r\nlcd.h 641 3998064D1359D4D2\r\nrelay.cpp 1441 2CA2144E80B0F3C5\r\nrelay.h 320 C3ECF6BFD99AB3C8\r\nSmartRelayPro.ino 27000 8BB5A43ABB49E199\r\nwebui.h 8638 6560D03C3ACFC099\r\n",
   "err": "",
-  "seconds": 0.61,
-  "cmd": "(Get-FileHash -Algorithm SHA256 -Path 'C:/Users/User/Documents/Arduino/SmartRelayPro/webui.h').Hash"
+  "seconds": 0.72,
+  "cmd": "$d='C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro'; Get-ChildItem $d | ForEach-Object { $_.Name + ' ' + $_.Length + ' ' + (Get-FileHash -Algorithm SHA256 $_.FullName).Hash.Substring(0,16) }"
 }
