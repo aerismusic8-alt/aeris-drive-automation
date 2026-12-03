@@ -217,7 +217,9 @@
    "variant": "short-song-h3-04-saeng-chao-wan-mai",
    "video_id": "",
    "at": "2026-11-02T07:06:41+00:00",
-   "public": true
+   "public": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'แสงเช้าวันใหม่' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "04-saeng-chao-wan-mai",
@@ -243,7 +245,9 @@
    "variant": "short-song-h1-05-fon-tok-nai-chai",
    "video_id": "",
    "at": "2026-11-03T09:57:53+00:00",
-   "public": true
+   "public": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'ฝนตกในใจ' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "05-fon-tok-nai-chai",
@@ -251,7 +255,9 @@
    "variant": "short-song-h2-05-fon-tok-nai-chai",
    "video_id": "",
    "at": "2026-11-03T09:57:58+00:00",
-   "public": true
+   "public": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'ฝนตกในใจ' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "05-fon-tok-nai-chai",
@@ -259,7 +265,9 @@
    "variant": "short-song-h3-05-fon-tok-nai-chai",
    "video_id": "",
    "at": "2026-11-03T09:58:03+00:00",
-   "public": true
+   "public": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'ฝนตกในใจ' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "05-fon-tok-nai-chai",
@@ -283,10 +291,12 @@
    "slug": "01-khon-di-thi-chak-pai",
    "kind": "song",
    "variant": "",
-   "video_id": "",
+   "video_id": "K7NjtW5YrzE",
    "at": "2026-11-04T07:54:25+00:00",
    "public": true,
-   "replaces": "ASuxGEvJBlw"
+   "replaces": "ASuxGEvJBlw",
+   "confirmed_by": "ledger_audit vs live ch3 2026-12-03",
+   "confirmed_at": "2026-12-03T09:19:50+00:00"
   },
   {
    "slug": "02-rak-thi-mai-mi-wan-chop",
@@ -301,10 +311,12 @@
    "slug": "03-khit-thueng-thoe-thuk-khuen",
    "kind": "song",
    "variant": "",
-   "video_id": "",
+   "video_id": "_MntwwVwBhU",
    "at": "2026-11-04T07:54:48+00:00",
    "public": true,
-   "replaces": "448XiIvWgRA"
+   "replaces": "448XiIvWgRA",
+   "confirmed_by": "ledger_audit vs live ch3 2026-12-03",
+   "confirmed_at": "2026-12-03T09:19:50+00:00"
   },
   {
    "slug": "04-saeng-chao-wan-mai",
@@ -341,7 +353,9 @@
    "video_id": "",
    "at": "2026-11-05T15:04:34+00:00",
    "public": true,
-   "replaces": "hy_0sr-uHGI"
+   "replaces": "hy_0sr-uHGI",
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'คนดีที่จากไป' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "01-khon-di-thi-chak-pai",
@@ -350,7 +364,9 @@
    "video_id": "",
    "at": "2026-11-05T15:04:47+00:00",
    "public": true,
-   "replaces": "zkESEHVZ7A4"
+   "replaces": "zkESEHVZ7A4",
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'คนดีที่จากไป' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "02-rak-thi-mai-mi-wan-chop",
@@ -359,7 +375,9 @@
    "video_id": "",
    "at": "2026-11-05T15:05:00+00:00",
    "public": true,
-   "replaces": "l7vR7B9nYxY"
+   "replaces": "l7vR7B9nYxY",
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'รักที่ไม่มีวันจบ' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "02-rak-thi-mai-mi-wan-chop",
@@ -368,7 +386,9 @@
    "video_id": "",
    "at": "2026-11-05T15:05:17+00:00",
    "public": true,
-   "replaces": "ROXXhBitMpA"
+   "replaces": "ROXXhBitMpA",
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'รักที่ไม่มีวันจบ' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "02-rak-thi-mai-mi-wan-chop",
@@ -377,7 +397,9 @@
    "video_id": "",
    "at": "2026-11-05T15:05:36+00:00",
    "public": true,
-   "replaces": "rmlCjP4wvUI"
+   "replaces": "rmlCjP4wvUI",
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'รักที่ไม่มีวันจบ' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "03-khit-thueng-thoe-thuk-khuen",
@@ -386,7 +408,9 @@
    "video_id": "",
    "at": "2026-11-05T15:05:57+00:00",
    "public": true,
-   "replaces": "51EuOXD3HPA"
+   "replaces": "51EuOXD3HPA",
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'คิดถึงเธอทุกคืน' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "06-doen-khon-diao",
@@ -396,7 +420,9 @@
    "at": "2026-11-06T18:39:59+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching song for 'เดินคนเดียว' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "hp-budget-01",
@@ -437,7 +463,9 @@
    "at": "2026-11-08T09:41:08+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'หัวใจสีเทา' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "08-klap-ban-rao",
@@ -447,7 +475,9 @@
    "at": "2026-11-08T09:42:03+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'กลับบ้านเรา' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "spk-bedroom-03",
@@ -477,7 +507,9 @@
    "at": "2026-11-08T14:59:14+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'ตะโกนก้องฟ้า' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "desk-setup-04",
@@ -507,7 +539,9 @@
    "at": "2026-11-09T18:39:47+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'เพลงของคนเหนื่อย' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "10-dok-mai-rim-thang",
@@ -517,7 +551,9 @@
    "at": "2026-11-09T18:39:51+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'ดอกไม้ริมทาง' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "11-sanya-chak-chai",
@@ -527,7 +563,9 @@
    "at": "2026-11-09T18:39:55+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'สัญญาจากใจ' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "12-khuen-thi-mai-mi-dao",
@@ -537,7 +575,9 @@
    "at": "2026-11-09T18:39:59+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'คืนที่ไม่มีดาว' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "13-rak-thi-chak-pai",
@@ -547,7 +587,9 @@
    "at": "2026-11-10T16:23:08+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'รักที่จากไป' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "14-phleng-klom-khong-mae",
@@ -557,7 +599,9 @@
    "at": "2026-11-10T16:23:13+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'เพลงกล่อมของแม่' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "15-thanon-sai-kao",
@@ -567,7 +611,9 @@
    "at": "2026-11-11T00:32:54+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'ถนนสายเก่า' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "16-khwam-fan-thi-yang-mai-tai",
@@ -607,7 +653,9 @@
    "at": "2026-11-11T16:03:11+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching song for 'ลมหนาวกับความคิดถึง' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "20-khop-khun-thi-yang-hai-chai",
@@ -617,7 +665,9 @@
    "at": "2026-11-11T16:03:14+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching song for 'ขอบคุณที่ยังหายใจ' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "21-sao-na-khoi-phi",
@@ -633,11 +683,13 @@
    "slug": "24-yut-mai-yom",
    "kind": "song",
    "variant": "",
-   "video_id": "",
+   "video_id": "0odhiX5ZS94",
    "at": "2026-11-11T16:03:19+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "confirmed_by": "ledger_audit vs live ch3 2026-12-03",
+   "confirmed_at": "2026-12-03T09:19:50+00:00"
   },
   {
    "slug": "06-doen-khon-diao",
@@ -646,7 +698,9 @@
    "at": "2026-11-11T16:03:22+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'เดินคนเดียว' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "07-huachai-si-thao",
@@ -656,7 +710,9 @@
    "at": "2026-11-11T16:03:26+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'หัวใจสีเทา' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "08-klap-ban-rao",
@@ -666,7 +722,9 @@
    "at": "2026-11-12T16:44:22+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'กลับบ้านเรา' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "09-phleng-khong-khon-nueai",
@@ -676,7 +734,9 @@
    "at": "2026-11-12T16:44:26+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'เพลงของคนเหนื่อย' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "10-dok-mai-rim-thang",
@@ -686,7 +746,9 @@
    "at": "2026-11-12T16:44:29+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'ดอกไม้ริมทาง' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "11-sanya-chak-chai",
@@ -696,7 +758,9 @@
    "at": "2026-11-12T16:44:33+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'สัญญาจากใจ' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "12-khuen-thi-mai-mi-dao",
@@ -706,7 +770,9 @@
    "at": "2026-11-12T16:44:37+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'คืนที่ไม่มีดาว' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "13-rak-thi-chak-pai",
@@ -716,17 +782,21 @@
    "at": "2026-11-12T16:44:41+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'รักที่จากไป' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "07-huachai-si-thao",
    "kind": "song",
    "variant": "",
-   "video_id": "",
+   "video_id": "mdnRFGciK9w",
    "at": "2026-11-14T00:51:39+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "confirmed_by": "ledger_audit vs live ch3 2026-12-03",
+   "confirmed_at": "2026-12-03T09:19:50+00:00"
   },
   {
    "slug": "08-klap-ban-rao",
@@ -806,7 +876,9 @@
    "at": "2026-11-18T17:11:35+00:00",
    "public": true,
    "thumb_ok": false,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "retired_at": "2026-12-03T09:19:50+00:00",
+   "retired_reason": "no matching short for 'ยืนหยัดไม่ยอม' on live ch3 (62 uploads audited 2026-12-03)"
   },
   {
    "slug": "14-phleng-klom-khong-mae",

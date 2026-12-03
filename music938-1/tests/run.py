@@ -9223,9 +9223,9 @@ def test_heartbeat_repair_signal() -> None:
     import heartbeat  # noqa: E402
 
     rows = {"released": [
-        {"slug": "a", "thumb_ok": False},
-        {"slug": "b", "playlist_ok": False},
-        {"slug": "c", "thumb_ok": True, "playlist_ok": True},
+        {"slug": "a", "video_id": "va", "thumb_ok": False},
+        {"slug": "b", "video_id": "vb", "playlist_ok": False},
+        {"slug": "c", "video_id": "vc", "thumb_ok": True, "playlist_ok": True},
         {"slug": "d"},
     ]}
     body = base64.b64encode(json.dumps(rows).encode()).decode()
@@ -10362,6 +10362,10 @@ def test_heartbeat_separates_unrepairable_rows() -> None:
         {"variant": "c", "video_id": "ghi", "thumb_ok": True},    # clean
         {"variant": "d", "video_id": "", "thumb_ok": False},      # unconfirmed
         {"variant": "e", "video_id": "", "replaces": "x"},        # unconfirmed
+        {"variant": "f", "video_id": "", "skipped": "already-on-channel"},  # done marker
+        {"variant": "g", "video_id": "", "retired_at": "t"},      # retired marker
+        {"slug": "s", "kind": "song", "variant": "h", "video_id": ""},  # duplicate attempt
+        {"slug": "s", "kind": "song", "variant": "h", "video_id": "live"},  # confirmed sibling
     ]
     assert heartbeat._pending_repairs(rows) == 2
     assert heartbeat._unconfirmed_rows(rows) == ["d", "e"]

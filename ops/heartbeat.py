@@ -164,10 +164,24 @@ def _unconfirmed_rows(rows: list[dict] | None = None) -> list[str]:
     `video_id`; 44 of the 92 rows were like that on 2026-12-03. That is not a
     thumbnail repair — no script can act on a row with no video — so it is
     counted and reported apart, or the board shows a red that can never clear.
+
+    Not every empty id is an unconfirmed publish. A row marked `skipped`
+    (already on the channel) or `retired_at` is a done/removed marker, and a row
+    whose (slug, kind, variant) already has a confirmed row is a duplicate
+    attempt. Counting those was how the board stayed red after every real row
+    had been audited against the live channel on 2026-12-03.
     """
     rows = _ledger_rows() if rows is None else rows
-    return [str(r.get("variant") or r.get("slug") or "?")
-            for r in rows if not r.get("video_id")]
+    confirmed = {(r.get("slug"), r.get("kind"), r.get("variant") or "")
+                 for r in rows if r.get("video_id")}
+    out = []
+    for r in rows:
+        if r.get("video_id") or r.get("skipped") or r.get("retired_at"):
+            continue
+        if (r.get("slug"), r.get("kind"), r.get("variant") or "") in confirmed:
+            continue
+        out.append(str(r.get("variant") or r.get("slug") or "?"))
+    return out
 
 
 BOARD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
