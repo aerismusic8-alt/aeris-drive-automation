@@ -39,6 +39,9 @@ music938-1/work/*
 # The channel is the evidence for what actually shipped. Without this the
 # audit is re-derived from a token every time and nobody can read it.
 !music938-1/work/ledger-audit.json
+# Who we compete with and how it is going for them: re-deriving this costs
+# a token and 6 searches, and the comparison is the point.
+!music938-1/work/competitor-scan.json
 # The AI-written lyric candidates are the reviewable artifact for a re-render:
 # keep them so K can read what will replace the current lyrics before it ships.
 !music938-1/work/lyric-candidates/
