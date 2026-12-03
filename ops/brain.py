@@ -34,6 +34,8 @@ SELF_DEV = ROOT / "music938-1" / "work" / "self-dev.json"
 ORDER = ROOT / "music938-1" / "work" / "brain-order.json"
 LOG = ROOT / "music938-1" / "work" / "brain-log.jsonl"
 WATCH_STATE = ROOT / "music938-1" / "work" / "watchdog-state.json"
+LEASE = ROOT / "music938-1" / "work" / "brain-lease.json"
+LEASE_TTL_MIN = 90
 # an unresolved finding escalates once, then waits: a silence that lasts six
 # hours must not start six conversations
 COOLDOWN = {0: 6.0, 1: 12.0, 2: 24.0}
@@ -191,6 +193,31 @@ def start(order: dict, prompt: str | None = None) -> dict:
     return started
 
 
+def lease_live() -> dict | None:
+    """A wake that is still running holds the brain; a second one must wait.
+
+    Two dispatches at 12:13 on 2026-12-03 both ordered the same gap and one lost
+    its push — three sessions answering the same question with different fixes is
+    what that looks like from outside. The lease makes "one gap, one owner" a
+    rule instead of a hope. It expires on its own so a crashed wake cannot lock
+    the brain out.
+    """
+    if not LEASE.exists():
+        return None
+    try:
+        held = json.loads(LEASE.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+    age_min = (datetime.now(timezone.utc)
+               - datetime.fromisoformat(held["at"])).total_seconds() / 60
+    return held if age_min < LEASE_TTL_MIN else None
+
+
+def take_lease(gap: str, conversation: str | None) -> None:
+    LEASE.write_text(json.dumps({"at": now(), "gap": gap, "conversation": conversation,
+                                 "ttl_min": LEASE_TTL_MIN}, ensure_ascii=False) + "\n")
+
+
 def watch_order(findings: list[dict]) -> dict:
     lines = "\n".join(f"- [{('HIGH','MED','LOW')[min(f['severity'], 2)]}] {f['what']}"
                        f"\n  {f['detail']}" for f in findings)
@@ -307,6 +334,7 @@ def main() -> int:
             print("dry run — not starting a conversation")
             return 0
         started = start(order, watch_prompt(order))
+        take_lease(order["gap"], started.get("app_conversation_id") or started.get("id"))
         state.update({f["key"]: now() for f in fresh})
         WATCH_STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n")
         print(f"started:    {started.get('app_conversation_id') or started.get('id')}")
@@ -334,12 +362,18 @@ def main() -> int:
     print(f"evidence:   {order['evidence'][:110]}")
     print(f"acceptance: {order['acceptance'][:110]}")
     if a.wake:
+        held = lease_live()
+        if held:
+            print(f"skipped: {held['gap'][:60]} is held by {held.get('conversation')} "
+                  f"since {held['at']} — one owner at a time")
+            return 0
         age = last_wake_age_hours()
         if age < a.min_gap_hours:
             print(f"skipped: last wake {age:.1f}h ago (min {a.min_gap_hours:.0f}h) — "
                   "a wake that fires before the last one finished is thrash")
             return 0
         started = start(order)
+        take_lease(order["gap"], started.get("app_conversation_id") or started.get("id"))
         print(f"started:    {started.get('app_conversation_id') or started.get('id')}")
     return 0
 
