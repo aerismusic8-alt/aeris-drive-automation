@@ -1,6 +1,7 @@
 {
   "id": "e75c56a25bd5",
   "cmd": "$d='C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro'; Get-ChildItem $d | ForEach-Object { $_.Name + '|' + $_.Length + '|' + (Get-FileHash -Algorithm SHA256 $_.FullName).Hash }",
-  "state": "pending",
-  "created": "2026-12-03T01:04:44Z"
+  "state": "done",
+  "created": "2026-12-03T01:04:44Z",
+  "doneAt": "2026-12-03T01:04:52Z"
 }
