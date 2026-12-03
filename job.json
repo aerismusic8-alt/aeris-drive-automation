@@ -1,7 +1,6 @@
 {
-  "id": "969ce94f1f96",
-  "cmd": "netsh wlan disconnect interface='Wi-Fi' | Out-Null; netsh interface ip set address name='Wi-Fi' source=dhcp | Out-Null; netsh wlan delete profile name='RelayPro-4818' interface='Wi-Fi' | Out-Null; Start-Sleep -Seconds 2; 'wifi: ' + ((netsh wlan show interfaces | Select-String 'State').Line.Trim()); 'ip: ' + ((Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress -join ',')",
-  "state": "done",
-  "created": "2026-12-03T01:44:49Z",
-  "doneAt": "2026-12-03T01:44:55Z"
+  "id": "fa54f5c5af3e",
+  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $out=''; $hh=(Get-Date).ToString('HH:mm'); foreach($c in @('S','M4','C '+$hh,'S','M1','A','S')){ $p.WriteLine($c); Start-Sleep -Milliseconds 900; $out += '>> ' + $c + \"`n\" + ($p.ReadExisting() -replace '[?]{3,}','') }; $p.Close(); $out",
+  "state": "pending",
+  "created": "2026-12-03T01:45:10Z"
 }
