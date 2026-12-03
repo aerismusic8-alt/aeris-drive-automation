@@ -1,10 +1,10 @@
 {
-  "id": "969ce94f1f96",
+  "id": "fa54f5c5af3e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T01:44:55Z",
+  "at": "2026-12-03T01:45:18Z",
   "rc": 0,
-  "out": "No matching MSFT_NetIPAddress objects found by CIM query for instances of the ROOT/StandardCimv2/MSFT_NetIPAddress class on the  CIM server: SELECT * FROM MSFT_NetIPAddress  WHERE ((InterfaceAlias LIKE 'Wi-Fi')) AND ((AddressFamily = 2)). Verify query parameters and retry. wifi: State                  : disconnected\r\nip: \r\n",
+  "out": ">> S\nSTATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=TIMER screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n>> M4\nmode CLOCK\n>> C \nERR 'C'\n>> 08:45\nERR '08:45'\n>> S\nSTATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=CLOCK screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n>> M1\nmode MANUAL\n>> A\nall off\r\n>> S\nSTATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=MANUAL screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n\r\n",
   "err": "",
-  "seconds": 7.38,
-  "cmd": "netsh wlan disconnect interface='Wi-Fi' | Out-Null; netsh interface ip set address name='Wi-Fi' source=dhcp | Out-Null; netsh wlan delete profile name='RelayPro-4818' interface='Wi-Fi' | Out-Null; Start-Sleep -Seconds 2; 'wifi: ' + ((netsh wlan show interfaces | Select-String 'State').Line.Trim()); 'ip: ' + ((Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress -join ',')"
+  "seconds": 10.46,
+  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $out=''; $hh=(Get-Date).ToString('HH:mm'); foreach($c in @('S','M4','C '+$hh,'S','M1','A','S')){ $p.WriteLine($c); Start-Sleep -Milliseconds 900; $out += '>> ' + $c + \"`n\" + ($p.ReadExisting() -replace '[?]{3,}','') }; $p.Close(); $out"
 }
