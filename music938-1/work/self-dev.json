@@ -166,13 +166,25 @@
   },
   "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con": {
    "id": "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con",
-   "status": "open",
+   "status": "verified",
    "evidence": "music: 44 ledger row(s) with no video_id — a publish/replacement never confirmed (e.g. short-song-h1-01-khon-di-thi-chak-pai)",
    "first_seen": "2026-12-03T04:22:51+00:00",
    "last_seen": "2026-12-03T04:22:51+00:00",
    "seen": 1,
    "reopened": 0,
-   "attempts": []
+   "attempts": [
+    {
+     "at": "2026-12-03T09:24:14+00:00",
+     "change": "audited 43 no-id rows against 62 live ch3 uploads: backfilled 4 live song rows (K7NjtW5YrzE/_MntwwVwBhU/0odhiX5ZS94/mdnRFGciK9w), retired 32 deleted Shorts/duplicates; heartbeat._unconfirmed_rows now skips done/retired/duplicate rows",
+     "metric": "before=44 after=0",
+     "verify": "python3 -c \"import json,sys;d=json.load(open('data/heartbeat.json'));r=d['rails']['AX Music Repairs'];sys.exit(0 if r['unconfirmed']==0 and not any('ledger row(s) with no video_id' in a for a in d['alerts']) else 1)\"",
+     "verify_rc": 0,
+     "verify_tail": []
+    }
+   ],
+   "verified_at": "2026-12-03T09:24:14+00:00",
+   "metric": "before=44 after=0",
+   "change": "audited 43 no-id rows against 62 live ch3 uploads: backfilled 4 live song rows (K7NjtW5YrzE/_MntwwVwBhU/0odhiX5ZS94/mdnRFGciK9w), retired 32 deleted Shorts/duplicates; heartbeat._unconfirmed_rows now skips done/retired/duplicate rows"
   }
  },
  "closed": [
@@ -199,6 +211,12 @@
    "at": "2026-12-03T04:41:14+00:00",
    "metric": "before=2 clips queued that can never pass after=0 queued, renderer guarded",
    "change": "re-checked against the current gate: picture is not frozen median 0.0 and +1.5 dBTP, i.e. a one-still frozen render; dropped from the page queue, and make_short now refuses <4 stills"
+  },
+  {
+   "id": "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con",
+   "at": "2026-12-03T09:24:14+00:00",
+   "metric": "before=44 after=0",
+   "change": "audited 43 no-id rows against 62 live ch3 uploads: backfilled 4 live song rows (K7NjtW5YrzE/_MntwwVwBhU/0odhiX5ZS94/mdnRFGciK9w), retired 32 deleted Shorts/duplicates; heartbeat._unconfirmed_rows now skips done/retired/duplicate rows"
   }
  ]
 }
