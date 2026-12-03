@@ -10172,6 +10172,63 @@ def test_relaypro_tab_colour_persists() -> None:
     assert res.returncode == 0, f"{res.stdout}\n{res.stderr}"
 
 
+def test_short_refuses_too_few_stills() -> None:
+    """One still for a 58 s clip is a frozen clip, so the render must refuse.
+
+    Measured 2026-12-03 on the release: `short-song-h1/h2/h3-29-takorn-kong-fa`
+    all report `picture is not frozen median 0.0` (min 0.03) and the same picture
+    std, i.e. one held image for the whole clip. A controlled render of the same
+    filter shows why: a 300-frame shot drifts 0.72, a 1740-frame shot 0.005 —
+    the pan is spread over the clip, so shot length is what makes motion.
+    """
+    import make_short  # noqa: PLC0415
+    from pathlib import Path
+
+    try:
+        make_short._shots([Path("one.png")], 1)
+    except SystemExit as exc:
+        assert "still" in str(exc), exc
+    else:
+        raise AssertionError("a one-still short must be refused, not rendered frozen")
+
+    shots = make_short._shots([Path(f"{c}.png") for c in "abcd"], 1)
+    assert len(shots) == 4, len(shots)
+
+
+def test_clip_gate_unavailable_is_not_a_verdict() -> None:
+    """A missing ffprobe is not a below-floor clip.
+
+    On 2026-11-29 two TikTok clips were recorded as refused with
+    "readable file (No module named 'imageio_ffmpeg')" and "(No such file or
+    directory: 'ffprobe')", which sinks them in the queue forever for a reason
+    that has nothing to do with the clip.
+    """
+    import clip_standard  # noqa: PLC0415
+
+    real = clip_standard.probe
+    try:
+        def no_tool(path):
+            raise FileNotFoundError(2, "No such file or directory", "ffprobe")
+
+        clip_standard.probe = no_tool
+        try:
+            clip_standard.check("anything.mp4")
+        except clip_standard.GateUnavailable:
+            pass
+        else:
+            raise AssertionError("a missing ffprobe must raise GateUnavailable")
+
+        def no_clip(path):
+            raise FileNotFoundError(2, "No such file or directory", path)
+
+        clip_standard.probe = no_clip
+        rows = clip_standard.check("/nope.mp4")
+        assert rows and rows[0][1] is False, rows
+        assert "not found" in rows[0][2], rows
+    finally:
+        clip_standard.probe = real
+
+
 def test_self_dev_ledger_needs_evidence_to_reopen() -> None:
     """A fixed gap may only reopen from evidence newer than the fix.
 
@@ -11176,6 +11233,8 @@ def main() -> int:
     test_commission_offer_names_the_live_page()
     test_pc1_put_retries_conflict()
     test_relaypro_tab_colour_persists()
+    test_short_refuses_too_few_stills()
+    test_clip_gate_unavailable_is_not_a_verdict()
     test_self_dev_ledger_needs_evidence_to_reopen()
     test_heartbeat_separates_unrepairable_rows()
     test_brief_refuses_a_dark_board()

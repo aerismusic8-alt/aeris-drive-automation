@@ -57,6 +57,13 @@ ZOOM_MAX = 1.26           # the cover zoom ramp: ZOOM_MIN -> ZOOM_MAX across the
 VERT = ROOT / "library" / "vertical"
 XFADE = 0.5               # crossfade between art stills; short, so cuts land hard
 VERT_PAN = 30             # px of drift per still, so a held shot is not dead
+# A shot must not outlast this. Motion is measured per frame, so a still that
+# fills a 58 s clip moves 30 px over 1740 frames — 0.017 px/frame, which the
+# gate measures as a frozen picture (median 0.0, min 0.03). Measured 2026-12-03:
+# a 300-frame shot drifts 0.72, a 1740-frame shot 0.005 at the same settings.
+# So the number of stills sets the shot length, and too few stills is a refusal,
+# not a slower pan.
+MIN_SHOTS = 4
 GRAIN = 9                 # film grain, for the raw garage-punk texture
 FLASH = 0.16              # a 2-frame brightness punch on each cut
 
@@ -401,6 +408,14 @@ def _shots(arts: list[Path], hook: int) -> list[tuple[Path, float, float, int, s
     still the same picture, so the fix is more pictures, not a cleverer crop:
     one shot per still, and the caller generates enough of them.
     """
+    if len(arts) < MIN_SHOTS:
+        # Fewer stills is a frozen clip, not a slower one: the whole clip becomes
+        # one shot and every frame pair is identical. Refuse and send the caller
+        # to the picture library instead of shipping it.
+        raise SystemExit(
+            f"make_short: {len(arts)} still(s) for this song, need >= {MIN_SHOTS} "
+            "— a clip that is one held still reads as frozen; fill the library "
+            "with `python3 ops/picture_library.py fill --theme <t> --want N`")
     shots: list[tuple[Path, float, float, int, str]] = []
     anchors = ("center", "left", "right", "top", "bottom")
     for i, a in enumerate(arts):

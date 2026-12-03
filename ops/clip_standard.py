@@ -204,6 +204,18 @@ def ffprobe() -> str:
     return cand if os.path.exists(cand) else "ffprobe"
 
 
+class GateUnavailable(Exception):
+    """The gate could not measure the clip — no ffprobe/ffmpeg, no module.
+
+    Distinct from a below-floor verdict on purpose. A refusal is permanent for
+    that file (the clip must be re-rendered), but an unavailable gate is a
+    transient environment fault: on 2026-11-29 two TikTok clips were recorded as
+    "below the standard: readable file (No module named 'imageio_ffmpeg')" and
+    "(No such file or directory: 'ffprobe')" and sunk to the back of the queue
+    forever, for a reason that had nothing to do with the clip.
+    """
+
+
 def probe(path: str) -> dict:
     out = subprocess.run(
         [ffprobe(), "-v", "error", "-show_streams", "-show_format",
@@ -455,6 +467,11 @@ def check(path: str, profile: str | None = None) -> list[tuple[str, bool, str]]:
 
     try:
         info = probe(path)
+    except (FileNotFoundError, ModuleNotFoundError) as e:
+        if str(getattr(e, "filename", "")) == str(path):
+            add("readable file", False, f"clip not found: {path}")
+            return res
+        raise GateUnavailable(str(e)[:160]) from e
     except Exception as e:
         add("readable file", False, str(e)[:120])
         return res
@@ -688,7 +705,13 @@ def main() -> int:
                     help="override auto-detection by resolution")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    rows = check(a.clip, a.profile)
+    try:
+        rows = check(a.clip, a.profile)
+    except GateUnavailable as exc:
+        # Exit 3 so a caller can tell "cannot measure" from "measured too low":
+        # the first is a retry after installing the tool, the second is a refusal.
+        print(f"GATE UNAVAILABLE — {exc}\ninstall ffmpeg/ffprobe, then re-run")
+        return 3
     if a.json:
         print(json.dumps([{"rule": n, "ok": ok, "detail": d} for n, ok, d in rows],
                          ensure_ascii=False, indent=2))

@@ -422,11 +422,12 @@
    "slug": "06-doen-khon-diao",
    "kind": "short",
    "variant": "short-song-h1-06-doen-khon-diao",
-   "video_id": "",
+   "video_id": "A1IR-b8ZCcI",
    "at": "2026-11-08T09:40:10+00:00",
    "public": true,
    "thumb_ok": true,
-   "playlist_ok": true
+   "playlist_ok": true,
+   "video_id_source": "ledger_audit 2026-12-03: unique title + duration match on ch3"
   },
   {
    "slug": "07-huachai-si-thao",
@@ -642,7 +643,6 @@
    "slug": "06-doen-khon-diao",
    "kind": "short",
    "variant": "short-song-h2-06-doen-khon-diao",
-   "video_id": "",
    "at": "2026-11-11T16:03:22+00:00",
    "public": true,
    "thumb_ok": true,

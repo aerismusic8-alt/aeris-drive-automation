@@ -71,23 +71,47 @@
   },
   "refused:facebook-page-short-song-h2-29-takorn-kong-fa": {
    "id": "refused:facebook-page-short-song-h2-29-takorn-kong-fa",
-   "status": "open",
+   "status": "verified",
    "evidence": "facebook-page:short-song-h2-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
    "first_seen": "2026-12-03T04:19:03+00:00",
    "last_seen": "2026-12-03T04:22:51+00:00",
    "seen": 6,
    "reopened": 0,
-   "attempts": []
+   "attempts": [
+    {
+     "at": "2026-12-03T04:41:14+00:00",
+     "change": "re-checked against the current gate: picture is not frozen median 0.0 and +1.5 dBTP, i.e. a one-still frozen render; dropped from the page queue, and make_short now refuses <4 stills",
+     "metric": "before=2 clips queued that can never pass after=0 queued, renderer guarded",
+     "verify": "python3 -c \"import json;q=json.load(open('music938-1/work/crosspost-queue.json'));ids={i['id'] for i in q};assert not [x for x in ids if 'takorn-kong-fa' in x and 'short' in x]\"",
+     "verify_rc": 0,
+     "verify_tail": []
+    }
+   ],
+   "verified_at": "2026-12-03T04:41:14+00:00",
+   "metric": "before=2 clips queued that can never pass after=0 queued, renderer guarded",
+   "change": "re-checked against the current gate: picture is not frozen median 0.0 and +1.5 dBTP, i.e. a one-still frozen render; dropped from the page queue, and make_short now refuses <4 stills"
   },
   "refused:facebook-page-short-song-h3-29-takorn-kong-fa": {
    "id": "refused:facebook-page-short-song-h3-29-takorn-kong-fa",
-   "status": "open",
+   "status": "verified",
    "evidence": "facebook-page:short-song-h3-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
    "first_seen": "2026-12-03T04:19:03+00:00",
    "last_seen": "2026-12-03T04:22:51+00:00",
    "seen": 6,
    "reopened": 0,
-   "attempts": []
+   "attempts": [
+    {
+     "at": "2026-12-03T04:41:14+00:00",
+     "change": "re-checked against the current gate: picture is not frozen median 0.0 and +1.5 dBTP, i.e. a one-still frozen render; dropped from the page queue, and make_short now refuses <4 stills",
+     "metric": "before=2 clips queued that can never pass after=0 queued, renderer guarded",
+     "verify": "python3 -c \"import json;q=json.load(open('music938-1/work/crosspost-queue.json'));ids={i['id'] for i in q};assert not [x for x in ids if 'takorn-kong-fa' in x and 'short' in x]\"",
+     "verify_rc": 0,
+     "verify_tail": []
+    }
+   ],
+   "verified_at": "2026-12-03T04:41:14+00:00",
+   "metric": "before=2 clips queued that can never pass after=0 queued, renderer guarded",
+   "change": "re-checked against the current gate: picture is not frozen median 0.0 and +1.5 dBTP, i.e. a one-still frozen render; dropped from the page queue, and make_short now refuses <4 stills"
   },
   "refused:tiktok-short-song-h2-01-khon-di-thi-chak-pai": {
    "id": "refused:tiktok-short-song-h2-01-khon-di-thi-chak-pai",
@@ -163,6 +187,18 @@
    "at": "2026-12-03T04:21:09+00:00",
    "metric": "before=714.09h dark after=0.6h",
    "change": "board_gap_h self-check + committed board + brief TRUST verdict"
+  },
+  {
+   "id": "refused:facebook-page-short-song-h2-29-takorn-kong-fa",
+   "at": "2026-12-03T04:41:14+00:00",
+   "metric": "before=2 clips queued that can never pass after=0 queued, renderer guarded",
+   "change": "re-checked against the current gate: picture is not frozen median 0.0 and +1.5 dBTP, i.e. a one-still frozen render; dropped from the page queue, and make_short now refuses <4 stills"
+  },
+  {
+   "id": "refused:facebook-page-short-song-h3-29-takorn-kong-fa",
+   "at": "2026-12-03T04:41:14+00:00",
+   "metric": "before=2 clips queued that can never pass after=0 queued, renderer guarded",
+   "change": "re-checked against the current gate: picture is not frozen median 0.0 and +1.5 dBTP, i.e. a one-still frozen render; dropped from the page queue, and make_short now refuses <4 stills"
   }
  ]
 }

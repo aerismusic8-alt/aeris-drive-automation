@@ -1,0 +1,407 @@
+{
+ "generated_by": "ops/ledger_audit.py",
+ "rows": [
+  {
+   "variant": "short-song-h1-01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "slug": "01-khon-di-thi-chak-pai",
+   "song": null,
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-03-khit-thueng-thoe-thuk-khuen",
+   "kind": "short",
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "song": "คิดถึงเธอทุกคืน",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h3-03-khit-thueng-thoe-thuk-khuen",
+   "kind": "short",
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "song": "คิดถึงเธอทุกคืน",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-04-saeng-chao-wan-mai",
+   "kind": "short",
+   "slug": "04-saeng-chao-wan-mai",
+   "song": "แสงเช้าวันใหม่",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-04-saeng-chao-wan-mai",
+   "kind": "short",
+   "slug": "04-saeng-chao-wan-mai",
+   "song": "แสงเช้าวันใหม่",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h3-04-saeng-chao-wan-mai",
+   "kind": "short",
+   "slug": "04-saeng-chao-wan-mai",
+   "song": "แสงเช้าวันใหม่",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-05-fon-tok-nai-chai",
+   "kind": "short",
+   "slug": "05-fon-tok-nai-chai",
+   "song": "ฝนตกในใจ",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-05-fon-tok-nai-chai",
+   "kind": "short",
+   "slug": "05-fon-tok-nai-chai",
+   "song": "ฝนตกในใจ",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h3-05-fon-tok-nai-chai",
+   "kind": "short",
+   "slug": "05-fon-tok-nai-chai",
+   "song": "ฝนตกในใจ",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "01-khon-di-thi-chak-pai",
+   "kind": "song",
+   "slug": "01-khon-di-thi-chak-pai",
+   "song": null,
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "03-khit-thueng-thoe-thuk-khuen",
+   "kind": "song",
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "song": "คิดถึงเธอทุกคืน",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "slug": "01-khon-di-thi-chak-pai",
+   "song": null,
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h3-01-khon-di-thi-chak-pai",
+   "kind": "short",
+   "slug": "01-khon-di-thi-chak-pai",
+   "song": null,
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-02-rak-thi-mai-mi-wan-chop",
+   "kind": "short",
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "song": null,
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-02-rak-thi-mai-mi-wan-chop",
+   "kind": "short",
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "song": null,
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h3-02-rak-thi-mai-mi-wan-chop",
+   "kind": "short",
+   "slug": "02-rak-thi-mai-mi-wan-chop",
+   "song": null,
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-03-khit-thueng-thoe-thuk-khuen",
+   "kind": "short",
+   "slug": "03-khit-thueng-thoe-thuk-khuen",
+   "song": "คิดถึงเธอทุกคืน",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "06-doen-khon-diao",
+   "kind": "song",
+   "slug": "06-doen-khon-diao",
+   "song": "เดินคนเดียว",
+   "verdict": "mismatch",
+   "video_id": "",
+   "candidates": [
+    "A1IR-b8ZCcI"
+   ]
+  },
+  {
+   "variant": "short-song-h1-07-huachai-si-thao",
+   "kind": "short",
+   "slug": "07-huachai-si-thao",
+   "song": "หัวใจสีเทา",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-08-klap-ban-rao",
+   "kind": "short",
+   "slug": "08-klap-ban-rao",
+   "song": "กลับบ้านเรา",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-29-takorn-kong-fa",
+   "kind": "short",
+   "slug": "29-takorn-kong-fa",
+   "song": "ตะโกนก้องฟ้า",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-09-phleng-khong-khon-nueai",
+   "kind": "short",
+   "slug": "09-phleng-khong-khon-nueai",
+   "song": "เพลงของคนเหนื่อย",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-10-dok-mai-rim-thang",
+   "kind": "short",
+   "slug": "10-dok-mai-rim-thang",
+   "song": "ดอกไม้ริมทาง",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-11-sanya-chak-chai",
+   "kind": "short",
+   "slug": "11-sanya-chak-chai",
+   "song": "สัญญาจากใจ",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-12-khuen-thi-mai-mi-dao",
+   "kind": "short",
+   "slug": "12-khuen-thi-mai-mi-dao",
+   "song": "คืนที่ไม่มีดาว",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-13-rak-thi-chak-pai",
+   "kind": "short",
+   "slug": "13-rak-thi-chak-pai",
+   "song": "รักที่จากไป",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-14-phleng-klom-khong-mae",
+   "kind": "short",
+   "slug": "14-phleng-klom-khong-mae",
+   "song": "เพลงกล่อมของแม่",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-15-thanon-sai-kao",
+   "kind": "short",
+   "slug": "15-thanon-sai-kao",
+   "song": "ถนนสายเก่า",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "19-lom-nao-kap-khwam-khit-thueng",
+   "kind": "song",
+   "slug": "19-lom-nao-kap-khwam-khit-thueng",
+   "song": "ลมหนาวกับความคิดถึง",
+   "verdict": "mismatch",
+   "video_id": "",
+   "candidates": [
+    "fK6mxqcKkbA"
+   ]
+  },
+  {
+   "variant": "20-khop-khun-thi-yang-hai-chai",
+   "kind": "song",
+   "slug": "20-khop-khun-thi-yang-hai-chai",
+   "song": "ขอบคุณที่ยังหายใจ",
+   "verdict": "mismatch",
+   "video_id": "",
+   "candidates": [
+    "ltCxhisHpRE"
+   ]
+  },
+  {
+   "variant": "24-yut-mai-yom",
+   "kind": "song",
+   "slug": "24-yut-mai-yom",
+   "song": "ยืนหยัดไม่ยอม",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-06-doen-khon-diao",
+   "kind": "short",
+   "slug": "06-doen-khon-diao",
+   "song": "เดินคนเดียว",
+   "verdict": "confirmed",
+   "video_id": "A1IR-b8ZCcI",
+   "candidates": [
+    "A1IR-b8ZCcI"
+   ]
+  },
+  {
+   "variant": "short-song-h2-07-huachai-si-thao",
+   "kind": "short",
+   "slug": "07-huachai-si-thao",
+   "song": "หัวใจสีเทา",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-08-klap-ban-rao",
+   "kind": "short",
+   "slug": "08-klap-ban-rao",
+   "song": "กลับบ้านเรา",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-09-phleng-khong-khon-nueai",
+   "kind": "short",
+   "slug": "09-phleng-khong-khon-nueai",
+   "song": "เพลงของคนเหนื่อย",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-10-dok-mai-rim-thang",
+   "kind": "short",
+   "slug": "10-dok-mai-rim-thang",
+   "song": "ดอกไม้ริมทาง",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-11-sanya-chak-chai",
+   "kind": "short",
+   "slug": "11-sanya-chak-chai",
+   "song": "สัญญาจากใจ",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-12-khuen-thi-mai-mi-dao",
+   "kind": "short",
+   "slug": "12-khuen-thi-mai-mi-dao",
+   "song": "คืนที่ไม่มีดาว",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h2-13-rak-thi-chak-pai",
+   "kind": "short",
+   "slug": "13-rak-thi-chak-pai",
+   "song": "รักที่จากไป",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "07-huachai-si-thao",
+   "kind": "song",
+   "slug": "07-huachai-si-thao",
+   "song": "หัวใจสีเทา",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "short-song-h1-24-yut-mai-yom",
+   "kind": "short",
+   "slug": "24-yut-mai-yom",
+   "song": "ยืนหยัดไม่ยอม",
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "25-thai-5bcb50c5",
+   "kind": "song",
+   "slug": "25-thai-5bcb50c5",
+   "song": null,
+   "verdict": "missing",
+   "video_id": "",
+   "candidates": []
+  },
+  {
+   "variant": "46-party-khuen-ni-mai-yut-v46",
+   "kind": "song",
+   "slug": "46-party-khuen-ni-mai-yut-v46",
+   "song": "คืนนี้มันส์สุดยามค่ำ",
+   "verdict": "mismatch",
+   "video_id": "",
+   "candidates": [
+    "ng52AF5L2gA"
+   ]
+  }
+ ],
+ "counts": {
+  "missing": 38,
+  "mismatch": 4,
+  "confirmed": 1
+ }
+}

@@ -1468,6 +1468,13 @@ def post(platform: str, limit: int, only: str | None = None) -> int:
                 if it["id"] in state.get("refused", {}):
                     state["refused"].pop(it["id"], None)
                     save_state(state)
+            except clip_standard.GateUnavailable as exc:
+                # Not a verdict on the clip: the gate could not measure it. The
+                # item stays queued and un-sunk, so it posts once the tool is
+                # back instead of being marked refused forever.
+                if pg is not None:
+                    _abort(pg, it["platform"], str(exc))
+                print(f"  {it['id']}: GATE UNAVAILABLE — {exc} (left pending, not refused)")
             except SystemExit as exc:
                 # The clip gates (`clip_standard` / `genre_gate`) refuse by
                 # raising SystemExit, which `except Exception` does not catch —
