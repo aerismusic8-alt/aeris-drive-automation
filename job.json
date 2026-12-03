@@ -1,7 +1,6 @@
 {
-  "id": "c0c1b1c2fc6e",
-  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 400; $p.RtsEnable=$true; Start-Sleep -Milliseconds 150; $p.RtsEnable=$false; $sb=''; $end=(Get-Date).AddSeconds(7); while((Get-Date) -lt $end){ if($p.BytesToRead -gt 0){ $sb += $p.ReadExisting() }; Start-Sleep -Milliseconds 80 }; $p.Close(); $sb | Set-Content -Path C:\\AX-Runtime\\boot-pro.log -Encoding UTF8; $sb",
-  "state": "done",
-  "created": "2026-12-03T01:08:20Z",
-  "doneAt": "2026-12-03T01:08:25Z"
+  "id": "8225f66e548a",
+  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 600; $p.ReadExisting() | Out-Null; $out=''; foreach($c in @('S','N1','S','F1','S','A','S')){ $p.WriteLine($c); Start-Sleep -Milliseconds 900; $out += '>> ' + $c + \"`n\" + $p.ReadExisting() }; $p.Close(); $out",
+  "state": "pending",
+  "created": "2026-12-03T01:08:45Z"
 }
