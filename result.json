@@ -1,10 +1,10 @@
 {
-  "id": "1d2081b3a1dd",
+  "id": "ffe4c8ec6a57",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T03:10:14Z",
+  "at": "2026-12-03T03:10:33Z",
   "rc": 0,
-  "out": "AP VISIBLE after a failed join\r\nState                  : disconnected\r\n",
+  "out": "ip: 192.168.4.2\r\nHTTP FAIL The operation has timed out.\r\n",
   "err": "",
-  "seconds": 4.71,
-  "cmd": "$n = netsh wlan show networks mode=bssid | Out-String; if($n -match 'RelayPro-4818'){ 'AP VISIBLE after a failed join' } else { 'AP GONE' }; ((netsh wlan show interfaces | Select-String 'State').Line.Trim())"
+  "seconds": 26.16,
+  "cmd": "[IO.File]::WriteAllBytes('C:\\AX-Runtime\\relay-ap.xml',[Convert]::FromBase64String('PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxXTEFOUHJvZmlsZSB4bWxucz0iaHR0cDovL3d3dy5taWNyb3NvZnQuY29tL25ldHdvcmtpbmcvV0xBTi9wcm9maWxlL3YxIj4KPG5hbWU+UmVsYXlQcm8tNDgxODwvbmFtZT4KPFNTSURDb25maWc+PFNTSUQ+PG5hbWU+UmVsYXlQcm8tNDgxODwvbmFtZT48L1NTSUQ+PC9TU0lEQ29uZmlnPgo8Y29ubmVjdGlvblR5cGU+RVNTPC9jb25uZWN0aW9uVHlwZT4KPGNvbm5lY3Rpb25Nb2RlPm1hbnVhbDwvY29ubmVjdGlvbk1vZGU+CjxNU00+PHNlY3VyaXR5PjxhdXRoRW5jcnlwdGlvbj48YXV0aGVudGljYXRpb24+V1BBMlBTSzwvYXV0aGVudGljYXRpb24+PGVuY3J5cHRpb24+QUVTPC9lbmNyeXB0aW9uPjx1c2VPbmVYPmZhbHNlPC91c2VPbmVYPjwvYXV0aEVuY3J5cHRpb24+PHNoYXJlZEtleT48a2V5VHlwZT5wYXNzUGhyYXNlPC9rZXlUeXBlPjxwcm90ZWN0ZWQ+ZmFsc2U8L3Byb3RlY3RlZD48a2V5TWF0ZXJpYWw+cmVsYXkxMjM0PC9rZXlNYXRlcmlhbD48L3NoYXJlZEtleT48L3NlY3VyaXR5PjwvTVNNPgo8L1dMQU5Qcm9maWxlPg==')); netsh wlan add profile filename=C:\\AX-Runtime\\relay-ap.xml user=all | Out-Null; netsh wlan connect name=RelayPro-4818 ssid=RelayPro-4818 interface='Wi-Fi' | Out-Null; Start-Sleep -Seconds 12; 'ip: ' + ((Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4 -ErrorAction SilentlyContinue).IPAddress -join ','); try { $r = Invoke-WebRequest -Uri http://192.168.4.1/api/state -UseBasicParsing -TimeoutSec 8; 'HTTP ' + $r.StatusCode; $r.Content } catch { 'HTTP FAIL ' + $_.Exception.Message }"
 }
