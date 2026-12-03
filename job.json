@@ -1,7 +1,6 @@
 {
-  "id": "273f4c241df0",
-  "cmd": "(Get-FileHash -Algorithm SHA256 -Path 'C:/Users/User/Documents/Arduino/SmartRelayPro/relay.cpp').Hash",
-  "state": "done",
-  "created": "2026-12-03T01:36:22Z",
-  "doneAt": "2026-12-03T01:36:30Z"
+  "id": "55dca3561561",
+  "cmd": "$p='C:/Users/User/Documents/Arduino/SmartRelayPro/relay.h'; $d=Split-Path $p; if(!(Test-Path $d)){New-Item -ItemType Directory -Force -Path $d | Out-Null}; $b=[Convert]::FromBase64String('I2lmbmRlZiBSRUxBWV9ICiNkZWZpbmUgUkVMQVlfSAoKI2luY2x1ZGUgPEFyZHVpbm8uaD4KCmV4dGVybiBjb25zdCB1aW50OF90IHJlbGF5UGluW1JFTEFZX0NPVU5UXTsKCnZvaWQgcmVsYXlCZWdpbigpOwp2b2lkIHJlbGF5T24odWludDhfdCByZWxheSk7CnZvaWQgcmVsYXlPZmYodWludDhfdCByZWxheSk7CnZvaWQgcmVsYXlUb2dnbGUodWludDhfdCByZWxheSk7CmJvb2wgcmVsYXlTdGF0dXModWludDhfdCByZWxheSk7CnZvaWQgcmVsYXlBbGxPZmYoKTsKYm9vbCByZWxheU9uTGV2ZWxIaWdoKCk7CnZvaWQgcmVsYXlGbGlwTGV2ZWwoKTsKCiNlbmRpZgo='); $fs=[IO.File]::Open($p,[IO.FileMode]::Create); $fs.Write($b,0,$b.Length); $fs.Close(); (Get-Item $p).Length",
+  "state": "pending",
+  "created": "2026-12-03T01:36:34Z"
 }
