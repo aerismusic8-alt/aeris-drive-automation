@@ -71,6 +71,47 @@ The numbers that go with it, and the band split they are read against:
 | `vocal_band_pct` | share of energy where a voice sits | 80% |
 | `tempo_bpm`, `key` | what the arrangement is doing | 68 bpm, F major |
 
+## Sing — is the voice in tune, and in the key?
+
+```bash
+python3 ops/sing_check.py clip.mp4 --out /tmp/sing
+# then open /tmp/sing/pitch.png
+```
+
+`pitch.png` is a piano roll: x is time, y is the note, green is within 25 cents
+of a semitone, amber within 50, red beyond. The scale of the detected key is
+drawn as the only labelled lines — a note that lands off those lines is a note
+outside the key.
+
+| measure | what it means | a real clip (2026-12-03) |
+| --- | --- | --- |
+| `key` | chroma vs Krumhansl major/minor | C minor |
+| `in_tune_25c_pct` | sung time within a quarter semitone | 79.8% |
+| `off_50c_pct` | sung time more than a half semitone out | 0.0% |
+| `median_offset_cents` | the whole vocal sharp (+) or flat (−) | +2.2 |
+| `off_scale_pct` | sung time outside the detected key | 8.2% |
+| `note_holds` | how long a note stays put | 173 notes, median 0.08 s |
+
+How to read it:
+
+- **`off_50c_pct` above ~10% is a real defect** — that is audible as flat or
+  sharp singing, not as vibrato.
+- **Amber is not a fault.** A singer slides into a note and adds vibrato; those
+  frames sit between semitones by definition. Judge the *green/red*, and use
+  `median_offset_cents` for a systematic problem: a whole vocal 30 cents sharp is
+  a transposition (the track was rendered at a different reference), not a
+  performance.
+- **`off_scale_pct` high + `key` unstable across two clips of the same song** =
+  the arrangement is modulating, or the tracker is following an instrument
+  instead of the voice. Look at the piano roll: a voice makes continuous lines,
+  an accompaniment makes repeated chord stacks.
+- **A flat pitch-class histogram** (every class 7-10%) means the tracker is
+  following noise. That was the first symptom of the off-by-one lag bug.
+
+Calibration is not optional: `test_sing_check_is_in_tune_with_a_tuning_fork`
+feeds a pure 440 Hz and 220 Hz sine and requires the offset to be within 5 cents.
+The first version reported +35 cents and the error grew with pitch.
+
 ## The workflow
 
 1. Gate first (`ops/clip_standard.py`) — it is cheap and catches the mechanical.
@@ -99,3 +140,7 @@ The numbers that go with it, and the band split they are read against:
   same saturated sheet. Normalise by n/2 and use a fixed -80..0 dBFS window.
 - **A fixed-height contact sheet crops 9:16 frames** to their top third and hides
   the caption band, which is where the defect is.
+- **YIN's lag index is one-based.** `cmnd[:, j]` is tau = j+1; dropping the +1
+  reads every note a few samples fast, so a pure 440 Hz came out +35 cents.
+- **Cents are not semitones.** `round(midi)` is the semitone; the deviation is
+  `(m - round(m)) * 100`. Mixing the two makes everything look perfectly in tune.

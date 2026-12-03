@@ -10172,6 +10172,37 @@ def test_relaypro_tab_colour_persists() -> None:
     assert res.returncode == 0, f"{res.stdout}\n{res.stderr}"
 
 
+def test_sing_check_is_in_tune_with_a_tuning_fork() -> None:
+    """A pure 440 Hz tone must read as 0 cents, at every pitch.
+
+    This is the calibration that matters: a pitch tracker that is one sample off
+    reports every note sharp, and a whole catalogue of in-tune vocals then looks
+    broken — or, worse, the reverse. The first version read 440 Hz as +35 cents
+    and the error grew with pitch, which is how the lag off-by-one was found.
+    """
+    import json
+    import subprocess
+    import sys
+    import tempfile
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    with tempfile.TemporaryDirectory() as td:
+        for freq in (220, 440):
+            clip = Path(td) / f"{freq}.mp4"
+            subprocess.run(
+                ["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "lavfi",
+                 "-i", f"sine=frequency={freq}:duration=2", "-ac", "2", str(clip)],
+                check=True, stdin=subprocess.DEVNULL)
+            r = subprocess.run([sys.executable, str(root / "ops/sing_check.py"),
+                                str(clip), "--out", f"{td}/o{freq}"],
+                               capture_output=True, text=True, timeout=180)
+            assert r.returncode == 0, r.stderr[-500:]
+            rep = json.loads((Path(td) / f"o{freq}" / "sing.json").read_text())
+            assert abs(rep["median_offset_cents"]) <= 5, (freq, rep["median_offset_cents"])
+            assert rep["in_tune_25c_pct"] >= 95, (freq, rep["in_tune_25c_pct"])
+
+
 def test_clip_senses_see_and_hear() -> None:
     """Both senses must run on any clip, or a judgement cannot be made at all.
 
@@ -11275,6 +11306,7 @@ def main() -> int:
     test_commission_offer_names_the_live_page()
     test_pc1_put_retries_conflict()
     test_relaypro_tab_colour_persists()
+    test_sing_check_is_in_tune_with_a_tuning_fork()
     test_clip_senses_see_and_hear()
     test_short_refuses_too_few_stills()
     test_clip_gate_unavailable_is_not_a_verdict()
