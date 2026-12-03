@@ -1,6 +1,7 @@
 {
   "id": "794f75f4819e",
   "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 400; $p.ReadExisting() | Out-Null; $t0=Get-Date; $p.WriteLine('X'); Start-Sleep -Milliseconds 400; $p.WriteLine('P3'); Start-Sleep -Milliseconds 300; $p.WriteLine('D1'); Start-Sleep -Milliseconds 300; $p.WriteLine('M3'); $end=(Get-Date).AddSeconds(195); $buf=''; while((Get-Date) -lt $end){ if($p.BytesToRead -gt 0){ $chunk=$p.ReadExisting(); foreach($ln in ($chunk -split \"`n\")){ if($ln.Trim()){ $buf += ('[' + [int]((Get-Date)-$t0).TotalSeconds + 's] ' + $ln.Trim() + \"`n\") } } }; Start-Sleep -Milliseconds 100 }; $p.WriteLine('S'); Start-Sleep -Milliseconds 800; $buf += $p.ReadExisting(); $p.Close(); $buf",
-  "state": "pending",
-  "created": "2026-12-03T02:28:42Z"
+  "state": "done",
+  "created": "2026-12-03T02:28:42Z",
+  "doneAt": "2026-12-03T02:28:52Z"
 }
