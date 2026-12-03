@@ -83,6 +83,7 @@ const $=id=>document.getElementById(id);
 const norm=m=>String(m||"").toLowerCase();
 const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 const hhmm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const mss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 function toast(msg){const t=$("toast");t.textContent=msg;t.className="show";clearTimeout(toastT);toastT=setTimeout(()=>t.className="",1400)}
 async function cmd(q){toast("ส่งคำสั่งแล้ว");try{await fetch("/api/cmd?"+q)}catch(e){toast("ขาดการเชื่อมต่อ")};setTimeout(refresh,150)}
 async function refresh(){
@@ -121,9 +122,11 @@ function panelFor(m){
     <div class="row"><label>ตั้งเวลา (นาที)</label><input type="number" min="1" max="600" inputmode="numeric" id="tSet"></div>
     <div class="row"><button class="act" onclick="cmd('timer_set='+$('tSet').value+'&timer_start=1')">เริ่ม</button><button class="act stop" onclick="cmd('timer_stop=1')">หยุด</button></div>`;
   if(m==="cycle")return `<div class="big" id="cLeft">--:--</div>
-    <div class="row"><label>ทุก (นาที)</label><input type="number" min="1" max="1440" inputmode="numeric" id="cPer"></div>
-    <div class="row"><label>ทำงาน (นาที)</label><input type="number" min="1" max="1440" inputmode="numeric" id="cRun"></div>
-    <div class="row"><button class="act" onclick="saveCycle(1)">เริ่มรอบ</button><button class="act stop" onclick="cmd('cycle_stop=1')">หยุดรอบ</button></div>`;
+    <div class="dim" id="cPhase" style="text-align:center;margin:-4px 0 10px">—</div>
+    <div class="row"><label>เปิด (นาที)</label><input type="number" min="1" max="1440" inputmode="numeric" id="cRun"></div>
+    <div class="row"><label>พัก (นาที)</label><input type="number" min="1" max="1440" inputmode="numeric" id="cPer"></div>
+    <div class="row"><button class="act" onclick="saveCycle(1)">เริ่มรอบ</button><button class="act stop" onclick="cmd('cycle_stop=1')">หยุดรอบ</button></div>
+    <div class="dim" id="cSum"></div>`;
   if(m==="clock")return `<div class="row"><label>เปิด</label><input type="time" id="kOn"></div>
     <div class="row"><label>ปิด</label><input type="time" id="kOff"></div>
     <div class="row"><button class="act" onclick="saveClock()">บันทึกเวลา</button><button class="act" id="kEn" onclick="cmd('clock_toggle=1')">เปิด/ปิดตาราง</button></div>
@@ -133,7 +136,10 @@ function panelFor(m){
     <div class="row"><button class="act" onclick="saveThr()">บันทึก</button><button class="act" onclick="cmd('thermo_toggle=1')">โหมด AUTO/MAN</button></div>`;
   return "";
 }
-function saveCycle(start){cmd("cycle_set=1&period="+$("cPer").value+"&run="+$("cRun").value+(start?"&cycle_start=1":""))}
+function saveCycle(start){
+  const run=Math.max(1,+$("cRun").value||1), rest=Math.max(1,+$("cPer").value||1);
+  cmd("cycle_set=1&period="+(run+rest)+"&run="+run+(start?"&cycle_start=1":""));
+}
 function saveClock(){cmd("clock_set=1&on="+$("kOn").value+"&off="+$("kOff").value)}
 function saveThr(){cmd("thermo_set=1&thr="+$("thSet").value)}
 function syncTime(){const d=new Date();cmd("time_set=1&h="+d.getHours()+"&m="+d.getMinutes())}
@@ -147,7 +153,12 @@ function render(){
   const cur=norm(st.mode);
   if(built!==cur){$("panel").innerHTML=panelFor(cur);built=cur;setInputs()}
   if(cur==="timer"&&$("tLeft"))$("tLeft").textContent=mmss(st.timer.left)+(st.timer.run?"":" ⏸");
-  if(cur==="cycle"&&$("cLeft"))$("cLeft").textContent=mmss(st.cycle.left)+(st.cycle.run?"":" ⏸");
+  if(cur==="cycle"&&$("cLeft")){
+    const on=!!st.relays[0];
+    $("cLeft").textContent=st.cycle.run?mmss(st.cycle.left):"--:--";
+    $("cPhase").textContent=st.cycle.run?(on?"กำลังเปิด · จะปิดใน "+mmss(st.cycle.left):"พักอยู่ · จะเปิดใน "+mmss(st.cycle.left)):"หยุดอยู่";
+    $("cSum").textContent="รอบละ "+mss(st.cycle.p)+" · เปิด "+mss(st.cycle.r)+" · พัก "+mss(Math.max(0,st.cycle.p-st.cycle.r));
+  }
   if(cur==="thermo"&&$("thNow"))$("thNow").textContent=st.thermo.t>-100?st.thermo.t.toFixed(1)+"°C":"-- °C";
   $("wifiInfo").textContent=st.wifi.ssid?(st.wifi.ip?"ต่อ WiFi "+st.wifi.ssid+" แล้ว · IP "+st.wifi.ip:"ตั้ง WiFi "+st.wifi.ssid+" แล้ว แต่ยังไม่เชื่อมต่อ"):"ยังไม่ได้ตั้ง WiFi (NTP ใช้ไม่ได้)";
   $("status").innerHTML=`<span class="pill ${st.valid?"ok":"bad"}">${st.valid?"นาฬิกาตั้งแล้ว":"ยังไม่ตั้งนาฬิกา"}</span>`+
@@ -158,8 +169,8 @@ function render(){
 function setInputs(){
   if(!st)return;
   if($("tSet"))$("tSet").value=Math.round(st.timer.set/60);
-  if($("cPer"))$("cPer").value=Math.round(st.cycle.p/60);
   if($("cRun"))$("cRun").value=Math.round(st.cycle.r/60);
+  if($("cPer"))$("cPer").value=Math.max(1,Math.round((st.cycle.p-st.cycle.r)/60));
   if($("kOn"))$("kOn").value=hhmm(st.clockCfg.on);
   if($("kOff"))$("kOff").value=hhmm(st.clockCfg.off);
   if($("thSet"))$("thSet").value=st.thermo.thr;

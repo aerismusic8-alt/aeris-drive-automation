@@ -273,17 +273,23 @@ void paint() {
             lcdGlyph(relayStatus(CONTROL_RELAY) ? GLYPH_ON : GLYPH_OFF, 0, 1);
             break;
         case MODE_CYCLE: {
-            snprintf(l0, sizeof(l0), "CYCLE %lum/%lum", (unsigned long)(cyclePeriod / 60),
-                     (unsigned long)(cycleRun / 60));
+            // Read as ON + REST: a period of 5 min with a 1 min run rests 4 min,
+            // which looked like a lost minute when the row only said "5m/1m".
+            uint32_t rest = cyclePeriod > cycleRun ? cyclePeriod - cycleRun : 0;
+            snprintf(l0, sizeof(l0), "CYCLE %lum+%lum", (unsigned long)(cycleRun / 60),
+                     (unsigned long)(rest / 60));
             uint32_t left = 0;
             if (cycleRunning) {
                 uint32_t phase = (millis() - cycleStart) / 1000UL % (cyclePeriod ? cyclePeriod : 1);
                 left = (phase < cycleRun) ? cycleRun - phase : cyclePeriod - phase;
             }
-            snprintf(l1, sizeof(l1), "R1 %s  %s%02lu:%02lu", relayStatus(CONTROL_RELAY) ? "ON " : "off",
-                     cycleRunning ? "" : "-- ", (unsigned long)(left / 60),
-                     (unsigned long)(left % 60));
-            lcdLines(l0, l1, "K1=per K2=run", cycleRunning ? "K3=stop K4=menu" : "K3=go   K4=menu");
+            bool on = relayStatus(CONTROL_RELAY);
+            if (cycleRunning)
+                snprintf(l1, sizeof(l1), "R1 %s %02lu:%02lu>%s", on ? "ON " : "off",
+                         (unsigned long)(left / 60), (unsigned long)(left % 60), on ? "off" : "on");
+            else
+                snprintf(l1, sizeof(l1), "R1 %s     --:--", on ? "ON " : "off");
+            lcdLines(l0, l1, "K1=on K2=rest", cycleRunning ? "K3=stop K4=menu" : "K3=go   K4=menu");
             break;
         }
         case MODE_CLOCK: {
