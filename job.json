@@ -1,7 +1,6 @@
 {
-  "id": "280d97fdb6b9",
-  "cmd": "((netsh wlan show interfaces) -join ' ; ') -replace '\\s+',' '; '---'; (arp -a | Select-String '192.168.4') -join ' ; '",
-  "state": "done",
-  "created": "2026-12-03T03:27:08Z",
-  "doneAt": "2026-12-03T03:27:14Z"
+  "id": "33f84adb3880",
+  "cmd": "netsh wlan delete profile name='RelayPro-4818' | Out-Null; 'profile removed'; Remove-Item C:\\AX-Runtime\\relay-ap.xml -ErrorAction SilentlyContinue; 'cleaned'",
+  "state": "pending",
+  "created": "2026-12-03T03:27:29Z"
 }
