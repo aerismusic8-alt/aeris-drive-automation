@@ -1,6 +1,7 @@
 {
   "id": "faa06b59068b",
   "cmd": "((Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' } | ForEach-Object { $_.InterfaceAlias + '=' + $_.IPAddress }) -join ' ; '); 'rt: ' + ((Get-NetRoute -DestinationPrefix '192.168.4.0/24' | ForEach-Object { $_.InterfaceAlias }) -join ',')",
-  "state": "pending",
-  "created": "2026-12-03T03:12:42Z"
+  "state": "done",
+  "created": "2026-12-03T03:12:42Z",
+  "doneAt": "2026-12-03T03:12:52Z"
 }
