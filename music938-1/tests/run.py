@@ -10172,6 +10172,48 @@ def test_relaypro_tab_colour_persists() -> None:
     assert res.returncode == 0, f"{res.stdout}\n{res.stderr}"
 
 
+def test_clip_senses_see_and_hear() -> None:
+    """Both senses must run on any clip, or a judgement cannot be made at all.
+
+    Built on a synthetic clip so it proves the plumbing (ffmpeg decode, frame
+    grab, FFT, PNG) rather than the content. The two traps this pins are the ones
+    that cost an hour: ffmpeg reading stdin forever, and writing over an existing
+    file without -y (which silently produces no frame).
+    """
+    import json
+    import subprocess
+    import sys
+    import tempfile
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    with tempfile.TemporaryDirectory() as td:
+        clip = Path(td) / "t.mp4"
+        subprocess.run(
+            ["ffmpeg", "-nostdin", "-y", "-v", "error",
+             "-f", "lavfi", "-i", "testsrc2=size=320x240:rate=25:duration=3",
+             "-f", "lavfi", "-i", "sine=frequency=440:duration=3",
+             "-shortest", "-pix_fmt", "yuv420p", str(clip)],
+            check=True, stdin=subprocess.DEVNULL)
+
+        w = subprocess.run([sys.executable, str(root / "ops/watch_clip.py"),
+                            str(clip), "--frames", "3", "--out", td + "/w"],
+                           capture_output=True, text=True, timeout=180)
+        assert w.returncode == 0, w.stderr[-500:]
+        sheet = Path(td) / "w" / "sheet.png"
+        assert sheet.exists() and sheet.stat().st_size > 1000, sheet
+
+        h = subprocess.run([sys.executable, str(root / "ops/hear_clip.py"),
+                            str(clip), "--out", td + "/h"],
+                           capture_output=True, text=True, timeout=180)
+        assert h.returncode == 0, h.stderr[-500:]
+        rep = json.loads((Path(td) / "h" / "hear.json").read_text())
+        for key in ("bands_pct", "vocal_band_pct", "tempo_bpm", "key",
+                    "stereo_correlation", "crest_db"):
+            assert key in rep, key
+        assert (Path(td) / "h" / "spectrogram.png").stat().st_size > 1000
+
+
 def test_short_refuses_too_few_stills() -> None:
     """One still for a 58 s clip is a frozen clip, so the render must refuse.
 
@@ -11233,6 +11275,7 @@ def main() -> int:
     test_commission_offer_names_the_live_page()
     test_pc1_put_retries_conflict()
     test_relaypro_tab_colour_persists()
+    test_clip_senses_see_and_hear()
     test_short_refuses_too_few_stills()
     test_clip_gate_unavailable_is_not_a_verdict()
     test_self_dev_ledger_needs_evidence_to_reopen()
