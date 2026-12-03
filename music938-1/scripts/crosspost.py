@@ -744,8 +744,16 @@ def pending(queue: list[dict], state: dict, platform: str | None) -> list[dict]:
     # under a new wrapper. Once a (surface, song) pair is posted, its other
     # items are spent — the song waits for a new master, not a new clip.
     spent = {(it["platform"], it.get("slug")) for it in queue if it["id"] in done}
+    # K (2026-12-03): an instrumental is not a song. The queue was already
+    # holding posts for masters whose vocal never rendered, so the gate has to
+    # sit here too, not only in the album builder.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ops"))
+    import vocal_gate  # noqa: PLC0415
+
+    no_voice = vocal_gate.quarantined()
     live = [it for it in queue
             if it["id"] not in done
+            and it.get("slug") not in no_voice
             and (platform is None or it["platform"] == platform)
             and (it["platform"], it.get("slug")) not in spent]
     return video_first([it for it in live if it["id"] not in refused]
