@@ -971,6 +971,28 @@
    "thumb_ok": null,
    "playlist_ok": null,
    "skipped": "already-on-channel"
+  },
+  {
+   "slug": "52-phuean-kan-talot-pai",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-03T10:07:30+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
+  },
+  {
+   "slug": "55-yang-khit-thueng",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-03T10:07:47+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
   }
  ],
  "playlists": {
