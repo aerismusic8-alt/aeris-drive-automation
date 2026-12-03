@@ -1,10 +1,10 @@
 {
-  "id": "c497bdd64f29",
+  "id": "4a1e1116a703",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T01:43:05Z",
+  "at": "2026-12-03T01:43:21Z",
   "rc": 0,
-  "out": "\r\n    Name                   : Wi-Fi\r\n    State                  : connected\r\n    SSID                   : RelayPro-4818\r\n    AP BSSID               : e4:65:b8:e7:48:19\r\n    Radio type             : 802.11n\r\n    Authentication         : WPA2-Personal\r\n    Signal                 : 100% \r\n--- networks ---\r\nSSID 1 : RelayPro-4818\n    BSSID 1                 : e4:65:b8:e7:48:19\nSSID 2 : KNW-WiFi_2.4GHz\n    BSSID 1                 : ae:8b:a9:1d:8c:bc\n    BSSID 2                 : 78:45:58:71:ee:ad\nSSID 3 : \n    BSSID 1                 : ac:8b:a9:2d:8c:bc\n    BSSID 2                 : 7e:45:58:71:ee:ad\nSSID 4 : KRU-BIGTU\n    BSSID 1                 : 5c:92:5e:1b:f7:00\nSSID 5 : .@ AIS SUPER WiFi\n    BSSID 1                 : e0:10:7f:56:ec:b8\n    BSSID 2                 : 2c:c5:d3:5a:07:d8\nSSID 6 : True2-WiFi\n    BSSID 1                 : 3c:84:6a:46:b5:0c\nSSID 7 :   AIS SMART Login\n    BSSID 1                 : e0:10:7f:16:ec:b8\n    BSSID 2                 : 2c:c5:d3:1a:07:d8\r\n\r\n\r\n",
+  "out": "\r\nThere is 1 interface on the system: \r\n\r\n    Name                   : Wi-Fi\r\n    Description            : Realtek RTL8192CU Wireless LAN 802.11n USB 2.0 Network Adapter\r\n    GUID                   : 15a523d1-362e-47f6-b974-7a53d70c23ec\r\n    Physical address       : 5c:f3:70:51:9a:36\r\n    Interface type         : Primary\r\n    State                  : connected\r\n    SSID                   : RelayPro-4818\r\n    AP BSSID               : e4:65:b8:e7:48:19\r\n    Band                   : 2.4 GHz\r\n    Channel                : 1\r\n    Network type           : Infrastructure\r\n    Radio type             : 802.11n\r\n    Authentication         : WPA2-Personal\r\n    Cipher                 : CCMP\r\n    Connection mode        : Profile\r\n    Receive rate (Mbps)    : 300\r\n    Transmit rate (Mbps)   : 150\r\n    Signal                 : 100% \r\n    Profile                : RelayPro-4818 \r\n    QoS MSCS Configured         : 0\r\n    QoS Map Configured          : 0\r\n    QoS Map Allowed by Policy   : 0\r\n\r\n\r\n169.254.255.6\r\n--- ping ---\r\nFalse\r\n",
   "err": "",
-  "seconds": 1.07,
-  "cmd": "netsh wlan show interfaces | Select-String -Pattern 'Name|State|SSID|Radio|Signal|Authentication'; '--- networks ---'; (netsh wlan show networks mode=bssid | Select-String -Pattern 'SSID') -join \"`n\""
+  "seconds": 11.18,
+  "cmd": "netsh wlan show interfaces | Out-String; (Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress; '--- ping ---'; (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet)"
 }
