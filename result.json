@@ -1,10 +1,10 @@
 {
-  "id": "de21400708fa",
+  "id": "b405260e45c7",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T01:43:47Z",
+  "at": "2026-12-03T01:44:17Z",
   "rc": 0,
-  "out": "The operation has timed out. 192.168.4.50\r\n169.254.255.6\r\n--- state ---\r\n",
+  "out": "The operation has timed out. 192.168.4.50\r\n--- ping ---\r\nFalse\r\n--- state ---\r\n",
   "err": "",
-  "seconds": 15.03,
-  "cmd": "ipconfig /release 'Wi-Fi' | Out-Null; New-NetIPAddress -InterfaceAlias 'Wi-Fi' -IPAddress 192.168.4.50 -PrefixLength 24 -ErrorAction SilentlyContinue | Out-Null; Start-Sleep -Seconds 2; (Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress; '--- state ---'; (Invoke-WebRequest -Uri http://192.168.4.1/api/state -UseBasicParsing -TimeoutSec 10).Content"
+  "seconds": 22.93,
+  "cmd": "Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4 -ErrorAction SilentlyContinue | Remove-NetIPAddress -Confirm:$false -ErrorAction SilentlyContinue; netsh interface ip set address name='Wi-Fi' source=static address=192.168.4.50 mask=255.255.255.0 gateway=none | Out-Null; Start-Sleep -Seconds 3; (Get-NetIPAddress -InterfaceAlias 'Wi-Fi' -AddressFamily IPv4).IPAddress; '--- ping ---'; (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet); '--- state ---'; (Invoke-WebRequest -Uri http://192.168.4.1/api/state -UseBasicParsing -TimeoutSec 10).Content"
 }
