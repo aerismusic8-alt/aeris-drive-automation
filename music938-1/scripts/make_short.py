@@ -380,6 +380,30 @@ def vertical_art(slug: str, count: int = 12) -> list[Path]:
                            log=lambda m: print(m, file=sys.stderr))
 
 
+def air_gain(audio: Path) -> float:
+    """How much top end this master needs, in dB.
+
+    A fixed +6 dB is not enough: measured across five masters the share of energy
+    above 5 kHz ranged 0.2-4.0%, so the darkest ones barely moved. The gain is
+    computed from the file, and capped — a shelf is a correction, not a tone
+    control.
+    """
+    try:
+        import hear_clip  # noqa: PLC0415
+
+        mono = hear_clip.decode(str(audio), 1)[:, 0]
+        spec = hear_clip.stft_db(mono)
+        freqs = __import__("numpy").fft.rfftfreq(1024, 1 / hear_clip.SR)
+        air = dict(hear_clip.band_balance(spec, freqs)).get("air 5-11k", 0.0)
+    except Exception:                                   # noqa: BLE001
+        return 6.0
+    if air >= 2.0:
+        return 3.0
+    if air >= 1.0:
+        return 6.0
+    return 8.0
+
+
 SCENE_DIR = ROOT / "library" / "scenes"
 
 
@@ -629,10 +653,10 @@ def render(slug: str, *, mix: str = "song", out_dir: Path | None = None,
         args = [*inputs,
                 "-ss", f"{start:.3f}", "-i", str(audio),
                 "-filter_complex", graph
-                # Every master measures 0.3-1.0% of its energy above 5 kHz, so
-                # the mix reads as dark and closed. A shelf before the limiter
-                # opens it; measured on 29-takorn-kong-fa, 2026-12-03.
-                + f";[{audio_idx}:a]treble=g=6:f=6000,"
+                # Most masters measure under 1% of their energy above 5 kHz, so
+                # the mix reads dark and closed. The shelf is measured per file
+                # and applied before the limiter; measured 2026-12-03.
+                + f";[{audio_idx}:a]treble=g={air_gain(audio):.0f}:f=6000,"
                   f"loudnorm=I=-14:TP=-2.0:LRA=11,"
                   f"alimiter=limit=0.7:level=0[aout]",
                 "-map", "[v]", "-map", "[aout]",
