@@ -1,6 +1,7 @@
 {
   "id": "896e988bbb6c",
   "cmd": "'ping: ' + (Test-Connection -ComputerName 192.168.4.1 -Count 2 -Quiet); try { $r=Invoke-WebRequest -Uri http://192.168.4.1/api/state -UseBasicParsing -TimeoutSec 10; 'HTTP ' + $r.StatusCode + ' len=' + $r.Content.Length } catch { 'HTTP FAIL ' + $_.Exception.Message }; try { 'mdns: ' + ((Resolve-DnsName relaypro.local -ErrorAction Stop).IPAddress -join ',') } catch { 'mdns FAIL' }",
-  "state": "pending",
-  "created": "2026-12-03T03:26:19Z"
+  "state": "done",
+  "created": "2026-12-03T03:26:19Z",
+  "doneAt": "2026-12-03T03:26:22Z"
 }
