@@ -663,6 +663,14 @@
       "mood": "mystic",
       "result": "no-lyric",
       "needs": "lyrics/inbox/fan-yai-nai-mueang-yai.txt"
+    },
+    {
+      "slug": "70-ni-mueang-pai-thale",
+      "title": "ลมทะเลกับใจเรา",
+      "genre": "alternative",
+      "mood": "calm",
+      "result": "no-lyric",
+      "needs": "lyrics/inbox/ni-mueang-pai-thale.txt"
     }
   ],
   "total_made": 22
