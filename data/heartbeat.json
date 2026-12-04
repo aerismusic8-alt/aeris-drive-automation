@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-04T09:56:36.753744+00:00",
-  "board_gap_h": 15.09,
+  "checked_at": "2026-12-04T19:09:46.532217+00:00",
+  "board_gap_h": 9.22,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-04T09:56:23Z",
+      "last_at": "2026-12-04T19:09:37Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 14,
-      "last_scheduled_at": "2026-12-04T09:56:23Z"
+      "last_scheduled_at": "2026-12-04T19:09:37Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-04T08:41:59Z",
+      "last_at": "2026-12-04T17:32:05Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
-      "last_scheduled_at": "2026-12-04T08:41:59Z"
+      "last_scheduled_at": "2026-12-04T17:32:05Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -43,16 +43,18 @@
     }
   },
   "red_last_24h": [
+    "AX Brain Wake @ 2026-12-04T15:46:43Z",
+    "AX Brain Wake @ 2026-12-04T13:29:42Z",
+    "AX Brain Wake @ 2026-12-04T09:58:17Z",
     "AX Brain Wake @ 2026-12-04T08:40:23Z",
     "AX Brain Wake @ 2026-12-04T08:29:56Z",
     "AX Brain Wake @ 2026-12-04T08:27:10Z",
-    "AX Brain Wake @ 2026-12-04T07:23:26Z",
-    "AX Brain Wake @ 2026-12-03T12:13:54Z"
+    "AX Brain Wake @ 2026-12-04T07:23:26Z"
   ],
   "alerts": [
     "AX Roblox Live State: cron has never fired (only manual runs)",
     "AX Roblox Live State: never ran",
-    "heartbeat: the board itself was dark for 15.09h"
+    "heartbeat: the board itself was dark for 9.22h"
   ],
   "ok": false
 }

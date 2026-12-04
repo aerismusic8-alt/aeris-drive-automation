@@ -30,10 +30,10 @@
   "board-dark": {
    "id": "board-dark",
    "status": "reopened",
-   "evidence": "heartbeat: the board itself was dark for 15.09h",
+   "evidence": "heartbeat: the board itself was dark for 9.22h",
    "first_seen": "2026-12-03T04:19:03+00:00",
-   "last_seen": "2026-12-04T09:58:10+00:00",
-   "seen": 5,
+   "last_seen": "2026-12-04T19:09:52+00:00",
+   "seen": 6,
    "reopened": 2,
    "attempts": [
     {
@@ -191,8 +191,8 @@
    "status": "open",
    "evidence": "facebook-page:mood-epic: clip below the standard: no wasted black bars (tallest black band 7.5% of height (max 6%))",
    "first_seen": "2026-12-03T18:51:21+00:00",
-   "last_seen": "2026-12-04T09:58:10+00:00",
-   "seen": 2,
+   "last_seen": "2026-12-04T19:09:52+00:00",
+   "seen": 3,
    "reopened": 0,
    "attempts": []
   },
