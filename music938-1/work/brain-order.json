@@ -1,16 +1,25 @@
 {
- "wake": "2026-12-03T14:01:18+00:00",
- "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa",
- "status": "verified",
- "evidence": "facebook-page:short-song-h2-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
- "seen": 6,
- "attempts": 1,
- "acceptance": "render the refused clip again with the current code and run `python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
+ "wake": "2026-12-04T07:23:37+00:00",
+ "gap": "silence:stale-reading",
+ "status": "watch",
+ "evidence": "the silence check is reading a 19h-old snapshot",
+ "seen": 1,
+ "attempts": 0,
+ "findings": [
+  {
+   "key": "silence:stale-reading",
+   "severity": 1,
+   "what": "the silence check is reading a 19h-old snapshot",
+   "detail": "a publish after 2026-12-03T12:52:08+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
+  }
+ ],
+ "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the next run — fixed at the cause, not silenced",
  "rules": [
   "free only — no paid API, no credits",
   "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
   "never ask K for a Google login; recover the session from the vault",
-  "one gap per wake; if it cannot be finished, write down why in self_dev so the next wake does not re-derive it",
-  "measure before claiming done; a gap closes on a command's output"
- ]
+  "fix the cause; never disable, rename or weaken the check that found it",
+  "one finding per wake — take the highest severity and leave the rest for the next one"
+ ],
+ "prompt_kind": "watch"
 }
