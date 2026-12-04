@@ -1053,113 +1053,58 @@
    ]
   },
   "mv-58-jep-jon-pho-laeo": {
-   "built": "2026-11-29T05:47:51Z",
-   "count": 21,
+   "built": "2026-12-04T07:22:45Z",
+   "count": 10,
    "pictures": [
     {
      "shot": 0,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s000.jpg",
-     "sha1": "eb7aafbec3647cf2502ce80d8a22ee6b90e15d79"
+     "key": "music938-1/library/pictures/lesson/s000.jpg",
+     "sha1": "02bd4ea987c24b26dc22f3f6db1d5bac0765edde"
     },
     {
      "shot": 1,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s001.jpg",
-     "sha1": "c3a03ec50af71ee319f90dc2c8961461919cc716"
+     "key": "music938-1/library/pictures/lesson/s003.jpg",
+     "sha1": "c6baa65436dd8971597f68eeb710a59732b14248"
     },
     {
      "shot": 2,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s002.jpg",
-     "sha1": "d4d286d87fe040f46c8d8bb8d1131b459a158efe"
+     "key": "music938-1/library/covers/cover-58-jep-jon-pho-laeo.jpg",
+     "sha1": "1ca015e65c447769f8f271491a4e574a23cda451"
     },
     {
      "shot": 3,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s003.jpg",
-     "sha1": "f0d862268f236ced977fd57f9ec076bbc04df77a"
+     "key": "music938-1/library/pictures/lesson/s001.jpg",
+     "sha1": "d3d048c6bf7d310bc85626e6dbcd91d770dc99de"
     },
     {
      "shot": 4,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s004.jpg",
-     "sha1": "2f6c760fadda2ef2d1ed95464dc0b09c2deb5de0"
+     "key": "music938-1/library/pictures/lesson/s002.jpg",
+     "sha1": "6d4b450e275d0ea3058e7a4d77233d74186f674f"
     },
     {
      "shot": 5,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s005.jpg",
-     "sha1": "69359c4d6615f4592f6700949431bacef9009078"
+     "key": "music938-1/library/pictures/lesson/s004.jpg",
+     "sha1": "29116a45776505cfc7f599c795212171afd7698c"
     },
     {
      "shot": 6,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s006.jpg",
-     "sha1": "d508853139cd4f6709ac715813c452db14f699d8"
+     "key": "music938-1/library/pictures/lesson/s005.jpg",
+     "sha1": "2afcd40a7ac850591352e2c592c2816f792505c9"
     },
     {
      "shot": 7,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s007.jpg",
-     "sha1": "3bc8163186d418c07c2bea73ab017a754ca09155"
+     "key": "music938-1/library/pictures/lesson/s006.jpg",
+     "sha1": "17b3d12efc2e733a4669f3f33933d7144175ee51"
     },
     {
      "shot": 8,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s008.jpg",
-     "sha1": "b8b2dc63c0c47a30e35a962876356bcaa477be32"
+     "key": "music938-1/library/pictures/lesson/s007.jpg",
+     "sha1": "eceb6edf29624de92a94babc9cc8e4fd14ba5c47"
     },
     {
      "shot": 9,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s009.jpg",
-     "sha1": "ddc18fca27234a77e71d02ff838c405284b5eeb5"
-    },
-    {
-     "shot": 10,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s010.jpg",
-     "sha1": "2402b443607a28d726050405dab74349f9ef0fa7"
-    },
-    {
-     "shot": 11,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s011.jpg",
-     "sha1": "6344a6469f8e1b2a6b7b6f20f8c1d973fca9e395"
-    },
-    {
-     "shot": 12,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s012.jpg",
-     "sha1": "fb4f314ee0dc244100478838ff34edf8c4f5e980"
-    },
-    {
-     "shot": 13,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s013.jpg",
-     "sha1": "3724aa5750a92f72f65a1fda13ff0c1be8169c7c"
-    },
-    {
-     "shot": 14,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s014.jpg",
-     "sha1": "841ed8be9c435e7ac8aecb7c0f99637380b80b8f"
-    },
-    {
-     "shot": 15,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s015.jpg",
-     "sha1": "9ff8092f82563f58aa3be75497cd1df40a394c4d"
-    },
-    {
-     "shot": 16,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s016.jpg",
-     "sha1": "3b9eb1f3080c1e897aa89d30500c419740ffc5bd"
-    },
-    {
-     "shot": 17,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s017.jpg",
-     "sha1": "c54fe5b39415a596c459b6fb186f35d3dc13f8db"
-    },
-    {
-     "shot": 18,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s018.jpg",
-     "sha1": "5db5b03b3976bd2499ae38620e1e585dd3d92844"
-    },
-    {
-     "shot": 19,
-     "key": "/workspace/ax-tools/media-library/pictures/lesson/s019.jpg",
-     "sha1": "1ec9bb12c1dc383b8e7b538456324ddaae98b9dd"
-    },
-    {
-     "shot": 20,
-     "key": "music938-1/library/covers/cover-58-jep-jon-pho-laeo.jpg",
-     "sha1": "1ca015e65c447769f8f271491a4e574a23cda451"
+     "key": "music938-1/library/pictures/lesson/s008.jpg",
+     "sha1": "eeb7debdee8f0821e1d551868cdfd2a7a27c580f"
     }
    ]
   },
@@ -3385,7 +3330,63 @@
      "sha1": "11c698fb281d7adec362f4d3259e98f85505c355"
     }
    ]
+  },
+  "mv-56-wing-pai-hai-sut": {
+   "built": "2026-12-04T06:55:02Z",
+   "count": 10,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/covers/cover-56-wing-pai-hai-sut.jpg",
+     "sha1": "73a5569d642d593404fa31aea5886542ba1b4e28"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/nature/s000.jpg",
+     "sha1": "2b1cecc00bd458f2a753abeb88cb994f3533ff45"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/nature/s001.jpg",
+     "sha1": "ebcc8b3bc16e70009b1d4132576aa033ef988cb5"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/nature/s002.jpg",
+     "sha1": "e0594cea59d03e2d40d30415447cf3372fe84113"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/nature/s003.jpg",
+     "sha1": "43d64baf138b693abc4804dea05539ae97652378"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/nature/s004.jpg",
+     "sha1": "8658d0a49e65a1ec3fa03e55e64c75ef95287e70"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/nature/s005.jpg",
+     "sha1": "7ad8e5640d2d72eecb9afc14661a92486b015e4c"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/nature/s007.jpg",
+     "sha1": "e0518792156f0d0e13e9990f8928601656acb9c6"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/nature/s008.jpg",
+     "sha1": "02d90ef961525d00644227c28c02235b1267a4f4"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/nature/s009.jpg",
+     "sha1": "dd1fa48bd922f77ad7487b9b3b9fddb33b881c4e"
+    }
+   ]
   }
  },
- "updated": "2026-12-03T06:41:34Z"
+ "updated": "2026-12-04T07:22:45Z"
 }
