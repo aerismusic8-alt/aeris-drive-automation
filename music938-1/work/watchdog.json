@@ -1,11 +1,11 @@
 {
- "at": "2026-12-04T08:27:18+00:00",
+ "at": "2026-12-04T08:40:42+00:00",
  "findings": [
   {
-   "key": "silence:stale-reading",
-   "severity": 1,
-   "what": "the silence check is reading a 20h-old snapshot",
-   "detail": "a publish after 2026-12-03T12:52:08+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
+   "key": "rails:failed:AX Brain Wake",
+   "severity": 0,
+   "what": "AX Brain Wake failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/47298042866 at 2026-12-04T08:30:07Z"
   }
  ],
  "green": false
