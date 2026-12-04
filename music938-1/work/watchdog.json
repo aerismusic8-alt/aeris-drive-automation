@@ -1,5 +1,12 @@
 {
- "at": "2026-12-04T19:10:09+00:00",
- "findings": [],
- "green": true
+ "at": "2026-12-04T22:06:35+00:00",
+ "findings": [
+  {
+   "key": "rails:failed:AX Brain Wake",
+   "severity": 0,
+   "what": "AX Brain Wake failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/47433286051 at 2026-12-04T21:55:49Z"
+  }
+ ],
+ "green": false
 }
