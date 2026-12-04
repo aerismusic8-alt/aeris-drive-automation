@@ -1,9 +1,9 @@
 {
- "wake": "2026-12-04T15:46:49+00:00",
+ "wake": "2026-12-04T21:55:44+00:00",
  "gap": "refused:facebook-page-mood-epic",
  "status": "open",
  "evidence": "facebook-page:mood-epic: clip below the standard: no wasted black bars (tallest black band 7.5% of height (max 6%))",
- "seen": 2,
+ "seen": 3,
  "attempts": 0,
  "acceptance": "render the refused clip again with the current code and run `python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
  "rules": [
