@@ -55,9 +55,12 @@ FROZEN_DIFF = 1.2
 # Fraction of spectral energy above 15 kHz. A true 4K-grade master keeps > 0.5%;
 # a track cut at 8-10 kHz is under 0.05%.
 BAND_MIN = 0.005
-# Repeat detection: average-hash bits that differ. 6 of 64 still means the same
-# picture with a different crop.
-HASH_DUP = 8
+# Repeat detection: average-hash bits that differ. Kept tight (4 of 64) because
+# an 8x8 average hash collapses dark concert frames and flat cards onto each
+# other — a loose threshold reported 222 "repeats" that were only dark frames.
+# The authoritative picture gate is `ops/no_repeat.py` (SHA-1 of the file against
+# the ledger); this is the cheap cross-check for a re-encode under a new name.
+HASH_DUP = 4
 
 
 _BIN: tuple[str, str] | None = None
@@ -275,11 +278,16 @@ def duplicates(rows: list[dict]) -> list[tuple[str, str, str]]:
             by_audio[k] = r["file"]
     for i, a in enumerate(rows):
         for b in rows[i + 1:]:
-            if not a.get("ahash") or not b.get("ahash"):
+            ha, hb = a.get("ahash") or [], b.get("ahash") or []
+            if not ha or not hb:
                 continue
-            worst = min(bin(x ^ y).count("1")
-                        for x in a["ahash"] for y in b["ahash"])
-            if worst <= HASH_DUP:
+            # One shared frame is not a repeat: two MVs that open on the same
+            # cover card share exactly that card. A repeat means most of the
+            # picture is the same, so at least two thirds of the frames must
+            # match something in the other file.
+            same = sum(1 for x in ha
+                       if min(bin(x ^ y).count("1") for y in hb) <= HASH_DUP)
+            if same >= max(2, int(len(ha) * 2 / 3)):
                 dup.append(("picture", a["file"], b["file"]))
     return dup
 
