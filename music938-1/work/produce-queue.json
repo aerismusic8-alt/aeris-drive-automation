@@ -687,6 +687,14 @@
       "mood": "calm",
       "result": "no-lyric",
       "needs": "lyrics/inbox/ni-mueang-pai-thale.txt"
+    },
+    {
+      "slug": "70-dance-thang-khuen",
+      "title": "ยกมือขึ้น",
+      "genre": "rap",
+      "mood": "hopeful",
+      "result": "no-lyric",
+      "needs": "lyrics/inbox/dance-thang-khuen.txt"
     }
   ],
   "total_made": 22
