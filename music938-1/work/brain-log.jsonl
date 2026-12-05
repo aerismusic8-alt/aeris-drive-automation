@@ -17,3 +17,6 @@
 {"at": "2026-12-04T21:55:44+00:00", "event": "ordered", "gap": "refused:facebook-page-mood-epic"}
 {"at": "2026-12-04T21:55:44+00:00", "event": "ordered", "gap": "refused:facebook-page-mood-epic"}
 {"at": "2026-12-04T22:06:35+00:00", "event": "ordered", "gap": "rails:failed:AX Brain Wake"}
+{"at": "2026-12-05T01:06:49+00:00", "event": "ordered", "gap": "refused:facebook-page-mood-epic"}
+{"at": "2026-12-05T01:06:49+00:00", "event": "ordered", "gap": "refused:facebook-page-mood-epic"}
+{"at": "2026-12-05T01:06:49+00:00", "event": "auth-expired", "gap": "refused:facebook-page-mood-epic"}
