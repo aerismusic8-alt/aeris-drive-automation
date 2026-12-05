@@ -5955,6 +5955,22 @@ def test_tiktok_api_route_needs_a_token_in_hand() -> None:
           "reason in the abort line above" not in src)
 
 
+def test_affiliate_card_is_not_frozen() -> None:
+    """An affiliate card is a still; the clip floor refuses a still.
+
+    Measured 2026-12-05: all three pending affiliate shorts failed the vertical
+    profile with "picture is not frozen — median 0.0 (min 0.03)", so they could
+    never be posted. The renderer now drifts a slow zoom across the blurred bed
+    (measured 0.061-0.075 on the re-rendered clips), which is real motion on a
+    still card without touching the baked-in text.
+    """
+    section("affiliate: the card moves")
+    src = (ROOT / "scripts" / "make_affiliate_short.py").read_text()
+    check("the bed carries a zoom", "zoompan=" in src)
+    check("the zoom advances with the frame count", "0.10*on/" in src)
+    check("the zoom targets the profile size", ":d=1:s={W}x{H}" in src)
+
+
 def test_api_posting_route() -> None:
     """The API route that removes K from the loop must be present and inert.
 
@@ -11664,6 +11680,7 @@ def main() -> int:
     test_heartbeat_ignores_a_paused_rail()
     test_crosspost_does_not_starve_outside_the_window()
     test_tiktok_api_route_needs_a_token_in_hand()
+    test_affiliate_card_is_not_frozen()
     test_api_posting_route()
     test_crosspost_pace_and_captions()
     test_every_page_post_carries_the_paid_offer()

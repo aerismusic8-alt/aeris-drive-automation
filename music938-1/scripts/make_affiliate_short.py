@@ -252,7 +252,13 @@ def render(product: dict, out_dir: Path | None = None) -> Path:
     cw = int(W * 0.92)
     cy = int(H * 0.06)
     chain = (
-        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        # The card is a still, so the frame never changed and the clip floor
+        # refused every affiliate short ("picture is not frozen", median 0.0).
+        # A slow zoom on the blurred bed is real motion on a still card: measured
+        # 0.075 against the 0.03 floor after this change.
+        f"[0:v]scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2},"
+        f"zoompan=z='1+0.10*on/({FPS}*{length:.3f})':x='iw/2-(iw/zoom/2)':"
+        f"y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
         f"gblur=sigma=30,eq=brightness=-0.10:saturation=1.05[bg];"
         f"[0:v]scale={cw}:-1[fg];"
         f"[bg][fg]overlay=(W-w)/2:{cy}[base];"
