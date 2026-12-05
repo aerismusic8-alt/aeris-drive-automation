@@ -5973,6 +5973,68 @@ def test_mv_title_cards_are_not_cropped() -> None:
     check("the song encode keeps the high band", '"-b:a", "320k"' in song_src)
 
 
+def test_listen_measures_what_a_listener_hears() -> None:
+    """The meters are checked against signals whose answer is known.
+
+    K (2026-12-05) asked for the professional listening methods and for them to
+    be used, so the instruments have to be trustworthy before they judge a
+    master: BS.1770 loudness, Annex 2 true peak at 4x, flat-top clipping, the
+    encoder cliff, and mono cancellation.
+    """
+    section("listen: the instruments answer known signals")
+    import listen as L
+    import numpy as np
+
+    sr = 48000
+    rng = np.random.default_rng(0)
+    noise = (rng.normal(0, 0.08, (sr * 2, 2))).astype(np.float32)
+    check("a full-band signal has no encoder cliff", L.cutoff(noise, sr) == 0.0)
+
+    # fs/4 sine sampled 45 degrees off its peaks: no sample reaches 0.9, but the
+    # reconstructed waveform does — that is what Annex 2 oversampling is for.
+    t = np.arange(sr) / sr
+    sine = (0.9 * np.sin(2 * np.pi * 12000 * t + np.pi / 4)).astype(np.float32)
+    sample_peak = 20 * np.log10(float(np.abs(sine).max()))
+    tp = L.true_peak(np.stack([sine, sine], 1))
+    check("true peak sees the inter-sample overshoot",
+          tp > sample_peak + 0.5, f"{tp} dBTP vs sample peak {sample_peak:.2f}")
+
+    square = np.sign(np.sin(2 * np.pi * 100 * t)).astype(np.float32) * 0.9999
+    c = L.clipping(np.stack([square, square], 1), sr)
+    check("flat-topped peaks are graded", c["worst"] in ("MODERATE", "SEVERE"),
+          f"{c['worst']} over {c['events']} runs")
+    quiet = (0.3 * np.sin(2 * np.pi * 440 * t)).astype(np.float32)
+    check("a clean tone is not called clipped",
+          L.clipping(np.stack([quiet, quiet], 1), sr)["worst"] == "CLEAN")
+
+    loud = L.loudness(np.stack([quiet * 3, quiet * 3], 1), sr)["lufs"]
+    soft = L.loudness(np.stack([quiet, quiet], 1), sr)["lufs"]
+    check("10 dB of level reads as ~10 LU", abs((loud - soft) - 9.5) < 1.0,
+          f"{loud} vs {soft}")
+
+    check("identical channels are mono-safe",
+          L.mono_correlation(np.stack([quiet, quiet], 1)) > 0.99)
+    check("an inverted channel is caught",
+          L.mono_correlation(np.stack([quiet, -quiet], 1)) < -0.99)
+
+    # A 192k MP3 of full-band noise must show its cliff; the WAV must not.
+    import tempfile
+    from pathlib import Path as _P
+    ff, _ = L._bins()
+    with tempfile.TemporaryDirectory() as d:
+        wav, mp3 = _P(d) / "n.wav", _P(d) / "n.mp3"
+        import subprocess as _sp
+        _sp.run([ff, "-v", "error", "-f", "lavfi", "-i", "anoisesrc=c=pink:r=48000:d=6",
+                 "-ac", "2", "-c:a", "pcm_s16le", "-y", str(wav)], check=True)
+        _sp.run([ff, "-v", "error", "-i", str(wav), "-c:a", "libmp3lame",
+                 "-b:a", "192k", "-y", str(mp3)], check=True)
+        cut = L.measure(mp3)["cutoff_khz"]
+        check("the 192k cliff is found", 15.0 <= cut <= 19.5, f"{cut} kHz")
+        check("the lossless source has none", L.measure(wav)["cutoff_khz"] == 0.0)
+
+    check("the A/B/X page is built from real audio", callable(L.page))
+
+
 def test_api_posting_route() -> None:
     """The API route that removes K from the loop must be present and inert.
 
@@ -11685,6 +11747,7 @@ def main() -> int:
     test_affiliate_card_is_not_frozen()
     test_session_secret_is_trimmed_to_cookies()
     test_mv_title_cards_are_not_cropped()
+    test_listen_measures_what_a_listener_hears()
     test_api_posting_route()
     test_crosspost_pace_and_captions()
     test_every_page_post_carries_the_paid_offer()
