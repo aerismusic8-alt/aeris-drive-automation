@@ -5971,6 +5971,37 @@ def test_affiliate_card_is_not_frozen() -> None:
     check("the zoom targets the profile size", ":d=1:s={W}x{H}" in src)
 
 
+def test_session_secret_is_trimmed_to_cookies() -> None:
+    """One login must survive without the vault, or K logs in for nothing.
+
+    The rails read `AERIS_STORAGE_STATE_B64`, which nothing refreshed while the
+    vault key was dead (2026-12-05). The full blob is ~680 KB and an Actions
+    secret caps at 48 KB, so only the cookie set can ride the secret — and a
+    session that does not fit must be refused, never truncated.
+    """
+    section("session: a login survives without the vault")
+    import vault_session as v
+
+    state = {
+        "cookies": [{"domain": ".tiktok.com", "name": "a", "value": "b"},
+                    {"domain": ".google.com", "name": "x", "value": "y"}],
+        "origins": [{"origin": "https://www.tiktok.com",
+                     "localStorage": [{"name": "k", "value": "v"}]}],
+    }
+    trimmed = v.trimmed_state(state)
+    check("only the posting surfaces survive",
+          [c["domain"] for c in trimmed["cookies"]] == [".tiktok.com"])
+    check("origins never reach the 48 KB secret", trimmed["origins"] == [])
+    check("an empty session is not pushed", v.push_secret({}) == 1)
+    big = {"cookies": [{"domain": ".tiktok.com", "name": f"c{i}", "value": "v" * 400}
+                       for i in range(120)]}
+    check("a session past the cap is refused, not truncated",
+          v.push_secret(big) == 1)
+    src = (ROOT.parent / "ops" / "vault_session.py").read_text()
+    check("saving a login pushes the secret too",
+          "push_secret({\"cookies\": cookies" in src)
+
+
 def test_api_posting_route() -> None:
     """The API route that removes K from the loop must be present and inert.
 
@@ -11681,6 +11712,7 @@ def main() -> int:
     test_crosspost_does_not_starve_outside_the_window()
     test_tiktok_api_route_needs_a_token_in_hand()
     test_affiliate_card_is_not_frozen()
+    test_session_secret_is_trimmed_to_cookies()
     test_api_posting_route()
     test_crosspost_pace_and_captions()
     test_every_page_post_carries_the_paid_offer()
