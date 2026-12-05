@@ -896,6 +896,36 @@ def pace_ok(state: dict, platform: str, now: float | None = None,
 # rail stays quiet instead of spending a daily slot on a post nobody scrolls past.
 PEAK_HOURS_ICT = (18, 23)
 
+# The evening window is a preference, not a reason for a surface to go a whole
+# day silent. GitHub throttles this cron: it fired at 07:20, 15:41 and 00:32 ICT
+# on 2026-12-04/05 — none of them inside 18-23 — so Facebook and TikTok posted
+# nothing for two days while 60 clips waited and every run stayed green. Past
+# this many hours a surface posts on the first run that finds work, whatever the
+# clock says.
+STARVE_HOURS = 20
+
+
+def window_allows(state: dict, platform: str, now: float | None = None) -> tuple[bool, str]:
+    """May `platform` post right now, clock-wise? Returns (allowed, reason)."""
+    if in_peak_window(now):
+        return True, "inside the peak window (18-23 ICT)"
+    starved = hours_since_post(state, platform, now)
+    if starved is None:
+        return False, "outside the peak window (18-23 ICT) - quiet until the evening"
+    if starved < STARVE_HOURS:
+        return False, (f"outside the peak window (18-23 ICT) - last post "
+                       f"{starved:.1f}h ago, quiet until the evening")
+    return True, (f"outside the peak window, but {platform} has not posted in "
+                  f"{starved:.1f}h - posting anyway so the surface does not go silent")
+
+
+def hours_since_post(state: dict, platform: str, now: float | None = None) -> float | None:
+    """Hours since the last successful post on `platform`; None if it never has."""
+    times = _posted_times(state, platform)
+    if not times:
+        return None
+    return ((time.time() if now is None else now) - times[-1]) / 3600
+
 
 def in_peak_window(now: float | None = None) -> bool:
     """Is `now` inside the posting window, in ICT (UTC+7)?
@@ -1383,8 +1413,9 @@ def post(platform: str, limit: int, only: str | None = None) -> int:
     # Base surface rules only (hourly gap + daily cap). The per-format link cap
     # is checked per item, so a link-blocked head of the queue does not abort a
     # run that could still post a photo or a Reel.
-    if not in_peak_window():
-        print("outside the peak window (18-23 ICT) - quiet until the evening")
+    window_ok, why = window_allows(state, platform)
+    print(why)
+    if not window_ok:
         return 0
     allowed, why = pace_ok(state, platform)
     if not allowed:

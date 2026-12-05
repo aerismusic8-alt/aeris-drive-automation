@@ -5870,6 +5870,48 @@ def test_heartbeat_ignores_a_paused_rail() -> None:
           any("Crosspost" in a and "must be live" in a for a in report["alerts"]))
 
 
+def test_crosspost_does_not_starve_outside_the_window() -> None:
+    """The 18-23 ICT window is a preference; a day of silence outranks it.
+
+    GitHub throttles the hourly crosspost cron: on 2026-12-04/05 it fired at
+    07:20, 15:41 and 00:32 ICT — none inside the window — so Facebook went 34 h
+    and TikTok 14 days without a post while 60 clips waited and every run stayed
+    green. Past STARVE_HOURS a surface posts on the first run that finds work.
+    """
+    section("crosspost: the evening window is not a lockout")
+    import time
+    import crosspost
+
+    now = time.time()
+
+    def state_posted_hours_ago(hours: float | None) -> dict:
+        if hours is None:
+            return {"posted": {}}
+        at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - hours * 3600))
+        return {"posted": {"facebook-page:probe": {"at": at, "url": "u"}}}
+
+    real_window = crosspost.in_peak_window
+    crosspost.in_peak_window = lambda now=None: False   # always outside the window
+    try:
+        ok, why = crosspost.window_allows(state_posted_hours_ago(2), "facebook", now)
+        check("a recent post stays quiet outside the window", ok is False)
+        check("the reason names the window", "peak window" in why)
+
+        ok, why = crosspost.window_allows(state_posted_hours_ago(crosspost.STARVE_HOURS + 4),
+                                         "facebook", now)
+        check("a starved surface posts outside the window", ok is True)
+        check("the reason says it is posting anyway", "posting anyway" in why)
+
+        ok, _ = crosspost.window_allows(state_posted_hours_ago(None), "tiktok", now)
+        check("a surface that never posted waits for the window", ok is False)
+    finally:
+        crosspost.in_peak_window = real_window
+
+    ok, why = crosspost.window_allows({"posted": {}}, "tiktok", now)
+    check("inside the window anything may post",
+          ok is (crosspost.in_peak_window(now)) or ok is True)
+
+
 def test_api_posting_route() -> None:
     """The API route that removes K from the loop must be present and inert.
 
@@ -11577,6 +11619,7 @@ def main() -> int:
     test_state_files_are_addable()
     test_crosspost_blocked_vs_empty()
     test_heartbeat_ignores_a_paused_rail()
+    test_crosspost_does_not_starve_outside_the_window()
     test_api_posting_route()
     test_crosspost_pace_and_captions()
     test_every_page_post_carries_the_paid_offer()
