@@ -23,3 +23,5 @@
 {"at": "2026-12-05T01:51:32+00:00", "event": "ordered", "gap": "refused:facebook-page-mood-epic"}
 {"at": "2026-12-05T01:51:32+00:00", "event": "ordered", "gap": "refused:facebook-page-mood-epic"}
 {"at": "2026-12-05T01:51:32+00:00", "event": "auth-expired", "gap": "refused:facebook-page-mood-epic"}
+{"at": "2026-12-05T05:35:41+00:00", "event": "ordered", "gap": "rails:failed:AX Rail Watchdog"}
+{"at": "2026-12-05T05:35:41+00:00", "event": "auth-expired", "gap": "rails:failed:AX Rail Watchdog"}
