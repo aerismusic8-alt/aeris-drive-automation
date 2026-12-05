@@ -1340,7 +1340,15 @@ def api_poster(platform: str):
             and fb_graph.available() and fb_graph.token_alive():
         return fb_graph.post_reel
     if platform == "tiktok" and tiktok_api is not None and tiktok_api.available():
-        return tiktok_api.post_video
+        # `available()` only means the app keys exist. On a runner there is no
+        # vault, so the rotating refresh token cannot be written back and the API
+        # route has no access token to spend — it returned None on every post and
+        # said nothing, which is why TikTok went 14 days without one (measured
+        # 2026-12-05) while the browser session was signed in the whole time.
+        # Only take the API route when a token is actually in hand.
+        if tiktok_api.access_token():
+            return tiktok_api.post_video
+        print("  tiktok: app keys present but no access token here — using the browser route")
     return None
 
 
@@ -1492,7 +1500,7 @@ def post(platform: str, limit: int, only: str | None = None) -> int:
                     url = POSTERS[it["platform"]](pg, media, it["caption"])
                 if url is None:
                     print(f"  {it['id']}: not published — left pending "
-                          f"(reason in the abort line above)")
+                          f"(the poster gave no reason; see its log lines above)")
                     continue
                 real = url if api is not None else newest_post_url(pg, it["platform"], seen=_posted_urls(state))
                 if not real:

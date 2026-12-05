@@ -5912,6 +5912,49 @@ def test_crosspost_does_not_starve_outside_the_window() -> None:
           ok is (crosspost.in_peak_window(now)) or ok is True)
 
 
+def test_tiktok_api_route_needs_a_token_in_hand() -> None:
+    """App keys are not a credential; the API route needs the access token.
+
+    `available()` only checks that the client key/secret/refresh token exist. On
+    a runner there is no vault to write a rotated token back to, so the API route
+    had nothing to spend and returned None without a word — TikTok posted nothing
+    for 14 days (measured 2026-12-05) while the browser session was signed in.
+    Without a token the rail must fall back to the browser route instead.
+    """
+    section("crosspost: the TikTok API route needs a token")
+    import crosspost
+
+    class FakeApi:
+        token = ""
+
+        @staticmethod
+        def available() -> bool:
+            return True
+
+        @classmethod
+        def access_token(cls) -> str:
+            return cls.token
+
+        @staticmethod
+        def post_video(*a, **k) -> str:
+            return "publish-id"
+
+    real = crosspost.tiktok_api
+    crosspost.tiktok_api = FakeApi
+    try:
+        check("no access token falls back to the browser route",
+              crosspost.api_poster("tiktok") is None)
+        FakeApi.token = "tok"
+        check("a live access token selects the API route",
+              crosspost.api_poster("tiktok") is not None)
+    finally:
+        crosspost.tiktok_api = real
+
+    src = (ROOT / "scripts" / "crosspost.py").read_text()
+    check("a silent poster is not explained by a line that does not exist",
+          "reason in the abort line above" not in src)
+
+
 def test_api_posting_route() -> None:
     """The API route that removes K from the loop must be present and inert.
 
@@ -11620,6 +11663,7 @@ def main() -> int:
     test_crosspost_blocked_vs_empty()
     test_heartbeat_ignores_a_paused_rail()
     test_crosspost_does_not_starve_outside_the_window()
+    test_tiktok_api_route_needs_a_token_in_hand()
     test_api_posting_route()
     test_crosspost_pace_and_captions()
     test_every_page_post_carries_the_paid_offer()
