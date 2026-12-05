@@ -138,6 +138,12 @@ closes a gap on a guess.
 
 
 def write_order(order: dict) -> None:
+    try:
+        alert = json.loads(ORDER.read_text()).get("auth_alert")
+    except BaseException:
+        alert = None
+    if alert and "auth_alert" not in order:
+        order["auth_alert"] = alert
     ORDER.write_text(json.dumps(order, ensure_ascii=False, indent=1) + "\n")
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a", encoding="utf-8") as fh:
@@ -175,9 +181,8 @@ def _escalate_auth(detail: str) -> None:
     # The issue *list* lags a few seconds behind a create, which filed the same
     # alert twice within one test. The marker is written by this function and
     # committed by the workflow, and the single-issue GET is strongly consistent.
-    marker = ROOT / "music938-1" / "work" / "brain-auth-alert.json"
     try:
-        known = json.loads(marker.read_text()).get("number")
+        known = json.loads(ORDER.read_text()).get("auth_alert", {}).get("number")
     except BaseException:
         known = None
     if known:
@@ -197,10 +202,13 @@ def _escalate_auth(detail: str) -> None:
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             made = json.loads(resp.read() or b"{}")
-        marker.parent.mkdir(parents=True, exist_ok=True)
-        marker.write_text(json.dumps({"number": made.get("number"),
-                                      "url": made.get("html_url"),
-                                      "at": now()}, ensure_ascii=False) + "\n")
+        try:
+            order = json.loads(ORDER.read_text())
+        except BaseException:
+            order = {}
+        order["auth_alert"] = {"number": made.get("number"),
+                               "url": made.get("html_url"), "at": now()}
+        ORDER.write_text(json.dumps(order, ensure_ascii=False, indent=1) + "\n")
         print(f"::warning::{title} — filed {made.get('html_url')}")
     except urllib.error.HTTPError as exc:
         # The label may not exist; the issue still has to land.

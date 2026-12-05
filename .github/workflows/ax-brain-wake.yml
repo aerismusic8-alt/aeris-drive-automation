@@ -73,7 +73,7 @@ jobs:
           git config user.name openhands
           git config user.email openhands@all-hands.dev
           git add -f music938-1/work/watchdog.json music938-1/work/watchdog-state.json \
-                     music938-1/work/brain-order.json music938-1/work/brain-log.jsonl music938-1/work/brain-auth-alert.json || true
+                     music938-1/work/brain-order.json music938-1/work/brain-log.jsonl || true
           if git diff --cached --quiet; then
             echo "no change"
             exit 0
@@ -113,7 +113,7 @@ jobs:
         run: |
           git config user.name openhands
           git config user.email openhands@all-hands.dev
-          git add -f music938-1/work/brain-order.json music938-1/work/brain-log.jsonl music938-1/work/brain-auth-alert.json || true
+          git add -f music938-1/work/brain-order.json music938-1/work/brain-log.jsonl || true
           if git diff --cached --quiet; then
             echo "no change"
             exit 0

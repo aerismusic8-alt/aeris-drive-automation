@@ -21,5 +21,10 @@
   "fix the cause; never disable, rename or weaken the check that found it",
   "one finding per wake — take the highest severity and leave the rest for the next one"
  ],
- "prompt_kind": "watch"
+ "prompt_kind": "watch",
+ "auth_alert": {
+  "number": 80,
+  "url": "https://github.com/aerismusic8-alt/aeris-drive-automation/issues/80",
+  "at": "2026-12-05T01:06:27+00:00"
+ }
 }
