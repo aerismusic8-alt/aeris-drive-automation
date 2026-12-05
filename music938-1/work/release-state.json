@@ -1015,6 +1015,28 @@
    "thumb_ok": null,
    "playlist_ok": null,
    "skipped": "already-on-channel"
+  },
+  {
+   "slug": "59-khon-thi-yang-wai",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-05T17:02:27+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
+  },
+  {
+   "slug": "60-khon-thi-thoe-mai-lueak",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-05T17:02:37+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
   }
  ],
  "playlists": {
