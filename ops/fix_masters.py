@@ -92,7 +92,7 @@ def _loudnorm(ff: str, src: Path, dst: Path, extra: str = "") -> None:
                     "-ar", "48000", "-c:a", "pcm_s16le", "-y", str(dst)], check=True)
 
 
-def fix_one(path: Path, apply: bool) -> dict:
+def fix_one(path: Path, apply: bool, normalize: bool = False) -> dict:
     ff, _ = L._bins()
     before = L.measure(path)
     out = {"file": path.name, "before": {k: before[k] for k in
@@ -100,7 +100,10 @@ def fix_one(path: Path, apply: bool) -> dict:
            "actions": []}
     needs_mono = before["mono_corr"] < MONO_MIN
     needs_peak = before["true_peak"] > L.TP_MAX
-    if not (needs_mono or needs_peak):
+    needs_level = normalize and not (-16.0 <= before["lufs"] <= -12.0)
+    if needs_level:
+        out["actions"].append(f"level {before['lufs']} LUFS -> {TARGET_LUFS}")
+    if not (needs_mono or needs_peak or needs_level):
         out["skipped"] = True
         return out
 
@@ -136,6 +139,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only", default="", help="comma list of numbers or substrings")
+    ap.add_argument("--normalize-out-of-band", action="store_true",
+                    help="also bring a master outside -16..-12 LUFS back to "
+                         "the target, even when it has no other defect")
     ap.add_argument("--json", default=str(ROOT / "music938-1/work/masters-fixed.json"))
     a = ap.parse_args(argv)
     if not a.apply:
@@ -148,7 +154,7 @@ def main(argv: list[str]) -> int:
 
     rows = []
     for i, f in enumerate(files, 1):
-        r = fix_one(f, a.apply)
+        r = fix_one(f, a.apply, a.normalize_out_of_band)
         rows.append(r)
         if r.get("skipped"):
             print(f"[{i}/{len(files)}] ok      {f.name[:44]}")
