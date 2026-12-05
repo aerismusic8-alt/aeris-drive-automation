@@ -5801,6 +5801,75 @@ def test_crosspost_blocked_vs_empty() -> None:
               len(crosspost.pending(q, full_state, "tiktok")) == 0)
 
 
+def test_heartbeat_ignores_a_paused_rail() -> None:
+    """A rail switched off in the UI is a decision, not a fault.
+
+    On 2026-12-05 the board paged "AX Roblox Live State: cron has never fired"
+    for days — the Roblox goal is PARKED, so the rail had been switched off by
+    hand — while AX Token Heartbeat sat disabled and silent, unmentioned. The
+    board must read the workflow state: silence is fine where a rail is paused,
+    and a rail that must be live is an alert when it is off.
+    """
+    section("heartbeat: a paused rail is quiet, a needed one is not")
+    from datetime import datetime, timedelta, timezone
+    import heartbeat
+
+    now = datetime.now(timezone.utc)
+    fresh = (now - timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    runs = [{"name": n, "created_at": fresh, "conclusion": "success",
+             "event": "schedule"}
+            for n in heartbeat.EXPECTED if n != "AX Roblox Live State"]
+    runs.append({"name": "AX Roblox Live State", "created_at": "2026-11-21T00:38:00Z",
+                 "conclusion": "success", "event": "schedule"})
+    workflows = [{"name": n, "created_at": "2026-01-01T00:00:00Z", "state": "active"}
+                 for n in heartbeat.EXPECTED]
+    for w in workflows:
+        if w["name"] == "AX Roblox Live State":
+            w["state"] = "disabled_manually"
+
+    def fake_get(url: str) -> dict:
+        if "/actions/runs" in url:
+            return {"workflow_runs": runs}
+        if "/actions/workflows" in url:
+            return {"workflows": workflows}
+        return {}
+
+    real_get, real_prev, real_pending, real_unconf = (
+        heartbeat._get, heartbeat._previous_checked_at,
+        heartbeat._pending_repairs, heartbeat._unconfirmed_rows)
+    heartbeat._get = fake_get
+    heartbeat._previous_checked_at = lambda: now.isoformat()
+    heartbeat._pending_repairs = lambda: 0
+    heartbeat._unconfirmed_rows = lambda: []
+    try:
+        report = heartbeat.collect()
+    finally:
+        heartbeat._get, heartbeat._previous_checked_at = real_get, real_prev
+        heartbeat._pending_repairs, heartbeat._unconfirmed_rows = real_pending, real_unconf
+
+    check("a paused rail is recorded as paused",
+          report["rails"]["AX Roblox Live State"].get("paused") is True)
+    check("a paused rail raises no alert",
+          not any("Roblox Live State" in a for a in report["alerts"]))
+
+    # The same board with a rail that must be live switched off has to page.
+    workflows = [dict(w) for w in workflows]
+    for w in workflows:
+        if w["name"] == "AX Music Crosspost (FB Reels + TikTok)":
+            w["state"] = "disabled_manually"
+    heartbeat._get = fake_get
+    heartbeat._previous_checked_at = lambda: now.isoformat()
+    heartbeat._pending_repairs = lambda: 0
+    heartbeat._unconfirmed_rows = lambda: []
+    try:
+        report = heartbeat.collect()
+    finally:
+        heartbeat._get, heartbeat._previous_checked_at = real_get, real_prev
+        heartbeat._pending_repairs, heartbeat._unconfirmed_rows = real_pending, real_unconf
+    check("a paused rail that must be live is an alert",
+          any("Crosspost" in a and "must be live" in a for a in report["alerts"]))
+
+
 def test_api_posting_route() -> None:
     """The API route that removes K from the loop must be present and inert.
 
@@ -11507,6 +11576,7 @@ def main() -> int:
     test_promote_concert_leads_the_feeds()
     test_state_files_are_addable()
     test_crosspost_blocked_vs_empty()
+    test_heartbeat_ignores_a_paused_rail()
     test_api_posting_route()
     test_crosspost_pace_and_captions()
     test_every_page_post_carries_the_paid_offer()

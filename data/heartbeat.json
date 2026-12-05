@@ -1,41 +1,45 @@
 {
-  "checked_at": "2026-12-04T19:09:46.532217+00:00",
-  "board_gap_h": 9.22,
+  "checked_at": "2026-12-05T01:50:18.180322+00:00",
+  "board_gap_h": 0.0,
   "rails": {
     "AX Rail Watchdog": {
       "last_at": "2026-12-04T19:09:37Z",
-      "last_conclusion": null,
+      "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 14,
+      "paused": false,
       "last_scheduled_at": "2026-12-04T19:09:37Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-04T17:32:05Z",
+      "last_at": "2026-12-05T00:20:52Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
-      "last_scheduled_at": "2026-12-04T17:32:05Z"
+      "paused": false,
+      "last_scheduled_at": "2026-12-05T00:20:52Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
       "last_conclusion": null,
       "fresh": false,
       "max_age_h": 16,
-      "last_scheduled_at": null
+      "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-04T08:32:04Z",
+      "last_at": "2026-12-04T21:55:43Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
-      "last_scheduled_at": "2026-12-04T08:32:04Z"
+      "paused": false,
+      "last_scheduled_at": "2026-12-04T21:55:43Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-04T08:39:45Z",
+      "last_at": "2026-12-04T22:05:39Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
-      "last_scheduled_at": "2026-12-04T08:39:45Z"
+      "paused": false,
+      "last_scheduled_at": "2026-12-04T22:05:39Z"
     },
     "AX Music Repairs": {
       "pending": 0,
@@ -43,6 +47,8 @@
     }
   },
   "red_last_24h": [
+    "AX Brain Wake @ 2026-12-04T22:06:23Z",
+    "AX Brain Wake @ 2026-12-04T21:55:37Z",
     "AX Brain Wake @ 2026-12-04T15:46:43Z",
     "AX Brain Wake @ 2026-12-04T13:29:42Z",
     "AX Brain Wake @ 2026-12-04T09:58:17Z",
@@ -51,10 +57,6 @@
     "AX Brain Wake @ 2026-12-04T08:27:10Z",
     "AX Brain Wake @ 2026-12-04T07:23:26Z"
   ],
-  "alerts": [
-    "AX Roblox Live State: cron has never fired (only manual runs)",
-    "AX Roblox Live State: never ran",
-    "heartbeat: the board itself was dark for 9.22h"
-  ],
-  "ok": false
+  "alerts": [],
+  "ok": true
 }

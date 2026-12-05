@@ -80,6 +80,15 @@ CRON_RAILS = {
     "AX Music Daily Dashboard",
 }
 
+# A rail switched off by hand is silent by design; these four are not allowed to
+# be, because nothing else watches the channel, the queue or the board.
+MUST_BE_ACTIVE = {
+    "AX Rail Watchdog",
+    "AX Music Crosspost (FB Reels + TikTok)",
+    "AX Music Daily Release (Actions fallback)",
+    "AX Music Daily Dashboard",
+}
+
 # Workflow file per rail, so the heartbeat can re-dispatch a rail that has gone
 # stale. This is the Actions-layer watchdog: ax-watchdog heals the OpenHands
 # automations, this heals the GitHub crons.
@@ -214,9 +223,11 @@ def collect() -> dict:
     # Workflow creation dates, so a just-shipped rail is not flagged for a cron
     # that has simply not had its first slot yet.
     wf_created: dict[str, str] = {}
+    wf_state: dict[str, str] = {}
     try:
         for w in _get(f"{API}/repos/{REPO}/actions/workflows?per_page=100").get("workflows", []):
             wf_created[w["name"]] = w.get("created_at", "")
+            wf_state[w["name"]] = w.get("state", "active")
     except Exception:
         pass
 
@@ -228,12 +239,23 @@ def collect() -> dict:
         if last_at:
             age = now - datetime.fromisoformat(last_at.replace("Z", "+00:00"))
             fresh = age <= timedelta(hours=max_age_h)
+        # A rail switched off in the Actions UI is a decision, not a fault: on
+        # 2026-12-05 the board spent days paging about "AX Roblox Live State:
+        # cron has never fired" for a goal K parked, while AX Token Heartbeat sat
+        # disabled and silent. Read the state, record it, and alert only when a
+        # rail that must be live is off.
+        paused = wf_state.get(name) == "disabled_manually"
         rails[name] = {
             "last_at": last_at,
             "last_conclusion": (last or {}).get("conclusion"),
             "fresh": fresh,
             "max_age_h": max_age_h,
+            "paused": paused,
         }
+        if paused:
+            if name in MUST_BE_ACTIVE:
+                alerts.append(f"{name}: switched off, but this rail must be live")
+            continue
         # A rail can look healthy while its cron never fires at all: the manual
         # runs are green, so nothing is red, yet the schedule is dead. That is
         # how AX Music Daily Release behaved — only workflow_dispatch runs ever
@@ -329,7 +351,7 @@ def main() -> int:
     if heal and report.get("rails"):
         healed = []
         for name, info in report["rails"].items():
-            if info.get("fresh") or name not in FILES:
+            if info.get("fresh") or name not in FILES or info.get("paused"):
                 continue
             if _dispatch(FILES[name]):
                 healed.append(name)
@@ -342,7 +364,7 @@ def main() -> int:
         f.write("\n")
 
     if report.get("ok"):
-        print("ALL GREEN —", ", ".join(f"{k}:{v['last_conclusion']}" for k, v in report.get("rails", {}).items()))
+        print("ALL GREEN —", ", ".join(f"{k}:{v.get('last_conclusion')}" for k, v in report.get("rails", {}).items()))
     else:
         print("PROBLEMS:")
         for a in report.get("alerts", []):
