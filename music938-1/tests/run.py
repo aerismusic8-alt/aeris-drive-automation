@@ -6035,6 +6035,29 @@ def test_listen_measures_what_a_listener_hears() -> None:
     check("the A/B/X page is built from real audio", callable(L.page))
 
 
+def test_mixes_stay_mono_safe() -> None:
+    """A phone speaker plays the mono sum, so a wide mix must not cancel.
+
+    Measured 2026-12-05: 16 of 92 masters sit at -0.11..0.07 L/R correlation and
+    song-57's mono sum is 3.4 dB below its stereo level. The renderer now refuses
+    to write a master under the floor.
+    """
+    section("mix: a phone speaker hears the sum")
+    import audio
+    import numpy as np
+
+    t = np.arange(4800, dtype=np.float32)
+    tone = np.sin(t / 10.0).astype(np.float32)
+    check("a dual-mono mix is safe",
+          audio.mono_correlation(np.stack([tone, tone], 1)) > 0.99)
+    check("an anti-phase mix is caught",
+          audio.mono_correlation(np.stack([tone, -tone], 1)) < -0.99)
+    src = (ROOT / "scripts" / "make_song.py").read_text(encoding="utf-8")
+    check("the renderer measures its own mix", "audio.mono_correlation(" in src)
+    check("and refuses below the floor",
+          "corr < MONO_MIN_CORR" in src and "raise SystemExit" in src)
+
+
 def test_api_posting_route() -> None:
     """The API route that removes K from the loop must be present and inert.
 
@@ -11748,6 +11771,7 @@ def main() -> int:
     test_session_secret_is_trimmed_to_cookies()
     test_mv_title_cards_are_not_cropped()
     test_listen_measures_what_a_listener_hears()
+    test_mixes_stay_mono_safe()
     test_api_posting_route()
     test_crosspost_pace_and_captions()
     test_every_page_post_carries_the_paid_offer()

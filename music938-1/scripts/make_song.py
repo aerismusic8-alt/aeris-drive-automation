@@ -32,6 +32,7 @@ SECTIONS = ("verse", "chorus", "bridge")
 # Loudness target for the finished song. -14 LUFS is the streaming norm and sits
 # above the -17 used for the narration pipeline, because a song is not competing
 # with speech.
+MONO_MIN_CORR = 0.2   # below this a mix thins out on a mono speaker
 TARGET_LUFS = -14.0
 # The karaoke backing sits this far under the song, so a singer's voice has room.
 KARAOKE_OFFSET_DB = 3.0
@@ -303,6 +304,16 @@ def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> 
     # 320 kbps, not 192: a 192k encode lowpasses at 16 kHz (measured on the whole
     # library, 2026-12-05 — energy above 16 kHz was digital silence), so every MV
     # and Short muxed from it was capped there. 320k keeps the band to ~20 kHz.
+    # A phone speaker plays the mono sum. Measured on the library (2026-12-05),
+    # 16 of 92 masters sat at -0.11..0.07 correlation and song-57 lost 3.4 dB in
+    # mono; this path builds a dual-mono mix, so the guard is the tripwire for
+    # any future widening stage rather than a check on today's output.
+    corr = audio.mono_correlation(np.asarray(mix, dtype=np.float32))
+    if corr < MONO_MIN_CORR:
+        raise SystemExit(
+            f"mix cancels in mono: L/R correlation {corr:.2f} (need >= "
+            f"{MONO_MIN_CORR}). Narrow the stereo width before rendering {slug}.")
+    print(f"  mono correlation {corr:.2f}")
     common.ffmpeg(["-i", str(song_wav), "-c:a", "libmp3lame", "-b:a", "320k", str(song_mp3)])
     common.ffmpeg(["-i", str(kara_wav), "-c:a", "libmp3lame", "-b:a", "320k", str(kara_mp3)])
 
