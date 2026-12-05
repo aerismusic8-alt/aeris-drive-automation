@@ -5942,6 +5942,37 @@ def test_session_secret_is_trimmed_to_cookies() -> None:
           "push_secret({\"cookies\": cookies" in src)
 
 
+def test_mv_title_cards_are_not_cropped() -> None:
+    """A card has its title in the pixels, so it must be fitted, never cropped.
+
+    Seen on mv-01 by eye (2026-12-05): the cover card is 16:9 with the Thai title
+    baked in, and cropping it into a 9:16 frame cut "คนดีที่จากไป" at both ends.
+    Photos still fill the frame — only the card sources get the fitted move.
+    """
+    section("MV: a title card is fitted, not cropped")
+    import make_music_video as mv
+
+    check("there is a fitted move", "fit" in mv.MOVES)
+    fit = mv.MOVES.get("fit", "")
+    check("the card is scaled to fit, not to fill",
+          "force_original_aspect_ratio=decrease" in fit)
+    check("it is set on a blurred fill of itself", "gblur" in fit)
+    check("it still moves", "zoompan" in fit)
+    check("a photo still fills the frame",
+          all("force_original_aspect_ratio=increase" in m
+              for k, m in mv.MOVES.items() if k != "fit"))
+    src = (ROOT / "scripts" / "make_music_video.py").read_text(encoding="utf-8")
+    check("the cover and story cards are marked as cards",
+          "cards.add(p)" in src)
+    check("a card shot uses the fitted move",
+          'move = "fit" if src in cards' in src)
+    # The picture floor K set is 4K, and the audio must not inherit an MP3 ceiling.
+    check("4K is the default height", "default=3840" in src)
+    check("a lossless master is preferred", 'f"song-{slug}.wav"' in src)
+    song_src = (ROOT / "scripts" / "make_song.py").read_text(encoding="utf-8")
+    check("the song encode keeps the high band", '"-b:a", "320k"' in song_src)
+
+
 def test_api_posting_route() -> None:
     """The API route that removes K from the loop must be present and inert.
 
@@ -11653,6 +11684,7 @@ def main() -> int:
     test_tiktok_api_route_needs_a_token_in_hand()
     test_affiliate_card_is_not_frozen()
     test_session_secret_is_trimmed_to_cookies()
+    test_mv_title_cards_are_not_cropped()
     test_api_posting_route()
     test_crosspost_pace_and_captions()
     test_every_page_post_carries_the_paid_offer()

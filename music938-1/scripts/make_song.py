@@ -300,8 +300,11 @@ def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> 
     kara_mp3 = common.LIBRARY / "songs" / f"karaoke-{slug}.mp3"
     km = _measure_loudnorm(inst_wav, target=kara_target)
     _apply_loudnorm(inst_wav, kara_wav, km, target=kara_target)
-    common.ffmpeg(["-i", str(song_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(song_mp3)])
-    common.ffmpeg(["-i", str(kara_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(kara_mp3)])
+    # 320 kbps, not 192: a 192k encode lowpasses at 16 kHz (measured on the whole
+    # library, 2026-12-05 — energy above 16 kHz was digital silence), so every MV
+    # and Short muxed from it was capped there. 320k keeps the band to ~20 kHz.
+    common.ffmpeg(["-i", str(song_wav), "-c:a", "libmp3lame", "-b:a", "320k", str(song_mp3)])
+    common.ffmpeg(["-i", str(kara_wav), "-c:a", "libmp3lame", "-b:a", "320k", str(kara_mp3)])
 
     # Last line of defence: listen to the two files that were just written. The
     # karaoke is this same backing with the voice removed, so a master that
