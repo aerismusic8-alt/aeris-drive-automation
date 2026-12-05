@@ -270,8 +270,11 @@ def library_scenes(slug: str, want: int, log=print) -> list[Path]:
     for r in mine[:want]:
         r["uses"] = (r.get("uses") or 0) + 1
     if picked:
+        # `present` is the spent-filtered view, so writing it back would drop
+        # every picture another MV has used from the catalogue for good
+        # (measured 2026-12-05: 104 stills on disk, 84 in the index).
         try:
-            idx.write_text(json.dumps({"images": present}, ensure_ascii=False, indent=1))
+            idx.write_text(json.dumps({"images": rows}, ensure_ascii=False, indent=1))
         except OSError:
             pass
         log(f"  [mv] {len(picked)} scene(s) from the 4K library ({theme})")
