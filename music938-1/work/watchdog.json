@@ -1,12 +1,5 @@
 {
- "at": "2026-12-05T15:44:34+00:00",
- "findings": [
-  {
-   "key": "silence:stale-reading",
-   "severity": 1,
-   "what": "the silence check is reading a 18h-old snapshot",
-   "detail": "a publish after 2026-12-04T22:06:11+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
-  }
- ],
- "green": false
+ "at": "2026-12-05T17:24:02+00:00",
+ "findings": [],
+ "green": true
 }
