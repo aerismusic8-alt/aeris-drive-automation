@@ -429,6 +429,8 @@ def build_queue() -> list[dict]:
     # item of the exhibit/song stream, so a live take is reached on the first day
     # while the two new lanes share the top of the feed.
     base = interleave(base, concert_items(), every=3, chunk=1)
+    if not FEED_FORMATS:
+        return base
     # The mood clips — the real-instrument beds K approved (2026-11-09) — one at a
     # time and spaced, so six clips that share a shape do not land as a burst.
     base = interleave(base, mood_items(), every=4, chunk=1)
@@ -1552,6 +1554,13 @@ def post(platform: str, limit: int, only: str | None = None) -> int:
     return 0 if posted else 1
 
 
+# K (2026-12-05): "ลบทิ้งให้หมด อย่าให้เหลืออีก" — the feed formats are gone. The
+# hourly augment step re-added the cover-art photos, text statuses and Shopee link
+# cards on every tick, which is why FB still had pending posts after the first
+# delete order (2026-11-20). Off by default; turn it back on only if K asks by name.
+FEED_FORMATS = False
+
+
 # --- cli --------------------------------------------------------------------
 
 def augment_formats() -> int:
@@ -1566,6 +1575,9 @@ def augment_formats() -> int:
     whose cover is absent (observed 2026-11-18: 41 photos -> 20). Returns the
     number of format items now in the queue.
     """
+    if not FEED_FORMATS:
+        print("feed formats are off (K 2026-12-05) — nothing to augment")
+        return 0
     if not QUEUE.exists():
         return 0
     cur = json.loads(QUEUE.read_text(encoding="utf-8"))

@@ -5229,56 +5229,21 @@ def test_crosspost_engine() -> None:
     # mood clip is queued on both platforms; the Facebook-only photo and link
     # formats are added on top of that pair, so the count is the video items
     # times two plus those extras.
-    extras = [it for it in q if it.get("kind") in ("photo", "link", "text")]
-    check("every short is queued on both platforms",
-          len(q) == (len(shorts) + len(aff) + len(sur) + len(con) + len(moods)) * 2
-          + len(extras),
-          f"{len(q)} vs ({len(shorts)}+{len(aff)}+{len(sur)}+{len(con)}+"
-          f"{len(moods)})*2+{len(extras)}")
+    # K (2026-12-05): only the video lanes are queued. The feed formats (cover-art
+    # photo, text status, Shopee link) and the product cards were deleted by order,
+    # and the hourly augment step must not put them back.
+    check("every video item is queued on both platforms",
+          len(q) == (len(shorts) + len(sur) + len(con)) * 2,
+          f"{len(q)} vs ({len(shorts)}+{len(sur)}+{len(con)})*2")
+    check("no feed format is queued",
+          not [it for it in q if it.get("kind") in ("photo", "link", "text")])
+    check("no mood or product card is queued",
+          not [it for it in q if it.get("kind") in ("mood", "affiliate")])
     check("ids are unique", len({it["id"] for it in q}) == len(q))
 
-    # The mood clips (K's approved real-instrument beds) must be queued on both
-    # surfaces, carry the AI-performance disclosure, and caption in Thai.
-    mood_items = [it for it in q if it.get("kind") == "mood"]
-    if moods:
-        check("mood clips are queued on both platforms",
-              len(mood_items) == len(moods) * 2, f"{len(mood_items)}")
-        check("mood caption discloses the AI performance",
-              all("สร้างด้วย AI" in it["caption"] for it in mood_items))
-        check("mood caption is Thai",
-              all(any("\u0e00" <= ch <= "\u0e7f" for ch in it["caption"])
-                  for it in mood_items))
-        check("mood caption carries the Shopee link",
-              all("s.shopee.co.th" in it["caption"] for it in mood_items))
-
-    # The Facebook-only formats exist and only on Facebook: a photo is a feed
-    # post and a link post is a Shopee card, neither of which the TikTok video
-    # API can publish, so neither may appear on the TikTok surface.
-    photos = [it for it in q if it.get("kind") == "photo"]
-    links = [it for it in q if it.get("kind") == "link"]
-    texts = [it for it in q if it.get("kind") == "text"]
-    check("cover-art photos are queued", len(photos) > 0, f"{len(photos)}")
-    check("Shopee link posts are queued", len(links) > 0, f"{len(links)}")
-    check("text statuses are queued", len(texts) > 0, f"{len(texts)}")
-    check("photo/link formats are Facebook-only",
-          all(it["platform"] == "facebook" for it in photos + links))
-    # A text post is the page talking, not selling: no file and no link, and it
-    # must ask something so a reader can answer (K, 2026-11-18).
-    check("a text item carries no file and no link",
-          all(not it.get("video") and not it.get("image") and not it.get("link")
-              for it in texts))
-    check("every text prompt ends in a question",
-          all("?" in it["caption"] for it in texts))
-    check("a photo item carries an image, not a video",
-          all(it.get("image") and not it.get("video") for it in photos))
-    check("a link item carries a link, not a file",
-          all(it.get("link") and not it.get("video") for it in links))
-    check("link caption carries the Shopee link and the ad disclosure",
-          all("s.shopee.co.th" in it["caption"] and "โฆษณา" in it["caption"]
-              for it in links))
-    check("photo caption differs from that song's Reel caption",
-          all(it["caption"] != crosspost.caption(it["slug"], "facebook", 1)
-              for it in photos if not it["slug"].startswith("compilation")))
+    # The augment step runs on every tick; with the formats off it must add
+    # nothing back (it returned 0 without touching the committed queue).
+    check("the augment step adds no feed format", crosspost.augment_formats() == 0)
 
     # A karaoke Short must resolve to its song slug, not its whole stem, or the
     # caption reads "short-karaoke-01-..." and every link/lyric line is wrong.
@@ -5303,17 +5268,15 @@ def test_crosspost_engine() -> None:
         check(f"{it['platform']}: slug resolves to a real short",
               (ROOT / it["video"]).exists())
 
-    # An affiliate card is captioned by the affiliate module, not the song
-    # caption: it must carry the affiliate link and the disclosure, and be
-    # marked as an affiliate item so it can be told apart in the queue.
-    aff_items = [it for it in q if it.get("kind") == "affiliate"]
+    # The product cards are off the queue with the other feed formats (K
+    # 2026-12-05). The caption contract still has to hold for when they return,
+    # so it is checked against a card built directly rather than from the queue.
     if aff:
-        check("affiliate cards are queued on both platforms",
-              len(aff_items) == len(aff) * 2, f"{len(aff_items)}")
+        card = crosspost.affiliate_items()[0]
         check("affiliate caption carries the surface link",
-              all("s.shopee.co.th" in it["caption"] for it in aff_items))
+              "s.shopee.co.th" in card["caption"])
         check("affiliate caption discloses the link",
-              all("ลิงก์พันธมิตร" in it["caption"] for it in aff_items))
+              "ลิงก์พันธมิตร" in card["caption"])
 
     # A posted item must never come back as pending.
     state = {"posted": {t["id"]: {"at": "x", "url": "y"}}}
@@ -5355,32 +5318,9 @@ def test_crosspost_engine() -> None:
               all(any("\u0e00" <= ch <= "\u0e7f" for ch in it["caption"])
                   for it in con_items))
 
-    # A product card must not sit behind the whole song backlog: at the daily cap
-    # a surface would not reach one for over a week. The build folds a card pair
-    # in after every 6 items, and the later photo/link passes shift it by a few
-    # slots, so it must still land in the first dozen.
-    if aff_items:
-        first_aff = min(i for i, it in enumerate(q) if it.get("kind") == "affiliate")
-        check("the first affiliate card is near the front of the queue",
-              first_aff <= 12, f"index {first_aff}")
-        # Interleaving must not drop or duplicate anything.
-        check("interleaving keeps every item exactly once",
-              len({it["id"] for it in q}) == len(q))
-
-    # The three Facebook formats must be spread through the queue, not bunched at
-    # the front or the back: a run of Reels with all photos at the tail would
-    # read as a wall of the same format.
-    if photos:
-        idx = [i for i, it in enumerate(q) if it.get("kind") == "photo"]
-        check("photos are spread through the queue",
-              idx[0] < len(q) // 3 and idx[-1] > len(q) * 2 // 3,
-              f"{idx[0]}..{idx[-1]} of {len(q)}")
-        # A fixed stride spends the photos and leaves a photo-less tail: 32
-        # photos at every=3 ran out at item 138 of 279, so the last 140 items
-        # read as wall-to-wall Reels. The stride has to widen to cover the queue.
-        check("the photo stride widens to cover the whole queue",
-              "spread=True" in (ROOT / "scripts" / "crosspost.py").read_text(
-                  encoding="utf-8"))
+    # Interleaving must not drop or duplicate anything.
+    check("interleaving keeps every item exactly once",
+          len({it["id"] for it in q}) == len(q))
 
     # A stored post URL carries tracking params, so the readback must compare on
     # the stable /reel/<id> part or it returns the previous post every run.
