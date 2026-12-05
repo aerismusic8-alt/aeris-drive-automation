@@ -147265,6 +147265,74 @@
 "at": "2026-12-05T00:28:09+00:00",
 "uses": 0,
 "shard": "bank-0034.tar"
+},
+{
+"id": "st-008885",
+"file": "img/st-008885.webp",
+"title": "Georgia, Abkhasia, Gagra - Пансионат «Круиз-Гагра» (Гагра) WMID4405480.jpg",
+"query": "wet asphalt",
+"licence": "CC BY-SA 3.0",
+"origin": "Wikimedia Commons",
+"credit": "Falk",
+"source": "https://commons.wikimedia.org/wiki/File:Georgia,_Abkhasia,_Gagra_-_%D0%9F%D0%B0%D0%BD%D1%81%D0%B8%D0%BE%D0%BD%D0%B0%D1%82_%C2%AB%D0%9A%D1%80%D1%83%D0%B8%D0%B7-%D0%93%D0%B0%D0%B3%D1%80%D0%B0%C2%BB_(%D0%93%D0%B0%D0%B3%D1%80%D0%B0)_WMID4405480.jpg",
+"w": 3840,
+"h": 2880,
+"bytes": 950204,
+"sha": "07dd377635dff8ddb19a",
+"at": "2026-12-05T17:17:27+00:00",
+"uses": 0,
+"shard": "bank-0035.tar"
+},
+{
+"id": "st-008886",
+"file": "img/st-008886.webp",
+"title": "Bala High Street, Y Badell Aur, Y Gwyniad and another shop selling clothes - geograph.org.uk - 6158536.jpg",
+"query": "clothes shop",
+"licence": "CC BY-SA 2.0",
+"origin": "Wikimedia Commons",
+"credit": "Michael Garlick",
+"source": "https://commons.wikimedia.org/wiki/File:Bala_High_Street,_Y_Badell_Aur,_Y_Gwyniad_and_another_shop_selling_clothes_-_geograph.org.uk_-_6158536.jpg",
+"w": 3840,
+"h": 2560,
+"bytes": 3024090,
+"sha": "5432a2e8c83c17b4699c",
+"at": "2026-12-05T17:18:22+00:00",
+"uses": 0,
+"shard": "bank-0035.tar"
+},
+{
+"id": "st-008887",
+"file": "img/st-008887.webp",
+"title": "Antique phonographs exhibit, New Orleans October 2016 - 12.jpg",
+"query": "turntable",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Infrogmation",
+"source": "https://commons.wikimedia.org/wiki/File:Antique_phonographs_exhibit,_New_Orleans_October_2016_-_12.jpg",
+"w": 3840,
+"h": 5120,
+"bytes": 2039782,
+"sha": "f5240d47c429a0f20b12",
+"at": "2026-12-05T17:18:34+00:00",
+"uses": 0,
+"shard": "bank-0035.tar"
+},
+{
+"id": "st-008888",
+"file": "img/st-008888.webp",
+"title": "5 Star Fitness, Wetherby (7th November 2021).jpg",
+"query": "boxing gym",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Mtaylor848",
+"source": "https://commons.wikimedia.org/wiki/File:5_Star_Fitness,_Wetherby_(7th_November_2021).jpg",
+"w": 3840,
+"h": 2880,
+"bytes": 1798962,
+"sha": "4803c5b2e686a503dddf",
+"at": "2026-12-05T17:21:01+00:00",
+"uses": 0,
+"shard": "bank-0035.tar"
 }
 ],
 "shards": [
@@ -152630,6 +152698,19 @@
 "st-008882",
 "st-008883",
 "st-008884"
+]
+},
+{
+"name": "bank-0035.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0035.tar",
+"images": 4,
+"bytes": 7823360,
+"at": "2026-12-05T18:46:00+00:00",
+"ids": [
+"st-008885",
+"st-008886",
+"st-008887",
+"st-008888"
 ]
 }
 ],
