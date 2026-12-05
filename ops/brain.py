@@ -145,6 +145,77 @@ def write_order(order: dict) -> None:
                              "gap": order["gap"]}, ensure_ascii=False) + "\n")
 
 
+def _escalate_auth(detail: str) -> None:
+    """The platform rejected the key: file one issue, not three red runs a day.
+
+    An API key cannot be minted from inside a pod — that needs a signed-in
+    session on app.all-hands.dev — so a wake that dies on 401 is a rail that can
+    never go green. K (2026-12-05): "Remote ไปทำแทน K". The durable record is a
+    GitHub issue that names the one action only the account owner can take, and
+    the run stays quiet instead of repeating the same red three times a day.
+    """
+    token = os.environ.get("AX_GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    title = "AX wake blocked: the OpenHands API key is rejected"
+    body = (
+        "`ops/brain.py --wake` cannot start a session. The platform answered "
+        "`401 NoCredentialsError`, and the same key fails from the pod, so it is "
+        "expired rather than misconfigured.\n\n"
+        f"```\n{detail.strip()}\n```\n\n"
+        "**The one fix, and only the account owner can do it**: sign in at "
+        "https://app.all-hands.dev/settings/api-keys, create a new API key, and "
+        "replace the repository secret `OPENHANDS_API_KEY` (Settings → Secrets "
+        "and variables → Actions). The wake loop resumes on the next tick with "
+        "no other change.\n\n"
+        "_Filed automatically by `ops/brain.py`; it will not open a second copy "
+        "while this one is open._")
+    if not token:
+        print("::warning::OpenHands API key rejected and no GITHUB_TOKEN to file it")
+        return
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    # The issue *list* lags a few seconds behind a create, which filed the same
+    # alert twice within one test. The marker is written by this function and
+    # committed by the workflow, and the single-issue GET is strongly consistent.
+    marker = ROOT / "music938-1" / "work" / "brain-auth-alert.json"
+    try:
+        known = json.loads(marker.read_text()).get("number")
+    except BaseException:
+        known = None
+    if known:
+        try:
+            one = urllib.request.Request(
+                f"https://api.github.com/repos/{REPO}/issues/{known}", headers=headers)
+            with urllib.request.urlopen(one, timeout=30) as resp:
+                if json.loads(resp.read() or b"{}").get("state") == "open":
+                    print(f"::warning::{title} (issue #{known} already open)")
+                    return
+        except BaseException:
+            pass
+    payload = json.dumps({"title": title, "body": body, "labels": ["ax-wake"]}).encode()
+    req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/issues",
+                                 data=payload, method="POST",
+                                 headers={**headers, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            made = json.loads(resp.read() or b"{}")
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text(json.dumps({"number": made.get("number"),
+                                      "url": made.get("html_url"),
+                                      "at": now()}, ensure_ascii=False) + "\n")
+        print(f"::warning::{title} — filed {made.get('html_url')}")
+    except urllib.error.HTTPError as exc:
+        # The label may not exist; the issue still has to land.
+        if exc.code == 422:
+            payload = json.dumps({"title": title, "body": body}).encode()
+            req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/issues",
+                                         data=payload, method="POST",
+                                         headers={**headers, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                made = json.loads(resp.read() or b"{}")
+            print(f"::warning::{title} — filed {made.get('html_url')}")
+        else:
+            print(f"::warning::{title} — could not file: HTTP {exc.code}")
+
+
 def start(order: dict, prompt: str | None = None) -> dict:
     key = os.environ.get("OPENHANDS_CLOUD_API_KEY") or os.environ.get("OPENHANDS_API_KEY")
     if not key:
@@ -164,6 +235,12 @@ def start(order: dict, prompt: str | None = None) -> dict:
             started = json.loads(resp.read() or b"{}")
     except urllib.error.HTTPError as exc:
         detail = exc.read()[:400].decode("utf-8", "replace")
+        if exc.code in (401, 403):
+            _escalate_auth(f"HTTP {exc.code} {detail}")
+            with LOG.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"at": now(), "event": "auth-expired",
+                                     "gap": order.get("gap")}, ensure_ascii=False) + "\n")
+            raise SystemExit(0)
         raise SystemExit(f"start failed: HTTP {exc.code} {detail}")
     # POST answers with a start task, not a conversation. Poll it until it is
     # READY and record the real app_conversation_id — passing a start-task id to
