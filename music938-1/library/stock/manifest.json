@@ -147333,6 +147333,23 @@
 "at": "2026-12-05T17:21:01+00:00",
 "uses": 0,
 "shard": "bank-0035.tar"
+},
+{
+"id": "st-008889",
+"file": "img/st-008889.webp",
+"title": "DZ3 1060 Nightlife in Pattaya riders pause on scooters at a busy street corner as neon-lit bars and restaurants glow in the background.jpg",
+"query": "thai motorcycle street traffic",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "PattayaPatrol",
+"source": "https://commons.wikimedia.org/wiki/File:DZ3_1060_Nightlife_in_Pattaya_riders_pause_on_scooters_at_a_busy_street_corner_as_neon-lit_bars_and_restaurants_glow_in_the_background.jpg",
+"w": 3840,
+"h": 2560,
+"bytes": 1325200,
+"sha": "fafd61b1082d5fbeecd4",
+"at": "2026-12-06T13:36:59+00:00",
+"uses": 0,
+"shard": "bank-0036.tar"
 }
 ],
 "shards": [
@@ -152712,6 +152729,16 @@
 "st-008887",
 "st-008888"
 ]
+},
+{
+"name": "bank-0036.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0036.tar",
+"images": 1,
+"bytes": 1331200,
+"at": "2026-12-06T15:06:57+00:00",
+"ids": [
+"st-008889"
+]
 }
 ],
 "cursors": {
@@ -153134,6 +153161,9 @@
 "cave light": "2026-12-01",
 "cliff edge": "2026-12-01",
 "lotus pond": "2026-12-01",
-"country road": "2026-12-01"
+"country road": "2026-12-01",
+"waterfall": "2026-12-06",
+"lake mist": "2026-12-06",
+"net fishing": "2026-12-06"
 }
 }
