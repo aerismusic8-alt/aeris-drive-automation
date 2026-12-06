@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-06T10:27:42.815440+00:00",
-  "board_gap_h": 8.74,
+  "checked_at": "2026-12-06T19:19:10.236520+00:00",
+  "board_gap_h": 8.86,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-06T10:27:36Z",
+      "last_at": "2026-12-06T19:19:02Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 14,
       "paused": false,
-      "last_scheduled_at": "2026-12-06T10:27:36Z"
+      "last_scheduled_at": "2026-12-06T19:19:02Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-06T04:43:03Z",
+      "last_at": "2026-12-06T14:03:34Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-06T04:43:03Z"
+      "last_scheduled_at": "2026-12-06T14:03:34Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,29 +26,31 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-06T01:36:12Z",
+      "last_at": "2026-12-06T16:58:19Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-06T01:36:12Z"
+      "last_scheduled_at": "2026-12-06T16:58:19Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-06T01:50:23Z",
+      "last_at": "2026-12-06T17:21:24Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-06T01:50:23Z"
+      "last_scheduled_at": "2026-12-06T17:21:24Z"
     },
     "AX Music Repairs": {
       "pending": 0,
       "unconfirmed": 0
     }
   },
-  "red_last_24h": [],
+  "red_last_24h": [
+    "AX Music MV (มิวสิควีดีโอ 4K) @ 2026-12-06T14:39:59Z"
+  ],
   "alerts": [
-    "heartbeat: the board itself was dark for 8.74h"
+    "heartbeat: the board itself was dark for 8.86h"
   ],
   "ok": false
 }
