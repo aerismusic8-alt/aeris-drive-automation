@@ -147775,6 +147775,57 @@
 "at": "2026-12-08T02:16:20+00:00",
 "uses": 0,
 "shard": "bank-0039.tar"
+},
+{
+"id": "st-008915",
+"file": "img/st-008915.webp",
+"title": "A dental chart and teeth x-rays on a computer screen in a modern dental clinic.jpg",
+"query": "computer screen",
+"licence": "CC BY 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Harrison Keely",
+"source": "https://commons.wikimedia.org/wiki/File:A_dental_chart_and_teeth_x-rays_on_a_computer_screen_in_a_modern_dental_clinic.jpg",
+"w": 3840,
+"h": 2880,
+"bytes": 1366660,
+"sha": "9d1b86f4aba55b3b5d62",
+"at": "2026-12-08T15:38:10+00:00",
+"uses": 0,
+"shard": "bank-0040.tar"
+},
+{
+"id": "st-008916",
+"file": "img/st-008916.webp",
+"title": "A dental chart and teeth x-rays on a computer screen in a modern dental clinic 02.jpg",
+"query": "computer screen",
+"licence": "CC BY 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Harrison Keely",
+"source": "https://commons.wikimedia.org/wiki/File:A_dental_chart_and_teeth_x-rays_on_a_computer_screen_in_a_modern_dental_clinic_02.jpg",
+"w": 3840,
+"h": 2880,
+"bytes": 1295958,
+"sha": "123a0871698573cbf2a0",
+"at": "2026-12-08T15:38:11+00:00",
+"uses": 0,
+"shard": "bank-0040.tar"
+},
+{
+"id": "st-008917",
+"file": "img/st-008917.webp",
+"title": "A modern dental chart and teeth x-rays on a computer screen in a dentist's office.jpg",
+"query": "computer screen",
+"licence": "CC BY 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Harrison Keely",
+"source": "https://commons.wikimedia.org/wiki/File:A_modern_dental_chart_and_teeth_x-rays_on_a_computer_screen_in_a_dentist%27s_office.jpg",
+"w": 3840,
+"h": 2880,
+"bytes": 1745352,
+"sha": "44413ab99878f8d59d7d",
+"at": "2026-12-08T15:38:12+00:00",
+"uses": 0,
+"shard": "bank-0040.tar"
 }
 ],
 "shards": [
@@ -153215,6 +153266,18 @@
 "st-008912",
 "st-008913",
 "st-008914"
+]
+},
+{
+"name": "bank-0040.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0040.tar",
+"images": 3,
+"bytes": 4423680,
+"at": "2026-12-08T17:04:35+00:00",
+"ids": [
+"st-008915",
+"st-008916",
+"st-008917"
 ]
 }
 ],
