@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-08T02:06:53.067308+00:00",
-  "board_gap_h": 14.46,
+  "checked_at": "2026-12-08T13:18:47.963902+00:00",
+  "board_gap_h": 11.2,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-08T02:06:44Z",
+      "last_at": "2026-12-08T13:18:39Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 14,
       "paused": false,
-      "last_scheduled_at": "2026-12-08T02:06:44Z"
+      "last_scheduled_at": "2026-12-08T13:18:39Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-07T14:25:32Z",
+      "last_at": "2026-12-08T03:53:25Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-07T14:25:32Z"
+      "last_scheduled_at": "2026-12-08T03:53:25Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -50,7 +50,7 @@
     "AX Music MV (มิวสิควีดีโอ 4K) @ 2026-12-07T17:29:57Z"
   ],
   "alerts": [
-    "heartbeat: the board itself was dark for 14.46h"
+    "heartbeat: the board itself was dark for 11.2h"
   ],
   "ok": false
 }
