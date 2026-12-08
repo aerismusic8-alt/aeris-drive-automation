@@ -1,18 +1,5 @@
 {
- "at": "2026-12-08T17:51:52+00:00",
- "findings": [
-  {
-   "key": "silence:no-publish",
-   "severity": 0,
-   "what": "nothing published for 27h",
-   "detail": "newest video 2026-12-06T19:15:57Z as of 2026-12-07T22:02:02+00:00; live read unavailable (no YouTube credentials in this sandbox)"
-  },
-  {
-   "key": "silence:stale-reading",
-   "severity": 1,
-   "what": "the silence check is reading a 20h-old snapshot",
-   "detail": "a publish after 2026-12-07T22:02:02+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
-  }
- ],
- "green": false
+ "at": "2026-12-08T20:42:44+00:00",
+ "findings": [],
+ "green": true
 }
