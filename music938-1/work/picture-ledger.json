@@ -1471,549 +1471,124 @@
    ]
   },
   "mv-61-yang-kep-thoe-wai": {
-   "built": "2026-11-29T06:50:55Z",
-   "count": 55,
+   "built": "2026-12-08T17:29:58Z",
+   "count": 11,
    "pictures": [
     {
      "shot": 0,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s053.jpg",
-     "sha1": "5ebf490e20f80f56d7a7defa474509194744f19a"
+     "key": "music938-1/library/covers/cover-61-yang-kep-thoe-wai.jpg",
+     "sha1": "41ffc3b768c890e3b4fdd560804cb51aad751dc1"
     },
     {
      "shot": 1,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s054.jpg",
-     "sha1": "31803391291e854ed537b386f8addea45c8f13c3"
+     "key": "music938-1/library/pictures/lesson/s000.jpg",
+     "sha1": "02bd4ea987c24b26dc22f3f6db1d5bac0765edde"
     },
     {
      "shot": 2,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s055.jpg",
-     "sha1": "3c75fcff6b5ff0eb208988f8f249ce3cf314b58b"
+     "key": "music938-1/library/pictures/lesson/s003.jpg",
+     "sha1": "c6baa65436dd8971597f68eeb710a59732b14248"
     },
     {
      "shot": 3,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s056.jpg",
-     "sha1": "f4151311d11ad817695b7e6cbac9b1428ed71f58"
+     "key": "music938-1/library/pictures/lesson/s005.jpg",
+     "sha1": "2afcd40a7ac850591352e2c592c2816f792505c9"
     },
     {
      "shot": 4,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s057.jpg",
-     "sha1": "08da007db56e8f58c3949ff098cb90713d3960b9"
+     "key": "music938-1/library/pictures/lesson/s009.jpg",
+     "sha1": "7f40758f935e40648ffe0aea1900a6838d86fbc6"
     },
     {
      "shot": 5,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s058.jpg",
-     "sha1": "09ad1920b439a42250211073a4f829dc1bc45b95"
+     "key": "music938-1/library/pictures/lesson/s001.jpg",
+     "sha1": "d3d048c6bf7d310bc85626e6dbcd91d770dc99de"
     },
     {
      "shot": 6,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s059.jpg",
-     "sha1": "ad78da6f2af2e982451d856c5d6949bce98b2e08"
+     "key": "music938-1/library/pictures/lesson/s002.jpg",
+     "sha1": "6d4b450e275d0ea3058e7a4d77233d74186f674f"
     },
     {
      "shot": 7,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s060.jpg",
-     "sha1": "91554b4a66167e7837ca7409db9f63f5eb84911d"
+     "key": "music938-1/library/pictures/lesson/s004.jpg",
+     "sha1": "165b2a6d882c3b6b579d4ae87f45984778bfbf5c"
     },
     {
      "shot": 8,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s061.jpg",
-     "sha1": "6e32c30bf5fd4ef9edab8f14433bcb40d5cd4c68"
+     "key": "music938-1/library/pictures/lesson/s006.jpg",
+     "sha1": "17b3d12efc2e733a4669f3f33933d7144175ee51"
     },
     {
      "shot": 9,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s062.jpg",
-     "sha1": "bd3b0bddac83a33e3562611237e2b021dd369a9c"
+     "key": "music938-1/library/pictures/lesson/s007.jpg",
+     "sha1": "d29b8e79ceea343e92db6bc883dcdee49675a553"
     },
     {
      "shot": 10,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s063.jpg",
-     "sha1": "abec153e0e78f9dbc5c8a2bb15f0f36b8c022a1a"
-    },
-    {
-     "shot": 11,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s064.jpg",
-     "sha1": "186857230881e2516e1259194ebbb4299a80fa41"
-    },
-    {
-     "shot": 12,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s065.jpg",
-     "sha1": "c2bf4002b1808f3a89388c251f3a92ef9a741698"
-    },
-    {
-     "shot": 13,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s066.jpg",
-     "sha1": "d87f99e9a1b91c669b81f36ef56cf24586d39522"
-    },
-    {
-     "shot": 14,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s067.jpg",
-     "sha1": "c7f03dfb07c9107e39cff7203c7cbfe1e38ff9c3"
-    },
-    {
-     "shot": 15,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s068.jpg",
-     "sha1": "52c9703006bb3e6b9fd5a8a6e4d475a87a16f22f"
-    },
-    {
-     "shot": 16,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s069.jpg",
-     "sha1": "e4f44a34390ff0795ca91cd21d4f875f4ee8d932"
-    },
-    {
-     "shot": 17,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s070.jpg",
-     "sha1": "a89037adbab1cbaddd044809630d7ba4a46c8bcb"
-    },
-    {
-     "shot": 18,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s080.jpg",
-     "sha1": "14d913e52862fb1e341f35c02e675d91ba78ce30"
-    },
-    {
-     "shot": 19,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s081.jpg",
-     "sha1": "13a6b02d30dbde49b1c2cfd70962fe993afc87f2"
-    },
-    {
-     "shot": 20,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s082.jpg",
-     "sha1": "c6b6eaab3b85b039564b397731ce10dc50500c6f"
-    },
-    {
-     "shot": 21,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s083.jpg",
-     "sha1": "b6c23ca30017e9817bc0501e0e5be3820c62dfb1"
-    },
-    {
-     "shot": 22,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s084.jpg",
-     "sha1": "1dcbaf94ea1e71ccf8b08ab24bd1868f87664341"
-    },
-    {
-     "shot": 23,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s085.jpg",
-     "sha1": "73bab6e0828216f291916efffaa68570f0372fbf"
-    },
-    {
-     "shot": 24,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s086.jpg",
-     "sha1": "e862aedbb141169a5544c02cc1091d830794fa65"
-    },
-    {
-     "shot": 25,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s087.jpg",
-     "sha1": "bae686d70a645235d2bdfb1df3c015b249f4bec4"
-    },
-    {
-     "shot": 26,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s088.jpg",
-     "sha1": "6920fd19bebcb4c3f49fa9815d4ab106b7b88bf8"
-    },
-    {
-     "shot": 27,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s089.jpg",
-     "sha1": "64ee9ee65d8417923373ff171636d4c548961dbb"
-    },
-    {
-     "shot": 28,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s090.jpg",
-     "sha1": "d0869e294255bc1e33eb6715255527b49d0d3729"
-    },
-    {
-     "shot": 29,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s091.jpg",
-     "sha1": "8fdd9da0227f24979018b4585b4dcf59b0ae754a"
-    },
-    {
-     "shot": 30,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s092.jpg",
-     "sha1": "b13806384782206075adf94d720c373f419d8287"
-    },
-    {
-     "shot": 31,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s093.png",
-     "sha1": "a44d31a897f698315cfacb6af24930a743fc824d"
-    },
-    {
-     "shot": 32,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s094.jpg",
-     "sha1": "4a0db59840834572fb611b23dc1b6324c7fe70a3"
-    },
-    {
-     "shot": 33,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s095.jpg",
-     "sha1": "609e92fb586fe1eea769edc4d099d4fd4517260e"
-    },
-    {
-     "shot": 34,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s096.jpg",
-     "sha1": "b612e352f64050ac6cc87de9a9894e8bc7f3efed"
-    },
-    {
-     "shot": 35,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s097.jpg",
-     "sha1": "e0182698c031cf6e0461be520036c49001bb07e4"
-    },
-    {
-     "shot": 36,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s098.jpg",
-     "sha1": "37cc0a33f710e8a131b19dcf4c6f391a7251497d"
-    },
-    {
-     "shot": 37,
-     "key": "/workspace/ax-tools/media-library/pictures/temple/s099.jpg",
-     "sha1": "3b2f3cd331efc078a50f6b4419cf36ca4c5150ad"
-    },
-    {
-     "shot": 38,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s030.jpg",
-     "sha1": "685164b65ce740ad23c3a075efbea28525a34e49"
-    },
-    {
-     "shot": 39,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s031.jpg",
-     "sha1": "ab25691095fb9aa36862299fb04d31a27baeed60"
-    },
-    {
-     "shot": 40,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s032.jpg",
-     "sha1": "8262b26b0bc1d47260e73624dc92639870fb457b"
-    },
-    {
-     "shot": 41,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s034.jpg",
-     "sha1": "4b3549d89157bfa137c50ddb830be9dd826cc3db"
-    },
-    {
-     "shot": 42,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s035.jpg",
-     "sha1": "40f356f2de00b602e44d9a073873b3c7b50312c5"
-    },
-    {
-     "shot": 43,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s036.jpg",
-     "sha1": "3ff7631d905f946aadd678c12e45e34124ae1820"
-    },
-    {
-     "shot": 44,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s038.jpg",
-     "sha1": "b233850a746300407cc4a14926c8bb7a232dfd1b"
-    },
-    {
-     "shot": 45,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s039.jpg",
-     "sha1": "81231ac46c40d5f96546b966618836b907d66640"
-    },
-    {
-     "shot": 46,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s040.jpg",
-     "sha1": "15981199282690e3b46e3874dc69e19d6c83dcb8"
-    },
-    {
-     "shot": 47,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s041.jpg",
-     "sha1": "053626f35177ed13017a6eb0bfb4bddc7f5e477f"
-    },
-    {
-     "shot": 48,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s044.jpg",
-     "sha1": "983cb0144cf7696989c82a1b1da06dd4102380af"
-    },
-    {
-     "shot": 49,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s047.jpg",
-     "sha1": "1a88e508693f808611227fb264dd4a85de41cb70"
-    },
-    {
-     "shot": 50,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s048.jpg",
-     "sha1": "5845b0c66340b722947098a18a152c128eb43fdc"
-    },
-    {
-     "shot": 51,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s049.jpg",
-     "sha1": "9b64f87cb3f712c328b807533748b8d3fc664819"
-    },
-    {
-     "shot": 52,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s050.jpg",
-     "sha1": "60cad48b991f9539fc12e1d85f4aaa24ae8cdd4e"
-    },
-    {
-     "shot": 53,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s052.jpg",
-     "sha1": "2eeb6851316b11e75288784530bf55c7d2bba89e"
-    },
-    {
-     "shot": 54,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s053.jpg",
-     "sha1": "d01ec05f789db5bcf8bb9ae2bc21c2e626a15cf0"
+     "key": "music938-1/library/pictures/lesson/s008.jpg",
+     "sha1": "236cef74240d51996185233b16675d867b84691b"
     }
    ]
   },
   "mv-62-kep-thoe-wai-nai-phleng": {
-   "built": "2026-11-29T07:03:02Z",
-   "count": 52,
+   "built": "2026-12-08T17:50:54Z",
+   "count": 11,
    "pictures": [
     {
      "shot": 0,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s054.jpg",
-     "sha1": "6b3b698a1c54f3729e814795613185383bfd77f2"
+     "key": "music938-1/library/pictures/city/s007.png",
+     "sha1": "7f68d6b08fe09cc062f106fe2b4c97b322589733"
     },
     {
      "shot": 1,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s055.jpg",
-     "sha1": "f13685db244bb11bbaa8e33113ec21581a3cf6c7"
+     "key": "music938-1/library/pictures/city/s008.png",
+     "sha1": "7ad617676577f2b9c3403ecb95edaa28def19a1c"
     },
     {
      "shot": 2,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s056.jpg",
-     "sha1": "e06356c10a2e5b2fbcfb041356de33d7db54db78"
+     "key": "music938-1/library/covers/cover-62-kep-thoe-wai-nai-phleng.jpg",
+     "sha1": "9b349a383b193f80b773aafbb653887128569fff"
     },
     {
      "shot": 3,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s057.jpg",
-     "sha1": "d4dceeb5e366802236e5dd1074eaa286a7e62102"
+     "key": "music938-1/library/pictures/city/s000.jpg",
+     "sha1": "248c4f92c9c4668abc4a626101558f896b581298"
     },
     {
      "shot": 4,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s059.jpg",
-     "sha1": "e0371ba7b24e6f6dce81e2b57fe197da2c87bc23"
+     "key": "music938-1/library/pictures/city/s001.jpg",
+     "sha1": "63db85a0c6b47454355dfb060f389ae7afd5a139"
     },
     {
      "shot": 5,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s060.jpg",
-     "sha1": "23f2b34d66e5ad5735e0280fcee60433f1142084"
+     "key": "music938-1/library/pictures/city/s002.jpg",
+     "sha1": "9b2969e2b2219cf8f3472bac3834656859f9175d"
     },
     {
      "shot": 6,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s061.jpg",
-     "sha1": "0bdcfb88222502215fb7821846a2e0e81d01ca14"
+     "key": "music938-1/library/pictures/city/s003.jpg",
+     "sha1": "5674333ae45eee3119a22cdc5cb9a4b198461dfc"
     },
     {
      "shot": 7,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s000.jpg",
-     "sha1": "5a80c51c0d511f6e666b65e09bded1034af162a8"
+     "key": "music938-1/library/pictures/city/s004.jpg",
+     "sha1": "e5337b3c9c4e2662cbe52654ccadcba56ed6b085"
     },
     {
      "shot": 8,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s001.jpg",
-     "sha1": "358433a5b1f9574773df53ef17cdb9a7f172ab63"
+     "key": "music938-1/library/pictures/city/s005.jpg",
+     "sha1": "2acc38889a8a89a93e69ff0f3b34fd3320a717be"
     },
     {
      "shot": 9,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s002.jpg",
-     "sha1": "6466554fcff6772f8d832c95a8717b455b141389"
+     "key": "music938-1/library/pictures/city/s006.jpg",
+     "sha1": "c12a635909cb280b8847c659eb0bd8691256be5a"
     },
     {
      "shot": 10,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s003.jpg",
-     "sha1": "23f94704815a552c4ad2ce5235d0d618726b2255"
-    },
-    {
-     "shot": 11,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s004.jpg",
-     "sha1": "2ec7b2811a0e6b257250789bf97a460db6c361ab"
-    },
-    {
-     "shot": 12,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s005.jpg",
-     "sha1": "d71dba88372f26a312d0671fd4eac9f9fe5bfe94"
-    },
-    {
-     "shot": 13,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s006.jpg",
-     "sha1": "870aabfb3b2f21685be247ce8c0736b8d4bd2a5b"
-    },
-    {
-     "shot": 14,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s007.jpg",
-     "sha1": "66935f3a4cd6104498e4458f0870ce6fc575a4ec"
-    },
-    {
-     "shot": 15,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s008.jpg",
-     "sha1": "0373847283039670bf0171879e9df7d03cbe1cc2"
-    },
-    {
-     "shot": 16,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s009.jpg",
-     "sha1": "64fa9fdc7b53918051c6d696d9001e58ac8d45e8"
-    },
-    {
-     "shot": 17,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s010.jpg",
-     "sha1": "aeac5e0b8a3ebccaa417f43d332bc0d88d1d1d27"
-    },
-    {
-     "shot": 18,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s011.jpg",
-     "sha1": "2b9328bc4b262fea69fa1cf32e1cd0aedd84060e"
-    },
-    {
-     "shot": 19,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s012.jpg",
-     "sha1": "b39202c41e21af5b298560d82245c77ff1a4538a"
-    },
-    {
-     "shot": 20,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s013.jpg",
-     "sha1": "b8f96464678912512c5d2c24acc514d83991be3a"
-    },
-    {
-     "shot": 21,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s014.jpg",
-     "sha1": "f7f85538a8262c2e23d449f51c57f9d480d76ac2"
-    },
-    {
-     "shot": 22,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s015.jpg",
-     "sha1": "251ffe4e2c38794cf3cf2771601698dcb32231cf"
-    },
-    {
-     "shot": 23,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s016.jpg",
-     "sha1": "ba2fc03dfd218191c9be1635b149bee2dbd87868"
-    },
-    {
-     "shot": 24,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s017.jpg",
-     "sha1": "58296041202f477c01961660640cdd57d19876cc"
-    },
-    {
-     "shot": 25,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s018.jpg",
-     "sha1": "28e77331c263023a4698db9f8c3c11ee87935429"
-    },
-    {
-     "shot": 26,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s019.jpg",
-     "sha1": "b63c25fa1958912735e295cbcfeaa976d05d0700"
-    },
-    {
-     "shot": 27,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s020.jpg",
-     "sha1": "8ef99f565bec41ce10201f39f3a277bd76db97cd"
-    },
-    {
-     "shot": 28,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s021.jpg",
-     "sha1": "bba8b50b3405edb2d1483ea06421779047ed381a"
-    },
-    {
-     "shot": 29,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s022.jpg",
-     "sha1": "8e987330c4edda63432cbfc40a54494c784955b0"
-    },
-    {
-     "shot": 30,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s023.jpg",
-     "sha1": "a88a03da041862aa3df40898cee120293c5a9285"
-    },
-    {
-     "shot": 31,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s024.jpg",
-     "sha1": "79599a11a04b9077efbf337b8410973b29b00144"
-    },
-    {
-     "shot": 32,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s025.jpg",
-     "sha1": "9973a35454ca0bbdbf068543ed82f5314bd63c2b"
-    },
-    {
-     "shot": 33,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s026.jpg",
-     "sha1": "56cae94c8f34724ffb20295761c4879a0c937bfd"
-    },
-    {
-     "shot": 34,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s027.jpg",
-     "sha1": "8cbcbeedccee98fea885ef63a5fdc1eb92dc243d"
-    },
-    {
-     "shot": 35,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s028.jpg",
-     "sha1": "a61388d043187b7d5f671c4347f4b6d3495cf1ca"
-    },
-    {
-     "shot": 36,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s029.jpg",
-     "sha1": "ee706dcb6a08da50629b7bc9231e5e924a7313ba"
-    },
-    {
-     "shot": 37,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s030.jpg",
-     "sha1": "54221c245f591265f7b00225606a8686784eea20"
-    },
-    {
-     "shot": 38,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s031.jpg",
-     "sha1": "437a8415dd710b10639b9ac4cf04485e9d54ebdc"
-    },
-    {
-     "shot": 39,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s032.jpg",
-     "sha1": "7170710695bddc6d054ebfe45ee0b7bc03a87de7"
-    },
-    {
-     "shot": 40,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s033.jpg",
-     "sha1": "4882751ee5b2bd60300a30c5283638147ecd23ff"
-    },
-    {
-     "shot": 41,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s034.jpg",
-     "sha1": "edd5c7dd9a05e27dfd9b58b812a390c8c360e2b0"
-    },
-    {
-     "shot": 42,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s035.jpg",
-     "sha1": "120621140d926eecc8db6a92feda9390d1aef6e3"
-    },
-    {
-     "shot": 43,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s036.jpg",
-     "sha1": "49a00dd53b7388d836cd05b130604390740034ca"
-    },
-    {
-     "shot": 44,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s037.jpg",
-     "sha1": "a8f3f6f6e12db69a1ee562a0b9ab1205443c4bcf"
-    },
-    {
-     "shot": 45,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s038.jpg",
-     "sha1": "4212bb485edcc146ab86c9d76225e05fb6a89b1a"
-    },
-    {
-     "shot": 46,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s039.jpg",
-     "sha1": "d81f8b3220b25db12f58dbb725ade0d18cc15d2d"
-    },
-    {
-     "shot": 47,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s040.jpg",
-     "sha1": "a284754b047047863749d5ee9aff367093b52a31"
-    },
-    {
-     "shot": 48,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s041.jpg",
-     "sha1": "c107f961599130353e8af784d497a77053a6777f"
-    },
-    {
-     "shot": 49,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s042.jpg",
-     "sha1": "72d0bafca5aec7f583903858f584d699819372df"
-    },
-    {
-     "shot": 50,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s043.jpg",
-     "sha1": "df901f2c5b1622914bca8a0767ae30b458bb76ae"
-    },
-    {
-     "shot": 51,
-     "key": "/workspace/ax-tools/media-library/pictures/humour/s044.jpg",
-     "sha1": "996a3c8539223e15d7c761079ac8c33984c0a125"
+     "key": "music938-1/library/pictures/city/s009.jpg",
+     "sha1": "d731152436d3c8bd6e5a418a47deed787d44a6c5"
     }
    ]
   },
@@ -3173,5 +2748,5 @@
    ]
   }
  },
- "updated": "2026-12-05T15:43:46Z"
+ "updated": "2026-12-08T17:50:54Z"
 }
