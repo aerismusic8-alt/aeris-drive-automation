@@ -1,17 +1,11 @@
 {
- "wake": "2026-12-08T15:05:48+00:00",
- "gap": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
+ "wake": "2026-12-08T17:51:52+00:00",
+ "gap": "silence:no-publish",
  "status": "watch",
- "evidence": "AX Music MV (มิวสิควีดีโอ 4K) failed",
+ "evidence": "nothing published for 27h",
  "seen": 1,
  "attempts": 0,
  "findings": [
-  {
-   "key": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
-   "severity": 0,
-   "what": "AX Music MV (มิวสิควีดีโอ 4K) failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/47879471496 at 2026-12-07T17:32:05Z"
-  },
   {
    "key": "silence:no-publish",
    "severity": 0,
@@ -21,7 +15,7 @@
   {
    "key": "silence:stale-reading",
    "severity": 1,
-   "what": "the silence check is reading a 17h-old snapshot",
+   "what": "the silence check is reading a 20h-old snapshot",
    "detail": "a publish after 2026-12-07T22:02:02+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
   }
  ],

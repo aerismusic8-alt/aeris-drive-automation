@@ -91,3 +91,5 @@
 {"at": "2026-12-08T13:19:12+00:00", "event": "auth-expired", "gap": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)"}
 {"at": "2026-12-08T15:05:48+00:00", "event": "ordered", "gap": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)"}
 {"at": "2026-12-08T15:05:49+00:00", "event": "auth-expired", "gap": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)"}
+{"at": "2026-12-08T17:51:52+00:00", "event": "ordered", "gap": "silence:no-publish"}
+{"at": "2026-12-08T17:51:52+00:00", "event": "auth-expired", "gap": "silence:no-publish"}
