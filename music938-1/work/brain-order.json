@@ -1,5 +1,5 @@
 {
- "wake": "2026-12-08T13:19:11+00:00",
+ "wake": "2026-12-08T15:05:48+00:00",
  "gap": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
  "status": "watch",
  "evidence": "AX Music MV (มิวสิควีดีโอ 4K) failed",
@@ -17,6 +17,12 @@
    "severity": 0,
    "what": "nothing published for 27h",
    "detail": "newest video 2026-12-06T19:15:57Z as of 2026-12-07T22:02:02+00:00; live read unavailable (no YouTube credentials in this sandbox)"
+  },
+  {
+   "key": "silence:stale-reading",
+   "severity": 1,
+   "what": "the silence check is reading a 17h-old snapshot",
+   "detail": "a publish after 2026-12-07T22:02:02+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
   }
  ],
  "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the next run — fixed at the cause, not silenced",
