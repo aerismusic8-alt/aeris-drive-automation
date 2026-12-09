@@ -1,7 +1,6 @@
 {
-  "id": "7c4ffbb1145c",
-  "cmd": "Get-ChildItem C:\\Users\\User -Directory -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\Users\\User\\Documents -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\Users\\User\\Documents\\Arduino -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\ -Directory -ErrorAction SilentlyContinue | Select-Object Name",
-  "state": "done",
-  "created": "2026-12-09T06:44:37Z",
-  "doneAt": "2026-12-09T06:44:41Z"
+  "id": "669a98203b5b",
+  "cmd": "Get-ChildItem C:\\Users\\User\\Documents\\Arduino -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 12 Name,LastWriteTime | Format-Table -AutoSize",
+  "state": "pending",
+  "created": "2026-12-09T06:44:54Z"
 }
