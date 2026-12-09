@@ -1,7 +1,6 @@
 {
-  "id": "55196e863e01",
-  "cmd": "\n$roots = @(\"C:\\Program Files\",\"C:\\Program Files (x86)\",\"C:\\Users\\User\\AppData\\Local\",\"C:\\Users\\User\\AppData\\Roaming\",\"C:\\AX-Runtime\",\"C:\\ProgramData\",\"C:\\Users\\User\\Documents\")\nforeach($r in $roots){ if(Test-Path $r){ Get-ChildItem $r -Filter arduino-cli.exe -Recurse -ErrorAction SilentlyContinue -Force | Select-Object -First 5 -ExpandProperty FullName } }\n",
-  "state": "done",
-  "created": "2026-12-09T06:47:48Z",
-  "doneAt": "2026-12-09T06:47:58Z"
+  "id": "8c69afbe505b",
+  "cmd": "\nGet-ChildItem C:\\Users\\User\\Documents -Directory | Select-Object Name | Format-Table -AutoSize\nWrite-Output \"=== arduino processes ===\"\nGet-Process arduino* -ErrorAction SilentlyContinue | Select-Object Name,Path | Format-Table -AutoSize\nWrite-Output \"=== cli candidates ===\"\n$c=@(\n\"C:\\Users\\User\\AppData\\Local\\Programs\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\",\n\"C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\",\n\"C:\\Program Files (x86)\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\",\n\"C:\\Users\\User\\AppData\\Local\\Arduino15\\arduino-cli.exe\",\n\"C:\\AX-Runtime\\arduino-cli\\arduino-cli.exe\",\n\"C:\\Users\\User\\bin\\arduino-cli.exe\")\nforeach($p in $c){ if(Test-Path $p){ Write-Output $p } }\n",
+  "state": "pending",
+  "created": "2026-12-09T07:50:57Z"
 }
