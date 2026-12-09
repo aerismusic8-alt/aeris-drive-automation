@@ -1,6 +1,7 @@
 {
   "id": "95e2fcdcfc9c",
   "cmd": "$b=[Convert]::FromBase64String('aW1wb3J0IHN5cwpzeXMucGF0aC5pbnNlcnQoMCwgciJDOlxUZW1wIikKaW1wb3J0IHBjMV9saXZlIGFzIFAKcCA9IFAuUEMxKCkuY29ubmVjdCgpCnByaW50KHAuY2FsbCgiU2Nyb2xsIiwgeyJhbW91bnQiOiAtODAwLCAieCI6IDIwMCwgInkiOiA3MDB9KSkK'); [IO.File]::WriteAllBytes('C:\\Temp\\scroll3.py',$b); (Get-Item 'C:\\Temp\\scroll3.py').Length",
-  "state": "pending",
-  "created": "2026-12-09T14:11:27Z"
+  "state": "done",
+  "created": "2026-12-09T14:11:27Z",
+  "doneAt": "2026-12-09T14:11:28Z"
 }
