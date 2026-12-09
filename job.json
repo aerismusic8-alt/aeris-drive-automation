@@ -1,6 +1,7 @@
 {
   "id": "2472c05ee381",
   "cmd": "\npython -m pip install --quiet pypdf 2>&1 | Select-Object -Last 3\npython -c \"import pypdf; r=pypdf.PdfReader(r'C:\\Temp\\relay-manual.pdf'); print('PAGES', len(r.pages)); print('\\n'.join((p.extract_text() or '') for p in r.pages))\"\n",
-  "state": "pending",
-  "created": "2026-12-09T07:53:52Z"
+  "state": "done",
+  "created": "2026-12-09T07:53:52Z",
+  "doneAt": "2026-12-09T07:53:57Z"
 }
