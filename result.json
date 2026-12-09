@@ -1,10 +1,10 @@
 {
-  "id": "c3b512fc664d",
+  "id": "eaafe3c7a42b",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T09:10:05Z",
+  "at": "2026-12-09T09:11:03Z",
   "rc": 0,
-  "out": "LEN 46\r\nidle - all relays OFF\r\nidle - all relays OFF\r\n\r\n",
+  "out": "arduino-cli.exe : Unable to get Documents Folder: The system cannot find the file specified.\r\nAt line:5 char:1\r\n+ & $cli compile --fqbn esp32:esp32:esp32 --build-property \"build.extra ...\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (Unable to get D...file specified.:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nWARNING: library LiquidCrystal_I2C claims to run on all architecture(s) and may be incompatible with your current board which runs on esp32 architecture(s).\r\nSketch uses 287569 bytes (21%) of program storage space. Maximum is 1310720 bytes.\r\nGlobal variables use 21856 bytes (6%) of dynamic memory, leaving 305824 bytes for local variables. Maximum is 327680 bytes.\r\nWriting at 0x0004c776... (90 %)\r\nWriting at 0x00051d75... (100 %)\r\nWrote 287936 bytes (160158 compressed) at 0x00010000 in 2.8 seconds (effective 823.2 kbit/s)...\r\nHash of data verified.\r\n\r\nLeaving...\r\nHard resetting via RTS pin...\r\nNew upload port: COM3 (serial)\r\n",
   "err": "",
-  "seconds": 10.56,
-  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  Start-Sleep -Seconds 10\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 2500) { Write-Output $s.Substring(0,2500) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n"
+  "seconds": 92.18,
+  "cmd": "\n$cli = \"C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\"\n$env:ARDUINO_DIRECTORIES_DATA=\"C:\\Users\\User\\AppData\\Local\\Arduino15\"\n$env:ARDUINO_DIRECTORIES_USER=\"C:\\Users\\User\\Documents\\Arduino\"\n& $cli compile --fqbn esp32:esp32:esp32 --build-property \"build.extra_flags=-DAUTO_RUN\" \"C:\\Users\\User\\Documents\\Arduino\\RelaySweep\" --build-path \"C:\\AX-Runtime\\build\\RelaySweepAuto\" 2>&1 | Select-Object -Last 8\nif ($LASTEXITCODE -eq 0) {\n  & $cli upload -p COM3 --fqbn esp32:esp32:esp32 \"C:\\Users\\User\\Documents\\Arduino\\RelaySweep\" --build-path \"C:\\AX-Runtime\\build\\RelaySweepAuto\" 2>&1 | Select-Object -Last 8\n}\n"
 }
