@@ -1,10 +1,10 @@
 {
-  "id": "c69f08bcbe66",
+  "id": "f55c514c47dd",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T09:22:50Z",
+  "at": "2026-12-09T11:03:22Z",
   "rc": 0,
-  "out": "LEN 69\r\nidle - all relays OFF\r\nidle - all relays OFF\r\nidle - all relays OFF\r\n\r\n",
+  "out": "\r\n   Id MainWindowTitle\r\n   -- ---------------\r\n  388                \r\n 7288                \r\n 7556                \r\n 7908                \r\n 8100                \r\n 8936                \r\n10056                \r\n10560                \r\n11236                \r\n12520                \r\n16804                \r\n18592                \r\n19792                \r\n20488                \r\n21176                \r\n21468                \r\n21772                \r\n22696                \r\n\r\n\r\n",
   "err": "",
-  "seconds": 12.57,
-  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  Start-Sleep -Seconds 12\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 2500) { Write-Output $s.Substring(0,2500) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n"
+  "seconds": 1.02,
+  "cmd": "\nGet-Process chrome -ErrorAction SilentlyContinue | Select-Object Id,MainWindowTitle | Format-Table -AutoSize\n"
 }
