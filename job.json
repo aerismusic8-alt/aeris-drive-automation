@@ -1,7 +1,6 @@
 {
-  "id": "075c2667bcad",
-  "cmd": "$b=[Convert]::FromBase64String('Y29uc3Qgdj1kb2N1bWVudC5xdWVyeVNlbGVjdG9yKCd2aWRlbycpOyB2LnBsYXliYWNrUmF0ZT0xNjsgdi5jdXJyZW50VGltZT12LmR1cmF0aW9uLTAuMjsgdi5wbGF5KCk7'); [IO.File]::WriteAllBytes('C:\\Temp\\clip.txt',$b); (Get-Item 'C:\\Temp\\clip.txt').Length",
-  "state": "done",
-  "created": "2026-12-09T12:30:15Z",
-  "doneAt": "2026-12-09T12:30:22Z"
+  "id": "16f36558d56e",
+  "cmd": "$b=[Convert]::FromBase64String('aW1wb3J0IHN5cwpzeXMucGF0aC5pbnNlcnQoMCwgciJDOlxUZW1wIikKaW1wb3J0IHBjMV9saXZlIGFzIFAKcCA9IFAuUEMxKCkuY29ubmVjdCgpCnQgPSBvcGVuKHIiQzpcVGVtcFxjbGlwLnR4dCIsIGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpwcmludChwLmNhbGwoIlNldENsaXBib2FyZCIsIHsidGV4dCI6IHR9KSkK'); [IO.File]::WriteAllBytes('C:\\Temp\\setclip.py',$b); (Get-Item 'C:\\Temp\\setclip.py').Length",
+  "state": "pending",
+  "created": "2026-12-09T12:30:28Z"
 }
