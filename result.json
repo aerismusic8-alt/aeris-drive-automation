@@ -1,10 +1,10 @@
 {
-  "id": "075c2667bcad",
+  "id": "16f36558d56e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T12:30:22Z",
+  "at": "2026-12-09T12:30:39Z",
   "rc": 0,
-  "out": "99\r\n",
+  "out": "183\r\n",
   "err": "",
-  "seconds": 0.67,
-  "cmd": "$b=[Convert]::FromBase64String('Y29uc3Qgdj1kb2N1bWVudC5xdWVyeVNlbGVjdG9yKCd2aWRlbycpOyB2LnBsYXliYWNrUmF0ZT0xNjsgdi5jdXJyZW50VGltZT12LmR1cmF0aW9uLTAuMjsgdi5wbGF5KCk7'); [IO.File]::WriteAllBytes('C:\\Temp\\clip.txt',$b); (Get-Item 'C:\\Temp\\clip.txt').Length"
+  "seconds": 0.57,
+  "cmd": "$b=[Convert]::FromBase64String('aW1wb3J0IHN5cwpzeXMucGF0aC5pbnNlcnQoMCwgciJDOlxUZW1wIikKaW1wb3J0IHBjMV9saXZlIGFzIFAKcCA9IFAuUEMxKCkuY29ubmVjdCgpCnQgPSBvcGVuKHIiQzpcVGVtcFxjbGlwLnR4dCIsIGVuY29kaW5nPSJ1dGYtOCIpLnJlYWQoKQpwcmludChwLmNhbGwoIlNldENsaXBib2FyZCIsIHsidGV4dCI6IHR9KSkK'); [IO.File]::WriteAllBytes('C:\\Temp\\setclip.py',$b); (Get-Item 'C:\\Temp\\setclip.py').Length"
 }
