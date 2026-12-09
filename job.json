@@ -1,7 +1,6 @@
 {
-  "id": "8aa8370f5b76",
-  "cmd": "python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'",
-  "state": "done",
-  "created": "2026-12-09T13:20:14Z",
-  "doneAt": "2026-12-09T13:20:16Z"
+  "id": "5b1b34d7eb5b",
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length",
+  "state": "pending",
+  "created": "2026-12-09T13:20:22Z"
 }
