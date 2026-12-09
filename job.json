@@ -1,6 +1,7 @@
 {
   "id": "9633eaddedaf",
   "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\answer.txt')); $b64.Substring(0,1624)",
-  "state": "pending",
-  "created": "2026-12-09T12:12:32Z"
+  "state": "done",
+  "created": "2026-12-09T12:12:32Z",
+  "doneAt": "2026-12-09T12:12:41Z"
 }
