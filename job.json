@@ -1,6 +1,6 @@
 {
-  "id": "8e72fe90a896",
-  "cmd": "python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\check_modal.ps1'",
+  "id": "45a3afa6a49d",
+  "cmd": "python C:\\Temp\\pc1.py sh 'Copy-Item C:\\AX-Runtime\\axuia.txt C:\\AX-Runtime\\axuia_copy.txt -Force'",
   "state": "pending",
-  "created": "2026-12-09T13:48:30Z"
+  "created": "2026-12-09T13:48:33Z"
 }
