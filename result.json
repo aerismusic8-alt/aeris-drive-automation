@@ -1,10 +1,10 @@
 {
-  "id": "bd905c15433b",
+  "id": "b07ee8ff70a6",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T08:00:59Z",
+  "at": "2026-12-09T09:07:05Z",
   "rc": 0,
-  "out": "Flash will be erased from 0x00010000 to 0x00054fff...\r\nCompressed 18992 bytes to 13110...\r\nWriting at 0x00001000... (100 %)\r\nWrote 18992 bytes (13110 compressed) at 0x00001000 in 0.5 seconds (effective 335.7 kbit/s)...\r\nHash of data verified.\r\nCompressed 3072 bytes to 146...\r\nWriting at 0x00008000... (100 %)\r\nWrote 3072 bytes (146 compressed) at 0x00008000 in 0.0 seconds (effective 538.7 kbit/s)...\r\nHash of data verified.\r\nCompressed 8192 bytes to 47...\r\nWriting at 0x0000e000... (100 %)\r\nWrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 706.0 kbit/s)...\r\nHash of data verified.\r\nCompressed 279344 bytes to 155997...\r\nWriting at 0x00010000... (10 %)\r\nWriting at 0x0001be14... (20 %)\r\nWriting at 0x0002497b... (30 %)\r\nWriting at 0x00029d83... (40 %)\r\nWriting at 0x0002f266... (50 %)\r\nWriting at 0x000348bf... (60 %)\r\nWriting at 0x0003cea3... (70 %)\r\nWriting at 0x000467dc... (80 %)\r\nWriting at 0x0004bc30... (90 %)\r\nWriting at 0x0005133a... (100 %)\r\nWrote 279344 bytes (155997 compressed) at 0x00010000 in 2.7 seconds (effective 825.1 kbit/s)...\r\nHash of data verified.\r\n\r\nLeaving...\r\nHard resetting via RTS pin...\r\nNew upload port: COM3 (serial)\r\n",
+  "out": "LEN 0\r\n\r\n",
   "err": "",
-  "seconds": 37.27,
-  "cmd": "\n$cli = \"C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\"\n$env:ARDUINO_DIRECTORIES_DATA=\"C:\\Users\\User\\AppData\\Local\\Arduino15\"\n$env:ARDUINO_DIRECTORIES_USER=\"C:\\Users\\User\\Documents\\Arduino\"\n& $cli upload -p COM3 --fqbn esp32:esp32:esp32 \"C:\\Users\\User\\Documents\\Arduino\\RelaySweep\" --build-path \"C:\\AX-Runtime\\build\\RelaySweep\" 2>&1 | Select-Object -Last 30\n"
+  "seconds": 3.99,
+  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  Start-Sleep -Seconds 2\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 1200) { Write-Output $s.Substring(0,1200) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n"
 }
