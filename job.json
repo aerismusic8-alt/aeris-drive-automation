@@ -1,7 +1,6 @@
 {
-  "id": "d3a9ec7fb3f2",
-  "cmd": "Get-PnpDevice -Class Ports | Select-Object Status,FriendlyName | Format-Table -AutoSize; arduino-cli board list",
-  "state": "done",
-  "created": "2026-12-09T06:43:02Z",
-  "doneAt": "2026-12-09T06:43:12Z"
+  "id": "440a01e8a479",
+  "cmd": "Get-ChildItem C:\\Users -Directory | Select-Object Name; Get-ChildItem C:\\Users\\*\\Documents\\Arduino -Directory -ErrorAction SilentlyContinue | Select-Object FullName; Get-ChildItem C:\\AX-Runtime -Recurse -Filter arduino-cli.exe -ErrorAction SilentlyContinue | Select-Object -First 3 FullName",
+  "state": "pending",
+  "created": "2026-12-09T06:43:43Z"
 }
