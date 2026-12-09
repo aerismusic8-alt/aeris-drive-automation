@@ -1,7 +1,6 @@
 {
-  "id": "16f5c4d7172d",
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 1235 234\nStart-Sleep -Seconds 4\npython C:\\Temp\\pc1.py sh 'Get-ChildItem C:\\Users\\User\\Downloads -Filter *.pdf | Sort-Object LastWriteTime -Descending | Select-Object -First 4 Name,Length,LastWriteTime | Format-Table -AutoSize'\n",
-  "state": "done",
-  "created": "2026-12-09T11:56:58Z",
-  "doneAt": "2026-12-09T11:57:06Z"
+  "id": "549771d4a7eb",
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'Start-Process chrome \"https://de.aipass.net/lms\"'\nStart-Sleep -Seconds 5\npython C:\\Temp\\pc1.py click 1300 631\nStart-Sleep -Seconds 4\npython C:\\Temp\\pc1.py shot C:\\Temp\\catalog.jpg\n",
+  "state": "pending",
+  "created": "2026-12-09T12:01:40Z"
 }
