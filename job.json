@@ -1,7 +1,6 @@
 {
-  "id": "acda82c297b7",
-  "cmd": "Write-Output '=== config.h ==='; Get-Content C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\config.h; Write-Output '=== relay.h ==='; Get-Content C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\relay.h; Write-Output '=== relay.cpp ==='; Get-Content C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\relay.cpp",
-  "state": "done",
-  "created": "2026-12-09T06:45:25Z",
-  "doneAt": "2026-12-09T06:45:31Z"
+  "id": "f11c57367468",
+  "cmd": "=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; .ReadTimeout=2000; try { .Open(); Start-Sleep -Seconds 2; .ReadExisting() } catch { 'serial error: ' + /workspace/project/eb26749ff5f6497c93918c074c24b543/aeris-drive-automation.Exception.Message } finally { if (.IsOpen) { .Close() } }; Write-Output '=== arduino-cli ==='; foreach( in @('C:\\Users\\User\\AppData\\Local\\Programs','C:\\Users\\User\\AppData\\Local\\Arduino15','C:\\AX-Runtime')){ if(Test-Path ){ Get-ChildItem  -Filter arduino-cli.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 3 -ExpandProperty FullName } }",
+  "state": "pending",
+  "created": "2026-12-09T06:45:54Z"
 }
