@@ -1,10 +1,10 @@
 {
-  "id": "8c88973bf5dd",
+  "id": "d91741e0df2c",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T13:42:54Z",
+  "at": "2026-12-09T13:43:10Z",
   "rc": 0,
-  "out": "no PC1_MCP_TOKEN_2 / PC1_MCP_TOKEN in this session ",
+  "out": "usage: pc1.py [-h] {tools,schema,call,sh,shot,click,type,key} ... pc1.py: error: argument cmd: invalid choice: 'python' (choose from 'tools', 'schema', 'call', 'sh', 'shot', 'click', 'type', 'key') ",
   "err": "",
   "seconds": 0.67,
-  "cmd": "python C:\\Temp\\pc1.py click 454 363"
+  "cmd": "python C:\\Temp\\pc1.py python C:\\Temp\\scroll.py"
 }
