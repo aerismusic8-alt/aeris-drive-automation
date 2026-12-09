@@ -1,10 +1,10 @@
 {
-  "id": "2c62a064e403",
+  "id": "d3a9ec7fb3f2",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-03T03:27:46Z",
+  "at": "2026-12-09T06:43:12Z",
   "rc": 0,
-  "out": "STATE CH1=off CH2=off CH3=off CH4=off CH5=off CH6=off  mode=MANUAL screen=1 timer=STOP 60/60 cycle=STOP 120/60 clock=unset thr=25.0 auto=1\n\r\n",
+  "out": "The term 'arduino-cli' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. \r\nStatus  FriendlyName                                 \r\n------  ------------                                 \r\nOK      Silicon Labs CP210x USB to UART Bridge (COM3)\r\nOK      Communications Port (COM1)                   \r\nUnknown ECP Printer Port (LPT1)                      \r\nUnknown USB Serial Device (COM4)                     \r\n\r\n\r\n",
   "err": "",
-  "seconds": 2.03,
-  "cmd": "$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one; $p.DtrEnable=$false; $p.RtsEnable=$false; $p.Open(); Start-Sleep -Milliseconds 500; $p.ReadExisting() | Out-Null; $p.WriteLine('S'); Start-Sleep -Milliseconds 900; $r=$p.ReadExisting(); $p.Close(); $r -replace '[?]{3,}',''"
+  "seconds": 15.83,
+  "cmd": "Get-PnpDevice -Class Ports | Select-Object Status,FriendlyName | Format-Table -AutoSize; arduino-cli board list"
 }
