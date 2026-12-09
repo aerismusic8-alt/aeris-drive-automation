@@ -1,7 +1,6 @@
 {
-  "id": "c3b512fc664d",
-  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  Start-Sleep -Seconds 10\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 2500) { Write-Output $s.Substring(0,2500) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n",
-  "state": "done",
-  "created": "2026-12-09T09:10:00Z",
-  "doneAt": "2026-12-09T09:10:05Z"
+  "id": "eaafe3c7a42b",
+  "cmd": "\n$cli = \"C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\"\n$env:ARDUINO_DIRECTORIES_DATA=\"C:\\Users\\User\\AppData\\Local\\Arduino15\"\n$env:ARDUINO_DIRECTORIES_USER=\"C:\\Users\\User\\Documents\\Arduino\"\n& $cli compile --fqbn esp32:esp32:esp32 --build-property \"build.extra_flags=-DAUTO_RUN\" \"C:\\Users\\User\\Documents\\Arduino\\RelaySweep\" --build-path \"C:\\AX-Runtime\\build\\RelaySweepAuto\" 2>&1 | Select-Object -Last 8\nif ($LASTEXITCODE -eq 0) {\n  & $cli upload -p COM3 --fqbn esp32:esp32:esp32 \"C:\\Users\\User\\Documents\\Arduino\\RelaySweep\" --build-path \"C:\\AX-Runtime\\build\\RelaySweepAuto\" 2>&1 | Select-Object -Last 8\n}\n",
+  "state": "pending",
+  "created": "2026-12-09T09:10:58Z"
 }
