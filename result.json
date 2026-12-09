@@ -1,10 +1,10 @@
 {
-  "id": "23b61b63b143",
+  "id": "45a3afa6a49d",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T13:48:02Z",
+  "at": "2026-12-09T13:48:39Z",
   "rc": 0,
   "out": "no PC1_MCP_TOKEN_2 / PC1_MCP_TOKEN in this session ",
   "err": "",
-  "seconds": 0.66,
-  "cmd": "python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\check_modal.ps1'"
+  "seconds": 0.68,
+  "cmd": "python C:\\Temp\\pc1.py sh 'Copy-Item C:\\AX-Runtime\\axuia.txt C:\\AX-Runtime\\axuia_copy.txt -Force'"
 }
