@@ -1,7 +1,6 @@
 {
-  "id": "8c69afbe505b",
-  "cmd": "\nGet-ChildItem C:\\Users\\User\\Documents -Directory | Select-Object Name | Format-Table -AutoSize\nWrite-Output \"=== arduino processes ===\"\nGet-Process arduino* -ErrorAction SilentlyContinue | Select-Object Name,Path | Format-Table -AutoSize\nWrite-Output \"=== cli candidates ===\"\n$c=@(\n\"C:\\Users\\User\\AppData\\Local\\Programs\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\",\n\"C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\",\n\"C:\\Program Files (x86)\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\",\n\"C:\\Users\\User\\AppData\\Local\\Arduino15\\arduino-cli.exe\",\n\"C:\\AX-Runtime\\arduino-cli\\arduino-cli.exe\",\n\"C:\\Users\\User\\bin\\arduino-cli.exe\")\nforeach($p in $c){ if(Test-Path $p){ Write-Output $p } }\n",
-  "state": "done",
-  "created": "2026-12-09T07:50:57Z",
-  "doneAt": "2026-12-09T07:51:04Z"
+  "id": "4ef5a6c0f606",
+  "cmd": "\nGet-ChildItem \"C:\\Users\\User\\Documents\\\u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d esp32\" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 60 FullName,Length | Format-Table -AutoSize\n",
+  "state": "pending",
+  "created": "2026-12-09T07:51:24Z"
 }
