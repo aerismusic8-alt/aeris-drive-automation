@@ -1,10 +1,10 @@
 {
-  "id": "d3a9ec7fb3f2",
+  "id": "440a01e8a479",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T06:43:12Z",
+  "at": "2026-12-09T06:43:55Z",
   "rc": 0,
-  "out": "The term 'arduino-cli' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again. \r\nStatus  FriendlyName                                 \r\n------  ------------                                 \r\nOK      Silicon Labs CP210x USB to UART Bridge (COM3)\r\nOK      Communications Port (COM1)                   \r\nUnknown ECP Printer Port (LPT1)                      \r\nUnknown USB Serial Device (COM4)                     \r\n\r\n\r\n",
+  "out": "\r\nName  \r\n----  \r\nPublic\r\nUser  \r\n      \r\n\r\n\r\n",
   "err": "",
-  "seconds": 15.83,
-  "cmd": "Get-PnpDevice -Class Ports | Select-Object Status,FriendlyName | Format-Table -AutoSize; arduino-cli board list"
+  "seconds": 30.79,
+  "cmd": "Get-ChildItem C:\\Users -Directory | Select-Object Name; Get-ChildItem C:\\Users\\*\\Documents\\Arduino -Directory -ErrorAction SilentlyContinue | Select-Object FullName; Get-ChildItem C:\\AX-Runtime -Recurse -Filter arduino-cli.exe -ErrorAction SilentlyContinue | Select-Object -First 3 FullName"
 }
