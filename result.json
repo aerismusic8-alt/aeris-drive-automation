@@ -1,10 +1,10 @@
 {
-  "id": "f809082df6ab",
+  "id": "87ad0f8dfc6c",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T13:37:40Z",
+  "at": "2026-12-09T13:37:57Z",
   "rc": 0,
   "out": "no PC1_MCP_TOKEN_2 / PC1_MCP_TOKEN in this session ",
   "err": "",
   "seconds": 0.67,
-  "cmd": "python C:\\Temp\\pc1.py click 454 363"
+  "cmd": "python C:\\Temp\\pc1.py key end"
 }
