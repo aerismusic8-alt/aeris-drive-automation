@@ -1,6 +1,7 @@
 {
   "id": "770ebc123713",
   "cmd": "python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'",
-  "state": "pending",
-  "created": "2026-12-09T13:22:10Z"
+  "state": "done",
+  "created": "2026-12-09T13:22:10Z",
+  "doneAt": "2026-12-09T13:22:16Z"
 }
