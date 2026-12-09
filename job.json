@@ -1,7 +1,6 @@
 {
-  "id": "8b36a98c23fc",
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Substring(0,9556)",
-  "state": "done",
-  "created": "2026-12-09T13:50:05Z",
-  "doneAt": "2026-12-09T13:50:14Z"
+  "id": "fac3df476999",
+  "cmd": "python C:\\Temp\\scroll.py",
+  "state": "pending",
+  "created": "2026-12-09T13:50:34Z"
 }
