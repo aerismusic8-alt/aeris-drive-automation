@@ -1,10 +1,10 @@
 {
-  "id": "ea3cabd6551e",
+  "id": "f809082df6ab",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T13:37:14Z",
+  "at": "2026-12-09T13:37:40Z",
   "rc": 0,
-  "out": "145\r\n",
+  "out": "no PC1_MCP_TOKEN_2 / PC1_MCP_TOKEN in this session ",
   "err": "",
-  "seconds": 0.64,
-  "cmd": "$b=[Convert]::FromBase64String('77u/JGE9W0lPLkZpbGVdOjpSZWFkQWxsVGV4dCgnQzpcQVgtUnVudGltZVxheHVpYS50eHQnLFtUZXh0LkVuY29kaW5nXTo6VVRGOCkKaWYoJGEgLW1hdGNoICfguKLguLTguJnguJTguLXguJTguYnguKfguKInKXsgJ1lFUycgfSBlbHNlIHsgJ05PJyB9Cg=='); [IO.File]::WriteAllBytes('C:\\Temp\\check_modal.ps1',$b); (Get-Item 'C:\\Temp\\check_modal.ps1').Length"
+  "seconds": 0.67,
+  "cmd": "python C:\\Temp\\pc1.py click 454 363"
 }
