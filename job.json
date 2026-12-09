@@ -1,7 +1,6 @@
 {
-  "id": "cc7f8c077f5f",
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\shot.png')); $b64.Length",
-  "state": "done",
-  "created": "2026-12-09T14:52:46Z",
-  "doneAt": "2026-12-09T14:52:55Z"
+  "id": "0ed981bd91c4",
+  "cmd": "$b=[Convert]::FromBase64String('77u/QWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25DbGllbnQKQWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25UeXBlcwokd2lucyA9IFtXaW5kb3dzLkF1dG9tYXRpb24uQXV0b21hdGlvbkVsZW1lbnRdOjpSb290RWxlbWVudC5GaW5kQWxsKFtXaW5kb3dzLkF1dG9tYXRpb24uVHJlZVNjb3BlXTo6Q2hpbGRyZW4sW1dpbmRvd3MuQXV0b21hdGlvbi5Db25kaXRpb25dOjpUcnVlQ29uZGl0aW9uKQpmb3JlYWNoKCR3IGluICR3aW5zKXsgV3JpdGUtT3V0cHV0ICgkdy5DdXJyZW50Lk5hbWUgKyAnIHwgJyArICR3LkN1cnJlbnQuQ2xhc3NOYW1lKSB9Cg=='); [IO.File]::WriteAllBytes('C:\\Temp\\list_windows.ps1',$b); (Get-Item 'C:\\Temp\\list_windows.ps1').Length",
+  "state": "pending",
+  "created": "2026-12-09T14:53:11Z"
 }
