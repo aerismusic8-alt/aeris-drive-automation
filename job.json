@@ -1,7 +1,6 @@
 {
-  "id": "5923f376e9bb",
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 950 355\npython C:\\Temp\\pc1.py call SetClipboard '{\"text\":\"Write 3 catchy Thai pop song title ideas with a strong hook for the AERIS Music channel. Reply briefly in Thai.\"}'\npython C:\\Temp\\pc1.py key ctrl+v\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key enter\nStart-Sleep -Seconds 20\npython C:\\Temp\\pc1.py shot C:\\Temp\\gemini_ans.jpg\n",
-  "state": "done",
-  "created": "2026-12-09T11:28:57Z",
-  "doneAt": "2026-12-09T11:29:05Z"
+  "id": "a1c4bba56195",
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\gemini_ans.jpg')); $b64.Length",
+  "state": "pending",
+  "created": "2026-12-09T11:29:46Z"
 }
