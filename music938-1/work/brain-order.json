@@ -1,9 +1,9 @@
 {
- "wake": "2026-12-09T00:36:26+00:00",
+ "wake": "2026-12-09T12:16:42+00:00",
  "gap": "board-dark",
  "status": "reopened",
- "evidence": "heartbeat: the board itself was dark for 11.2h",
- "seen": 16,
+ "evidence": "heartbeat: the board itself was dark for 11.46h",
+ "seen": 17,
  "attempts": 2,
  "acceptance": "re-run whatever produced the evidence and show the new output; a gap does not close on an opinion",
  "rules": [
