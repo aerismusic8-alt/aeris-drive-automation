@@ -1,10 +1,10 @@
 {
-  "id": "2472c05ee381",
+  "id": "9e26a52d62b6",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T07:53:57Z",
+  "at": "2026-12-09T07:54:48Z",
   "rc": 0,
-  "out": "Traceback (most recent call last):   File \"<string>\", line 1, in <module>     import pypdf; r=pypdf.PdfReader(r'C:\\Temp\\relay-manual.pdf'); print('PAGES', len(r.pages)); print('\\n'.join((p.extract_text() or '') for p in r.pages))                                                                                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"C:\\Python314\\Lib\\encodings\\cp1252.py\", line 19, in encode     return codecs.charmap_encode(input,self.errors,encoding_table)[0]            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UnicodeEncodeError: 'charmap' codec can't encode characters in position 16-20: character maps to <undefined> python : \r\nAt line:2 char:1\r\n+ python -m pip install --quiet pypdf 2>&1 | Select-Object -Last 3\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n[notice] A new release of pip is available: 26.2.1 -> 26.3\r\n[notice] To update, run: python.exe -m pip install --upgrade pip\r\nPAGES 1\r\n",
+  "out": "IA0KICANCiANCm8gSjMxIOC4nuC4reC4o+C5jOC4lSBJL08g4LmD4LiK4LmJ4LiH4Liy4LiZ4LmA4Lit4LiZ4LiB4Lib4Lij4Liw4Liq4LiH4LiE4LmMXzQgLyA2IENoYW5lbCBSZWxheSBNb2R1bGUgLyBTdGVwIE1vdG9yIE1vZHVsZSAvIERDIE1vdG9yIE1vZHVsZSANCiANCiANCiANCuC4oOC4suC4nuC4l+C4teC5iCAyLTM4IEozMSDguJ7guK3guKPguYzguJUgSS9PIOC5g+C4iuC5ieC4h+C4suC4meC5gOC4reC4meC4geC4m+C4o+C4sOC4quC4h+C4hOC5jF80IC8gIDYgQ2hhbmVsIFJlbGF5IE1vZHVsZSAvIFN0ZXAgTW90b3IgTW9kdWxlIC8gREMgTW90b3IgTW9kdWxlIA0KIA0KIA0KIA0KIA0K\r\n",
   "err": "",
-  "seconds": 24.66,
-  "cmd": "\npython -m pip install --quiet pypdf 2>&1 | Select-Object -Last 3\npython -c \"import pypdf; r=pypdf.PdfReader(r'C:\\Temp\\relay-manual.pdf'); print('PAGES', len(r.pages)); print('\\n'.join((p.extract_text() or '') for p in r.pages))\"\n"
+  "seconds": 0.95,
+  "cmd": "\n$env:PYTHONIOENCODING=\"utf-8\"\npython -c \"import pypdf; r=pypdf.PdfReader(r'C:\\Temp\\relay-manual.pdf'); open(r'C:\\Temp\\relay.txt','w',encoding='utf-8').write('\\n'.join((p.extract_text() or '') for p in r.pages))\"\n$t=[IO.File]::ReadAllText(\"C:\\Temp\\relay.txt\",[Text.Encoding]::UTF8)\n[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($t))\n"
 }
