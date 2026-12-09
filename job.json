@@ -1,6 +1,7 @@
 {
   "id": "56d3218bbe9e",
   "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\gem.py\nStart-Sleep -Seconds 25\npython C:\\Temp\\pc1.py shot C:\\Temp\\gem_ans.jpg\n",
-  "state": "pending",
-  "created": "2026-12-09T11:33:48Z"
+  "state": "done",
+  "created": "2026-12-09T11:33:48Z",
+  "doneAt": "2026-12-09T11:33:57Z"
 }
