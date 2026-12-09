@@ -1,7 +1,6 @@
 {
-  "id": "440a01e8a479",
-  "cmd": "Get-ChildItem C:\\Users -Directory | Select-Object Name; Get-ChildItem C:\\Users\\*\\Documents\\Arduino -Directory -ErrorAction SilentlyContinue | Select-Object FullName; Get-ChildItem C:\\AX-Runtime -Recurse -Filter arduino-cli.exe -ErrorAction SilentlyContinue | Select-Object -First 3 FullName",
-  "state": "done",
-  "created": "2026-12-09T06:43:43Z",
-  "doneAt": "2026-12-09T06:43:55Z"
+  "id": "7c4ffbb1145c",
+  "cmd": "Get-ChildItem C:\\Users\\User -Directory -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\Users\\User\\Documents -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\Users\\User\\Documents\\Arduino -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\ -Directory -ErrorAction SilentlyContinue | Select-Object Name",
+  "state": "pending",
+  "created": "2026-12-09T06:44:37Z"
 }
