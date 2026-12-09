@@ -1,10 +1,10 @@
 {
-  "id": "49e41120195b",
+  "id": "79fc14002cb3",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T12:42:13Z",
+  "at": "2026-12-09T12:42:41Z",
   "rc": 0,
-  "out": "[task:4acf50cc1f8f] Clicked left at (308,363)\r\n[task:4acf50cc1f8f] Clicked left at (308,363)\r\n{'_meta': {'fastmcp': {'wrap_result': True}}, 'content': [{'text': '[task:da804fd12dd2] Scrolled -700 vertically', 'type': 'text'}], 'isError': False, 'structuredContent': {'result': '[task:da804fd12dd2] Scrolled -700 vertically'}}\r\n[task:cb7e214d585c] Clicked left at (1450,410)\r\n[task:cb7e214d585c] Clicked left at (1450,410)\r\n[task:bede9205229a] Clicked left at (150,438)\r\n[task:bede9205229a] Clicked left at (150,438)\r\n[task:4ca81b7cc083] (no output)\r\n[task:4ca81b7cc083] (no output)\r\n",
+  "out": "9628\r\n",
   "err": "",
-  "seconds": 12.66,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 308 363\nStart-Sleep -Seconds 4\npython C:\\Temp\\scroll.py\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py click 1450 410\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py click 150 438\nStart-Sleep -Seconds 3\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
+  "seconds": 0.5,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length"
 }
