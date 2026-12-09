@@ -1,7 +1,6 @@
 {
-  "id": "87ad0f8dfc6c",
-  "cmd": "python C:\\Temp\\pc1.py key end",
-  "state": "done",
-  "created": "2026-12-09T13:37:51Z",
-  "doneAt": "2026-12-09T13:37:57Z"
+  "id": "9bc44a4865ab",
+  "cmd": "python C:\\Temp\\pc1.py click 962 438",
+  "state": "pending",
+  "created": "2026-12-09T13:38:04Z"
 }
