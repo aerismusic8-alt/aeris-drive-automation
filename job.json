@@ -1,7 +1,6 @@
 {
-  "id": "e2c5fb68d9c5",
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\gem_ans.jpg')); $b64.Substring(0,15000)",
-  "state": "done",
-  "created": "2026-12-09T11:34:49Z",
-  "doneAt": "2026-12-09T11:35:00Z"
+  "id": "38a7df4d4f5f",
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\gem_ans.jpg')); $b64.Substring(15000,15000)",
+  "state": "pending",
+  "created": "2026-12-09T11:35:06Z"
 }
