@@ -1,10 +1,10 @@
 {
-  "id": "ca5f300983ce",
+  "id": "3d00895f1b82",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T13:25:07Z",
+  "at": "2026-12-09T13:25:23Z",
   "rc": 0,
-  "out": "10148\r\n",
+  "out": "no PC1_MCP_TOKEN_2 / PC1_MCP_TOKEN in this session ",
   "err": "",
-  "seconds": 0.51,
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length"
+  "seconds": 0.67,
+  "cmd": "python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'"
 }
