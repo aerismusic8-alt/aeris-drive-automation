@@ -1,6 +1,7 @@
 {
   "id": "284d5fcebf4e",
   "cmd": "\n$cli = \"C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\"\n$env:ARDUINO_DIRECTORIES_DATA=\"C:\\Users\\User\\AppData\\Local\\Arduino15\"\n$env:ARDUINO_DIRECTORIES_USER=\"C:\\Users\\User\\Documents\\Arduino\"\n& $cli core list\nWrite-Output \"=== boards ===\"\n& $cli board list\n",
-  "state": "pending",
-  "created": "2026-12-09T07:56:34Z"
+  "state": "done",
+  "created": "2026-12-09T07:56:34Z",
+  "doneAt": "2026-12-09T07:56:35Z"
 }
