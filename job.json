@@ -1,7 +1,6 @@
 {
-  "id": "507814fd552e",
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Substring(0,13640)",
-  "state": "done",
-  "created": "2026-12-09T14:12:14Z",
-  "doneAt": "2026-12-09T14:12:26Z"
+  "id": "807b3cddf08a",
+  "cmd": "$b=[Convert]::FromBase64String('aW1wb3J0IHN5cwpzeXMucGF0aC5pbnNlcnQoMCwgciJDOlxUZW1wIikKaW1wb3J0IHBjMV9saXZlIGFzIFAKcCA9IFAuUEMxKCkuY29ubmVjdCgpCnByaW50KHAuY2FsbCgiU2Nyb2xsIiwgeyJhbW91bnQiOiAtMzAwLCAieCI6IDIwMCwgInkiOiA3MDB9KSkK'); [IO.File]::WriteAllBytes('C:\\Temp\\scroll4.py',$b); (Get-Item 'C:\\Temp\\scroll4.py').Length",
+  "state": "pending",
+  "created": "2026-12-09T14:12:38Z"
 }
