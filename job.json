@@ -1,6 +1,7 @@
 {
   "id": "45a3afa6a49d",
   "cmd": "python C:\\Temp\\pc1.py sh 'Copy-Item C:\\AX-Runtime\\axuia.txt C:\\AX-Runtime\\axuia_copy.txt -Force'",
-  "state": "pending",
-  "created": "2026-12-09T13:48:33Z"
+  "state": "done",
+  "created": "2026-12-09T13:48:33Z",
+  "doneAt": "2026-12-09T13:48:39Z"
 }
