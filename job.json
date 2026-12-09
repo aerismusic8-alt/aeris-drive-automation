@@ -1,6 +1,6 @@
 {
-  "id": "8efb4db92b77",
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length",
+  "id": "4fe1982a75bc",
+  "cmd": "python C:\\Temp\\pc1.py click 150 438",
   "state": "pending",
   "created": "2026-12-09T13:43:48Z"
 }
