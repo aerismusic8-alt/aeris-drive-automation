@@ -1,7 +1,6 @@
 {
-  "id": "f55c514c47dd",
-  "cmd": "\nGet-Process chrome -ErrorAction SilentlyContinue | Select-Object Id,MainWindowTitle | Format-Table -AutoSize\n",
-  "state": "done",
-  "created": "2026-12-09T11:03:17Z",
-  "doneAt": "2026-12-09T11:03:22Z"
+  "id": "b870094bed86",
+  "cmd": "\ntry { $r = Invoke-WebRequest -Uri \"http://127.0.0.1:8090/health\" -UseBasicParsing -TimeoutSec 10; Write-Output (\"HEALTH \" + $r.StatusCode + \" \" + $r.Content) } catch { Write-Output (\"HEALTH ERR \" + $_.Exception.Message) }\nWrite-Output \"=== processes ===\"\nGet-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'winremote|8090|mcp' } | Select-Object ProcessId,Name,CommandLine | Format-List\nWrite-Output \"=== config files ===\"\n$paths = @(\"C:\\Users\\User\\.winremote\",\"C:\\Users\\User\\.config\\winremote\",\"C:\\Users\\User\\AppData\\Roaming\\winremote\",\"C:\\Users\\User\\AppData\\Local\\winremote\",\"C:\\Users\\User\\AppData\\Roaming\\winremote-mcp\",\"C:\\Users\\User\\.winremote-mcp\")\nforeach($p in $paths){ if(Test-Path $p){ Get-ChildItem $p -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,Length } }\n",
+  "state": "pending",
+  "created": "2026-12-09T11:07:59Z"
 }
