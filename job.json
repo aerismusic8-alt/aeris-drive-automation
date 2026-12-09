@@ -1,7 +1,6 @@
 {
-  "id": "cfbd2b80bc9a",
-  "cmd": "$b=[Convert]::FromBase64String('4LiK4LmI4Lin4Lii4Liq4Lij4LmJ4Liy4LiH4LiK4Li44LiU4LmA4Lib4Li04LiU4LiV4Lix4Lin4LmA4Lie4Lil4LiHICLguYTguKHguYjguKLguK3guKHguYHguJ7guYnguYPguITguKPguK3guLXguIHguYHguKXguYnguKciIOC4quC4s+C4q+C4o+C4seC4muC4iuC5iOC4reC4hyBBRVJJUyBNdXNpYzoKMSkgMyDguIrguLfguYjguK3guITguKXguLTguJvguKrguLHguYnguJnguJfguLXguYjguKHguLXguK7guLjguIHguJXguLTguJTguKvguLkKMikg4LiE4Liz4Lit4LiY4Li04Lia4Liy4LiiIFlvdVR1YmUgMiDguKLguYjguK3guKvguJnguYnguLIgKyDguYHguK7guIrguYHguJfguYfguIEgMTAg4Lit4Lix4LiZCjMpIOC5geC4hOC4m+C4iuC4seC4mSBGYWNlYm9vayAxIOC4reC4seC4mQo0KSAzIOC5hOC4reC5gOC4lOC4teC4ouC4oOC4suC4nuC4m+C4gSA5OjE2IOC5guC4l+C4meC4lOC4suC4o+C5jOC4gSvguJfguK3guIcK4LiV4Lit4Lia4Lig4Liy4Lip4Liy4LmE4LiX4LiiIOC4geC4o+C4sOC4iuC4seC4mg=='); [IO.File]::WriteAllBytes('C:\\Temp\\prompt.txt',$b); (Get-Item 'C:\\Temp\\prompt.txt').Length",
-  "state": "done",
-  "created": "2026-12-09T11:33:19Z",
-  "doneAt": "2026-12-09T11:33:25Z"
+  "id": "001acf33bff0",
+  "cmd": "$b=[Convert]::FromBase64String('aW1wb3J0IHN5cywgdGltZQpzeXMucGF0aC5pbnNlcnQoMCwgciJDOlxUZW1wIikKaW1wb3J0IHBjMV9saXZlIGFzIFAKcCA9IFAuUEMxKCkuY29ubmVjdCgpCnRleHQgPSBvcGVuKHIiQzpcVGVtcFxwcm9tcHQudHh0IiwgZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpLnN0cmlwKCkKcHJpbnQocC5jYWxsKCJTZXRDbGlwYm9hcmQiLCB7InRleHQiOiB0ZXh0fSkpCnAuY2FsbCgiQ2xpY2siLCB7IngiOiAxMDAsICJ5IjogMTk1fSkKdGltZS5zbGVlcCgyKQpwLmNhbGwoIkNsaWNrIiwgeyJ4IjogOTUwLCAieSI6IDM1NX0pCnRpbWUuc2xlZXAoMC41KQpwLmNhbGwoIlNob3J0Y3V0IiwgeyJrZXlzIjogImN0cmwrYSJ9KQp0aW1lLnNsZWVwKDAuMikKcC5jYWxsKCJTaG9ydGN1dCIsIHsia2V5cyI6ICJjdHJsK3YifSkKdGltZS5zbGVlcCgwLjgpCnAuY2FsbCgiU2hvcnRjdXQiLCB7ImtleXMiOiAiZW50ZXIifSkK'); [IO.File]::WriteAllBytes('C:\\Temp\\gem.py',$b); (Get-Item 'C:\\Temp\\gem.py').Length",
+  "state": "pending",
+  "created": "2026-12-09T11:33:31Z"
 }
