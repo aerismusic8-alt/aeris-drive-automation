@@ -1,10 +1,10 @@
 {
-  "id": "a93ebc25cabd",
+  "id": "033e748dce61",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T11:13:41Z",
+  "at": "2026-12-09T11:14:20Z",
   "rc": 0,
-  "out": "Traceback (most recent call last):   File \"C:\\Temp\\pc1.py\", line 88, in <module>     sys.exit(main())              ~~~~^^   File \"C:\\Temp\\pc1.py\", line 77, in main     return show(p.call(\"Snapshot\", {\"max_width\": 1600}))   File \"C:\\Temp\\pc1.py\", line 50, in show     P.save_images(res, getattr(a, \"out\", \"pc1_out/shot.png\"))     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"C:\\Temp\\pc1_live.py\", line 137, in save_images     print(item.get(\"text\", \"\")[:1500])     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"C:\\Python314\\Lib\\encodings\\cp1252.py\", line 19, in encode     return codecs.charmap_encode(input,self.errors,encoding_table)[0]            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UnicodeEncodeError: 'charmap' codec can't encode characters in position 76-90: character maps to <undefined> [task:b3216741c00f] (no output)\r\n[task:b3216741c00f] (no output)\r\nsaved C:\\Temp\\aipass.jpg  129,817 B  1600x900\r\n",
+  "out": "173092\r\n",
   "err": "",
-  "seconds": 12.19,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'Start-Process chrome \"https://aipass.go.th/\"'\nStart-Sleep -Seconds 8\npython C:\\Temp\\pc1.py shot C:\\Temp\\aipass.jpg\n"
+  "seconds": 0.51,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\aipass.jpg')); $b64.Length"
 }
