@@ -1,6 +1,7 @@
 {
   "id": "327fda30d0d1",
   "cmd": "Get-ChildItem C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize; Write-Output '=== INO ==='; Get-Content C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\SmartRelayPro.ino -TotalCount 240",
-  "state": "pending",
-  "created": "2026-12-09T06:45:10Z"
+  "state": "done",
+  "created": "2026-12-09T06:45:10Z",
+  "doneAt": "2026-12-09T06:45:14Z"
 }
