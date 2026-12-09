@@ -1,7 +1,6 @@
 {
-  "id": "327fda30d0d1",
-  "cmd": "Get-ChildItem C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize; Write-Output '=== INO ==='; Get-Content C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\SmartRelayPro.ino -TotalCount 240",
-  "state": "done",
-  "created": "2026-12-09T06:45:10Z",
-  "doneAt": "2026-12-09T06:45:14Z"
+  "id": "acda82c297b7",
+  "cmd": "Write-Output '=== config.h ==='; Get-Content C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\config.h; Write-Output '=== relay.h ==='; Get-Content C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\relay.h; Write-Output '=== relay.cpp ==='; Get-Content C:\\Users\\User\\Documents\\Arduino\\SmartRelayPro\\relay.cpp",
+  "state": "pending",
+  "created": "2026-12-09T06:45:25Z"
 }
