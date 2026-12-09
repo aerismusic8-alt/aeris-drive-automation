@@ -147826,6 +147826,91 @@
 "at": "2026-12-08T15:38:12+00:00",
 "uses": 0,
 "shard": "bank-0040.tar"
+},
+{
+"id": "st-008918",
+"file": "img/st-008918.webp",
+"title": "Dark Skies in KPNO Visitor Center (6V6A3933-CC).jpg",
+"query": "night sky",
+"licence": "CC BY 4.0",
+"origin": "Wikimedia Commons",
+"credit": "KPNO/NOIRLab/NSF/AURA/T. Slovinský",
+"source": "https://commons.wikimedia.org/wiki/File:Dark_Skies_in_KPNO_Visitor_Center_(6V6A3933-CC).jpg",
+"w": 3840,
+"h": 2560,
+"bytes": 2270442,
+"sha": "b53ecaf9161aafe005d4",
+"at": "2026-12-09T01:55:44+00:00",
+"uses": 0,
+"shard": "bank-0041.tar"
+},
+{
+"id": "st-008919",
+"file": "img/st-008919.webp",
+"title": "Dark Sky noticeboard at Kaikōura peninsula.jpg",
+"query": "night sky",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Marshelec",
+"source": "https://commons.wikimedia.org/wiki/File:Dark_Sky_noticeboard_at_Kaik%C5%8Dura_peninsula.jpg",
+"w": 3840,
+"h": 2880,
+"bytes": 2539222,
+"sha": "14bbfb721ec41c8bb321",
+"at": "2026-12-09T01:55:45+00:00",
+"uses": 0,
+"shard": "bank-0041.tar"
+},
+{
+"id": "st-008920",
+"file": "img/st-008920.webp",
+"title": "Central Train Station Athens Greece 05.jpg",
+"query": "train station",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Psipsiker8",
+"source": "https://commons.wikimedia.org/wiki/File:Central_Train_Station_Athens_Greece_05.jpg",
+"w": 3840,
+"h": 2847,
+"bytes": 2776846,
+"sha": "6ca62e5f82ef854863b0",
+"at": "2026-12-09T01:58:03+00:00",
+"uses": 0,
+"shard": "bank-0041.tar"
+},
+{
+"id": "st-008921",
+"file": "img/st-008921.webp",
+"title": "(Long Ex3).jpg",
+"query": "long exposure",
+"licence": "CC0",
+"origin": "Wikimedia Commons",
+"credit": "WXchaser",
+"source": "https://commons.wikimedia.org/wiki/File:(Long_Ex3).jpg",
+"w": 3840,
+"h": 2880,
+"bytes": 2606580,
+"sha": "51218a267aea89243770",
+"at": "2026-12-09T02:02:02+00:00",
+"uses": 0,
+"shard": "bank-0041.tar"
+},
+{
+"id": "st-008922",
+"file": "img/st-008922.webp",
+"title": "(Long Ex4).jpg",
+"query": "long exposure",
+"licence": "CC0",
+"origin": "Wikimedia Commons",
+"credit": "WXchaser",
+"source": "https://commons.wikimedia.org/wiki/File:(Long_Ex4).jpg",
+"w": 3840,
+"h": 2880,
+"bytes": 1717006,
+"sha": "f6d80a1abedfb67ef0d0",
+"at": "2026-12-09T02:02:03+00:00",
+"uses": 0,
+"shard": "bank-0041.tar"
 }
 ],
 "shards": [
@@ -153278,6 +153363,20 @@
 "st-008915",
 "st-008916",
 "st-008917"
+]
+},
+{
+"name": "bank-0041.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0041.tar",
+"images": 5,
+"bytes": 11929600,
+"at": "2026-12-09T03:23:44+00:00",
+"ids": [
+"st-008918",
+"st-008919",
+"st-008920",
+"st-008921",
+"st-008922"
 ]
 }
 ],
