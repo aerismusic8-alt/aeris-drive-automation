@@ -1,6 +1,7 @@
 {
   "id": "394e450c1be9",
   "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\next.txt')); $b64.Length",
-  "state": "pending",
-  "created": "2026-12-09T12:20:28Z"
+  "state": "done",
+  "created": "2026-12-09T12:20:28Z",
+  "doneAt": "2026-12-09T12:20:33Z"
 }
