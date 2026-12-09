@@ -1,6 +1,7 @@
 {
   "id": "2fb87717f174",
   "cmd": "$b=[Convert]::FromBase64String('aW1wb3J0IHN5cywganNvbgpzeXMucGF0aC5pbnNlcnQoMCwgciJDOlxUZW1wIikKaW1wb3J0IHBjMV9saXZlIGFzIFAKcCA9IFAuUEMxKCkuY29ubmVjdCgpCnAuX2lkICs9IDEKXywgXywgYiA9IHAuX3Bvc3QoeyJqc29ucnBjIjoiMi4wIiwiaWQiOnAuX2lkLCJtZXRob2QiOiJ0b29scy9saXN0IiwicGFyYW1zIjp7fX0pCmZvciB0IGluIHAuX3Vud3JhcChiKS5nZXQoInJlc3VsdCIse30pLmdldCgidG9vbHMiLFtdKToKICAgIGlmIHRbIm5hbWUiXSBpbiAoIlNjcmFwZSIsIkNsaWNrIiwiVHlwZSIsIlNob3J0Y3V0IiwiU2Nyb2xsIiwiRmlsZVJlYWQiLCJPQ1IiLCJTbmFwc2hvdCIsIldhaXQiLCJGb2N1c1dpbmRvdyIsIkFwcCIpOgogICAgICAgIHByaW50KGpzb24uZHVtcHModCwgZW5zdXJlX2FzY2lpPUZhbHNlKSkK'); [IO.File]::WriteAllBytes('C:\\Temp\\schema.py',$b); (Get-Item 'C:\\Temp\\schema.py').Length",
-  "state": "pending",
-  "created": "2026-12-09T12:06:18Z"
+  "state": "done",
+  "created": "2026-12-09T12:06:18Z",
+  "doneAt": "2026-12-09T12:06:24Z"
 }
