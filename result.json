@@ -1,10 +1,10 @@
 {
-  "id": "21424a2147a8",
+  "id": "4a6143225a9a",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T14:51:19Z",
+  "at": "2026-12-09T14:51:48Z",
   "rc": 0,
-  "out": "[task:d2240772f9e3] Executed shortcut: ctrl+l\r\n[task:d2240772f9e3] Executed shortcut: ctrl+l\r\n[task:0ba6d65da89d] Typed 30 chars\r\n[task:0ba6d65da89d] Typed 30 chars\r\n[task:2bf4984ed54e] Executed shortcut: enter\r\n[task:2bf4984ed54e] Executed shortcut: enter\r\n[task:761533670d3a] (no output)\r\n[task:761533670d3a] (no output)\r\n",
+  "out": "12\r\n",
   "err": "",
-  "seconds": 11.24,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py key ctrl+l\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py type https://aipass.go.th/courses/1\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key enter\nStart-Sleep -Seconds 5\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
+  "seconds": 0.45,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length"
 }
