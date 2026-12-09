@@ -1,6 +1,7 @@
 {
   "id": "d35d8cfdcaf9",
   "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\gemini2.jpg')); $b64.Substring(75000,15000)",
-  "state": "pending",
-  "created": "2026-12-09T11:28:01Z"
+  "state": "done",
+  "created": "2026-12-09T11:28:01Z",
+  "doneAt": "2026-12-09T11:28:11Z"
 }
