@@ -1,10 +1,10 @@
 {
-  "id": "e4e0e0f211a5",
+  "id": "81dea9155a06",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T14:13:00Z",
+  "at": "2026-12-09T14:13:22Z",
   "rc": 0,
-  "out": "[task:e249b95fbad0] Clicked left at (200,700)\r\n[task:e249b95fbad0] Clicked left at (200,700)\r\n{'_meta': {'fastmcp': {'wrap_result': True}}, 'content': [{'text': '[task:2c8b3a6a5b48] Scrolled -300 vertically', 'type': 'text'}], 'isError': False, 'structuredContent': {'result': '[task:2c8b3a6a5b48] Scrolled -300 vertically'}}\r\n[task:7cc6523dc027] NO\r\n[task:7cc6523dc027] NO\r\n",
+  "out": "13644\r\n",
   "err": "",
-  "seconds": 6.15,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 200 700\nStart-Sleep -Seconds 1\npython C:\\Temp\\scroll4.py\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\check_modal.ps1'\n"
+  "seconds": 0.45,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length"
 }
