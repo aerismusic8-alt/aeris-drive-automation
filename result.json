@@ -1,10 +1,10 @@
 {
-  "id": "c72bd2123684",
+  "id": "e4acdab15e5c",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T12:55:33Z",
+  "at": "2026-12-09T12:55:50Z",
   "rc": 0,
-  "out": "32\r\n",
+  "out": "112864\r\n",
   "err": "",
-  "seconds": 0.46,
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\seek.txt')); $b64.Length"
+  "seconds": 0.44,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length"
 }
