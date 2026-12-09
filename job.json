@@ -1,6 +1,7 @@
 {
   "id": "3bdf21f8f09f",
   "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\answer_posttest.ps1')); $b64.Length",
-  "state": "pending",
-  "created": "2026-12-09T14:41:39Z"
+  "state": "done",
+  "created": "2026-12-09T14:41:39Z",
+  "doneAt": "2026-12-09T14:41:45Z"
 }
