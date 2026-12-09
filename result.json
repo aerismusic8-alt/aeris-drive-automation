@@ -1,10 +1,10 @@
 {
-  "id": "a7d33b619205",
+  "id": "2b2352707673",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T09:07:47Z",
+  "at": "2026-12-09T09:08:28Z",
   "rc": 0,
-  "out": "LEN 357\r\nets Jul 29 2019 12:21:46\r\n\r\nrst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)\r\nconfigsip: 0, SPIWP:0xee\r\nclk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00\r\nmode:DIO, clock div:1\r\nload:0x3fff0030,len:1344\r\nload:0x40078000,len:13964\r\nload:0x40080400,len:3600\r\nentry 0x400805f0\r\nRELAY-SWEEP ready: 8 pins, 2 passes, HIGH=OFF, lcd=1\n\r\n",
+  "out": "LEN 23\r\nidle - all relays OFF\r\n\r\n",
   "err": "",
-  "seconds": 4.84,
-  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  $p.RtsEnable=$true\n  Start-Sleep -Milliseconds 150\n  $p.RtsEnable=$false\n  Start-Sleep -Seconds 4\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 1500) { Write-Output $s.Substring(0,1500) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n"
+  "seconds": 7.54,
+  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  Start-Sleep -Seconds 7\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 2000) { Write-Output $s.Substring(0,2000) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n"
 }
