@@ -1,6 +1,7 @@
 {
   "id": "d3a9ec7fb3f2",
   "cmd": "Get-PnpDevice -Class Ports | Select-Object Status,FriendlyName | Format-Table -AutoSize; arduino-cli board list",
-  "state": "pending",
-  "created": "2026-12-09T06:43:02Z"
+  "state": "done",
+  "created": "2026-12-09T06:43:02Z",
+  "doneAt": "2026-12-09T06:43:12Z"
 }
