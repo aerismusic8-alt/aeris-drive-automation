@@ -1,7 +1,6 @@
 {
-  "id": "ea3cabd6551e",
-  "cmd": "$b=[Convert]::FromBase64String('77u/JGE9W0lPLkZpbGVdOjpSZWFkQWxsVGV4dCgnQzpcQVgtUnVudGltZVxheHVpYS50eHQnLFtUZXh0LkVuY29kaW5nXTo6VVRGOCkKaWYoJGEgLW1hdGNoICfguKLguLTguJnguJTguLXguJTguYnguKfguKInKXsgJ1lFUycgfSBlbHNlIHsgJ05PJyB9Cg=='); [IO.File]::WriteAllBytes('C:\\Temp\\check_modal.ps1',$b); (Get-Item 'C:\\Temp\\check_modal.ps1').Length",
-  "state": "done",
-  "created": "2026-12-09T13:37:05Z",
-  "doneAt": "2026-12-09T13:37:14Z"
+  "id": "f809082df6ab",
+  "cmd": "python C:\\Temp\\pc1.py click 454 363",
+  "state": "pending",
+  "created": "2026-12-09T13:37:31Z"
 }
