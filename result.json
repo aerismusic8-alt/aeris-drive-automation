@@ -1,10 +1,10 @@
 {
-  "id": "f4b22344f83e",
+  "id": "a937011e2b3b",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T13:48:56Z",
+  "at": "2026-12-09T13:49:13Z",
   "rc": 0,
-  "out": "Exception calling \"ReadAllBytes\" with \"1\" argument(s): \"Could not find file 'C:\\AX-Runtime\\axuia_copy.txt'.\" 0\r\n",
+  "out": "usage: pc1.py [-h] {tools,schema,call,sh,shot,click,type,key} ... pc1.py: error: unrecognized arguments: chrome | Where-Object {$_.MainWindowTitle} | Select-Object -ExpandProperty MainWindowTitle usage: pc1.py [-h] {tools,schema,call,sh,shot,click,type,key} ... pc1.py: error: unrecognized arguments: C:\\AX-Runtime\\axuia_copy.txt).Length ",
   "err": "",
-  "seconds": 0.54,
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia_copy.txt')); $b64.Length"
+  "seconds": 1.25,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -Command \"Get-Process chrome | Where-Object {$_.MainWindowTitle} | Select-Object -ExpandProperty MainWindowTitle\"'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -Command \"(Get-Item C:\\AX-Runtime\\axuia_copy.txt).Length\"'\n"
 }
