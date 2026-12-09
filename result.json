@@ -1,10 +1,10 @@
 {
-  "id": "8a390f5c460d",
+  "id": "47ff3c2b568f",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T12:37:24Z",
+  "at": "2026-12-09T12:37:40Z",
   "rc": 0,
-  "out": "36\r\n",
+  "out": "59724\r\n",
   "err": "",
   "seconds": 0.46,
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\console.txt')); $b64.Length"
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length"
 }
