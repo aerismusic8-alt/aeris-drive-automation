@@ -1,6 +1,7 @@
 {
   "id": "55196e863e01",
   "cmd": "\n$roots = @(\"C:\\Program Files\",\"C:\\Program Files (x86)\",\"C:\\Users\\User\\AppData\\Local\",\"C:\\Users\\User\\AppData\\Roaming\",\"C:\\AX-Runtime\",\"C:\\ProgramData\",\"C:\\Users\\User\\Documents\")\nforeach($r in $roots){ if(Test-Path $r){ Get-ChildItem $r -Filter arduino-cli.exe -Recurse -ErrorAction SilentlyContinue -Force | Select-Object -First 5 -ExpandProperty FullName } }\n",
-  "state": "pending",
-  "created": "2026-12-09T06:47:48Z"
+  "state": "done",
+  "created": "2026-12-09T06:47:48Z",
+  "doneAt": "2026-12-09T06:47:58Z"
 }
