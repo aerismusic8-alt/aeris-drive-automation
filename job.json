@@ -1,6 +1,7 @@
 {
   "id": "6be1e448b668",
   "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  Start-Sleep -Seconds 10\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 3000) { Write-Output $s.Substring(0,3000) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n",
-  "state": "pending",
-  "created": "2026-12-09T09:14:32Z"
+  "state": "done",
+  "created": "2026-12-09T09:14:32Z",
+  "doneAt": "2026-12-09T09:14:40Z"
 }
