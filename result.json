@@ -1,10 +1,10 @@
 {
-  "id": "e3dc4452c846",
+  "id": "e277d3a57aea",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T12:23:13Z",
+  "at": "2026-12-09T12:23:34Z",
   "rc": 0,
-  "out": "usage: pc1.py [-h] {tools,schema,call,sh,shot,click,type,key} ... pc1.py: error: argument cmd: invalid choice: 'scroll' (choose from 'tools', 'schema', 'call', 'sh', 'shot', 'click', 'type', 'key') [task:8a05135db4fa] (no output)\r\n[task:8a05135db4fa] (no output)\r\n",
+  "out": "[task:9b69fe806823] Executed shortcut: end\r\n[task:9b69fe806823] Executed shortcut: end\r\n[task:e9976969bd94] (no output)\r\n[task:e9976969bd94] (no output)\r\n",
   "err": "",
-  "seconds": 4.49,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py scroll -600 800 500\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
+  "seconds": 4.42,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py key end\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
 }
