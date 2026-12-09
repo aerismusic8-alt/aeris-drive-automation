@@ -1,7 +1,6 @@
 {
-  "id": "2b2352707673",
-  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  Start-Sleep -Seconds 7\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 2000) { Write-Output $s.Substring(0,2000) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n",
-  "state": "done",
-  "created": "2026-12-09T09:08:18Z",
-  "doneAt": "2026-12-09T09:08:28Z"
+  "id": "c3b512fc664d",
+  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  Start-Sleep -Seconds 10\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 2500) { Write-Output $s.Substring(0,2500) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n",
+  "state": "pending",
+  "created": "2026-12-09T09:10:00Z"
 }
