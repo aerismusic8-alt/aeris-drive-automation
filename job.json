@@ -1,7 +1,6 @@
 {
-  "id": "01371fa0230e",
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\n$env:PYTHONIOENCODING = 'utf-8'\npython C:\\Temp\\pc1_uia.py dump \"TH-AI Passport\"\n",
-  "state": "done",
-  "created": "2026-12-09T12:07:51Z",
-  "doneAt": "2026-12-09T12:08:00Z"
+  "id": "0781b783acc4",
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\n$env:PYTHONIOENCODING = 'utf-8'\npython C:\\Temp\\pc1.py click 406 573\nStart-Sleep -Seconds 4\npython C:\\Temp\\pc1_uia.py dump \"TH-AI Passport\"\n",
+  "state": "pending",
+  "created": "2026-12-09T12:08:20Z"
 }
