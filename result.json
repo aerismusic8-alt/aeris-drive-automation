@@ -1,10 +1,10 @@
 {
-  "id": "ea78415fd2d9",
+  "id": "2bb3e8d08161",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T11:18:42Z",
+  "at": "2026-12-09T11:19:14Z",
   "rc": 0,
-  "out": "Traceback (most recent call last):   File \"C:\\Temp\\pc1.py\", line 88, in <module>     sys.exit(main())              ~~~~^^   File \"C:\\Temp\\pc1.py\", line 77, in main     return show(p.call(\"Snapshot\", {\"max_width\": 1600}))   File \"C:\\Temp\\pc1.py\", line 50, in show     P.save_images(res, getattr(a, \"out\", \"pc1_out/shot.png\"))     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"C:\\Temp\\pc1_live.py\", line 137, in save_images     print(item.get(\"text\", \"\")[:1500])     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"C:\\Python314\\Lib\\encodings\\cp1252.py\", line 19, in encode     return codecs.charmap_encode(input,self.errors,encoding_table)[0]            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UnicodeEncodeError: 'charmap' codec can't encode characters in position 76-82: character maps to <undefined> [task:ed2e32fef1b2] Clicked left at (1435,154)\r\n[task:ed2e32fef1b2] Clicked left at (1435,154)\r\nsaved C:\\Temp\\login.jpg  109,380 B  1600x900\r\n",
+  "out": "145840\r\n",
   "err": "",
-  "seconds": 5.28,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 1435 154\nStart-Sleep -Seconds 3\npython C:\\Temp\\pc1.py shot C:\\Temp\\login.jpg\n"
+  "seconds": 0.52,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\login.jpg')); $b64.Length"
 }
