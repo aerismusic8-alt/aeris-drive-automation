@@ -1,10 +1,10 @@
 {
-  "id": "9644ace2ccb7",
+  "id": "317f9af7bdd6",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T13:31:58Z",
+  "at": "2026-12-09T13:32:27Z",
   "rc": 0,
-  "out": "[task:6b7e045e5f11] Executed shortcut: ctrl+shift+j\r\n[task:6b7e045e5f11] Executed shortcut: ctrl+shift+j\r\n[task:a591196fb3c0] (no output)\r\n[task:a591196fb3c0] (no output)\r\n[task:256f985fa008] (no output)\r\n[task:256f985fa008] (no output)\r\n",
+  "out": "76960\r\n",
   "err": "",
-  "seconds": 11.65,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py key ctrl+shift+j\nStart-Sleep -Seconds 3\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\console_query.ps1'\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
+  "seconds": 0.48,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length"
 }
