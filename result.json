@@ -1,10 +1,10 @@
 {
-  "id": "2b2352707673",
+  "id": "c3b512fc664d",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T09:08:28Z",
+  "at": "2026-12-09T09:10:05Z",
   "rc": 0,
-  "out": "LEN 23\r\nidle - all relays OFF\r\n\r\n",
+  "out": "LEN 46\r\nidle - all relays OFF\r\nidle - all relays OFF\r\n\r\n",
   "err": "",
-  "seconds": 7.54,
-  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  Start-Sleep -Seconds 7\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 2000) { Write-Output $s.Substring(0,2000) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n"
+  "seconds": 10.56,
+  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry {\n  $p.Open()\n  Start-Sleep -Seconds 10\n  $s=$p.ReadExisting()\n  Write-Output (\"LEN \" + $s.Length)\n  if ($s.Length -gt 2500) { Write-Output $s.Substring(0,2500) } else { Write-Output $s }\n} catch { Write-Output (\"ERR \" + $_.Exception.Message) } finally { if ($p.IsOpen) { $p.Close() } }\n"
 }
