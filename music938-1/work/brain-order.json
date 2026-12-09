@@ -1,15 +1,15 @@
 {
- "wake": "2026-12-09T12:51:04+00:00",
+ "wake": "2026-12-09T14:02:02+00:00",
  "gap": "silence:stale-reading",
  "status": "watch",
- "evidence": "the silence check is reading a 16h-old snapshot",
+ "evidence": "the silence check is reading a 17h-old snapshot",
  "seen": 1,
  "attempts": 0,
  "findings": [
   {
    "key": "silence:stale-reading",
    "severity": 1,
-   "what": "the silence check is reading a 16h-old snapshot",
+   "what": "the silence check is reading a 17h-old snapshot",
    "detail": "a publish after 2026-12-08T20:42:24+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
   }
  ],
