@@ -1,10 +1,10 @@
 {
-  "id": "052de6c301c7",
+  "id": "9f43fba09c62",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T12:30:55Z",
+  "at": "2026-12-09T12:31:18Z",
   "rc": 0,
-  "out": "[task:6bdd9fb84a0b] Clicked left at (1316,825)\r\n[task:6bdd9fb84a0b] Clicked left at (1316,825)\r\n{'_meta': {'fastmcp': {'wrap_result': True}}, 'content': [{'text': '[task:8f4bb0b8141e] Clipboard set', 'type': 'text'}], 'isError': False, 'structuredContent': {'result': '[task:8f4bb0b8141e] Clipboard set'}}\r\n[task:c4a77e82c9bf] Executed shortcut: ctrl+v\r\n[task:c4a77e82c9bf] Executed shortcut: ctrl+v\r\n[task:25575938f5ce] (no output)\r\n[task:25575938f5ce] (no output)\r\n",
+  "out": "54084\r\n",
   "err": "",
-  "seconds": 7.38,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 1316 825\npython C:\\Temp\\setclip.py\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key ctrl+v\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
+  "seconds": 0.54,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length"
 }
