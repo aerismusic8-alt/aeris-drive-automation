@@ -1,6 +1,7 @@
 {
   "id": "f55c514c47dd",
   "cmd": "\nGet-Process chrome -ErrorAction SilentlyContinue | Select-Object Id,MainWindowTitle | Format-Table -AutoSize\n",
-  "state": "pending",
-  "created": "2026-12-09T11:03:17Z"
+  "state": "done",
+  "created": "2026-12-09T11:03:17Z",
+  "doneAt": "2026-12-09T11:03:22Z"
 }
