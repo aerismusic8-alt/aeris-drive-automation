@@ -1,10 +1,10 @@
 {
-  "id": "98bb680c4c5e",
+  "id": "6a2b5edea12e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T11:10:14Z",
+  "at": "2026-12-09T11:10:54Z",
   "rc": 0,
-  "out": "Traceback (most recent call last):   File \"C:\\Temp\\pc1_live.py\", line 225, in <module>     sys.exit(main())              ~~~~^^   File \"C:\\Temp\\pc1_live.py\", line 212, in main     res = p.call(a.tool, json.loads(a.args))                          ~~~~~~~~~~^^^^^^^^   File \"C:\\Python314\\Lib\\json\\__init__.py\", line 352, in loads     return _default_decoder.decode(s)            ~~~~~~~~~~~~~~~~~~~~~~~^^^   File \"C:\\Python314\\Lib\\json\\decoder.py\", line 345, in decode     obj, end = self.raw_decode(s, idx=_w(s, 0).end())                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^   File \"C:\\Python314\\Lib\\json\\decoder.py\", line 361, in raw_decode     obj, end = self.scan_once(s, idx)                ~~~~~~~~~~~~~~^^^^^^^^ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) Traceback (most recent call last):   File \"C:\\Temp\\pc1_live.py\", line 225, in <module>     sys.exit(main())              ~~~~^^   File \"C:\\Temp\\pc1_live.py\", line 210, in main     return 0 if save_images(p.call(\"Snapshot\", {\"max_width\": a.width}), a.out) else 1                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"C:\\Temp\\pc1_live.py\", line 137, in save_images     print(item.get(\"text\", \"\")[:1500])     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"C:\\Python314\\Lib\\encodings\\cp1252.py\", line 19, in encode     return codecs.charmap_encode(input,self.errors,encoding_table)[0]            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UnicodeEncodeError: 'charmap' codec can't encode character '\\U0001f7e2' in position 132: character maps to <undefined> usage: pc1_live.py [-h] {doctor,tools,shot,call} ... pc1_live.py: error: argument cmd: invalid choice: 'schema' (choose from 'doctor', 'tools', 'shot', 'call') === chrome windows ===\r\n=== snapshot ===\r\nsaved C:\\Temp\\pc1.jpg  56,869 B  1600x900\r\n=== schema FileDownload ===\r\n",
+  "out": "75828\r\n",
   "err": "",
-  "seconds": 2.53,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\nWrite-Output \"=== chrome windows ===\"\npython C:\\Temp\\pc1_live.py call Shell '{\"command\":\"Get-Process chrome -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | Select-Object Id,MainWindowTitle | Format-Table -AutoSize\"}'\nWrite-Output \"=== snapshot ===\"\npython C:\\Temp\\pc1_live.py shot C:\\Temp\\pc1.png\nWrite-Output \"=== schema FileDownload ===\"\npython C:\\Temp\\pc1_live.py schema FileDownload\n"
+  "seconds": 0.47,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\pc1.jpg')); $b64.Length"
 }
