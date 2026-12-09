@@ -1,6 +1,7 @@
 {
   "id": "eaafe3c7a42b",
   "cmd": "\n$cli = \"C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\"\n$env:ARDUINO_DIRECTORIES_DATA=\"C:\\Users\\User\\AppData\\Local\\Arduino15\"\n$env:ARDUINO_DIRECTORIES_USER=\"C:\\Users\\User\\Documents\\Arduino\"\n& $cli compile --fqbn esp32:esp32:esp32 --build-property \"build.extra_flags=-DAUTO_RUN\" \"C:\\Users\\User\\Documents\\Arduino\\RelaySweep\" --build-path \"C:\\AX-Runtime\\build\\RelaySweepAuto\" 2>&1 | Select-Object -Last 8\nif ($LASTEXITCODE -eq 0) {\n  & $cli upload -p COM3 --fqbn esp32:esp32:esp32 \"C:\\Users\\User\\Documents\\Arduino\\RelaySweep\" --build-path \"C:\\AX-Runtime\\build\\RelaySweepAuto\" 2>&1 | Select-Object -Last 8\n}\n",
-  "state": "pending",
-  "created": "2026-12-09T09:10:58Z"
+  "state": "done",
+  "created": "2026-12-09T09:10:58Z",
+  "doneAt": "2026-12-09T09:11:03Z"
 }
