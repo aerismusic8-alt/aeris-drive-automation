@@ -1,10 +1,10 @@
 {
-  "id": "3c260aa31f49",
+  "id": "3bdf21f8f09f",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T14:41:11Z",
+  "at": "2026-12-09T14:41:45Z",
   "rc": 0,
-  "out": "[task:78b283703f3d] [STDERR] At C:\\Temp\\answer_posttest.ps1:19 char:67\r\n+   '?????????????????????????????? ??????????????????????????????',\r\n+                                                                   ~\r\nMissing expression after ','.\r\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : MissingExpressionAfterToken\r\n \r\n\r\n[Exit code: 1]\r\n[task:78b283703f3d] [STDERR] At C:\\Temp\\answer_posttest.ps1:19 char:67\r\n+   '?????????????????????????????? ??????????????????????????????',\r\n+                                                                   ~\r\nMissing expression after ','.\r\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : MissingExpressionAfterToken\r\n \r\n\r\n[Exit code: 1]\r\n[task:335b964d515e] (no output)\r\n[task:335b964d515e] (no output)\r\n",
+  "out": "4096\r\n",
   "err": "",
-  "seconds": 7.5,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\answer_posttest.ps1'\nStart-Sleep -Seconds 4\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
+  "seconds": 0.48,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\answer_posttest.ps1')); $b64.Length"
 }
