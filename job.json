@@ -1,6 +1,7 @@
 {
   "id": "001acf33bff0",
   "cmd": "$b=[Convert]::FromBase64String('aW1wb3J0IHN5cywgdGltZQpzeXMucGF0aC5pbnNlcnQoMCwgciJDOlxUZW1wIikKaW1wb3J0IHBjMV9saXZlIGFzIFAKcCA9IFAuUEMxKCkuY29ubmVjdCgpCnRleHQgPSBvcGVuKHIiQzpcVGVtcFxwcm9tcHQudHh0IiwgZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpLnN0cmlwKCkKcHJpbnQocC5jYWxsKCJTZXRDbGlwYm9hcmQiLCB7InRleHQiOiB0ZXh0fSkpCnAuY2FsbCgiQ2xpY2siLCB7IngiOiAxMDAsICJ5IjogMTk1fSkKdGltZS5zbGVlcCgyKQpwLmNhbGwoIkNsaWNrIiwgeyJ4IjogOTUwLCAieSI6IDM1NX0pCnRpbWUuc2xlZXAoMC41KQpwLmNhbGwoIlNob3J0Y3V0IiwgeyJrZXlzIjogImN0cmwrYSJ9KQp0aW1lLnNsZWVwKDAuMikKcC5jYWxsKCJTaG9ydGN1dCIsIHsia2V5cyI6ICJjdHJsK3YifSkKdGltZS5zbGVlcCgwLjgpCnAuY2FsbCgiU2hvcnRjdXQiLCB7ImtleXMiOiAiZW50ZXIifSkK'); [IO.File]::WriteAllBytes('C:\\Temp\\gem.py',$b); (Get-Item 'C:\\Temp\\gem.py').Length",
-  "state": "pending",
-  "created": "2026-12-09T11:33:31Z"
+  "state": "done",
+  "created": "2026-12-09T11:33:31Z",
+  "doneAt": "2026-12-09T11:33:41Z"
 }
