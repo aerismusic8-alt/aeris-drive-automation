@@ -1,7 +1,6 @@
 {
-  "id": "5035206dabb5",
-  "cmd": "\n$src = Get-ChildItem \"C:\\Users\\User\\Documents\\\u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d esp32\" -Filter \"*relay.pdf\" | Select-Object -First 1\nif (-not $src) { Write-Output \"NOFILE\"; exit 1 }\nCopy-Item $src.FullName \"C:\\Temp\\relay-manual.pdf\" -Force\n[Convert]::ToBase64String([IO.File]::ReadAllBytes(\"C:\\Temp\\relay-manual.pdf\"))\n",
-  "state": "done",
-  "created": "2026-12-09T07:52:26Z",
-  "doneAt": "2026-12-09T07:52:30Z"
+  "id": "af284a8778f6",
+  "cmd": "\npython --version\npython -c \"import pypdf; print('pypdf ok')\" 2>&1\npython -c \"import PyPDF2; print('PyPDF2 ok')\" 2>&1\nwhere.exe pdftotext 2>&1\n",
+  "state": "pending",
+  "created": "2026-12-09T07:53:00Z"
 }
