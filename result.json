@@ -1,10 +1,10 @@
 {
-  "id": "45a3afa6a49d",
+  "id": "f4b22344f83e",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T13:48:39Z",
+  "at": "2026-12-09T13:48:56Z",
   "rc": 0,
-  "out": "no PC1_MCP_TOKEN_2 / PC1_MCP_TOKEN in this session ",
+  "out": "Exception calling \"ReadAllBytes\" with \"1\" argument(s): \"Could not find file 'C:\\AX-Runtime\\axuia_copy.txt'.\" 0\r\n",
   "err": "",
-  "seconds": 0.68,
-  "cmd": "python C:\\Temp\\pc1.py sh 'Copy-Item C:\\AX-Runtime\\axuia.txt C:\\AX-Runtime\\axuia_copy.txt -Force'"
+  "seconds": 0.54,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia_copy.txt')); $b64.Length"
 }
