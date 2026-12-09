@@ -1,10 +1,10 @@
 {
-  "id": "6423c6c343f2",
+  "id": "681dec40f22d",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T13:58:23Z",
+  "at": "2026-12-09T13:58:42Z",
   "rc": 0,
-  "out": "[task:8e696875fb1a] NO\r\n[task:8e696875fb1a] NO\r\n",
+  "out": "[task:4118d361c020] VAL=87.7699966430664 MAX=100\r\n[task:4118d361c020] VAL=87.7699966430664 MAX=100\r\n",
   "err": "",
-  "seconds": 2.78,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\check_modal.ps1'\n"
+  "seconds": 2.02,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_slider.ps1'\n"
 }
