@@ -1,7 +1,6 @@
 {
-  "id": "9e26a52d62b6",
-  "cmd": "\n$env:PYTHONIOENCODING=\"utf-8\"\npython -c \"import pypdf; r=pypdf.PdfReader(r'C:\\Temp\\relay-manual.pdf'); open(r'C:\\Temp\\relay.txt','w',encoding='utf-8').write('\\n'.join((p.extract_text() or '') for p in r.pages))\"\n$t=[IO.File]::ReadAllText(\"C:\\Temp\\relay.txt\",[Text.Encoding]::UTF8)\n[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($t))\n",
-  "state": "done",
-  "created": "2026-12-09T07:54:39Z",
-  "doneAt": "2026-12-09T07:54:48Z"
+  "id": "46cd084d2bc5",
+  "cmd": "\n$src = Get-ChildItem \"C:\\Users\\User\\Documents\\\u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d esp32\" -Filter \"*Pad-Expanded-V1.pdf\" | Select-Object -First 1\nCopy-Item $src.FullName \"C:\\Temp\\board-manual.pdf\" -Force\n$py = @'\nimport pypdf\nr = pypdf.PdfReader(r\"C:\\Temp\\board-manual.pdf\")\nout = []\nout.append(\"PAGES \" + str(len(r.pages)))\nkeys = [\"J31\",\"Relay\",\"\u0e23\u0e35\u0e40\u0e25\u0e22\u0e4c\",\"J13\",\"J14\",\"J15\",\"J16\",\"D5\",\"D6\",\"D7\",\"D8\",\"J40\"]\nfor i,p in enumerate(r.pages):\n    t = p.extract_text() or \"\"\n    if any(k in t for k in keys):\n        out.append(\"---PAGE \" + str(i+1) + \"---\")\n        out.append(t[:4000])\nopen(r\"C:\\Temp\\selected.txt\",\"w\",encoding=\"utf-8\").write(\"\\n\".join(out))\nprint(\"done\", len(out))\n'@\nSet-Content \"C:\\Temp\\extract.py\" $py -Encoding UTF8\npython \"C:\\Temp\\extract.py\"\n$t=[IO.File]::ReadAllText(\"C:\\Temp\\selected.txt\",[Text.Encoding]::UTF8)\n[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($t))\n",
+  "state": "pending",
+  "created": "2026-12-09T07:55:24Z"
 }
