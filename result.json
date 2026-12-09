@@ -1,10 +1,10 @@
 {
-  "id": "284d5fcebf4e",
+  "id": "698eaef4c2b9",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T07:56:35Z",
+  "at": "2026-12-09T07:57:42Z",
   "rc": 0,
-  "out": "Unable to get Documents Folder: The system cannot find the file specified. Unable to get Documents Folder: The system cannot find the file specified. ID            Installed        Latest           Name\r\narduino:esp32 2.0.18-arduino.5 2.0.18-arduino.5 Arduino ESP32 Boards\r\nesp32:esp32   2.0.17           3.3.12           esp32\r\n\r\n=== boards ===\r\nPort Protocol Type              Board Name FQBN Core\r\nCOM1 serial   Serial Port       Unknown\r\nCOM3 serial   Serial Port (USB) Unknown\r\n\r\n",
+  "out": "arduino-cli.exe : Unable to get Documents Folder: The system cannot find the file specified.\r\nAt line:5 char:1\r\n+ & $cli compile --fqbn esp32:esp32:esp32 \"C:\\Users\\User\\Documents\\Ardu ...\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (Unable to get D...file specified.:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nWARNING: library LiquidCrystal_I2C claims to run on all architecture(s) and may be incompatible with your current board which runs on esp32 architecture(s).\r\nSketch uses 278981 bytes (21%) of program storage space. Maximum is 1310720 bytes.\r\nGlobal variables use 21792 bytes (6%) of dynamic memory, leaving 305888 bytes for local variables. Maximum is 327680 bytes.\r\n",
   "err": "",
-  "seconds": 19.63,
-  "cmd": "\n$cli = \"C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\"\n$env:ARDUINO_DIRECTORIES_DATA=\"C:\\Users\\User\\AppData\\Local\\Arduino15\"\n$env:ARDUINO_DIRECTORIES_USER=\"C:\\Users\\User\\Documents\\Arduino\"\n& $cli core list\nWrite-Output \"=== boards ===\"\n& $cli board list\n"
+  "seconds": 170.48,
+  "cmd": "\n$cli = \"C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe\"\n$env:ARDUINO_DIRECTORIES_DATA=\"C:\\Users\\User\\AppData\\Local\\Arduino15\"\n$env:ARDUINO_DIRECTORIES_USER=\"C:\\Users\\User\\Documents\\Arduino\"\n& $cli compile --fqbn esp32:esp32:esp32 \"C:\\Users\\User\\Documents\\Arduino\\RelaySweep\" --build-path \"C:\\AX-Runtime\\build\\RelaySweep\" 2>&1 | Select-Object -Last 25\n"
 }
