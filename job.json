@@ -1,7 +1,6 @@
 {
-  "id": "e920154ef0ca",
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 835 639\nStart-Sleep -Seconds 5\npython C:\\Temp\\pc1.py shot C:\\Temp\\gemini2.jpg\n",
-  "state": "done",
-  "created": "2026-12-09T11:26:01Z",
-  "doneAt": "2026-12-09T11:26:09Z"
+  "id": "3a5488f0f008",
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\gemini2.jpg')); $b64.Length",
+  "state": "pending",
+  "created": "2026-12-09T11:26:29Z"
 }
