@@ -1,6 +1,7 @@
 {
   "id": "bcd4a3ed0056",
   "cmd": "python C:\\Temp\\pc1.py click 150 438",
-  "state": "pending",
-  "created": "2026-12-09T13:38:36Z"
+  "state": "done",
+  "created": "2026-12-09T13:38:36Z",
+  "doneAt": "2026-12-09T13:38:47Z"
 }
