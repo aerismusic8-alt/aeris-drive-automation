@@ -1,7 +1,6 @@
 {
-  "id": "44ea0ae75e55",
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1_live.py tools\n",
-  "state": "done",
-  "created": "2026-12-09T11:09:25Z",
-  "doneAt": "2026-12-09T11:09:35Z"
+  "id": "98bb680c4c5e",
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\nWrite-Output \"=== chrome windows ===\"\npython C:\\Temp\\pc1_live.py call Shell '{\"command\":\"Get-Process chrome -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | Select-Object Id,MainWindowTitle | Format-Table -AutoSize\"}'\nWrite-Output \"=== snapshot ===\"\npython C:\\Temp\\pc1_live.py shot C:\\Temp\\pc1.png\nWrite-Output \"=== schema FileDownload ===\"\npython C:\\Temp\\pc1_live.py schema FileDownload\n",
+  "state": "pending",
+  "created": "2026-12-09T11:10:06Z"
 }
