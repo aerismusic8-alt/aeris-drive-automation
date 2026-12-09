@@ -1,6 +1,7 @@
 {
   "id": "fac3df476999",
   "cmd": "python C:\\Temp\\scroll.py",
-  "state": "pending",
-  "created": "2026-12-09T13:50:34Z"
+  "state": "done",
+  "created": "2026-12-09T13:50:34Z",
+  "doneAt": "2026-12-09T13:50:41Z"
 }
