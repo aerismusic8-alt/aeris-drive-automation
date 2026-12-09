@@ -1,10 +1,10 @@
 {
-  "id": "f073591cb87a",
+  "id": "2f211eac40ed",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T14:00:40Z",
+  "at": "2026-12-09T14:01:31Z",
   "rc": 0,
-  "out": "[task:af95b147747c] Clicked left at (800,628)\r\n[task:af95b147747c] Clicked left at (800,628)\r\n[task:8016bd230937] Clicked left at (586,363)\r\n[task:8016bd230937] Clicked left at (586,363)\r\n[task:fc982970ebec] Clicked left at (600,700)\r\n[task:fc982970ebec] Clicked left at (600,700)\r\n{'_meta': {'fastmcp': {'wrap_result': True}}, 'content': [{'text': '[task:586b1826ddc0] Scrolled -800 vertically', 'type': 'text'}], 'isError': False, 'structuredContent': {'result': '[task:586b1826ddc0] Scrolled -800 vertically'}}\r\n[task:042b9c2dfabd] Clicked left at (962,464)\r\n[task:042b9c2dfabd] Clicked left at (962,464)\r\n[task:ea2ec74c5970] Clicked left at (962,331)\r\n[task:ea2ec74c5970] Clicked left at (962,331)\r\n[task:afdbbb638aaf] Clicked left at (150,464)\r\n[task:afdbbb638aaf] Clicked left at (150,464)\r\n[task:f67fc3b7d463] (no output)\r\n[task:f67fc3b7d463] (no output)\r\n",
+  "out": "no PC1_MCP_TOKEN_2 / PC1_MCP_TOKEN in this session ",
   "err": "",
-  "seconds": 35.11,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 800 628\nStart-Sleep -Seconds 3\npython C:\\Temp\\pc1.py click 586 363\nStart-Sleep -Seconds 3\npython C:\\Temp\\pc1.py click 600 700\nStart-Sleep -Seconds 1\npython C:\\Temp\\scroll2.py\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py click 962 464\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py click 962 331\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py click 150 464\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
+  "seconds": 4.84,
+  "cmd": "python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_slider.ps1'"
 }
