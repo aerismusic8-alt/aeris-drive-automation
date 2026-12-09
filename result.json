@@ -1,10 +1,10 @@
 {
-  "id": "8dfdfcc37ed3",
+  "id": "c72bd2123684",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T12:55:10Z",
+  "at": "2026-12-09T12:55:33Z",
   "rc": 0,
-  "out": "[task:b7b54e5dd1f7] (no output)\r\n[task:b7b54e5dd1f7] (no output)\r\n[task:d0e6d78af825] (no output)\r\n[task:d0e6d78af825] (no output)\r\n",
+  "out": "32\r\n",
   "err": "",
-  "seconds": 7.21,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\seek_slider.ps1'\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
+  "seconds": 0.46,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\seek.txt')); $b64.Length"
 }
