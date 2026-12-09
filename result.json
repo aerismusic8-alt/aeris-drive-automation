@@ -1,10 +1,10 @@
 {
-  "id": "af284a8778f6",
+  "id": "2472c05ee381",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-09T07:53:09Z",
+  "at": "2026-12-09T07:53:57Z",
   "rc": 0,
-  "out": "Python 3.14.7\r\npython : Traceback (most recent call last):\r\nAt line:3 char:1\r\n+ python -c \"import pypdf; print('pypdf ok')\" 2>&1\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  File \"<string>\", line 1, in <module>\r\n    import pypdf; print('pypdf ok')\r\n    ^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'pypdf'\r\npython : Traceback (most recent call last):\r\nAt line:4 char:1\r\n+ python -c \"import PyPDF2; print('PyPDF2 ok')\" 2>&1\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  File \"<string>\", line 1, in <module>\r\n    import PyPDF2; print('PyPDF2 ok')\r\n    ^^^^^^^^^^^^^\r\nModuleNotFoundError: No module named 'PyPDF2'\r\nwhere.exe : INFO: Could not find files for the given pattern(s).\r\nAt line:5 char:1\r\n+ where.exe pdftotext 2>&1\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (INFO: Could not...ven pattern(s).:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n",
+  "out": "Traceback (most recent call last):   File \"<string>\", line 1, in <module>     import pypdf; r=pypdf.PdfReader(r'C:\\Temp\\relay-manual.pdf'); print('PAGES', len(r.pages)); print('\\n'.join((p.extract_text() or '') for p in r.pages))                                                                                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"C:\\Python314\\Lib\\encodings\\cp1252.py\", line 19, in encode     return codecs.charmap_encode(input,self.errors,encoding_table)[0]            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UnicodeEncodeError: 'charmap' codec can't encode characters in position 16-20: character maps to <undefined> python : \r\nAt line:2 char:1\r\n+ python -m pip install --quiet pypdf 2>&1 | Select-Object -Last 3\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n[notice] A new release of pip is available: 26.2.1 -> 26.3\r\n[notice] To update, run: python.exe -m pip install --upgrade pip\r\nPAGES 1\r\n",
   "err": "",
-  "seconds": 22.39,
-  "cmd": "\npython --version\npython -c \"import pypdf; print('pypdf ok')\" 2>&1\npython -c \"import PyPDF2; print('PyPDF2 ok')\" 2>&1\nwhere.exe pdftotext 2>&1\n"
+  "seconds": 24.66,
+  "cmd": "\npython -m pip install --quiet pypdf 2>&1 | Select-Object -Last 3\npython -c \"import pypdf; r=pypdf.PdfReader(r'C:\\Temp\\relay-manual.pdf'); print('PAGES', len(r.pages)); print('\\n'.join((p.extract_text() or '') for p in r.pages))\"\n"
 }
