@@ -1,7 +1,6 @@
 {
-  "id": "d7e40cc452dd",
-  "cmd": "\n$p=New-Object System.IO.Ports.SerialPort COM3,115200,None,8,one\n$p.ReadTimeout=2000\ntry { $p.Open(); Start-Sleep -Seconds 2; $p.ReadExisting() } catch { \"serial error: \" + $_.Exception.Message } finally { if ($p.IsOpen) { $p.Close() } }\nWrite-Output \"=== arduino-cli ===\"\nforeach($d in @(\"C:\\Users\\User\\AppData\\Local\\Programs\",\"C:\\Users\\User\\AppData\\Local\\Arduino15\",\"C:\\AX-Runtime\")){ if(Test-Path $d){ Get-ChildItem $d -Filter arduino-cli.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 3 -ExpandProperty FullName } }\n",
-  "state": "done",
-  "created": "2026-12-09T06:46:15Z",
-  "doneAt": "2026-12-09T06:46:25Z"
+  "id": "55196e863e01",
+  "cmd": "\n$roots = @(\"C:\\Program Files\",\"C:\\Program Files (x86)\",\"C:\\Users\\User\\AppData\\Local\",\"C:\\Users\\User\\AppData\\Roaming\",\"C:\\AX-Runtime\",\"C:\\ProgramData\",\"C:\\Users\\User\\Documents\")\nforeach($r in $roots){ if(Test-Path $r){ Get-ChildItem $r -Filter arduino-cli.exe -Recurse -ErrorAction SilentlyContinue -Force | Select-Object -First 5 -ExpandProperty FullName } }\n",
+  "state": "pending",
+  "created": "2026-12-09T06:47:48Z"
 }
