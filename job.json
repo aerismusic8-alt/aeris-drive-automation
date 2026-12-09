@@ -1,6 +1,7 @@
 {
   "id": "434b7cdf80f6",
   "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\mycourses.jpg')); $b64.Length",
-  "state": "pending",
-  "created": "2026-12-09T11:47:24Z"
+  "state": "done",
+  "created": "2026-12-09T11:47:24Z",
+  "doneAt": "2026-12-09T11:47:30Z"
 }
