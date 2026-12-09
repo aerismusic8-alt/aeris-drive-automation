@@ -1,6 +1,7 @@
 {
   "id": "a88cac82a53f",
   "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\Temp\\gemini_music76.txt')); $b64",
-  "state": "pending",
-  "created": "2026-12-09T11:38:44Z"
+  "state": "done",
+  "created": "2026-12-09T11:38:44Z",
+  "doneAt": "2026-12-09T11:38:47Z"
 }
