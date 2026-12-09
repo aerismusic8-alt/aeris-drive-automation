@@ -1,6 +1,7 @@
 {
   "id": "a93ebc25cabd",
   "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'Start-Process chrome \"https://aipass.go.th/\"'\nStart-Sleep -Seconds 8\npython C:\\Temp\\pc1.py shot C:\\Temp\\aipass.jpg\n",
-  "state": "pending",
-  "created": "2026-12-09T11:13:32Z"
+  "state": "done",
+  "created": "2026-12-09T11:13:32Z",
+  "doneAt": "2026-12-09T11:13:41Z"
 }
