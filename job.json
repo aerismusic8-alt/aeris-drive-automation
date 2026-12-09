@@ -1,7 +1,6 @@
 {
-  "id": "45a3afa6a49d",
-  "cmd": "python C:\\Temp\\pc1.py sh 'Copy-Item C:\\AX-Runtime\\axuia.txt C:\\AX-Runtime\\axuia_copy.txt -Force'",
-  "state": "done",
-  "created": "2026-12-09T13:48:33Z",
-  "doneAt": "2026-12-09T13:48:39Z"
+  "id": "f4b22344f83e",
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia_copy.txt')); $b64.Length",
+  "state": "pending",
+  "created": "2026-12-09T13:48:45Z"
 }
