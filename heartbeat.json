@@ -1,7 +1,7 @@
 {
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T06:43:13Z",
-  "status": "NO_JOB",
-  "uptime_s": 510725,
+  "at": "2026-12-10T06:44:15Z",
+  "status": "DONE 9b78054a9567 rc=0",
+  "uptime_s": 510787,
   "branch": "ax-pc1"
 }
