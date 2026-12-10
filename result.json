@@ -1,10 +1,10 @@
 {
-  "id": "122c4f7a26bf",
+  "id": "3ccbf569d2ac",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T02:50:18Z",
+  "at": "2026-12-10T02:50:51Z",
   "rc": 0,
-  "out": "[task:caf42219aa39] ACTIVATED ??????? AI | TH-AI Passport - Google Chrome\r\n[task:caf42219aa39] ACTIVATED ??????? AI | TH-AI Passport - Google Chrome\r\n[task:4bbf71d1a317] Executed shortcut: f12\r\n[task:4bbf71d1a317] Executed shortcut: f12\r\n[task:f9a4695cfd57] COUNT=4731\r\n[task:f9a4695cfd57] COUNT=4731\r\n",
+  "out": "[task:3a06938360d5] TYPED 228\r\n[task:3a06938360d5] TYPED 228\r\n[task:fe0011155a20] NO\r\n[task:fe0011155a20] NO\r\n",
   "err": "",
-  "seconds": 16.76,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\activate_chrome_class.ps1'\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key f12\nStart-Sleep -Seconds 3\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump_b64_all.ps1'\n"
+  "seconds": 16.92,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\console_type_esc.ps1'\nStart-Sleep -Seconds 4\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\check_modal.ps1'\n"
 }
