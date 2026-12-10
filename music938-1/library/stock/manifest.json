@@ -148081,6 +148081,40 @@
 "at": "2026-12-09T19:12:49+00:00",
 "uses": 0,
 "shard": "bank-0042.tar"
+},
+{
+"id": "st-008933",
+"file": "img/st-008933.webp",
+"title": "2011-365-77 Frettin' (5538771393).jpg",
+"query": "bokeh light",
+"licence": "CC BY 2.0",
+"origin": "Wikimedia Commons",
+"credit": "cogdogblog",
+"source": "https://commons.wikimedia.org/wiki/File:2011-365-77_Frettin%27_(5538771393).jpg",
+"w": 3840,
+"h": 2560,
+"bytes": 1639366,
+"sha": "76e05ee38c78f654001e",
+"at": "2026-12-10T08:58:25+00:00",
+"uses": 0,
+"shard": "bank-0043.tar"
+},
+{
+"id": "st-008934",
+"file": "img/st-008934.webp",
+"title": "Balkans. - Sketch Map of the Balkan Peninsula to illustrate the paper by Noel Buxton - btv1b8444680h.jpg",
+"query": "map paper",
+"licence": "Public domain",
+"origin": "Wikimedia Commons",
+"credit": "",
+"source": "https://commons.wikimedia.org/wiki/File:Balkans._-_Sketch_Map_of_the_Balkan_Peninsula_to_illustrate_the_paper_by_Noel_Buxton_-_btv1b8444680h.jpg",
+"w": 3840,
+"h": 2469,
+"bytes": 2153716,
+"sha": "69296ac497037faa442a",
+"at": "2026-12-10T08:58:56+00:00",
+"uses": 0,
+"shard": "bank-0043.tar"
 }
 ],
 "shards": [
@@ -153566,6 +153600,17 @@
 "st-008930",
 "st-008931",
 "st-008932"
+]
+},
+{
+"name": "bank-0043.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0043.tar",
+"images": 2,
+"bytes": 3799040,
+"at": "2026-12-10T10:22:34+00:00",
+"ids": [
+"st-008933",
+"st-008934"
 ]
 }
 ],
