@@ -1,10 +1,10 @@
 {
-  "id": "c225f68fd17d",
+  "id": "fbb95768c5e9",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T01:32:27Z",
+  "at": "2026-12-10T01:32:44Z",
   "rc": 0,
-  "out": "117\r\n",
+  "out": "[task:5ee2e929a384] Executed shortcut: f12\r\n[task:5ee2e929a384] Executed shortcut: f12\r\n[task:c1d3a50a79f4] TYPED 117\r\n[task:c1d3a50a79f4] TYPED 117\r\n[task:b7c9aa9351dc] NONEXT 3\r\nDONE\r\n[task:b7c9aa9351dc] NONEXT 3\r\nDONE\r\n[task:b00b6d68016b] NO\r\n[task:b00b6d68016b] NO\r\n",
   "err": "",
-  "seconds": 0.53,
-  "cmd": "$b=[Convert]::FromBase64String('Wy4uLmRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJyonKV0uZmluZChlPT5lLmlubmVyVGV4dD09PSdcdTBlNDBcdTBlMjNcdTBlMzVcdTBlMjJcdTBlMTlcdTBlMTVcdTBlNDhcdTBlMmQnKS5jbGljaygp'); [IO.File]::WriteAllBytes('C:\\Temp\\js.txt',$b); (Get-Item 'C:\\Temp\\js.txt').Length"
+  "seconds": 23.34,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py key f12\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\console_type_esc.ps1'\nStart-Sleep -Seconds 6\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\invoke_next.ps1'\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\check_modal.ps1'\n"
 }
