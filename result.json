@@ -1,10 +1,10 @@
 {
-  "id": "41e8daf1951b",
+  "id": "0730826e94b6",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T06:49:14Z",
+  "at": "2026-12-10T06:49:43Z",
   "rc": 0,
-  "out": "[task:135bc601162d] ACTIVATED ??????? AI | TH-AI Passport - Google Chrome\r\n[task:135bc601162d] ACTIVATED ??????? AI | TH-AI Passport - Google Chrome\r\n[task:05447cd2515f] Executed shortcut: end\r\n[task:05447cd2515f] Executed shortcut: end\r\n[task:a01c075762bb] ENABLED=False\r\nOFFSCREEN=True\r\nRECT=886,1901,199x36\r\nPATS=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern\r\n[task:a01c075762bb] ENABLED=False\r\nOFFSCREEN=True\r\nRECT=886,1901,199x36\r\nPATS=InvokePatternIdentifiers.Pattern,ScrollItemPatternIdentifiers.Pattern\r\n",
+  "out": "usage: pc1.py [-h] {tools,schema,call,sh,shot,click,type,key} ...\r\n\r\npositional arguments:\r\n  {tools,schema,call,sh,shot,click,type,key}\r\n\r\noptions:\r\n  -h, --help            show this help message and exit\r\n",
   "err": "",
-  "seconds": 13.09,
-  "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\activate_chrome_class.ps1'; Start-Sleep -Seconds 1; python C:\\Temp\\pc1.py key end; Start-Sleep -Seconds 2; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\btn_state.ps1'"
+  "seconds": 0.72,
+  "cmd": "python C:\\Temp\\pc1.py --help"
 }
