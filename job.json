@@ -1,7 +1,6 @@
 {
-  "id": "bbb3cebc4bf0",
-  "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py click 985 460; Start-Sleep -Seconds 4; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\check_lessons.ps1'",
-  "state": "done",
-  "created": "2026-12-10T03:20:28Z",
-  "doneAt": "2026-12-10T03:20:36Z"
+  "id": "b407cb7324e6",
+  "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\check_modal.ps1'",
+  "state": "pending",
+  "created": "2026-12-10T03:20:51Z"
 }
