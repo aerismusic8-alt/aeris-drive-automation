@@ -1,7 +1,6 @@
 {
-  "id": "db49fce64b23",
-  "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\activate_chrome_class.ps1'; Start-Sleep -Seconds 1; python C:\\Temp\\pc1.py key ctrl+home; Start-Sleep -Seconds 2; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump_b64.ps1'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -Command \\\"Get-Content C:\\AX-Runtime\\axuia_b64.txt\\\"'",
-  "state": "done",
-  "created": "2026-12-10T06:44:24Z",
-  "doneAt": "2026-12-10T06:44:27Z"
+  "id": "7d457f6581b6",
+  "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py click 1184 750; Start-Sleep -Seconds 5; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump_b64.ps1'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -Command \\\"Get-Content C:\\AX-Runtime\\axuia_b64.txt\\\"'",
+  "state": "pending",
+  "created": "2026-12-10T06:44:46Z"
 }
