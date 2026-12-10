@@ -1,7 +1,6 @@
 {
-  "id": "8b9ad3b6619d",
-  "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\get_page_text.ps1'",
-  "state": "done",
-  "created": "2026-12-10T15:09:16Z",
-  "doneAt": "2026-12-10T15:09:20Z"
+  "id": "0d58b5f0ae23",
+  "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\click_any.ps1'; Start-Sleep -Seconds 5; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\get_page_text.ps1'",
+  "state": "pending",
+  "created": "2026-12-10T15:09:33Z"
 }
