@@ -1,6 +1,7 @@
 {
   "id": "4cfb276f3ab1",
   "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\activate_chrome.ps1'\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key ctrl+l\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py type https://de.aipass.net/lms/courses/%E0%B8%99%E0%B8%B3%E0%B9%80%E0%B8%AA%E0%B8%99%E0%B8%AD%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AD%E0%B8%B2%E0%B8%8A%E0%B8%B5%E0%B8%9E%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-ai-course-45/lessons/5\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key enter\nStart-Sleep -Seconds 6\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_url_b64.ps1'\n",
-  "state": "pending",
-  "created": "2026-12-10T00:55:19Z"
+  "state": "done",
+  "created": "2026-12-10T00:55:19Z",
+  "doneAt": "2026-12-10T00:55:20Z"
 }
