@@ -1,7 +1,6 @@
 {
-  "id": "a61cded14998",
-  "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py click 854 908; Start-Sleep -Seconds 4; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\get_page_text.ps1'",
-  "state": "done",
-  "created": "2026-12-10T14:42:31Z",
-  "doneAt": "2026-12-10T14:42:39Z"
+  "id": "bef1ff1842a5",
+  "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\activate_chrome_class.ps1'; python C:\\Temp\\pc1.py click 854 908; Start-Sleep -Seconds 4; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\get_page_text.ps1'",
+  "state": "pending",
+  "created": "2026-12-10T14:43:06Z"
 }
