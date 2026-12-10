@@ -1,6 +1,7 @@
 {
   "id": "893ea5e28c13",
   "cmd": "$b=[Convert]::FromBase64String('77u/QWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25DbGllbnQKQWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25UeXBlcwokd3M9W1dpbmRvd3MuQXV0b21hdGlvbi5BdXRvbWF0aW9uRWxlbWVudF06OlJvb3RFbGVtZW50LkZpbmRBbGwoW1dpbmRvd3MuQXV0b21hdGlvbi5UcmVlU2NvcGVdOjpDaGlsZHJlbixbV2luZG93cy5BdXRvbWF0aW9uLkNvbmRpdGlvbl06OlRydWVDb25kaXRpb24pCmZvcmVhY2goJHcgaW4gJHdzKXsKICAkcD1HZXQtUHJvY2VzcyAtSWQgJHcuQ3VycmVudC5Qcm9jZXNzSWQgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUKICAkcG49aWYoJHApeyRwLlByb2Nlc3NOYW1lfWVsc2V7Jz8nfQogICRuPSR3LkN1cnJlbnQuTmFtZQogICRiPWlmKCRuKXtbQ29udmVydF06OlRvQmFzZTY0U3RyaW5nKFtUZXh0LkVuY29kaW5nXTo6VVRGOC5HZXRCeXRlcygkbikpfWVsc2V7Jyd9CiAgV3JpdGUtT3V0cHV0ICgiV3wkcG58JCgkdy5DdXJyZW50LkNsYXNzTmFtZSl8JGIiKQp9Cg=='); [IO.File]::WriteAllBytes('C:\\Temp\\list_windows2.ps1',$b); $key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\list_windows2.ps1'",
-  "state": "pending",
-  "created": "2026-12-10T14:35:10Z"
+  "state": "done",
+  "created": "2026-12-10T14:35:10Z",
+  "doneAt": "2026-12-10T14:35:15Z"
 }
