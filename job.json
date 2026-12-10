@@ -1,6 +1,7 @@
 {
   "id": "5827274ff5e4",
   "cmd": "& powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\list_windows.ps1",
-  "state": "pending",
-  "created": "2026-12-10T03:16:00Z"
+  "state": "done",
+  "created": "2026-12-10T03:16:00Z",
+  "doneAt": "2026-12-10T03:16:07Z"
 }
