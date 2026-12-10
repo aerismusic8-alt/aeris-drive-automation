@@ -1,10 +1,10 @@
 {
-  "id": "87df6baa03da",
+  "id": "903b0301cda2",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T00:48:03Z",
+  "at": "2026-12-10T00:48:27Z",
   "rc": 0,
-  "out": "[task:318c39fb17e5] Clicked left at (600,1531)\r\n[task:318c39fb17e5] Clicked left at (600,1531)\r\n[task:df17b0f68d14] WIN=??????????????? AI | TH-AI Passport - Google Chrome\r\nURL=de.aipass.net/lms/courses/?????????????????????-ai-course-45?from=home\r\n[task:df17b0f68d14] WIN=??????????????? AI | TH-AI Passport - Google Chrome\r\nURL=de.aipass.net/lms/courses/?????????????????????-ai-course-45?from=home\r\n",
+  "out": "[task:eac501039b40] (no output)\r\n[task:eac501039b40] (no output)\r\n",
   "err": "",
-  "seconds": 7.47,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 600 1531\nStart-Sleep -Seconds 5\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_url_any.ps1'\n"
+  "seconds": 2.01,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
 }
