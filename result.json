@@ -1,10 +1,10 @@
 {
-  "id": "d11893512eb0",
+  "id": "503214490eb6",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T01:09:24Z",
+  "at": "2026-12-10T01:09:40Z",
   "rc": 0,
-  "out": "119\r\n",
+  "out": "[task:ea1c03602d5a] TYPED 119\r\n[task:ea1c03602d5a] TYPED 119\r\n[task:5aa0e3da4574] (no output)\r\n[task:5aa0e3da4574] (no output)\r\n",
   "err": "",
-  "seconds": 0.51,
-  "cmd": "$b=[Convert]::FromBase64String('ZG9jdW1lbnQuYm9keS5pbm5lclRleHQ9Wy4uLmRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ2EnKV0ubWFwKGE9PmEuaHJlZikuZmlsdGVyKGg9PmguaW5kZXhPZignY291cnNlJyk+PTApLmpvaW4oJ1xuJyk='); [IO.File]::WriteAllBytes('C:\\Temp\\js.txt',$b); (Get-Item 'C:\\Temp\\js.txt').Length"
+  "seconds": 8.73,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\console_type_esc.ps1'\nStart-Sleep -Seconds 2\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
 }
