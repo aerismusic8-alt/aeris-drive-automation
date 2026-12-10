@@ -1,10 +1,10 @@
 {
-  "id": "8878d40046aa",
+  "id": "96e6da6bb2b8",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T00:26:54Z",
+  "at": "2026-12-10T00:27:32Z",
   "rc": 0,
-  "out": "[task:a06876960fae] Executed shortcut: ctrl+l\r\n[task:a06876960fae] Executed shortcut: ctrl+l\r\n[task:407dd8ca600c] Typed 21 chars\r\n[task:407dd8ca600c] Typed 21 chars\r\n[task:3bcc8198c049] Executed shortcut: enter\r\n[task:3bcc8198c049] Executed shortcut: enter\r\n[task:953c8f185e8f] WIN=????????????????????? - ????????? Google - Google Chrome\r\nURL=google.com/search?q=?????????????????????&oq=?????????????????????&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBCDE3NjlqMGo0qAIAsAIB&sourceid=chrome&source=chrome.ob&ie=UTF-8\r\n[task:953c8f185e8f] WIN=????????????????????? - ????????? Google - Google Chrome\r\nURL=google.com/search?q=?????????????????????&oq=?????????????????????&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBCDE3NjlqMGo0qAIAsAIB&sourceid=chrome&source=chrome.ob&ie=UTF-8\r\n",
+  "out": "795\r\n",
   "err": "",
-  "seconds": 11.66,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py key ctrl+l\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py type https://de.aipass.net\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key enter\nStart-Sleep -Seconds 6\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_url_any.ps1'\n"
+  "seconds": 0.58,
+  "cmd": "$b=[Convert]::FromBase64String('77u/QWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25DbGllbnQKQWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25UeXBlcwokd2lucyA9IFtXaW5kb3dzLkF1dG9tYXRpb24uQXV0b21hdGlvbkVsZW1lbnRdOjpSb290RWxlbWVudC5GaW5kQWxsKFtXaW5kb3dzLkF1dG9tYXRpb24uVHJlZVNjb3BlXTo6Q2hpbGRyZW4sW1dpbmRvd3MuQXV0b21hdGlvbi5Db25kaXRpb25dOjpUcnVlQ29uZGl0aW9uKQokdGFyZ2V0PSRudWxsCmZvcmVhY2goJHcgaW4gJHdpbnMpeyBpZigkdy5DdXJyZW50LkNsYXNzTmFtZSAtZXEgJ0Nocm9tZV9XaWRnZXRXaW5fMScpeyAkdGFyZ2V0PSR3OyBicmVhayB9IH0KaWYoJG51bGwgLWVxICR0YXJnZXQpeyBXcml0ZS1PdXRwdXQgJ05PV0lOJzsgZXhpdCB9CiRhbGw9JHRhcmdldC5GaW5kQWxsKFtXaW5kb3dzLkF1dG9tYXRpb24uVHJlZVNjb3BlXTo6RGVzY2VuZGFudHMsW1dpbmRvd3MuQXV0b21hdGlvbi5Db25kaXRpb25dOjpUcnVlQ29uZGl0aW9uKQokaT0wCmZvcmVhY2goJGUgaW4gJGFsbCl7CiAgJGkrKwogICRyPSRlLkN1cnJlbnQuQm91bmRpbmdSZWN0YW5nbGUKICAkbGluZT0iRXwkaXwiICsgJGUuQ3VycmVudC5Db250cm9sVHlwZS5Qcm9ncmFtbWF0aWNOYW1lLlJlcGxhY2UoJ0NvbnRyb2xUeXBlLicsJycpICsgInwiICsgJGUuQ3VycmVudC5OYW1lICsgInwiICsgW2ludF0kci5YICsgIiwiICsgW2ludF0kci5ZICsgInwiICsgW2ludF0kci5XaWR0aCArICJ4IiArIFtpbnRdJHIuSGVpZ2h0CiAgV3JpdGUtT3V0cHV0ICRsaW5lCn0K'); [IO.File]::WriteAllBytes('C:\\Temp\\dump_any.ps1',$b); (Get-Item 'C:\\Temp\\dump_any.ps1').Length"
 }
