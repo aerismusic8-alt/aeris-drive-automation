@@ -1,7 +1,6 @@
 {
-  "id": "ba1d94e87f14",
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump_b64_all.ps1'\n",
-  "state": "done",
-  "created": "2026-12-10T02:44:19Z",
-  "doneAt": "2026-12-10T02:44:20Z"
+  "id": "a908aceaf37a",
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia_b64.txt')); $b64.Length",
+  "state": "pending",
+  "created": "2026-12-10T02:44:31Z"
 }
