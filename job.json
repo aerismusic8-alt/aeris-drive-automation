@@ -1,6 +1,7 @@
 {
   "id": "663f6c6f91bd",
   "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\activate_chrome_class.ps1'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\navigate.ps1'; Start-Sleep -Seconds 7; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\click_text.ps1'; Start-Sleep -Seconds 6; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\get_page_text.ps1'",
-  "state": "pending",
-  "created": "2026-12-10T14:40:47Z"
+  "state": "done",
+  "created": "2026-12-10T14:40:47Z",
+  "doneAt": "2026-12-10T14:40:51Z"
 }
