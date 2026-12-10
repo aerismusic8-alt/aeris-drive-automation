@@ -1,10 +1,10 @@
 {
-  "id": "f8a2daf35a99",
+  "id": "ef2c7def46d2",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T00:56:12Z",
+  "at": "2026-12-10T00:56:48Z",
   "rc": 0,
-  "out": "[task:04aab35137ff] NOWIN\r\n[task:04aab35137ff] NOWIN\r\n[task:87313bb7e11f] Executed shortcut: alt+left\r\n[task:87313bb7e11f] Executed shortcut: alt+left\r\n[task:0698c9a08c78] B64=ZGUuYWlwYXNzLm5ldC9sbXMvY291cnNlcy/guJnguLPguYDguKrguJnguK3guYHguJrguJrguKHguLfguK3guK3guLLguIrguLXguJ7guJTguYnguKfguKItYWktY291cnNlLTQ1P2Zyb209aG9tZQ==\r\n[task:0698c9a08c78] B64=ZGUuYWlwYXNzLm5ldC9sbXMvY291cnNlcy/guJnguLPguYDguKrguJnguK3guYHguJrguJrguKHguLfguK3guK3guLLguIrguLXguJ7guJTguYnguKfguKItYWktY291cnNlLTQ1P2Zyb209aG9tZQ==\r\n",
+  "out": "[task:e3f33f15ba48] ACTIVATED\r\n[task:e3f33f15ba48] ACTIVATED\r\n[task:b2909f0658c9] Executed shortcut: ctrl+l\r\n[task:b2909f0658c9] Executed shortcut: ctrl+l\r\n[task:03ab8073d836] Typed 130 chars\r\n[task:03ab8073d836] Typed 130 chars\r\n[task:52f3371e45ca] Executed shortcut: enter\r\n[task:52f3371e45ca] Executed shortcut: enter\r\n[task:629f9d58856a] (no output)\r\n[task:629f9d58856a] (no output)\r\n",
   "err": "",
-  "seconds": 8.67,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\activate_chrome.ps1'\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key alt+left\nStart-Sleep -Seconds 4\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_url_b64.ps1'\n"
+  "seconds": 13.91,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\activate_chrome.ps1'\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key ctrl+l\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py type \"javascript:document.body.innerText=[...document.querySelectorAll('a')].map(a=>a.href).filter(h=>h.indexOf('lesson')>=0).join('\\n')\"\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key enter\nStart-Sleep -Seconds 3\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
 }
