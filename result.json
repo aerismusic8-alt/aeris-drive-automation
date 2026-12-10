@@ -1,10 +1,10 @@
 {
-  "id": "c1a87ee11ea6",
+  "id": "9dd60e50d389",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T03:16:46Z",
+  "at": "2026-12-10T03:17:06Z",
   "rc": 0,
-  "out": "",
+  "out": "\r\nProcessName   Id\r\n-----------   --\r\nexplorer    3272\r\n\r\n\r\n\r\n SESSIONNAME               USERNAME                 ID  STATE   TYPE        DEVICE \r\n>services                                            0  Disc                        \r\n console                   User                      1  Active                      \r\n rdp-tcp                                         65536  Listen                      \r\n\r\n",
   "err": "",
-  "seconds": 0.64,
-  "cmd": "Add-Type -AssemblyName UIAutomationClient; Add-Type -AssemblyName UIAutomationTypes; $ws=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Children,[Windows.Automation.Condition]::TrueCondition); foreach($w in $ws){ Write-Output ($w.Current.ClassName + '|' + $w.Current.Name) }"
+  "seconds": 0.92,
+  "cmd": "Get-Process explorer,LogonUI -ErrorAction SilentlyContinue | Select-Object ProcessName,Id | Format-Table -AutoSize | Out-String; query session 2>&1 | Out-String"
 }
