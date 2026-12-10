@@ -1,10 +1,10 @@
 {
-  "id": "e9e4458d5369",
+  "id": "e8d4cd5aaca5",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T01:15:04Z",
+  "at": "2026-12-10T01:15:34Z",
   "rc": 0,
-  "out": "[task:1e87e22868cf] TYPED 117\r\n[task:1e87e22868cf] TYPED 117\r\n[task:02bfec63396b] B64=ZGUuYWlwYXNzLm5ldC9sbXMvbGVzc29uLzQ1Lzc0NTIyYmExLWM5OGYtNDZlYy1iMWZhLWExOTY5MzQxZmQ1ZT9lbnJvbGxtZW50SWQ9OWM2NGJkMmQtNGE1ZS00Zjk4LTllNzItMzY3NzVjMTljNTkx\r\n[task:02bfec63396b] B64=ZGUuYWlwYXNzLm5ldC9sbXMvbGVzc29uLzQ1Lzc0NTIyYmExLWM5OGYtNDZlYy1iMWZhLWExOTY5MzQxZmQ1ZT9lbnJvbGxtZW50SWQ9OWM2NGJkMmQtNGE1ZS00Zjk4LTllNzItMzY3NzVjMTljNTkx\r\n",
+  "out": "[task:b4364c3ca3d1] (no output)\r\n[task:b4364c3ca3d1] (no output)\r\n",
   "err": "",
-  "seconds": 14.53,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\console_type_esc.ps1'\nStart-Sleep -Seconds 5\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_url_b64.ps1'\n"
+  "seconds": 6.6,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
 }
