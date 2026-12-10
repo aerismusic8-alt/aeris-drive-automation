@@ -1,10 +1,10 @@
 {
-  "id": "0bca39efe67c",
+  "id": "8c2527965d1d",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T02:38:36Z",
+  "at": "2026-12-10T02:39:00Z",
   "rc": 0,
-  "out": "[task:0d50af77000e] Clicked left at (990,360)\r\n[task:0d50af77000e] Clicked left at (990,360)\r\n[task:88f292146f43] WIN=??????? AI | TH-AI Passport - Google Chrome\r\nURL=de.aipass.net/lms/lesson/45/74522ba1-c98f-46ec-b1fa-a1969341fd5e?enrollmentId=9c64bd2d-4a5e-4f98-9e72-36775c19c591\r\n[task:88f292146f43] WIN=??????? AI | TH-AI Passport - Google Chrome\r\nURL=de.aipass.net/lms/lesson/45/74522ba1-c98f-46ec-b1fa-a1969341fd5e?enrollmentId=9c64bd2d-4a5e-4f98-9e72-36775c19c591\r\n",
+  "out": "1181\r\n",
   "err": "",
-  "seconds": 7.77,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 990 360\nStart-Sleep -Seconds 5\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_url_any.ps1'\n"
+  "seconds": 0.54,
+  "cmd": "$b=[Convert]::FromBase64String('77u/QWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25DbGllbnQKQWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25UeXBlcwokd2lucyA9IFtXaW5kb3dzLkF1dG9tYXRpb24uQXV0b21hdGlvbkVsZW1lbnRdOjpSb290RWxlbWVudC5GaW5kQWxsKFtXaW5kb3dzLkF1dG9tYXRpb24uVHJlZVNjb3BlXTo6Q2hpbGRyZW4sW1dpbmRvd3MuQXV0b21hdGlvbi5Db25kaXRpb25dOjpUcnVlQ29uZGl0aW9uKQokdGFyZ2V0PSRudWxsCmZvcmVhY2goJHcgaW4gJHdpbnMpeyBpZigkdy5DdXJyZW50LkNsYXNzTmFtZSAtZXEgJ0Nocm9tZV9XaWRnZXRXaW5fMScpeyAkdGFyZ2V0PSR3OyBicmVhayB9IH0KaWYoJG51bGwgLWVxICR0YXJnZXQpeyBXcml0ZS1PdXRwdXQgJ05PV0lOJzsgZXhpdCB9CiRhbGw9JHRhcmdldC5GaW5kQWxsKFtXaW5kb3dzLkF1dG9tYXRpb24uVHJlZVNjb3BlXTo6RGVzY2VuZGFudHMsW1dpbmRvd3MuQXV0b21hdGlvbi5Db25kaXRpb25dOjpUcnVlQ29uZGl0aW9uKQokb3V0PU5ldy1PYmplY3QgU3lzdGVtLkNvbGxlY3Rpb25zLkdlbmVyaWMuTGlzdFtzdHJpbmddCmZvcmVhY2goJGUgaW4gJGFsbCl7CiAgJGN0PSRlLkN1cnJlbnQuQ29udHJvbFR5cGUuUHJvZ3JhbW1hdGljTmFtZQogIGlmKCRjdCAtZXEgJ0NvbnRyb2xUeXBlLkJ1dHRvbicgLW9yICRjdCAtZXEgJ0NvbnRyb2xUeXBlLkh5cGVybGluaycgLW9yICRjdCAtZXEgJ0NvbnRyb2xUeXBlLkxpc3RJdGVtJyAtb3IgJGN0IC1lcSAnQ29udHJvbFR5cGUuVGFiSXRlbScgLW9yICRjdCAtZXEgJ0NvbnRyb2xUeXBlLlRleHQnIC1vciAkY3QgLWVxICdDb250cm9sVHlwZS5FZGl0Jyl7CiAgICAkbj0kZS5DdXJyZW50Lk5hbWUKICAgIGlmKCRuKXsKICAgICAgJGI9W0NvbnZlcnRdOjpUb0Jhc2U2NFN0cmluZyhbVGV4dC5FbmNvZGluZ106OlVURjguR2V0Qnl0ZXMoJG4pKQogICAgICAkcj0kZS5DdXJyZW50LkJvdW5kaW5nUmVjdGFuZ2xlCiAgICAgICRvdXQuQWRkKCIkY3R8JGJ8JChbaW50XSRyLlgpLCQoW2ludF0kci5ZKXwkKFtpbnRdJHIuV2lkdGgpeCQoW2ludF0kci5IZWlnaHQpIikKICAgIH0KICB9Cn0KW0lPLkZpbGVdOjpXcml0ZUFsbExpbmVzKCdDOlxBWC1SdW50aW1lXGF4dWlhX2I2NC50eHQnLCRvdXQpCldyaXRlLU91dHB1dCAoIkNPVU5UPSIgKyAkb3V0LkNvdW50KQo='); [IO.File]::WriteAllBytes('C:\\Temp\\dump_b64_all.ps1',$b); (Get-Item 'C:\\Temp\\dump_b64_all.ps1').Length"
 }
