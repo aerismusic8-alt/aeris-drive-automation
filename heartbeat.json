@@ -1,7 +1,7 @@
 {
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T00:59:59Z",
-  "status": "DONE 39a637da2b4e rc=0",
-  "uptime_s": 490131,
+  "at": "2026-12-10T01:00:27Z",
+  "status": "REPORT_FAILED=HTTPError: HTTP Error 409: Conflict",
+  "uptime_s": 490159,
   "branch": "ax-pc1"
 }
