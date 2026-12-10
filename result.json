@@ -1,10 +1,10 @@
 {
-  "id": "958f8d6b8f57",
+  "id": "cb0f8458d548",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T02:49:08Z",
+  "at": "2026-12-10T02:49:45Z",
   "rc": 0,
-  "out": "[task:4647ee181bb5] Executed shortcut: ctrl+shift+j\r\n[task:4647ee181bb5] Executed shortcut: ctrl+shift+j\r\n[task:1809ca0917cb] NOPROMPT\r\n[task:1809ca0917cb] NOPROMPT\r\n[task:8387bb506e9a] COUNT=757\r\n[task:8387bb506e9a] COUNT=757\r\n",
+  "out": "[task:d77a74a90de4] | Shell_TrayWnd\r\ngemini-code-1793005379640.txt - Notepad | Notepad\r\n??????? AI | TH-AI Passport - Google Chrome | Chrome_WidgetWin_1\r\nProgram Manager | Progman\r\n[task:d77a74a90de4] | Shell_TrayWnd\r\ngemini-code-1793005379640.txt - Notepad | Notepad\r\n??????? AI | TH-AI Passport - Google Chrome | Chrome_WidgetWin_1\r\nProgram Manager | Progman\r\n",
   "err": "",
-  "seconds": 11.99,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py key ctrl+shift+j\nStart-Sleep -Seconds 3\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\console_type_esc.ps1'\nStart-Sleep -Seconds 4\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump_b64_all.ps1'\n"
+  "seconds": 1.83,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\list_windows.ps1'\n"
 }
