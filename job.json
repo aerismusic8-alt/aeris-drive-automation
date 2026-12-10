@@ -1,6 +1,7 @@
 {
   "id": "9dd60e50d389",
   "cmd": "Get-Process explorer,LogonUI -ErrorAction SilentlyContinue | Select-Object ProcessName,Id | Format-Table -AutoSize | Out-String; query session 2>&1 | Out-String",
-  "state": "pending",
-  "created": "2026-12-10T03:17:03Z"
+  "state": "done",
+  "created": "2026-12-10T03:17:03Z",
+  "doneAt": "2026-12-10T03:17:06Z"
 }
