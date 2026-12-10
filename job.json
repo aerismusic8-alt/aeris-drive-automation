@@ -1,6 +1,7 @@
 {
   "id": "2ba880640b15",
   "cmd": "Get-Process chrome,msedge -ErrorAction SilentlyContinue | Select-Object ProcessName,Id,MainWindowTitle | Format-Table -AutoSize | Out-String",
-  "state": "pending",
-  "created": "2026-12-10T03:16:21Z"
+  "state": "done",
+  "created": "2026-12-10T03:16:21Z",
+  "doneAt": "2026-12-10T03:16:27Z"
 }
