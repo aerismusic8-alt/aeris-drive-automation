@@ -1,10 +1,10 @@
 {
-  "id": "5827274ff5e4",
+  "id": "2ba880640b15",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T03:16:07Z",
+  "at": "2026-12-10T03:16:27Z",
   "rc": 0,
-  "out": "",
+  "out": "\r\nProcessName    Id MainWindowTitle\r\n-----------    -- ---------------\r\nchrome        388                \r\nchrome       7288                \r\nchrome       7556                \r\nchrome       7908                \r\nchrome       8100                \r\nchrome       8836                \r\nchrome       8936                \r\nchrome      10056                \r\nchrome      10560                \r\nchrome      14776                \r\nchrome      16804                \r\nchrome      18592                \r\nchrome      19792                \r\nchrome      20488                \r\nchrome      21176                \r\nchrome      21468                \r\nchrome      21772                \r\nchrome      29172                \r\nchrome      29428                \r\nmsedge       1292                \r\nmsedge       1316                \r\nmsedge       2920                \r\nmsedge      19172                \r\nmsedge      25156                \r\nmsedge      25624                \r\nmsedge      29100                \r\n\r\n\r\n\r\n",
   "err": "",
-  "seconds": 4.78,
-  "cmd": "& powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\list_windows.ps1"
+  "seconds": 0.87,
+  "cmd": "Get-Process chrome,msedge -ErrorAction SilentlyContinue | Select-Object ProcessName,Id,MainWindowTitle | Format-Table -AutoSize | Out-String"
 }
