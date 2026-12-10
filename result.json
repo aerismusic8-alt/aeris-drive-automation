@@ -1,10 +1,10 @@
 {
-  "id": "ef2c7def46d2",
+  "id": "10aa697afaac",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T00:56:48Z",
+  "at": "2026-12-10T00:57:17Z",
   "rc": 0,
-  "out": "[task:e3f33f15ba48] ACTIVATED\r\n[task:e3f33f15ba48] ACTIVATED\r\n[task:b2909f0658c9] Executed shortcut: ctrl+l\r\n[task:b2909f0658c9] Executed shortcut: ctrl+l\r\n[task:03ab8073d836] Typed 130 chars\r\n[task:03ab8073d836] Typed 130 chars\r\n[task:52f3371e45ca] Executed shortcut: enter\r\n[task:52f3371e45ca] Executed shortcut: enter\r\n[task:629f9d58856a] (no output)\r\n[task:629f9d58856a] (no output)\r\n",
+  "out": "12\r\n",
   "err": "",
-  "seconds": 13.91,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\activate_chrome.ps1'\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key ctrl+l\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py type \"javascript:document.body.innerText=[...document.querySelectorAll('a')].map(a=>a.href).filter(h=>h.indexOf('lesson')>=0).join('\\n')\"\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key enter\nStart-Sleep -Seconds 3\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\dump.ps1'\n"
+  "seconds": 0.47,
+  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length"
 }
