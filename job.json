@@ -1,7 +1,6 @@
 {
-  "id": "8d7150fb1f01",
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Substring(225000,888)",
-  "state": "done",
-  "created": "2026-12-10T01:20:15Z",
-  "doneAt": "2026-12-10T01:20:22Z"
+  "id": "18212687dc16",
+  "cmd": "$b=[Convert]::FromBase64String('ZG9jdW1lbnQuYm9keS5pbm5lclRleHQ9Wy4uLmRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ2J1dHRvbicpXS5tYXAoYj0+Yi5pbm5lclRleHQpLmpvaW4oJyB8ICcp'); [IO.File]::WriteAllBytes('C:\\Temp\\js.txt',$b); (Get-Item 'C:\\Temp\\js.txt').Length",
+  "state": "pending",
+  "created": "2026-12-10T01:20:34Z"
 }
