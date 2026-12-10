@@ -1,5 +1,24 @@
 {
- "at": "2026-12-10T05:23:57+00:00",
- "findings": [],
- "green": true
+ "at": "2026-12-10T19:52:13+00:00",
+ "findings": [
+  {
+   "key": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
+   "severity": 0,
+   "what": "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/48618985041 at 2026-12-10T18:41:42Z"
+  },
+  {
+   "key": "rails:silent:AX Facebook Page (weekly read + plan)",
+   "severity": 0,
+   "what": "AX Facebook Page (weekly read + plan) has not fired for 73h",
+   "detail": "its recent habit is every 24h — last run 2026-12-07T19:04:01Z"
+  },
+  {
+   "key": "silence:stale-reading",
+   "severity": 1,
+   "what": "the silence check is reading a 20h-old snapshot",
+   "detail": "a publish after 2026-12-09T23:37:01+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
+  }
+ ],
+ "green": false
 }

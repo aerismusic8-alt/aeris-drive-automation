@@ -117,3 +117,5 @@
 {"at": "2026-12-10T14:58:47+00:00", "event": "ordered", "gap": "board-dark"}
 {"at": "2026-12-10T14:58:47+00:00", "event": "ordered", "gap": "board-dark"}
 {"at": "2026-12-10T14:58:48+00:00", "event": "auth-expired", "gap": "board-dark"}
+{"at": "2026-12-10T19:52:13+00:00", "event": "ordered", "gap": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)"}
+{"at": "2026-12-10T19:52:13+00:00", "event": "auth-expired", "gap": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)"}
