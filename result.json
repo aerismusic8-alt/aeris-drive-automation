@@ -1,10 +1,10 @@
 {
-  "id": "d7b281af10d9",
+  "id": "d11893512eb0",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T01:09:08Z",
+  "at": "2026-12-10T01:09:24Z",
   "rc": 0,
-  "out": "seC4geC4qeC4sCBBSSAvIFRILUFJIFBhc3Nwb3J0fDU4NCw1NzR8MjQzeDMwNQpFfDIyNXxUZXh0fEEyfDQ3Myw0MzR8MjB4MjYKRXwyMjZ8QnV0dG9ufFRhYiBzZWFyY2h8NDgzLDMyMXwyOHgyOApFfDIyN3xUYWJJdGVtfOC5gOC4o+C4teC4ouC4meC4o+C4ueC5ieC5geC4peC4sOC4nuC4seC4kuC4meC4suC4l+C4seC4geC4qeC4sCBBSSAvIFRILUFJIFBhc3Nwb3J0fDYxOSwzMjJ8MjU2eDQxCkV8MjI4fEJ1dHRvbnxDbG9zZXw3MjAsMzIxfDI2eDI2CkV8MjI5fEJ1dHRvbnxOZXcgVGFifDc1NSwzMjJ8Mjh4NDEKRXwyMzB8QnV0dG9ufE9wZW4gR2VtaW5pIGluIENocm9tZXwxMDUyLDMyMXwxMjB4NDA=\r\n",
+  "out": "119\r\n",
   "err": "",
-  "seconds": 0.46,
-  "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Substring(30000,460)"
+  "seconds": 0.51,
+  "cmd": "$b=[Convert]::FromBase64String('ZG9jdW1lbnQuYm9keS5pbm5lclRleHQ9Wy4uLmRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ2EnKV0ubWFwKGE9PmEuaHJlZikuZmlsdGVyKGg9PmguaW5kZXhPZignY291cnNlJyk+PTApLmpvaW4oJ1xuJyk='); [IO.File]::WriteAllBytes('C:\\Temp\\js.txt',$b); (Get-Item 'C:\\Temp\\js.txt').Length"
 }
