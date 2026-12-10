@@ -1,10 +1,10 @@
 {
-  "id": "5b04256d3f96",
+  "id": "70766851f511",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T00:45:37Z",
+  "at": "2026-12-10T00:45:55Z",
   "rc": 0,
-  "out": "[task:77b8f2e6b57c] ControlType.Text|525|322,686|22x19\r\nControlType.Text| |343,686|4x19\r\nControlType.Text|?????|346,686|36x19\r\nControlType.Image|????????????????????? AI|303,674|201x200\r\nControlType.Text|????????????????????? AI|315,886|177x48\r\nControlType.ProgressBar||315,976|177x8\r\nControlType.Image|Duration|315,990|17x16\r\nControlType.Text|27 ????|339,986|44x23\r\n[task:77b8f2e6b57c] ControlType.Text|525|322,686|22x19\r\nControlType.Text| |343,686|4x19\r\nControlType.Text|?????|346,686|36x19\r\nControlType.Image|????????????????????? AI|303,674|201x200\r\nControlType.Text|????????????????????? AI|315,886|177x48\r\nControlType.ProgressBar||315,976|177x8\r\nControlType.Image|Duration|315,990|17x16\r\nControlType.Text|27 ????|339,986|44x23\r\n",
+  "out": "[task:d5aeb61bdf30] Clicked left at (403,774)\r\n[task:d5aeb61bdf30] Clicked left at (403,774)\r\n[task:cd5e47a788d7] WIN=??????????????? AI | TH-AI Passport - Google Chrome\r\nURL=de.aipass.net/lms/courses/?????????????????????-ai-course-45?from=home\r\n[task:cd5e47a788d7] WIN=??????????????? AI | TH-AI Passport - Google Chrome\r\nURL=de.aipass.net/lms/courses/?????????????????????-ai-course-45?from=home\r\n",
   "err": "",
-  "seconds": 2.42,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\card_subtree.ps1'\n"
+  "seconds": 8.19,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py click 403 774\nStart-Sleep -Seconds 5\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_url_any.ps1'\n"
 }
