@@ -1,10 +1,10 @@
 {
-  "id": "f086c585480f",
+  "id": "ebf4131a7c26",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T01:29:08Z",
+  "at": "2026-12-10T01:29:36Z",
   "rc": 0,
-  "out": "[task:5127b6788090] | Shell_TrayWnd\r\n??????? AI | TH-AI Passport - Google Chrome | Chrome_WidgetWin_1\r\nProgram Manager | Progman\r\n[task:5127b6788090] | Shell_TrayWnd\r\n??????? AI | TH-AI Passport - Google Chrome | Chrome_WidgetWin_1\r\nProgram Manager | Progman\r\n",
+  "out": "121\r\n",
   "err": "",
-  "seconds": 2.01,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\list_windows.ps1'\n"
+  "seconds": 0.54,
+  "cmd": "$b=[Convert]::FromBase64String('ZG9jdW1lbnQuYm9keS5pbm5lclRleHQ9cGVyZm9ybWFuY2UuZ2V0RW50cmllc0J5VHlwZSgncmVzb3VyY2UnKS5tYXAocj0+ci5uYW1lKS5maWx0ZXIobj0+bi5pbmRleE9mKCdhcGknKT49MCkuam9pbignXG4nKQ=='); [IO.File]::WriteAllBytes('C:\\Temp\\js.txt',$b); (Get-Item 'C:\\Temp\\js.txt').Length"
 }
