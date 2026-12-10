@@ -1,6 +1,7 @@
 {
   "id": "96e6da6bb2b8",
   "cmd": "$b=[Convert]::FromBase64String('77u/QWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25DbGllbnQKQWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25UeXBlcwokd2lucyA9IFtXaW5kb3dzLkF1dG9tYXRpb24uQXV0b21hdGlvbkVsZW1lbnRdOjpSb290RWxlbWVudC5GaW5kQWxsKFtXaW5kb3dzLkF1dG9tYXRpb24uVHJlZVNjb3BlXTo6Q2hpbGRyZW4sW1dpbmRvd3MuQXV0b21hdGlvbi5Db25kaXRpb25dOjpUcnVlQ29uZGl0aW9uKQokdGFyZ2V0PSRudWxsCmZvcmVhY2goJHcgaW4gJHdpbnMpeyBpZigkdy5DdXJyZW50LkNsYXNzTmFtZSAtZXEgJ0Nocm9tZV9XaWRnZXRXaW5fMScpeyAkdGFyZ2V0PSR3OyBicmVhayB9IH0KaWYoJG51bGwgLWVxICR0YXJnZXQpeyBXcml0ZS1PdXRwdXQgJ05PV0lOJzsgZXhpdCB9CiRhbGw9JHRhcmdldC5GaW5kQWxsKFtXaW5kb3dzLkF1dG9tYXRpb24uVHJlZVNjb3BlXTo6RGVzY2VuZGFudHMsW1dpbmRvd3MuQXV0b21hdGlvbi5Db25kaXRpb25dOjpUcnVlQ29uZGl0aW9uKQokaT0wCmZvcmVhY2goJGUgaW4gJGFsbCl7CiAgJGkrKwogICRyPSRlLkN1cnJlbnQuQm91bmRpbmdSZWN0YW5nbGUKICAkbGluZT0iRXwkaXwiICsgJGUuQ3VycmVudC5Db250cm9sVHlwZS5Qcm9ncmFtbWF0aWNOYW1lLlJlcGxhY2UoJ0NvbnRyb2xUeXBlLicsJycpICsgInwiICsgJGUuQ3VycmVudC5OYW1lICsgInwiICsgW2ludF0kci5YICsgIiwiICsgW2ludF0kci5ZICsgInwiICsgW2ludF0kci5XaWR0aCArICJ4IiArIFtpbnRdJHIuSGVpZ2h0CiAgV3JpdGUtT3V0cHV0ICRsaW5lCn0K'); [IO.File]::WriteAllBytes('C:\\Temp\\dump_any.ps1',$b); (Get-Item 'C:\\Temp\\dump_any.ps1').Length",
-  "state": "pending",
-  "created": "2026-12-10T00:27:26Z"
+  "state": "done",
+  "created": "2026-12-10T00:27:26Z",
+  "doneAt": "2026-12-10T00:27:32Z"
 }
