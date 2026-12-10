@@ -1,6 +1,7 @@
 {
   "id": "d54fd79482e3",
   "cmd": "$b=[Convert]::FromBase64String('ZG9jdW1lbnQuYm9keS5pbm5lclRleHQ9J1BBU1RFT0sn'); [IO.File]::WriteAllBytes('C:\\Temp\\js.txt',$b); (Get-Item 'C:\\Temp\\js.txt').Length",
-  "state": "pending",
-  "created": "2026-12-10T01:04:36Z"
+  "state": "done",
+  "created": "2026-12-10T01:04:36Z",
+  "doneAt": "2026-12-10T01:04:47Z"
 }
