@@ -1,6 +1,7 @@
 {
   "id": "476aacac80a3",
   "cmd": "$b64=[Convert]::ToBase64String([IO.File]::ReadAllBytes('C:\\AX-Runtime\\axuia.txt')); $b64.Length",
-  "state": "pending",
-  "created": "2026-12-10T00:12:04Z"
+  "state": "done",
+  "created": "2026-12-10T00:12:04Z",
+  "doneAt": "2026-12-10T00:12:12Z"
 }
