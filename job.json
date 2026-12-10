@@ -1,7 +1,6 @@
 {
-  "id": "f4a7ab98d52e",
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\list_windows.ps1'\n",
-  "state": "done",
-  "created": "2026-12-10T00:57:48Z",
-  "doneAt": "2026-12-10T00:57:51Z"
+  "id": "d6c8ec17078f",
+  "cmd": "$b=[Convert]::FromBase64String('77u/QWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25DbGllbnQKQWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25UeXBlcwpBZGQtVHlwZSAtQXNzZW1ibHlOYW1lIFN5c3RlbS5XaW5kb3dzLkZvcm1zCiR3aW5zID0gW1dpbmRvd3MuQXV0b21hdGlvbi5BdXRvbWF0aW9uRWxlbWVudF06OlJvb3RFbGVtZW50LkZpbmRBbGwoW1dpbmRvd3MuQXV0b21hdGlvbi5UcmVlU2NvcGVdOjpDaGlsZHJlbixbV2luZG93cy5BdXRvbWF0aW9uLkNvbmRpdGlvbl06OlRydWVDb25kaXRpb24pCiR0YXJnZXQ9JG51bGwKZm9yZWFjaCgkdyBpbiAkd2lucyl7IGlmKCR3LkN1cnJlbnQuQ2xhc3NOYW1lIC1lcSAnQ2hyb21lX1dpZGdldFdpbl8xJyAtYW5kICR3LkN1cnJlbnQuTmFtZSAtbGlrZSAnKlRILUFJIFBhc3Nwb3J0KicpeyAkdGFyZ2V0PSR3OyBicmVhayB9IH0KaWYoJG51bGwgLWVxICR0YXJnZXQpeyBXcml0ZS1PdXRwdXQgJ05PV0lOJzsgZXhpdCB9CiRhbGw9JHRhcmdldC5GaW5kQWxsKFtXaW5kb3dzLkF1dG9tYXRpb24uVHJlZVNjb3BlXTo6RGVzY2VuZGFudHMsW1dpbmRvd3MuQXV0b21hdGlvbi5Db25kaXRpb25dOjpUcnVlQ29uZGl0aW9uKQokcHJvbXB0PSRudWxsCmZvcmVhY2goJGUgaW4gJGFsbCl7CiAgaWYoJGUuQ3VycmVudC5Db250cm9sVHlwZS5Qcm9ncmFtbWF0aWNOYW1lIC1lcSAnQ29udHJvbFR5cGUuRWRpdCcgLWFuZCAkZS5DdXJyZW50Lk5hbWUgLWVxICdDb25zb2xlIHByb21wdCcpeyAkcHJvbXB0PSRlOyBicmVhayB9Cn0KaWYoJG51bGwgLWVxICRwcm9tcHQpeyBXcml0ZS1PdXRwdXQgJ05PUFJPTVBUJzsgZXhpdCB9CnRyeXsgJHByb21wdC5TZXRGb2N1cygpIH1jYXRjaHsgV3JpdGUtT3V0cHV0ICgnRk9DVVNFUlIgJyArICRfLkV4Y2VwdGlvbi5NZXNzYWdlKSB9ClN0YXJ0LVNsZWVwIC1NaWxsaXNlY29uZHMgNTAwCltTeXN0ZW0uV2luZG93cy5Gb3Jtcy5TZW5kS2V5c106OlNlbmRXYWl0KCIxKzF7RU5URVJ9IikKV3JpdGUtT3V0cHV0ICdTRU5UJwo='); [IO.File]::WriteAllBytes('C:\\Temp\\console_test.ps1',$b); (Get-Item 'C:\\Temp\\console_test.ps1').Length",
+  "state": "pending",
+  "created": "2026-12-10T00:58:12Z"
 }
