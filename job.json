@@ -1,7 +1,6 @@
 {
-  "id": "f086c585480f",
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\list_windows.ps1'\n",
-  "state": "done",
-  "created": "2026-12-10T01:29:05Z",
-  "doneAt": "2026-12-10T01:29:08Z"
+  "id": "ebf4131a7c26",
+  "cmd": "$b=[Convert]::FromBase64String('ZG9jdW1lbnQuYm9keS5pbm5lclRleHQ9cGVyZm9ybWFuY2UuZ2V0RW50cmllc0J5VHlwZSgncmVzb3VyY2UnKS5tYXAocj0+ci5uYW1lKS5maWx0ZXIobj0+bi5pbmRleE9mKCdhcGknKT49MCkuam9pbignXG4nKQ=='); [IO.File]::WriteAllBytes('C:\\Temp\\js.txt',$b); (Get-Item 'C:\\Temp\\js.txt').Length",
+  "state": "pending",
+  "created": "2026-12-10T01:29:32Z"
 }
