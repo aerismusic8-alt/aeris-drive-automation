@@ -1,10 +1,10 @@
 {
-  "id": "f2c0ed1874df",
+  "id": "0e3b9a2485bd",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T01:00:22Z",
+  "at": "2026-12-10T01:00:39Z",
   "rc": 0,
-  "out": "1191\r\n",
+  "out": "41\r\n",
   "err": "",
-  "seconds": 0.57,
-  "cmd": "$b=[Convert]::FromBase64String('77u/QWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25DbGllbnQKQWRkLVR5cGUgLUFzc2VtYmx5TmFtZSBVSUF1dG9tYXRpb25UeXBlcwpBZGQtVHlwZSAtQXNzZW1ibHlOYW1lIFN5c3RlbS5XaW5kb3dzLkZvcm1zCiRqcyA9IFtJTy5GaWxlXTo6UmVhZEFsbFRleHQoJ0M6XFRlbXBcanMudHh0JywgW1RleHQuRW5jb2RpbmddOjpVVEY4KQokd2lucyA9IFtXaW5kb3dzLkF1dG9tYXRpb24uQXV0b21hdGlvbkVsZW1lbnRdOjpSb290RWxlbWVudC5GaW5kQWxsKFtXaW5kb3dzLkF1dG9tYXRpb24uVHJlZVNjb3BlXTo6Q2hpbGRyZW4sW1dpbmRvd3MuQXV0b21hdGlvbi5Db25kaXRpb25dOjpUcnVlQ29uZGl0aW9uKQokdGFyZ2V0PSRudWxsCmZvcmVhY2goJHcgaW4gJHdpbnMpeyBpZigkdy5DdXJyZW50LkNsYXNzTmFtZSAtZXEgJ0Nocm9tZV9XaWRnZXRXaW5fMScpeyAkdGFyZ2V0PSR3OyBicmVhayB9IH0KaWYoJG51bGwgLWVxICR0YXJnZXQpeyBXcml0ZS1PdXRwdXQgJ05PV0lOJzsgZXhpdCB9CiRhbGw9JHRhcmdldC5GaW5kQWxsKFtXaW5kb3dzLkF1dG9tYXRpb24uVHJlZVNjb3BlXTo6RGVzY2VuZGFudHMsW1dpbmRvd3MuQXV0b21hdGlvbi5Db25kaXRpb25dOjpUcnVlQ29uZGl0aW9uKQokcHJvbXB0PSRudWxsCmZvcmVhY2goJGUgaW4gJGFsbCl7CiAgaWYoJGUuQ3VycmVudC5Db250cm9sVHlwZS5Qcm9ncmFtbWF0aWNOYW1lIC1lcSAnQ29udHJvbFR5cGUuRWRpdCcgLWFuZCAkZS5DdXJyZW50Lk5hbWUgLWVxICdDb25zb2xlIHByb21wdCcpeyAkcHJvbXB0PSRlOyBicmVhayB9Cn0KaWYoJG51bGwgLWVxICRwcm9tcHQpeyBXcml0ZS1PdXRwdXQgJ05PUFJPTVBUJzsgZXhpdCB9CnRyeXsgJHByb21wdC5TZXRGb2N1cygpIH1jYXRjaHsgV3JpdGUtT3V0cHV0ICgnRk9DVVNFUlIgJyArICRfLkV4Y2VwdGlvbi5NZXNzYWdlKSB9ClN0YXJ0LVNsZWVwIC1NaWxsaXNlY29uZHMgMzAwClNldC1DbGlwYm9hcmQgLVZhbHVlICRqcwpTdGFydC1TbGVlcCAtTWlsbGlzZWNvbmRzIDMwMApbU3lzdGVtLldpbmRvd3MuRm9ybXMuU2VuZEtleXNdOjpTZW5kV2FpdCgiXnYiKQpTdGFydC1TbGVlcCAtTWlsbGlzZWNvbmRzIDUwMApbU3lzdGVtLldpbmRvd3MuRm9ybXMuU2VuZEtleXNdOjpTZW5kV2FpdCgie0VOVEVSfSIpCldyaXRlLU91dHB1dCAoJ1BBU1RFRCAnICsgJGpzLkxlbmd0aCkK'); [IO.File]::WriteAllBytes('C:\\Temp\\console_run.ps1',$b); (Get-Item 'C:\\Temp\\console_run.ps1').Length"
+  "seconds": 0.97,
+  "cmd": "$b=[Convert]::FromBase64String('bG9jYXRpb24uaHJlZj0naHR0cHM6Ly9kZS5haXBhc3MubmV0L2xtcyc='); [IO.File]::WriteAllBytes('C:\\Temp\\js.txt',$b); (Get-Item 'C:\\Temp\\js.txt').Length"
 }
