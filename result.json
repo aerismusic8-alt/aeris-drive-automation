@@ -1,10 +1,10 @@
 {
-  "id": "3ed3a3fda479",
+  "id": "8878d40046aa",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-10T00:26:36Z",
+  "at": "2026-12-10T00:26:54Z",
   "rc": 0,
-  "out": "[task:6edba4564858] WIN=??????????????? ??? ???? ??? - Google Chrome\r\nURL=aipass.go.th\r\n[task:6edba4564858] WIN=??????????????? ??? ???? ??? - Google Chrome\r\nURL=aipass.go.th\r\n",
+  "out": "[task:a06876960fae] Executed shortcut: ctrl+l\r\n[task:a06876960fae] Executed shortcut: ctrl+l\r\n[task:407dd8ca600c] Typed 21 chars\r\n[task:407dd8ca600c] Typed 21 chars\r\n[task:3bcc8198c049] Executed shortcut: enter\r\n[task:3bcc8198c049] Executed shortcut: enter\r\n[task:953c8f185e8f] WIN=????????????????????? - ????????? Google - Google Chrome\r\nURL=google.com/search?q=?????????????????????&oq=?????????????????????&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBCDE3NjlqMGo0qAIAsAIB&sourceid=chrome&source=chrome.ob&ie=UTF-8\r\n[task:953c8f185e8f] WIN=????????????????????? - ????????? Google - Google Chrome\r\nURL=google.com/search?q=?????????????????????&oq=?????????????????????&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBCDE3NjlqMGo0qAIAsAIB&sourceid=chrome&source=chrome.ob&ie=UTF-8\r\n",
   "err": "",
-  "seconds": 2.14,
-  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_url_any.ps1'\n"
+  "seconds": 11.66,
+  "cmd": "\n$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine\nif ($key -match '--auth-key\\s+\"?([^\"\\s]+)\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }\n$env:PC1_MCP_URL = 'http://127.0.0.1:8090'\npython C:\\Temp\\pc1.py key ctrl+l\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py type https://de.aipass.net\nStart-Sleep -Seconds 1\npython C:\\Temp\\pc1.py key enter\nStart-Sleep -Seconds 6\npython C:\\Temp\\pc1.py sh 'powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Temp\\read_url_any.ps1'\n"
 }
