@@ -1,7 +1,6 @@
 {
-  "id": "2ba880640b15",
-  "cmd": "Get-Process chrome,msedge -ErrorAction SilentlyContinue | Select-Object ProcessName,Id,MainWindowTitle | Format-Table -AutoSize | Out-String",
-  "state": "done",
-  "created": "2026-12-10T03:16:21Z",
-  "doneAt": "2026-12-10T03:16:27Z"
+  "id": "c1a87ee11ea6",
+  "cmd": "Add-Type -AssemblyName UIAutomationClient; Add-Type -AssemblyName UIAutomationTypes; $ws=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Children,[Windows.Automation.Condition]::TrueCondition); foreach($w in $ws){ Write-Output ($w.Current.ClassName + '|' + $w.Current.Name) }",
+  "state": "pending",
+  "created": "2026-12-10T03:16:38Z"
 }
