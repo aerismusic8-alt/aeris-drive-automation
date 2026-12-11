@@ -1,6 +1,7 @@
 {
   "id": "c4194bb74bd9",
   "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py sh 'powershell -NoProfile -Command \\\"Get-Content -Raw C:\\Temp\\dump_profile.ps1\\\"'",
-  "state": "pending",
-  "created": "2026-12-11T03:00:36Z"
+  "state": "done",
+  "created": "2026-12-11T03:00:36Z",
+  "doneAt": "2026-12-11T03:00:41Z"
 }
