@@ -1,18 +1,33 @@
 {
- "wake": "2026-12-10T23:54:49+00:00",
- "gap": "board-dark",
- "status": "reopened",
- "evidence": "heartbeat: the board itself was dark for 15.65h",
- "seen": 20,
- "attempts": 2,
- "acceptance": "re-run whatever produced the evidence and show the new output; a gap does not close on an opinion",
+ "wake": "2026-12-11T01:48:15+00:00",
+ "gap": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
+ "status": "watch",
+ "evidence": "AX Music MV (มิวสิควีดีโอ 4K) failed",
+ "seen": 1,
+ "attempts": 0,
+ "findings": [
+  {
+   "key": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
+   "severity": 0,
+   "what": "AX Music MV (มิวสิควีดีโอ 4K) failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/48649970723 at 2026-12-10T21:21:28Z"
+  },
+  {
+   "key": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
+   "severity": 0,
+   "what": "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/48618985041 at 2026-12-10T18:41:42Z"
+  }
+ ],
+ "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the next run — fixed at the cause, not silenced",
  "rules": [
   "free only — no paid API, no credits",
   "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
   "never ask K for a Google login; recover the session from the vault",
-  "one gap per wake; if it cannot be finished, write down why in self_dev so the next wake does not re-derive it",
-  "measure before claiming done; a gap closes on a command's output"
+  "fix the cause; never disable, rename or weaken the check that found it",
+  "one finding per wake — take the highest severity and leave the rest for the next one"
  ],
+ "prompt_kind": "watch",
  "auth_alert": {
   "number": 80,
   "url": "https://github.com/aerismusic8-alt/aeris-drive-automation/issues/80",
