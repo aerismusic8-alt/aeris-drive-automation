@@ -1,7 +1,7 @@
 {
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-11T01:29:34Z",
-  "status": "READ_FAILED=URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>",
-  "uptime_s": 578306,
+  "at": "2026-12-11T01:39:44Z",
+  "status": "NO_JOB",
+  "uptime_s": 578916,
   "branch": "ax-pc1"
 }
