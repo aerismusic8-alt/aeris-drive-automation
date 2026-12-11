@@ -1,6 +1,7 @@
 {
   "id": "8cdfda663f5c",
   "cmd": "$key = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--auth-key' } | Select-Object -First 1).CommandLine; if ($key -match '--auth-key\\s+\\\"?([^\\\"\\s]+)\\\"?') { $env:PC1_MCP_TOKEN_2 = $Matches[1] }; $env:PC1_MCP_URL = 'http://127.0.0.1:8090'; python C:\\Temp\\pc1.py --help",
-  "state": "pending",
-  "created": "2026-12-11T02:59:14Z"
+  "state": "done",
+  "created": "2026-12-11T02:59:14Z",
+  "doneAt": "2026-12-11T02:59:22Z"
 }
