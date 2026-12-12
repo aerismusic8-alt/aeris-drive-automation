@@ -1,7 +1,7 @@
 {
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-12T14:36:11Z",
-  "status": "READ_FAILED=URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>",
-  "uptime_s": 711903,
+  "at": "2026-12-12T14:46:17Z",
+  "status": "NO_JOB",
+  "uptime_s": 712509,
   "branch": "ax-pc1"
 }
