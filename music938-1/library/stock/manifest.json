@@ -148472,6 +148472,74 @@
 "at": "2026-12-12T01:43:23+00:00",
 "uses": 0,
 "shard": "bank-0045.tar"
+},
+{
+"id": "st-008956",
+"file": "img/st-008956.webp",
+"title": "Bright Lights, Jackson Park, Windsor, Ontario, 2026-12-02 04.jpg",
+"query": "city lights",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Chris Woodrich; lights erected by the City of Windsor",
+"source": "https://commons.wikimedia.org/wiki/File:Bright_Lights,_Jackson_Park,_Windsor,_Ontario,_2026-12-02_04.jpg",
+"w": 3840,
+"h": 3072,
+"bytes": 1918302,
+"sha": "28c0883f1050437e963a",
+"at": "2026-12-12T19:46:54+00:00",
+"uses": 0,
+"shard": "bank-0046.tar"
+},
+{
+"id": "st-008957",
+"file": "img/st-008957.webp",
+"title": "Bright Lights, Jackson Park, Windsor, Ontario, 2026-12-02 11.jpg",
+"query": "city lights",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Chris Woodrich; lights erected by the City of Windsor",
+"source": "https://commons.wikimedia.org/wiki/File:Bright_Lights,_Jackson_Park,_Windsor,_Ontario,_2026-12-02_11.jpg",
+"w": 3840,
+"h": 2743,
+"bytes": 2955900,
+"sha": "8bc6066751be4d27cdeb",
+"at": "2026-12-12T19:46:55+00:00",
+"uses": 0,
+"shard": "bank-0046.tar"
+},
+{
+"id": "st-008958",
+"file": "img/st-008958.webp",
+"title": "Bright Lights, Jackson Park, Windsor, Ontario, 2026-12-02 15.jpg",
+"query": "city lights",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Chris Woodrich; lights erected by the City of Windsor",
+"source": "https://commons.wikimedia.org/wiki/File:Bright_Lights,_Jackson_Park,_Windsor,_Ontario,_2026-12-02_15.jpg",
+"w": 3840,
+"h": 2560,
+"bytes": 2481306,
+"sha": "fcb2ba1e0cdb05651f1c",
+"at": "2026-12-12T19:46:56+00:00",
+"uses": 0,
+"shard": "bank-0046.tar"
+},
+{
+"id": "st-008959",
+"file": "img/st-008959.webp",
+"title": "A Giant Kite and Crowd at the Sumpango kite festival.jpg",
+"query": "festival crowd",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Osparagus",
+"source": "https://commons.wikimedia.org/wiki/File:A_Giant_Kite_and_Crowd_at_the_Sumpango_kite_festival.jpg",
+"w": 3840,
+"h": 2560,
+"bytes": 1597216,
+"sha": "848d4044950d0a162613",
+"at": "2026-12-12T19:47:25+00:00",
+"uses": 0,
+"shard": "bank-0046.tar"
 }
 ],
 "shards": [
@@ -154007,6 +154075,19 @@
 "st-008953",
 "st-008954",
 "st-008955"
+]
+},
+{
+"name": "bank-0046.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0046.tar",
+"images": 4,
+"bytes": 8970240,
+"at": "2026-12-12T21:14:37+00:00",
+"ids": [
+"st-008956",
+"st-008957",
+"st-008958",
+"st-008959"
 ]
 }
 ],
