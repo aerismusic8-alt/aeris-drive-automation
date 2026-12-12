@@ -1,17 +1,23 @@
 {
- "at": "2026-12-11T11:18:44+00:00",
+ "at": "2026-12-12T01:45:57+00:00",
  "findings": [
   {
    "key": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
    "severity": 0,
    "what": "AX Music MV (มิวสิควีดีโอ 4K) failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/48649970723 at 2026-12-10T21:21:28Z"
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/48888340128 at 2026-12-11T22:49:19Z"
   },
   {
    "key": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
    "severity": 0,
    "what": "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/48618985041 at 2026-12-10T18:41:42Z"
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/48863276605 at 2026-12-11T19:55:46Z"
+  },
+  {
+   "key": "rails:silent:AX YouTube Audit (weekly)",
+   "severity": 0,
+   "what": "AX YouTube Audit (weekly) has not fired for 79h",
+   "detail": "its recent habit is every 24h — last run 2026-12-08T19:11:29Z"
   }
  ],
  "green": false
