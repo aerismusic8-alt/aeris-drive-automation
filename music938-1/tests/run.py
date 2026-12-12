@@ -1280,6 +1280,46 @@ def test_a_clip_can_open_on_the_chorus() -> None:
           params["start"].default == 0.0)
 
 
+def test_the_follow_ask_is_drawn_on_screen() -> None:
+    """The end card must land inside the frame, not above it.
+
+    In an ffmpeg `overlay` expression `W`/`H` are the main frame's size and
+    `w`/`h` are the overlay's own size, so `h-h-{bottom}` collapsed to
+    `-{bottom}` and drew the follow ask off the top edge — every bank clip
+    shipped without the one on-screen prompt it has to end on. The title card
+    used a constant `y`, which is why only the tail was lost.
+    """
+    section("the follow ask is drawn on screen")
+    import inspect  # noqa: PLC0415
+    import clip_lane as cl  # noqa: PLC0415
+
+    src = inspect.getsource(cl.render)
+    check("the tail overlay positions from the main height",
+          "overlay=(W-w)/2:H-h-" in src)
+    check("the tail overlay never uses the overlay's own height",
+          "overlay=(W-w)/2:h-h-" not in src)
+
+
+def test_the_master_is_not_renormalised_dynamically() -> None:
+    """A finished master gets one constant gain, not per-onset ducking.
+
+    Single-pass loudnorm re-normalises an already-mastered track: it ducks each
+    onset by 2-3 dB (up to 14 dB on the loudest transient) — heard as a rhythmic
+    "สะดุด" — and the -2 dBFS limiter after it delayed the whole track ~25 ms.
+    The chain must be two-pass *linear* loudnorm and must not run a limiter.
+    """
+    section("the master is not re-normalised dynamically")
+    import inspect  # noqa: PLC0415
+    import clip_lane as cl  # noqa: PLC0415
+
+    src = inspect.getsource(cl.render)
+    check("the audio chain uses linear (constant-gain) loudnorm",
+          "linear=true" in src)
+    check("the audio chain downsamples loudnorm's 192 kHz back to 48 kHz",
+          "aresample=48000" in src)
+    check("the audio chain does not run a limiter", "alimiter" not in src)
+
+
 def test_the_world_map_never_guesses_a_level() -> None:
     """A level is cleared by a measurement, never by optimism.
 
@@ -2224,11 +2264,11 @@ def test_outputs() -> None:
         # produces a longer take. It is reported rather than skipped, because the
         # gap is exactly what K needs to see.
         dur = common.duration(song)
-        # A master K supplied is his own length; the 3.5-5 min brief applies to
-        # takes this project generates.
+        # An external master (K's or Flow's) has its own length; the 3.5-5 min
+        # brief applies to takes this project generates.
         if make_song.parse_lyrics(common.LIBRARY / ".." / "lyrics" / f"{slug}.txt").get(
-                "source") == "k-master":
-            print(f"  note {slug}: {dur:.1f}s (K's master, brief not applied)")
+                "source") in ("k-master", "flow-master"):
+            print(f"  note {slug}: {dur:.1f}s (external master, brief not applied)")
         else:
             check(f"{slug}: duration in 3.5-5 min", 210 <= dur <= 300, f"{dur:.1f}s")
         if kara.exists():
@@ -7120,7 +7160,8 @@ def test_session_guard() -> None:
     check("refreshes the vault session after a revive",
           "save_storage_state.main" in src and "vault_session" in src)
     check("reports a K-only surface as a failure",
-          "these need K" in src and "return 1 if need_k" in src)
+          "these need K" in src
+          and ("return 1 if humans" in src or "return 1 if need_k" in src))
 
     # The heal must run on a schedule, or it is just another manual tool.
     wf = (ROOT.parent / ".github" / "workflows" / "ax-session-heal.yml").read_text()
@@ -11352,6 +11393,8 @@ def main() -> int:
     test_the_volume_hold_has_a_deadline()
     test_the_hook_verdict_refuses_an_early_winner()
     test_a_clip_can_open_on_the_chorus()
+    test_the_follow_ask_is_drawn_on_screen()
+    test_the_master_is_not_renormalised_dynamically()
     test_the_world_map_never_guesses_a_level()
     test_the_fb_page_never_plans_a_repeat()
     test_a_chorus_is_never_published_twice()

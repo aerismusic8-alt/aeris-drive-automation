@@ -85,6 +85,11 @@ SCENES_IMG = ROOT / "music938-1" / "library" / "scenes"
 W, H = 720, 1280
 FPS = 30
 
+# loudnorm's true-peak target is a PCM promise; the AAC encode can overshoot it.
+# Cap the true peak at 4x after the linear gain, with the limiter's auto-level
+# disabled so it does not undo the loudness the gain just set.
+AUDIO_LIMITER = "alimiter=level=disabled:limit=0.891:attack=5:release=50"
+
 # A still that trips an advertiser filter costs the whole upload: YouTube and
 # TikTok demote or age-gate a clip for a profanity neon sign in the background,
 # and the channel's revenue gate is watch-hours, so a demoted clip is a lost
@@ -933,7 +938,10 @@ def available_songs(log=print) -> list[str]:
                    if any((d / f"{s}.mp3").exists() and not _is_bed(d / f"{s}.mp3")
                           for d in SONG_DIRS)}
     if assets is None:
-        return _publishable_only(sorted(local_stems), log=note)
+        # The release listing can fail (GitHub HTTP error); the local fallback
+        # must still refuse a vocal-removed karaoke stem.
+        local_songs = {s for s in local_stems if not s.startswith("karaoke-")}
+        return _publishable_only(sorted(local_songs), log=note)
 
     stems = {a[:-4] for a in assets if a.endswith(".mp3")}
     # The release itself carries beds (song-37/song-40 were packed while the
@@ -1045,6 +1053,25 @@ def chorus_start(song: str, which: int = 1) -> float | None:
         return None
 
 
+def _measure_loudness(path: Path, seconds: float, log=print) -> dict | None:
+    """First pass of a two-pass loudnorm: read the segment's loudness stats."""
+    import json as _json
+    import re as _re
+    r = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-ss", "0", "-t", f"{seconds:.2f}",
+         "-i", str(path), "-af", "loudnorm=I=-15:TP=-2.5:LRA=11:print_format=json",
+         "-f", "null", "-"],
+        capture_output=True, text=True, check=False)
+    m = _re.search(r'\{[^{}]*"input_i"[^{}]*\}', r.stderr, _re.S)
+    if not m:
+        log("render: loudness measure failed; falling back to single-pass")
+        return None
+    try:
+        return _json.loads(m.group(0))
+    except ValueError:
+        return None
+
+
 def render(song: str, query: str, seconds: float, seed: int, out_dir: Path,
            log=print, mix: bool = True, direct: bool = True,
            start: float = 0.0) -> Path | None:
@@ -1151,19 +1178,30 @@ def render(song: str, query: str, seconds: float, seed: int, out_dir: Path,
         top = int(H * 180 / 1920)
         bottom = int(H * 420 / 1920)
         parts.append(f"[base][{n + 1}:v]overlay=(W-w)/2:{top}:enable='lt(t,2.5)'[t1]")
-        parts.append(f"[t1][{n + 2}:v]overlay=(W-w)/2:h-h-{bottom}:"
+        # `H` is the main frame's height; lowercase `h` is the overlay's own
+        # height, so `h-h-{bottom}` collapsed to `-{bottom}` and drew the follow
+        # ask above the frame — every bank clip shipped with no ask at the end.
+        parts.append(f"[t1][{n + 2}:v]overlay=(W-w)/2:H-h-{bottom}:"
                      f"enable='gt(t,{seconds - 3:.2f})'[vout]")
+        # Normalise with a *constant* gain (two-pass linear loudnorm), never the
+        # single-pass form. Single-pass re-normalises a master that is already
+        # mastered: it ducks each onset by 2-3 dB (up to 14 dB on the loudest
+        # transient) — heard as a rhythmic "สะดุด" — and the -2 dBFS limiter that
+        # followed delayed the whole track ~25 ms. Measure once, then apply one
+        # static gain; TP=-2.5 leaves headroom for the AAC inter-sample peaks.
+        ln = "loudnorm=I=-15:TP=-1.5:LRA=11"
+        meas = _measure_loudness(audio, seconds, log)
+        if meas:
+            ln = (f"loudnorm=I=-15:TP=-2.5:LRA=11:"
+                  f"measured_I={meas['input_i']}:measured_TP={meas['input_tp']}:"
+                  f"measured_LRA={meas['input_lra']}:measured_thresh="
+                  f"{meas['input_thresh']}:offset={meas['target_offset']}:"
+                  f"linear=true")
         # A 20 ms fade in and out: a trimmed master starts and stops mid-waveform,
-        # so the first and last sample step is a click — and a step is all
-        # broadband transient, which is why the true-peak meter read -0.7 dBTP
-        # (later -0.2 with a limiter) on a render that had been normalised.
-        parts.append(f"[0:a]afade=t=in:st=0:d=0.02,loudnorm=I=-15:TP=-1.5:LRA=11,"
-                     # Single-pass loudnorm cannot promise the true peak: the AAC
-                     # encode after it pushes inter-sample peaks back up. Cap at
-                     # 4x with 0.8 dB of headroom for the encode; measured -1.9
-                     # dBTP on the render that used to fail at -0.7.
-                     "aresample=192000,alimiter=level=disabled:limit=0.7943:"
-                     "attack=5:release=50,aresample=48000,"
+        # so the first and last sample step is a click. loudnorm runs at 192 kHz
+        # internally, so resample back to 48 kHz before the mux.
+        parts.append(f"[0:a]afade=t=in:st=0:d=0.02,{ln},aresample=192000,"
+                     f"{AUDIO_LIMITER},aresample=48000,"
                      f"afade=t=out:st={max(0.0, seconds - 0.05):.2f}:d=0.05[aout]")
 
         args += ["-filter_complex", ";".join(parts),

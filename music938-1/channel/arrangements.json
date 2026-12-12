@@ -742,6 +742,41 @@
    "instruments": "pop ballad with a real string orchestra swell and a single piano",
    "groove": "slow 6/8, cymbal swells into the last chorus",
    "mix": "cinematic, wide, vocal intimate"
+  },
+  {
+   "id": "pop-sunlit-strum",
+   "genre": "pop",
+   "instruments": "bright acoustic guitar strum, ukulele doubles, hand claps, soft electric bass",
+   "groove": "easy mid-tempo backbeat with a tambourine lift",
+   "mix": "sunny and open, vocal forward with a short plate"
+  },
+  {
+   "id": "pop-night-drive",
+   "genre": "pop",
+   "instruments": "muted electric guitar, pulsing synth bass, glassy keys, tight pop kit",
+   "groove": "steady four-on-the-floor with a tom pickup",
+   "mix": "neon night-drive, wide stereo, vocal dry and close"
+  },
+  {
+   "id": "pop-soft-focus",
+   "genre": "pop",
+   "instruments": "felt piano, warm pad, brushed drums, subtle guitar harmonics",
+   "groove": "slow sway with a soft kick and rim click",
+   "mix": "intimate and hazy, vocal at the front"
+  },
+  {
+   "id": "pop-rising-hook",
+   "genre": "pop",
+   "instruments": "plucked synth lead, piano chords, punchy pop drums, bass guitar",
+   "groove": "build-up verse into a wide four-on-the-floor chorus",
+   "mix": "bright and anthemic, hook doubled an octave up"
+  },
+  {
+   "id": "rock-radio-anthem",
+   "genre": "rock",
+   "instruments": "crunchy rhythm guitar, melodic lead guitar, driving bass, live rock kit",
+   "groove": "straight-ahead rock backbeat with an open hi-hat chorus",
+   "mix": "radio-ready wall of guitars, vocal sitting on top"
   }
  ]
 }

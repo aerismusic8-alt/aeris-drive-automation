@@ -695,6 +695,7 @@
    "slug": "06-doen-khon-diao",
    "kind": "short",
    "variant": "short-song-h2-06-doen-khon-diao",
+   "video_id": "",
    "at": "2026-11-11T16:03:22+00:00",
    "public": true,
    "thumb_ok": true,
@@ -971,6 +972,105 @@
    "thumb_ok": null,
    "playlist_ok": null,
    "skipped": "already-on-channel"
+  },
+  {
+   "slug": "52-phuean-kan-talot-pai",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-03T10:07:30+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
+  },
+  {
+   "slug": "55-yang-khit-thueng",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-03T10:07:47+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
+  },
+  {
+   "slug": "56-wing-pai-hai-sut",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-04T08:33:30+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
+  },
+  {
+   "slug": "58-jep-jon-pho-laeo",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-04T08:33:45+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
+  },
+  {
+   "slug": "59-khon-thi-yang-wai",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-05T17:02:27+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
+  },
+  {
+   "slug": "60-khon-thi-thoe-mai-lueak",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-05T17:02:37+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
+  },
+  {
+   "slug": "75-huachai-ten-tam-jang-wa",
+   "kind": "song",
+   "variant": "",
+   "video_id": "VZcUyznt4wM",
+   "at": "2026-12-08T14:12:58+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true,
+   "facebook": "https://www.facebook.com/videos/2213072502896006",
+   "fb_at": "2026-12-09T02:10:17.073439+00:00"
+  },
+  {
+   "slug": "61-yang-kep-thoe-wai",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-08T20:16:01+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
+  },
+  {
+   "slug": "47-luai-mai-yut",
+   "kind": "short",
+   "variant": "short-song-47-luai-mai-yut",
+   "video_id": "8gwySbE0ei8",
+   "at": "2026-12-11T01:42:17+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": null
   }
  ],
  "playlists": {

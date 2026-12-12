@@ -58,7 +58,7 @@ def parse_lyrics(path: Path) -> dict:
         if m:
             meta[m.group(1).strip().lower()] = m.group(2).strip()
             continue
-        m = re.match(r"^\[(\w+)\]$", line)
+        m = re.match(r"^\[([\w\- ]+)\]$", line)
         if m:
             current = {"name": m.group(1).strip().lower(), "lines": []}
             sections.append(current)
