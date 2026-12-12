@@ -3385,7 +3385,755 @@
      "sha1": "11c698fb281d7adec362f4d3259e98f85505c355"
     }
    ]
+  },
+  "mv-71-mai-tong-reep-rak-chan": {
+   "built": "2026-12-05T17:28:36Z",
+   "count": 49,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s012.png",
+     "sha1": "cf9e5c4cd801e1877f72ea90cfd6d5ba05608205"
+    },
+    {
+     "shot": 1,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s050.jpg",
+     "sha1": "0113a447773324a6ee3050a3c8a069ceccdcae22"
+    },
+    {
+     "shot": 2,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s051.jpg",
+     "sha1": "7e09ae1aa48d2d5fb7b12900bbd43000efbe1b9b"
+    },
+    {
+     "shot": 3,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s052.jpg",
+     "sha1": "3b6506079eee81e71f9e7c887e2702b3c6363537"
+    },
+    {
+     "shot": 4,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s053.jpg",
+     "sha1": "9e0edacfa6269fd8dd534f74790be2f8f87a5349"
+    },
+    {
+     "shot": 5,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s054.jpg",
+     "sha1": "86ce0af6ddeb8bffc0e053c947257183b978937f"
+    },
+    {
+     "shot": 6,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s055.jpg",
+     "sha1": "3487cdea7f66be0fd387dfe4be4cec3795fe9215"
+    },
+    {
+     "shot": 7,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s056.jpg",
+     "sha1": "9a53cf60a93c39e3d847bb155cdc66424af91766"
+    },
+    {
+     "shot": 8,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s057.jpg",
+     "sha1": "ab6c4d0692bd94f587cc99455104ca38e3abc322"
+    },
+    {
+     "shot": 9,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s058.jpg",
+     "sha1": "b77a22a9864888a09e35853b4dc7b9168cf1bc4e"
+    },
+    {
+     "shot": 10,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s059.jpg",
+     "sha1": "f27af5c8c9c06595e9b5c58177d6a145581fa709"
+    },
+    {
+     "shot": 11,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s060.jpg",
+     "sha1": "2b3f1bcf125bf3c687717c7be749a0603768469e"
+    },
+    {
+     "shot": 12,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s061.jpg",
+     "sha1": "191df9ff4008e73b3da9d66dd8406112d9d80037"
+    },
+    {
+     "shot": 13,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s062.jpg",
+     "sha1": "39ebd591f36ffeeeeaca80c9eaf4bc72135c869d"
+    },
+    {
+     "shot": 14,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s063.jpg",
+     "sha1": "f26c38d4b3a8e8f4490604f5b1c7ce779d047396"
+    },
+    {
+     "shot": 15,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s000.jpg",
+     "sha1": "0ca6bd9c9ff0d64a477c385312225b0ae253eecf"
+    },
+    {
+     "shot": 16,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s001.jpg",
+     "sha1": "52f6ee6d9581d26a4469ae1e38ed5ac541764a68"
+    },
+    {
+     "shot": 17,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s002.jpg",
+     "sha1": "3cbfe84f7b98c0d467847c31bb68925245b37f2f"
+    },
+    {
+     "shot": 18,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s003.jpg",
+     "sha1": "01dea22ff593e3d80060a9f8e524166b4ecde2e2"
+    },
+    {
+     "shot": 19,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s004.jpg",
+     "sha1": "28eaa9f70bff7788774ad9ebb13215870afcb92c"
+    },
+    {
+     "shot": 20,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s005.jpg",
+     "sha1": "01cb44769760f3c4c931843e2192919dc24d1162"
+    },
+    {
+     "shot": 21,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s010.jpg",
+     "sha1": "91da3f22c0f75daa00c07ae9fce2125c18526cfb"
+    },
+    {
+     "shot": 22,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s011.jpg",
+     "sha1": "7779fa0739622870194c801b432bcc15fd138108"
+    },
+    {
+     "shot": 23,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s013.jpg",
+     "sha1": "b0770a14db5024a233f7adc10021de9358aa066a"
+    },
+    {
+     "shot": 24,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s021.jpg",
+     "sha1": "f834b665b2193ae5e7c64f1c2051d52177395503"
+    },
+    {
+     "shot": 25,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s022.jpg",
+     "sha1": "8fbbd4d9d97049faaeda705fa36c528bb6f7ecd6"
+    },
+    {
+     "shot": 26,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s023.jpg",
+     "sha1": "25c9219f9abba01acdff383214945a6dbdc52329"
+    },
+    {
+     "shot": 27,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s024.jpg",
+     "sha1": "04663feef72223dedbb6074985b8a7023591dbb3"
+    },
+    {
+     "shot": 28,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s025.jpg",
+     "sha1": "cc01f589e72561fd4c4f8f8aa70bc0336faf1d4b"
+    },
+    {
+     "shot": 29,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s026.jpg",
+     "sha1": "d14d11978e4edc40d667b6f7dd38ddfea3d701c7"
+    },
+    {
+     "shot": 30,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s027.jpg",
+     "sha1": "0cd350a5dde530e69f6b102ee18ae50afda3d377"
+    },
+    {
+     "shot": 31,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s028.jpg",
+     "sha1": "70d32cf54550ac19c9c20a9d42fd73e4657f62da"
+    },
+    {
+     "shot": 32,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s029.jpg",
+     "sha1": "4e1f1eb343f42e36ab8907c499ad1968020b5b79"
+    },
+    {
+     "shot": 33,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s030.jpg",
+     "sha1": "8124005a31f159665f666e3326c2839fbd909cff"
+    },
+    {
+     "shot": 34,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s031.jpg",
+     "sha1": "995765b7fca8a7960cf0953c5e278d7ed0e398eb"
+    },
+    {
+     "shot": 35,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s032.jpg",
+     "sha1": "005582f4f7a68e5ea8072b8cb7c618cbbcf25110"
+    },
+    {
+     "shot": 36,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s033.jpg",
+     "sha1": "5f6b2d690d78665b822e42e4b9721b5f85acdd28"
+    },
+    {
+     "shot": 37,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s034.jpg",
+     "sha1": "fc2de7282c7d6dfa6db5add65c03bc4deaf61686"
+    },
+    {
+     "shot": 38,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s035.jpg",
+     "sha1": "4a88533c4bb8a0862f70277b30edcd9bee1d5e85"
+    },
+    {
+     "shot": 39,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s036.jpg",
+     "sha1": "d9f2c5c7f2a6a94285e55971ea5a78e6a381d661"
+    },
+    {
+     "shot": 40,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s037.jpg",
+     "sha1": "c7f7cb23c5a3fe3c91ce39f93c99c2ce64c63802"
+    },
+    {
+     "shot": 41,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s038.jpg",
+     "sha1": "976a078bd1d204ffe143fceb50d0a0eb11b48d62"
+    },
+    {
+     "shot": 42,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s039.jpg",
+     "sha1": "e7c8ec0fbfad52ae5728a27034020a3b27a96927"
+    },
+    {
+     "shot": 43,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s040.jpg",
+     "sha1": "64aa15a63ec5774744d631212dd636911a2cff3e"
+    },
+    {
+     "shot": 44,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s051.jpg",
+     "sha1": "87bb7a09135ebb92af2adcf31228df94fc68234e"
+    },
+    {
+     "shot": 45,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s052.jpg",
+     "sha1": "751461fbd2ebb1159c014bea6e16ce16763b8961"
+    },
+    {
+     "shot": 46,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s053.jpg",
+     "sha1": "7e379479ceb5f2b5c997eb0cbcfb74d789bd28b6"
+    },
+    {
+     "shot": 47,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s054.jpg",
+     "sha1": "afef39d5f8c510504911cc1bae107865dadba42c"
+    },
+    {
+     "shot": 48,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s055.jpg",
+     "sha1": "23de491055ce557bf22d7cd6a70942535c96ed0d"
+    }
+   ]
+  },
+  "mv-75-huachai-ten-tam-jang-wa": {
+   "built": "2026-12-08T03:22:35Z",
+   "count": 71,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s065.jpg",
+     "sha1": "0f5a62b1edb52c84593251b9e2c6adcdab14cecb"
+    },
+    {
+     "shot": 1,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s066.jpg",
+     "sha1": "dbdb2ed51ea668f66dba16039c5e04e07510dda6"
+    },
+    {
+     "shot": 2,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s067.jpg",
+     "sha1": "5cf534bc5b81b9d268aad497ecb93def4e7eb020"
+    },
+    {
+     "shot": 3,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s048.jpg",
+     "sha1": "9313390c7ad60feeaf0040f9755f9907e787172b"
+    },
+    {
+     "shot": 4,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s049.jpg",
+     "sha1": "b5ce3ba08556784f9d9b841da3d50d8c9b0e4519"
+    },
+    {
+     "shot": 5,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s064.jpg",
+     "sha1": "86163b6702d4f219a557d69a96aacbcc03e5d3a4"
+    },
+    {
+     "shot": 6,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s065.jpg",
+     "sha1": "96831db36d7c8576bdde98ef4095e4b7bfe1e197"
+    },
+    {
+     "shot": 7,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s066.jpg",
+     "sha1": "95fae4d6e517afce8f60c4820fcd55f935d04110"
+    },
+    {
+     "shot": 8,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s067.jpg",
+     "sha1": "6683c65996c8659d547da6fde8d1526079f5fe04"
+    },
+    {
+     "shot": 9,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s068.jpg",
+     "sha1": "739198791ecf5f39eeb184ba772c154d31baae1d"
+    },
+    {
+     "shot": 10,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s069.jpg",
+     "sha1": "d32f83bf9b208fad71db81aca5fc452f4956e0e2"
+    },
+    {
+     "shot": 11,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s070.jpg",
+     "sha1": "783eec8957f3be250e1f54dca39f06ac58996fa4"
+    },
+    {
+     "shot": 12,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s071.jpg",
+     "sha1": "cd410c98435c44218852dfbf9bc16e2548dfe8de"
+    },
+    {
+     "shot": 13,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s072.jpg",
+     "sha1": "2d179701a8456aff8d37d4a0635a881a985c7e57"
+    },
+    {
+     "shot": 14,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s073.jpg",
+     "sha1": "c6560e162d171adee3d3abcddb76b4d4810aa52b"
+    },
+    {
+     "shot": 15,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s093.jpg",
+     "sha1": "3bc29d529d4ff93c99d4ed0ca7debec6d9b1a4c9"
+    },
+    {
+     "shot": 16,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s094.jpg",
+     "sha1": "913d5c14727be48d74279c3f24b7b8718f53decc"
+    },
+    {
+     "shot": 17,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s095.jpg",
+     "sha1": "bfcd78a7f98cbafddb0b1f48fdbc1b648dbcddf3"
+    },
+    {
+     "shot": 18,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s096.jpg",
+     "sha1": "27dd03d7c1b46c5d7478353c0ef6aa6604605199"
+    },
+    {
+     "shot": 19,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s097.jpg",
+     "sha1": "b4a0b98463130788a53319f0dcd833246c9d5f1b"
+    },
+    {
+     "shot": 20,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s098.jpg",
+     "sha1": "81e9f8be215eed831eb8fab987ca0c557cbd6b9a"
+    },
+    {
+     "shot": 21,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s100.jpg",
+     "sha1": "389cbe10426ddad94dac5fe0c1a6ef1b3b4eb3ad"
+    },
+    {
+     "shot": 22,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s101.jpg",
+     "sha1": "789528bece33a6c01fbbc1a6fb48a05e2a2aab5f"
+    },
+    {
+     "shot": 23,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s102.jpg",
+     "sha1": "c5ffd6b428b22d67e57dc072bd316d83dc78d2bf"
+    },
+    {
+     "shot": 24,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s103.jpg",
+     "sha1": "d8e3e5d01011d710baa1f25bdcbf0e2e51a0508b"
+    },
+    {
+     "shot": 25,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s014.jpg",
+     "sha1": "9f8dae1843f6f3220989dd89637087f235210394"
+    },
+    {
+     "shot": 26,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s034.jpg",
+     "sha1": "1cc7e20881c82255507d971fd4eaf6cfe0d28179"
+    },
+    {
+     "shot": 27,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s015.jpg",
+     "sha1": "b29e2f5e7b4fadab57538edc7d83df07016024b2"
+    },
+    {
+     "shot": 28,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s035.jpg",
+     "sha1": "a8229f0214d455f11b3dfb5c3bb65fadde422dc7"
+    },
+    {
+     "shot": 29,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s016.jpg",
+     "sha1": "df7f714d4b17b4b2e0c49a8d8025a019f07b85e6"
+    },
+    {
+     "shot": 30,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s036.jpg",
+     "sha1": "e2d2b6e2238dbec099e8989957387893e451c114"
+    },
+    {
+     "shot": 31,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s017.jpg",
+     "sha1": "4009b91bbe4775d40855ef9d4d977abe1f20bd8b"
+    },
+    {
+     "shot": 32,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s037.jpg",
+     "sha1": "82d796fb348f927c6cbbd1b65e942e10b2764cc6"
+    },
+    {
+     "shot": 33,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s018.jpg",
+     "sha1": "051044c294dd08e2c22610ee5dc0eb2186515ab0"
+    },
+    {
+     "shot": 34,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s038.jpg",
+     "sha1": "3b15e34d5ff43fec74080451b6676a245e5d5b8c"
+    },
+    {
+     "shot": 35,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s019.jpg",
+     "sha1": "8ec4901df4dbace12c76a9dea4d1ab2b84761b64"
+    },
+    {
+     "shot": 36,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s039.jpg",
+     "sha1": "ba3f47595f0b2a2a81429d7fb3213e870a92b142"
+    },
+    {
+     "shot": 37,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s020.jpg",
+     "sha1": "5daaf011186ab91f9ab28b5080c403b6deba6d66"
+    },
+    {
+     "shot": 38,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s040.jpg",
+     "sha1": "53c5552c484dc1a3b550eb15240530e9b76d383f"
+    },
+    {
+     "shot": 39,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s021.jpg",
+     "sha1": "f5084585a7ecdf006e65216c8fe5113f2d7983ed"
+    },
+    {
+     "shot": 40,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s041.jpg",
+     "sha1": "eefcfa14c58432c6c3a85aaa5608787fa36e9ca7"
+    },
+    {
+     "shot": 41,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s022.jpg",
+     "sha1": "1e86ee61d2e3e4a766e1c7107441cc5d1460961b"
+    },
+    {
+     "shot": 42,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s042.jpg",
+     "sha1": "5c6d574ed4cf458940798ec20234165848d8f966"
+    },
+    {
+     "shot": 43,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s023.jpg",
+     "sha1": "3e3f449f0b8bfe46bba4652ec78dc28681d805d6"
+    },
+    {
+     "shot": 44,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s043.jpg",
+     "sha1": "0e949c7bbdf7d70605eda69c002b7b8914c9d569"
+    },
+    {
+     "shot": 45,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s024.jpg",
+     "sha1": "78e144472bb0714ae924d1f4a531382c270ea48b"
+    },
+    {
+     "shot": 46,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s044.jpg",
+     "sha1": "f53a4e5a358719353fbf34864bdb49f16d744afe"
+    },
+    {
+     "shot": 47,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s025.jpg",
+     "sha1": "91f19a87b549798e8abba455a4a563b639defd43"
+    },
+    {
+     "shot": 48,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s045.jpg",
+     "sha1": "4b82387e0f1cc34075bfc394921d13fe08ac4ca0"
+    },
+    {
+     "shot": 49,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s026.jpg",
+     "sha1": "85c82cb3469795ad8d8b86856e7c584cef3ffdbc"
+    },
+    {
+     "shot": 50,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s046.jpg",
+     "sha1": "dfedb346045aa8e7665c284a05f56a3e6c302f50"
+    },
+    {
+     "shot": 51,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s027.jpg",
+     "sha1": "61b1f09b4b2d8e8ff476c225a0bc0ba4e4fef736"
+    },
+    {
+     "shot": 52,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s047.jpg",
+     "sha1": "4989f3c220bf34efa61a7e86eb82c787d83926e8"
+    },
+    {
+     "shot": 53,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s028.jpg",
+     "sha1": "7470d07f37ba4ae63fac9fc5bea6dbc8609d3f98"
+    },
+    {
+     "shot": 54,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s029.jpg",
+     "sha1": "4eed33dec3c0e75d9ab79a472a99bcd748f2edbd"
+    },
+    {
+     "shot": 55,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s030.jpg",
+     "sha1": "d4bab9e2099a78c5f93a42e03b3a3e874d42eaeb"
+    },
+    {
+     "shot": 56,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s031.jpg",
+     "sha1": "82b89b4fe8c56ceaeec69a5ffb803016bd40585e"
+    },
+    {
+     "shot": 57,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s032.jpg",
+     "sha1": "0afcfd3a4b192d94b65e4deaf15e870fdb622ed1"
+    },
+    {
+     "shot": 58,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s033.jpg",
+     "sha1": "dff38cee20e6d6d5efda94470a2d533655d3d807"
+    },
+    {
+     "shot": 59,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s000.jpg",
+     "sha1": "8b00e879cfbf4061749a81fa72f67cb2b9fa5605"
+    },
+    {
+     "shot": 60,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s001.jpg",
+     "sha1": "eceb6edf29624de92a94babc9cc8e4fd14ba5c47"
+    },
+    {
+     "shot": 61,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s002.jpg",
+     "sha1": "eeb7debdee8f0821e1d551868cdfd2a7a27c580f"
+    },
+    {
+     "shot": 62,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s003.jpg",
+     "sha1": "e280ec9fe9d243c53181f0a7e872149ed07f4ee2"
+    },
+    {
+     "shot": 63,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s004.jpg",
+     "sha1": "4aa63881507bb6910177a720a6d49499f909faad"
+    },
+    {
+     "shot": 64,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s005.jpg",
+     "sha1": "a0e6481793a6f8f3b66244ae31e1fdaa91dac649"
+    },
+    {
+     "shot": 65,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s006.jpg",
+     "sha1": "45d3b4937c8e4977a0b0079ad1d78828ce351b79"
+    },
+    {
+     "shot": 66,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s007.jpg",
+     "sha1": "0d1851a48fcf71a09d7caa80c91902a21e71a19d"
+    },
+    {
+     "shot": 67,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s008.jpg",
+     "sha1": "7355d906cb0fddb5a608c77a675903c099ca3025"
+    },
+    {
+     "shot": 68,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s009.jpg",
+     "sha1": "08351b426363adf4e2b7642bb0acfefc04b581b0"
+    },
+    {
+     "shot": 69,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s010.jpg",
+     "sha1": "f73567516f126b1b1a4a5a69d3f8986b0b5c8508"
+    },
+    {
+     "shot": 70,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s011.jpg",
+     "sha1": "a28f0a6a88fb8402f8fab0f89038228cf4ae96a2"
+    }
+   ]
+  },
+  "mv-76-mai-yom-phae-khrai-ik": {
+   "built": "2026-12-08T14:26:05Z",
+   "count": 26,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/covers/cover-76-mai-yom-phae-khrai-ik.jpg",
+     "sha1": "8e4478f552edc64d308c2f5c54243c2d7f094a85"
+    },
+    {
+     "shot": 1,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s056.jpg",
+     "sha1": "7b1d57d8f28683cbbb08111b707ad0d0b149f9b1"
+    },
+    {
+     "shot": 2,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s057.jpg",
+     "sha1": "bea49f971bab12840b1a49d844a89adce8d3a81a"
+    },
+    {
+     "shot": 3,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s058.jpg",
+     "sha1": "a4a23b9599e4d5353ec890d3a160719d260b9cec"
+    },
+    {
+     "shot": 4,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s059.jpg",
+     "sha1": "775463b00276185c7991e00dc6dd8fa9f0a8f0f5"
+    },
+    {
+     "shot": 5,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s060.jpg",
+     "sha1": "d178a7feb23222684ad254457a6041b102871a57"
+    },
+    {
+     "shot": 6,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s061.jpg",
+     "sha1": "d5f02954f54ec62d7ed4bf6962164ce800c401a1"
+    },
+    {
+     "shot": 7,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s062.jpg",
+     "sha1": "ad557a36800928f5dcb41c95dfd3b9b1b7f94fda"
+    },
+    {
+     "shot": 8,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s063.jpg",
+     "sha1": "aba2ee0ac0b0fb6e9af300cd18d70f895a82ffc9"
+    },
+    {
+     "shot": 9,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s064.jpg",
+     "sha1": "3dada4c07a316493b4ee5da8f48153f2dd94cb9b"
+    },
+    {
+     "shot": 10,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s012.jpg",
+     "sha1": "78133a45b7ac5346c4394074034ca16f07e6b106"
+    },
+    {
+     "shot": 11,
+     "key": "/workspace/ax-tools/media-library/pictures/lesson/s013.jpg",
+     "sha1": "72189d52bed2e6275bc87aa8e3188b005663157f"
+    },
+    {
+     "shot": 12,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s014.jpg",
+     "sha1": "d099462125bb0e671a0cef3e68db7f2b2d5dc3b8"
+    },
+    {
+     "shot": 13,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s016.jpg",
+     "sha1": "2ac67286634698bb0d6bd4c08d808008638b1520"
+    },
+    {
+     "shot": 14,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s017.jpg",
+     "sha1": "778df87435a88513d7d1124135cead74eab3fc8c"
+    },
+    {
+     "shot": 15,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s019.jpg",
+     "sha1": "b4c6ad3e602de01ead10a883ab728493c12c1a08"
+    },
+    {
+     "shot": 16,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s020.jpg",
+     "sha1": "b74fe7b6d39fba510515f9a0d31900759a03a527"
+    },
+    {
+     "shot": 17,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s068.jpg",
+     "sha1": "ce3940b734c2574dd78e843243364071aeb65ad8"
+    },
+    {
+     "shot": 18,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s069.jpg",
+     "sha1": "8f9fb47213029b007caa318481929e2653133c2d"
+    },
+    {
+     "shot": 19,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s070.jpg",
+     "sha1": "f6176bc8a94e16b708d1e88bc2cba098ce018d1a"
+    },
+    {
+     "shot": 20,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s071.jpg",
+     "sha1": "28473bf1d385b66c20454ae2eebb63b14c8683de"
+    },
+    {
+     "shot": 21,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s072.jpg",
+     "sha1": "650a2778a815205c332d1d7440f72ece50ac550b"
+    },
+    {
+     "shot": 22,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s078.jpg",
+     "sha1": "a0a2ecdb3f44cd87ff026b16b87070691840bc27"
+    },
+    {
+     "shot": 23,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s079.jpg",
+     "sha1": "49ea1cc997256284fd63527c77ea061be70f8f0d"
+    },
+    {
+     "shot": 24,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s015.jpg",
+     "sha1": "53a4d3d1d4f4868982d2a33705ead0c66b070f9a"
+    },
+    {
+     "shot": 25,
+     "key": "/workspace/ax-tools/media-library/pictures/city/s018.jpg",
+     "sha1": "8f35d4b25625f877f7f66af30b356215b991a526"
+    }
+   ]
   }
  },
- "updated": "2026-12-03T06:41:34Z"
+ "updated": "2026-12-08T14:26:05Z"
 }
