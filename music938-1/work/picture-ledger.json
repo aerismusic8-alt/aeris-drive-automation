@@ -1715,243 +1715,58 @@
    ]
   },
   "mv-65-aep-rak-thi-sa-taen": {
-   "built": "2026-11-29T07:50:10Z",
-   "count": 47,
+   "built": "2026-12-12T21:26:19Z",
+   "count": 10,
    "pictures": [
     {
      "shot": 0,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s117.jpg",
-     "sha1": "d9a43b109091baaeeddf2528103e4d6d9339e01b"
+     "key": "music938-1/library/covers/cover-65-aep-rak-thi-sa-taen.jpg",
+     "sha1": "57d91d44f851538e01b86df4a346bc0a1eab583e"
     },
     {
      "shot": 1,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s118.jpg",
-     "sha1": "79f2a3866b7b4ece15e46f45a5e3ea871d20ce2d"
+     "key": "music938-1/library/pictures/city/s007.jpg",
+     "sha1": "8f35d4b25625f877f7f66af30b356215b991a526"
     },
     {
      "shot": 2,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s120.jpg",
-     "sha1": "3c7f8b9cc0905bbf01238e8f08e0f8726f0e8bb5"
+     "key": "music938-1/library/pictures/city/s008.jpg",
+     "sha1": "5e85300eef0a2708071f202803a5807769383def"
     },
     {
      "shot": 3,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s121.jpg",
-     "sha1": "5e6f0475748cbb40ea2b2c0740c7aad2c246799f"
+     "key": "music938-1/library/pictures/city/s000.jpg",
+     "sha1": "d9a43b109091baaeeddf2528103e4d6d9339e01b"
     },
     {
      "shot": 4,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s122.jpg",
-     "sha1": "9fc280a491b3f1c6965b82bf979272683db5ef0e"
+     "key": "music938-1/library/pictures/city/s001.jpg",
+     "sha1": "79f2a3866b7b4ece15e46f45a5e3ea871d20ce2d"
     },
     {
      "shot": 5,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s123.jpg",
-     "sha1": "42f537f46eed6facc47483095df1f251c8a559f7"
+     "key": "music938-1/library/pictures/city/s003.jpg",
+     "sha1": "d099462125bb0e671a0cef3e68db7f2b2d5dc3b8"
     },
     {
      "shot": 6,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s124.jpg",
-     "sha1": "75ca52f3336fd5dd10a2a2189ef56e2d512e463d"
+     "key": "music938-1/library/pictures/city/s004.jpg",
+     "sha1": "98358e83c5a04fe4bdbefba4f8a4505331a5847d"
     },
     {
      "shot": 7,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s135.jpg",
-     "sha1": "04ad1636808a0d2bc95b1b70991e38948b4ea7cf"
+     "key": "music938-1/library/pictures/city/s005.jpg",
+     "sha1": "7099046ac8e77ebb775c8097209c3efa66248846"
     },
     {
      "shot": 8,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s136.jpg",
-     "sha1": "5a4b9a925240e616f1df2fc20a6b72c08371302b"
+     "key": "music938-1/library/pictures/city/s006.jpg",
+     "sha1": "86bc6e718c3ecdec936ab0ef443f1ff3f244873e"
     },
     {
      "shot": 9,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s137.jpg",
-     "sha1": "77109627d0a40c9b4714f6cf8dc1a93cd1034e8b"
-    },
-    {
-     "shot": 10,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s138.jpg",
-     "sha1": "8fd16d45a9b0beca846c702e50d6397b5f3ff19a"
-    },
-    {
-     "shot": 11,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s139.jpg",
-     "sha1": "12d5206a3c7c88048bcdde81611e075ca4fc7fb1"
-    },
-    {
-     "shot": 12,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s140.jpg",
-     "sha1": "4c55d3cf9a040ee9a587d95b78034b3341668309"
-    },
-    {
-     "shot": 13,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s141.jpg",
-     "sha1": "25aea01402fefe84dcd4e7d038a5e0d3eb4ded4c"
-    },
-    {
-     "shot": 14,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s142.jpg",
-     "sha1": "b69e83b4e2d2b40b3571b6c52a03db32c99f0614"
-    },
-    {
-     "shot": 15,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s143.jpg",
-     "sha1": "34f13f9f3582c4e04c9ea07a2896657148e3c311"
-    },
-    {
-     "shot": 16,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s144.jpg",
-     "sha1": "afd8602e9d92eb91bb4a0a695a91d6293df5e7d8"
-    },
-    {
-     "shot": 17,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s145.jpg",
-     "sha1": "99b95a6bd303e775c9e1b9e313a86380ca70e752"
-    },
-    {
-     "shot": 18,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s146.jpg",
+     "key": "music938-1/library/pictures/city/s009.jpg",
      "sha1": "98a1fc2572b71093f8b9989c5021620d4ac46cb5"
-    },
-    {
-     "shot": 19,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s147.jpg",
-     "sha1": "7bfedc85a908279b60253c38771cde0a6ceee5a9"
-    },
-    {
-     "shot": 20,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s148.jpg",
-     "sha1": "db2817349b8e6205d062a659203a60805aa1ee89"
-    },
-    {
-     "shot": 21,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s149.jpg",
-     "sha1": "47880bb8c2ad7fc9563192797808443053bb28e9"
-    },
-    {
-     "shot": 22,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s150.jpg",
-     "sha1": "d3ee83febacac68e3c42202dc3ee2eb2d35d6ce3"
-    },
-    {
-     "shot": 23,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s151.jpg",
-     "sha1": "dfb8aab12f6aad4bc085fe6df2e6207ee1a76ae8"
-    },
-    {
-     "shot": 24,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s152.jpg",
-     "sha1": "504f8ea376728e271c6c5711b984cb3afd8a42cb"
-    },
-    {
-     "shot": 25,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s153.jpg",
-     "sha1": "167b9c76cbcde9fe1b3f611b56bf9ffd53f2095f"
-    },
-    {
-     "shot": 26,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s154.jpg",
-     "sha1": "608d7f415fc56b92e2d293ccf470ce5ff9d831a1"
-    },
-    {
-     "shot": 27,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s155.jpg",
-     "sha1": "e571f0f12c347ba9ab900a221d00028f1b7b3a75"
-    },
-    {
-     "shot": 28,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s156.jpg",
-     "sha1": "5ad007b42f9025ba80ef6b7474570866d6683d4c"
-    },
-    {
-     "shot": 29,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s194.jpg",
-     "sha1": "b5a5d83c7047dad7390b7d301abe9fbaf5dde87b"
-    },
-    {
-     "shot": 30,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s195.jpg",
-     "sha1": "64d9d58b2787190684f4d407b2fd0b3baa5a3f47"
-    },
-    {
-     "shot": 31,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s196.jpg",
-     "sha1": "087224093cd433a4cfb0b7b45ff62c0a28fe76f9"
-    },
-    {
-     "shot": 32,
-     "key": "/workspace/ax-tools/media-library/pictures/city/s202.jpg",
-     "sha1": "70503131944cf2853314c6e6b5db625a4784054a"
-    },
-    {
-     "shot": 33,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s062.jpg",
-     "sha1": "99bc165347e79272ea3d414fd16251cfe557aaa0"
-    },
-    {
-     "shot": 34,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s063.jpg",
-     "sha1": "e145e07c2efa757c7ec6e7e39f14de23317bfab4"
-    },
-    {
-     "shot": 35,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s064.jpg",
-     "sha1": "c66387713905e646f106e7e5cec0f3354a595bb3"
-    },
-    {
-     "shot": 36,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s065.jpg",
-     "sha1": "c7191405affa4e8579ce40befcee8cc9ee5d0f7d"
-    },
-    {
-     "shot": 37,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s083.jpg",
-     "sha1": "109c65a117d16301d10ac338f2bcb8e38e742671"
-    },
-    {
-     "shot": 38,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s084.jpg",
-     "sha1": "83b5b96d0d12f847b4821d38bed760a54b6580b3"
-    },
-    {
-     "shot": 39,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s095.jpg",
-     "sha1": "a897d62edc388e6f2ee748287eef8fdc1eddeecb"
-    },
-    {
-     "shot": 40,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s096.jpg",
-     "sha1": "d70de5f5cc6087348565d0da271a639a6d11c855"
-    },
-    {
-     "shot": 41,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s097.jpg",
-     "sha1": "6c80f274bd3e46f944ed15f47f67d5013650752b"
-    },
-    {
-     "shot": 42,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s098.jpg",
-     "sha1": "a478b9147e7bc1bc39d9c145f274b221a774335c"
-    },
-    {
-     "shot": 43,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s099.jpg",
-     "sha1": "9d82515727adee67fbd2f541d4557f72bfd97668"
-    },
-    {
-     "shot": 44,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s105.jpg",
-     "sha1": "d87e60b50b5cb615850a7c0b93ba2c483933b09a"
-    },
-    {
-     "shot": 45,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s106.jpg",
-     "sha1": "958a93379417adb0130ba39533537b843136929c"
-    },
-    {
-     "shot": 46,
-     "key": "/workspace/ax-tools/media-library/pictures/horror/s107.jpg",
-     "sha1": "73ccc4fd582149c447149994b65da4b0afab1877"
     }
    ]
   },
@@ -2386,7 +2201,73 @@
      "sha1": "dd1fa48bd922f77ad7487b9b3b9fddb33b881c4e"
     }
    ]
+  },
+  "mv-05-fon-tok-nai-chai": {
+   "built": "2026-12-12T21:55:11Z",
+   "count": 12,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/covers/cover-05-fon-tok-nai-chai.jpg",
+     "sha1": "55493acf9ab97937f78069cbc055b68e3c89934a"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/stories/story-05-fon-tok-nai-chai.jpg",
+     "sha1": "2ecc7e9986a11ae964b6b99d8ceb0806ef88d900"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/nature/s000.jpg",
+     "sha1": "4bea4dc725b83a6aafca67d08084496ca8f40569"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/nature/s001.jpg",
+     "sha1": "29b5f3980543afc90bdf055b3aa6a80758328a42"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/nature/s002.jpg",
+     "sha1": "a33220f72755487a6c10cec0a9b9f8a1cf98496d"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/nature/s003.jpg",
+     "sha1": "3ed29fe33813ccdc0288e667a3b17567cc71627f"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/nature/s006.jpg",
+     "sha1": "0b0c1d98ea132b4e83137e0ef7e41845df460c8f"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/nature/s004.jpg",
+     "sha1": "f4e9b13244c7e8cc55443cde3b3e50e8eab0d6db"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/nature/s005.jpg",
+     "sha1": "e988c689ee28b181f47ace86c2307f6a8f780b93"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/nature/s007.jpg",
+     "sha1": "201dbed187fcceb8e4fc347aeb739f26c4815b10"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/nature/s008.jpg",
+     "sha1": "30231b8d87059618a9a9a5382c39441f693335db"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/pictures/nature/s009.jpg",
+     "sha1": "8dc636ffbe124cd638266bfe00f6b43d23094782"
+    }
+   ]
   }
  },
- "updated": "2026-12-09T20:05:02Z"
+ "updated": "2026-12-12T21:55:11Z"
 }
