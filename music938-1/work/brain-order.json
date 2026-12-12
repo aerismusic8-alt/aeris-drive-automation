@@ -1,5 +1,5 @@
 {
- "wake": "2026-12-12T20:47:50+00:00",
+ "wake": "2026-12-12T21:56:15+00:00",
  "gap": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
  "status": "watch",
  "evidence": "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) failed",
@@ -13,15 +13,9 @@
    "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/49011415917 at 2026-12-12T18:41:37Z"
   },
   {
-   "key": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
-   "severity": 0,
-   "what": "AX Music MV (มิวสิควีดีโอ 4K) failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/48888340128 at 2026-12-11T22:49:19Z"
-  },
-  {
    "key": "silence:stale-reading",
    "severity": 1,
-   "what": "the silence check is reading a 19h-old snapshot",
+   "what": "the silence check is reading a 20h-old snapshot",
    "detail": "a publish after 2026-12-12T01:45:32+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
   }
  ],
