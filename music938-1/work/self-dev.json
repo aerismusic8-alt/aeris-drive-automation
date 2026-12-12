@@ -30,10 +30,10 @@
   "board-dark": {
    "id": "board-dark",
    "status": "reopened",
-   "evidence": "heartbeat: the board itself was dark for 14.45h",
+   "evidence": "heartbeat: the board itself was dark for 17.95h",
    "first_seen": "2026-12-03T04:19:03+00:00",
-   "last_seen": "2026-12-11T10:18:42+00:00",
-   "seen": 21,
+   "last_seen": "2026-12-12T04:15:46+00:00",
+   "seen": 22,
    "reopened": 2,
    "attempts": [
     {
