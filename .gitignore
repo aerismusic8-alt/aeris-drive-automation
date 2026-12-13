@@ -230,6 +230,9 @@ share/aeris-music/covers/*.jpg
 # the standard derived from one lives in docs/trivia-clip-standard.md.
 /*.mp4
 
+# YouTube delete backups are a local audit trail, not repo content.
+out/
+
 # Generative art (ops/genart.py). The manifest and the seed counter are the
 # record; the 10-20 MB PNGs ride the media-938 release, not the repo.
 music938-1/library/art/*/*.png
