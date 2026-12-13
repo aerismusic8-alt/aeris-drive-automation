@@ -547,77 +547,66 @@
    ]
   },
   "2026-12-08": {
-   "units": 100,
+   "units": 50,
    "calls": {
-    "channels.update": 2
+    "channels.update": 1
    },
-   "updated": "2026-12-08T20:15:43+00:00",
+   "updated": "2026-12-08T14:07:45+00:00",
    "reserves": [
     {
      "purpose": "release 1 item(s)",
      "units": 100,
      "at": "2026-12-08T14:07:45+00:00"
-    },
-    {
-     "purpose": "release 2 item(s)",
-     "units": 200,
-     "at": "2026-12-08T20:15:43+00:00"
-    }
-   ]
-  },
-  "2026-12-09": {
-   "units": 50,
-   "calls": {
-    "channels.update": 1
-   },
-   "updated": "2026-12-09T23:21:00+00:00",
-   "reserves": [
-    {
-     "purpose": "release 2 item(s)",
-     "units": 200,
-     "at": "2026-12-09T23:21:00+00:00"
     }
    ]
   },
   "2026-12-10": {
-   "units": 50,
-   "calls": {
-    "channels.update": 1
-   },
-   "updated": "2026-12-11T01:25:09+00:00",
+   "units": 0,
+   "calls": {},
    "reserves": [
     {
      "purpose": "release 1 item(s)",
      "units": 100,
-     "at": "2026-12-11T01:25:09+00:00"
+     "at": "2026-12-10T16:06:15+00:00"
     }
-   ]
-  },
-  "2026-12-11": {
-   "units": 50,
-   "calls": {
-    "channels.update": 1
-   },
-   "updated": "2026-12-12T01:24:22+00:00",
-   "reserves": [
-    {
-     "purpose": "release 0 item(s)",
-     "units": 0,
-     "at": "2026-12-12T01:24:22+00:00"
-    }
-   ]
+   ],
+   "updated": "2026-12-10T16:06:15+00:00"
   },
   "2026-12-12": {
-   "units": 50,
+   "units": 100,
    "calls": {
-    "channels.update": 1
+    "channels.update": 2
    },
-   "updated": "2026-12-12T23:57:33+00:00",
    "reserves": [
     {
      "purpose": "release 1 item(s)",
      "units": 100,
-     "at": "2026-12-12T23:57:33+00:00"
+     "at": "2026-12-12T16:14:53+00:00"
+    },
+    {
+     "purpose": "release 1 item(s)",
+     "units": 100,
+     "at": "2026-12-12T16:41:26+00:00"
+    },
+    {
+     "purpose": "release 6 item(s)",
+     "units": 600,
+     "at": "2026-12-12T16:42:34+00:00"
+    }
+   ],
+   "updated": "2026-12-12T16:42:34+00:00"
+  },
+  "2026-12-13": {
+   "units": 50,
+   "calls": {
+    "channels.update": 1
+   },
+   "updated": "2026-12-13T10:53:24+00:00",
+   "reserves": [
+    {
+     "purpose": "release 5 item(s)",
+     "units": 500,
+     "at": "2026-12-13T10:53:24+00:00"
     }
    ]
   }
