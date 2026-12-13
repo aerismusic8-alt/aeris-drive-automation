@@ -33,9 +33,9 @@
 "bytes": 240414,
 "sha": "3daa19a7d9863164d266",
 "at": "2026-11-19T13:16:06+00:00",
-"uses": 2,
+"uses": 3,
 "shard": "bank-0001.tar",
-"last_used": 7
+"last_used": 22
 },
 {
 "id": "st-000005",
@@ -51,9 +51,9 @@
 "bytes": 258942,
 "sha": "042c8280a0da2bfb2947",
 "at": "2026-11-19T13:16:07+00:00",
-"uses": 3,
+"uses": 4,
 "shard": "bank-0001.tar",
-"last_used": 9
+"last_used": 22
 },
 {
 "id": "st-000007",
@@ -139,9 +139,9 @@
 "bytes": 307168,
 "sha": "087e4fc8f5db28fd7dd2",
 "at": "2026-11-19T13:16:31+00:00",
-"uses": 4,
+"uses": 5,
 "shard": "bank-0001.tar",
-"last_used": 19
+"last_used": 22
 },
 {
 "id": "st-000022",
@@ -3401,8 +3401,9 @@
 "bytes": 269510,
 "sha": "82ffe76179d6184fe523",
 "at": "2026-11-19T13:23:09+00:00",
-"uses": 0,
-"shard": "bank-0001.tar"
+"uses": 1,
+"shard": "bank-0001.tar",
+"last_used": 20
 },
 {
 "id": "st-000196",
@@ -3628,8 +3629,9 @@
 "bytes": 560204,
 "sha": "914e3854b8c0a7057a9a",
 "at": "2026-11-19T13:23:12+00:00",
-"uses": 0,
-"shard": "bank-0001.tar"
+"uses": 1,
+"shard": "bank-0001.tar",
+"last_used": 20
 },
 {
 "id": "st-000209",
@@ -3645,8 +3647,9 @@
 "bytes": 479738,
 "sha": "5c53c32b1398be6ea46d",
 "at": "2026-11-19T13:23:12+00:00",
-"uses": 0,
-"shard": "bank-0001.tar"
+"uses": 1,
+"shard": "bank-0001.tar",
+"last_used": 20
 },
 {
 "id": "st-000210",
@@ -74904,9 +74907,9 @@
 "bytes": 450518,
 "sha": "9ecb4aed88b84b89c896",
 "at": "2026-11-19T23:11:50+00:00",
-"uses": 1,
+"uses": 2,
 "shard": "bank-0003.tar",
-"last_used": 18
+"last_used": 21
 },
 {
 "id": "st-004622",
@@ -122874,8 +122877,9 @@
 "bytes": 1664308,
 "sha": "e7b2c46917e6971be2ff",
 "at": "2026-11-22T13:15:31+00:00",
-"uses": 0,
-"shard": "bank-0011.tar"
+"uses": 1,
+"shard": "bank-0011.tar",
+"last_used": 20
 },
 {
 "id": "st-007442",

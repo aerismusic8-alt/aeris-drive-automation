@@ -730,28 +730,32 @@ def _song_path(song: str, log=print) -> Path | None:
     it needs instead of failing — which is what makes the clip lane runnable on
     Actions at all.
     """
+    slug = _song_id(song)
+    names = list(dict.fromkeys([f"song-{slug}.mp3", f"{song}.mp3", f"{slug}.mp3"]))
     for d in SONG_DIRS:
-        local = d / f"{song}.mp3"
-        if local.exists():
-            found = _reject_bed(local, log)
-            if found is not None:
-                return found
+        for name in names:
+            local = d / name
+            if local.exists():
+                found = _reject_bed(local, log)
+                if found is not None:
+                    return found
 
     import urllib.request  # noqa: PLC0415
 
-    url = (f"https://github.com/{REPO}/releases/download/{RELEASE_TAG}/{song}.mp3")
-    dest = SONG_DIRS[0] / f"{song}.mp3"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        with urllib.request.urlopen(url, timeout=300) as resp, dest.open("wb") as f:
-            shutil.copyfileobj(resp, f, 1 << 20)
-        log(f"audio: fetched {song}.mp3 from {RELEASE_TAG}")
-        return _reject_bed(dest, log)
-    except Exception as exc:  # noqa: BLE001
-        log(f"audio: {song}.mp3 is neither local nor in {RELEASE_TAG} "
-            f"({type(exc).__name__})")
-        dest.unlink(missing_ok=True)
-        return None
+    for name in names:
+        url = (f"https://github.com/{REPO}/releases/download/{RELEASE_TAG}/{name}")
+        dest = SONG_DIRS[0] / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with urllib.request.urlopen(url, timeout=300) as resp, dest.open("wb") as f:
+                shutil.copyfileobj(resp, f, 1 << 20)
+            log(f"audio: fetched {name} from {RELEASE_TAG}")
+            return _reject_bed(dest, log)
+        except Exception as exc:  # noqa: BLE001
+            dest.unlink(missing_ok=True)
+            last = f"{type(exc).__name__}"
+    log(f"audio: {slug}.mp3 is neither local nor in {RELEASE_TAG} ({last})")
+    return None
 
 
 def _bed_state(path: Path) -> bool | None:
@@ -818,12 +822,16 @@ def _publishable_only(songs: list[str], log=print) -> list[str]:
     """
     import compass  # noqa: PLC0415  (ops/ is on sys.path)
 
-    kept = compass.songs("bank", available=songs)
-    dropped = sorted(set(songs) - set(kept))
+    # The release lists `song-<slug>.mp3`, while the compass and the renderer
+    # use `<slug>`; accept either spelling at the CLI and normalise here.
+    slugs = [_song_id(name) for name in songs]
+    kept = set(compass.songs("bank", available=slugs))
+    out = [name for name in songs if _song_id(name) in kept]
+    dropped = sorted(set(songs) - set(out))
     if dropped:
         log(f"songs: skipped {len(dropped)} in a parked/unknown genre: "
             f"{', '.join(dropped[:4])}{'...' if len(dropped) > 4 else ''}")
-    return kept
+    return out
 
 
 MIX_PREFIXES = ("song-", "karaoke-")
@@ -1074,7 +1082,7 @@ def _measure_loudness(path: Path, seconds: float, log=print) -> dict | None:
 
 def render(song: str, query: str, seconds: float, seed: int, out_dir: Path,
            log=print, mix: bool = True, direct: bool = True,
-           start: float = 0.0) -> Path | None:
+           start: float = 0.0, out_name: str | None = None) -> Path | None:
     audio = _song_path(song, log=log)
     if audio is None:
         return None
@@ -1111,8 +1119,9 @@ def render(song: str, query: str, seconds: float, seed: int, out_dir: Path,
 
     brand = _branding()
 
+    created_out_dir = not out_dir.exists()
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / f"bank-{song}-{query.replace(' ', '-')}.mp4"
+    out = out_dir / (out_name or f"bank-{song}-{query.replace(' ', '-')}.mp4")
 
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
@@ -1235,6 +1244,8 @@ def render(song: str, query: str, seconds: float, seed: int, out_dir: Path,
     if failed:
         log("render: below the clip floor, deleted -- " + "; ".join(failed))
         out.unlink(missing_ok=True)
+        if created_out_dir and not any(out_dir.iterdir()):
+            out_dir.rmdir()
         return None
 
     # Only now is the frame genuinely spent: the clip passed the floor and exists.
@@ -1306,8 +1317,14 @@ def main(argv=None) -> int:
             print(f"--from-chorus: no chorus span for {args.song}; rendering from 0")
         else:
             start = found
-    got = render(args.song, args.query, args.seconds, args.seed, Path(args.out),
-                 mix=not args.photos_only, direct=not args.no_direct, start=start)
+    out_arg = Path(args.out)
+    if out_arg.suffix.lower() == ".mp4":
+        out_dir, out_name = out_arg.parent, out_arg.name
+    else:
+        out_dir, out_name = out_arg, None
+    got = render(args.song, args.query, args.seconds, args.seed, out_dir,
+                 mix=not args.photos_only, direct=not args.no_direct, start=start,
+                 out_name=out_name)
     return 0 if got else 1
 
 

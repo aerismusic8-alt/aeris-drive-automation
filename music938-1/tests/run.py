@@ -117,6 +117,25 @@ def test_yt_no_repeat_sees_the_song_not_the_wrapper() -> None:
     assert yt_no_repeat.song_key("ดอกไม้ริมทาง") != base
 
 
+def test_clip_lane_resolves_song_prefixed_master() -> None:
+    """A bare slug must find the `song-<slug>.mp3` master on disk."""
+    import tempfile
+
+    import clip_lane
+
+    td = Path(tempfile.mkdtemp())
+    master = td / "song-abc.mp3"
+    master.write_bytes(b"x")
+    old_dirs, old_reject = clip_lane.SONG_DIRS, clip_lane._reject_bed
+    try:
+        clip_lane.SONG_DIRS = (td,)
+        clip_lane._reject_bed = lambda p, log=None: p
+        got = clip_lane._song_path("abc", log=lambda *_: None)
+        check("clip lane finds song-<slug>.mp3 for a bare slug", got == master)
+    finally:
+        clip_lane.SONG_DIRS, clip_lane._reject_bed = old_dirs, old_reject
+
+
 def test_yt_no_repeat_reads_ledger_id_from_key() -> None:
     """A ledger row is keyed by video id; it need not repeat `id` inside.
 
@@ -11448,6 +11467,7 @@ def main() -> int:
     test_crosslink_appends_once_and_keeps_the_snippet()
     test_yt_audit_reads_the_features_it_can_change()
     test_yt_no_repeat_reads_ledger_id_from_key()
+    test_clip_lane_resolves_song_prefixed_master()
     test_clip_caption_points_at_the_long_form_volume()
     test_tiktok_auth_is_one_tap_and_offline_checkable()
     test_volume_ships_its_tracklist_to_the_gate()
