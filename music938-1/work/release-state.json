@@ -1296,7 +1296,7 @@
       "variant": "short-aff-gimbal-12",
       "video_id": "K-P5iQu4NfQ",
       "at": "2026-12-15T04:54:00+00:00",
-      "public": true,
+      "public": false,
       "thumb_ok": true,
       "playlist_ok": true,
       "file": "short-aff-gimbal-12.mp4"
@@ -1307,7 +1307,7 @@
       "variant": "short-aff-led-strip-13",
       "video_id": "gDqm4dgGJKY",
       "at": "2026-12-15T10:54:00+00:00",
-      "public": true,
+      "public": false,
       "thumb_ok": true,
       "playlist_ok": true,
       "file": "short-aff-led-strip-13.mp4"
@@ -1318,7 +1318,7 @@
       "variant": "short-aff-webcam-14",
       "video_id": "rD4PAuMtWEA",
       "at": "2026-12-15T16:54:00+00:00",
-      "public": true,
+      "public": false,
       "thumb_ok": true,
       "playlist_ok": true,
       "file": "short-aff-webcam-14.mp4"
@@ -1329,7 +1329,7 @@
       "variant": "short-aff-projector-15",
       "video_id": "GxX91pSjbYU",
       "at": "2026-12-16T04:54:00+00:00",
-      "public": true,
+      "public": false,
       "thumb_ok": true,
       "playlist_ok": true,
       "file": "short-aff-projector-15.mp4"
