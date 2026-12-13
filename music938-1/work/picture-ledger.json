@@ -2267,7 +2267,139 @@
      "sha1": "8dc636ffbe124cd638266bfe00f6b43d23094782"
     }
    ]
+  },
+  "mv-06-doen-khon-diao": {
+   "built": "2026-12-13T21:02:28Z",
+   "count": 12,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/horror/s000.jpg",
+     "sha1": "84ee8cc5013c469e06a8f0d49216232577369efc"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/horror/s001.png",
+     "sha1": "239251e03bfd19a40a730c46ad72f9152b739824"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/horror/s002.jpg",
+     "sha1": "f6077d857fe661f6802ddd5c182e7921e7f31e9c"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/horror/s003.jpg",
+     "sha1": "ce8e0ad80435e2574d7979c16fe8222d2503ff54"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/horror/s004.jpg",
+     "sha1": "ab25691095fb9aa36862299fb04d31a27baeed60"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/horror/s005.jpg",
+     "sha1": "8262b26b0bc1d47260e73624dc92639870fb457b"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/horror/s006.jpg",
+     "sha1": "843b561504a18babf7471ce6b42809828b8bd3c3"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/horror/s007.jpg",
+     "sha1": "4b3549d89157bfa137c50ddb830be9dd826cc3db"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/horror/s008.jpg",
+     "sha1": "40f356f2de00b602e44d9a073873b3c7b50312c5"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/horror/s009.jpg",
+     "sha1": "3ff7631d905f946aadd678c12e45e34124ae1820"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/covers/cover-06-doen-khon-diao.jpg",
+     "sha1": "96c992e1a513274cd22f12c7ab725bccd8ff2ad0"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/stories/story-06-doen-khon-diao.jpg",
+     "sha1": "09b93b5280903bba49654a243449de3d3d6b5416"
+    }
+   ]
+  },
+  "mv-08-klap-ban-rao": {
+   "built": "2026-12-13T21:38:27Z",
+   "count": 12,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/covers/cover-08-klap-ban-rao.jpg",
+     "sha1": "3e65cf3957e540b1e6e8a82c5f2c545a9cf2f1ac"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/stories/story-08-klap-ban-rao.jpg",
+     "sha1": "36bbb8fc7f78d9e3889146cf938fd8159edecf0c"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/city/s002.jpg",
+     "sha1": "db9a189b9b3b2807dadc0b5e2d81c751ad66315c"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/city/s007.jpg",
+     "sha1": "a5c83fddcad6caa49625c530f6f54d61468978e8"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/city/s008.jpg",
+     "sha1": "b42957e8144bfe9553e402c6def70ee8365803ae"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/city/s000.jpg",
+     "sha1": "091774120362f628adfd7dd8712a2145f2ad3756"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/city/s001.jpg",
+     "sha1": "09beb20c312359b5666b34b036efcb89dc04a24f"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/city/s003.jpg",
+     "sha1": "a162755a70bbd3e76fa9202a60e1678d92c0ca3d"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/city/s004.jpg",
+     "sha1": "04b053a313b74f33c883be77c93dc30dcedcb195"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/city/s005.jpg",
+     "sha1": "b18ea8e079d118027cdace67e873b6176b6291e7"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/city/s006.jpg",
+     "sha1": "ccfffdbcd2fc71d8b4d7453e90a3856a85f5c406"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/pictures/city/s009.jpg",
+     "sha1": "0af59c22aa394137a3276a3930f33ccb80b000ef"
+    }
+   ]
   }
  },
- "updated": "2026-12-12T21:55:11Z"
+ "updated": "2026-12-13T21:38:27Z"
 }
