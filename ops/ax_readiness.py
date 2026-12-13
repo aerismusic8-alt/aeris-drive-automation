@@ -100,10 +100,14 @@ def check_tokens():
     os.environ here is the honest test.
     """
     present = [c for c, v in CH_TOKENS.items() if os.environ.get(v)]
+    client = bool(os.environ.get("YT_CLIENT_ID") and os.environ.get("YT_CLIENT_SECRET"))
     rc, out = _run([sys.executable, os.path.join(HERE, "yt_auth.py"), "whoami"], timeout=200)
     ok = rc == 0 and "subs=" in out
-    authed = len([l for l in out.splitlines() if l.strip().startswith("ch")])
-    detail = f"secrets={present or 'NONE'} authenticated={authed}/4"
+    # An error line also starts with "ch"; count only successful whoami rows.
+    authed = len([l for l in out.splitlines()
+                  if l.strip().startswith("ch") and "subs=" in l])
+    detail = (f"secrets={present or 'NONE'} client={'yes' if client else 'NONE'} "
+              f"authenticated={authed}/4")
     return ok, detail, []
 
 
@@ -167,9 +171,13 @@ def main():
     if blocked:
         print(f"  blocked on           : {', '.join(blocked)}")
         if "channel tokens" in blocked:
-            print("  -> the 4 `YT_CH*_REFRESH_TOKEN` secrets are not in THIS account.")
-            print("     They are account-scoped. Copy their values into this account's")
-            print("     secrets, or post from the account that holds them.")
+            if os.environ.get("YT_CLIENT_ID") and os.environ.get("YT_CLIENT_SECRET"):
+                print("  -> channel authentication failed despite client credentials.")
+                print("     Check the refresh tokens and the `yt_auth.py whoami` errors.")
+            else:
+                print("  -> `YT_CLIENT_ID` / `YT_CLIENT_SECRET` are not in THIS process.")
+                print("     The refresh tokens alone cannot refresh; name both client")
+                print("     secrets in the command, or post from the account that holds them.")
     print(f"\n  verdict: {100 * sum(r['ok'] for r in results.values()) // len(results)}% ready")
     return 0 if not blocked else 1
 

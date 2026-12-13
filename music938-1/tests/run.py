@@ -10084,11 +10084,19 @@ def test_clip_lane_is_its_own_job() -> None:
         "youtube": {"ok": True, "detail": ["https://youtu.be/x"]},
         "facebook": {"ok": True, "id": "1"},
         "tiktok": {"ok": False, "skipped": "no TikTok token"}}}), encoding="utf-8")
+    import tiktok_api as _tt
     _old_bank, _old_state, _old_argv = _bp.BANK, _bp.STATE, sys.argv
     _old_tiktok = _bp.tiktok
+    _old_tt_available = _tt.available
+    _old_genre_verdict = _bp.genre_verdict
     try:
         _bp.BANK, _bp.STATE = _bank, _state
         _bp.tiktok = lambda c: {"ok": False, "skipped": "no TikTok token"}
+        # Production decides reachability before it picks a clip. Simulate the
+        # no-token state there too; monkeypatching only `tiktok()` leaves the
+        # real token in `can_post()` and the fixture tests the wrong branch.
+        _tt.available = lambda: False
+        _bp.genre_verdict = lambda c: (True, "test fixture")
         sys.argv = ["bank_publish.py", "--limit", "1", "--dry-run"]
         import io as _io
         import contextlib as _cl
@@ -10099,6 +10107,8 @@ def test_clip_lane_is_its_own_job() -> None:
     finally:
         _bp.BANK, _bp.STATE, sys.argv, _bp.tiktok = (
             _old_bank, _old_state, _old_argv, _old_tiktok)
+        _tt.available = _old_tt_available
+        _bp.genre_verdict = _old_genre_verdict
     check("a published clip is not re-picked when a channel has no token",
           _fresh in _out and f"BLOCKED  {_posted}" not in _out,
           _out.strip().splitlines()[:3])
