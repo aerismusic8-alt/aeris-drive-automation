@@ -571,6 +571,30 @@ def test_affiliate_short() -> None:
     monetize.CACHE = None
 
 
+def test_shopee_ad_card() -> None:
+    """The Shopee ad style must be visible, readable, and safe.
+
+    K asked for a Shopee-ad-first treatment (2026-12-13). The card must carry
+    the Shopee banner and CTA, wrap a long Thai hook instead of clipping it,
+    and still keep emoji out of the burned text.
+    """
+    section("Shopee ad card")
+    import make_affiliate_short as aff
+    product = next(p for p in aff.load_products()
+                   if p.get("style") == "shopee-ad")
+    ass = aff.build_ass(product, 58.0)
+    check("card carries the Shopee banner", "SHOPEE" in ass)
+    check("card CTA names Shopee", "กดลิงก์ Shopee" in ass)
+    check("long Thai hook is wrapped", "\\N" in ass)
+    check("no emoji in the burned ad text",
+          not any(0x1F300 <= ord(c) <= 0x1FAFF for c in ass))
+    check("product card keeps its disclosure", "ลิงก์พันธมิตร" in ass)
+    release_src = (ROOT / "scripts" / "release.py").read_text(encoding="utf-8")
+    check("release prefers a compact JPEG thumbnail",
+          "thumb.stat().st_size > 2_000_000" in release_src
+          and 'thumb.with_suffix(".jpg")' in release_src)
+
+
 def test_surreal_lane() -> None:
     """The absurdist FB/TK identity must be intentional, safe and varied.
 
@@ -11461,6 +11485,7 @@ def main() -> int:
     test_fill_playlists()
     test_playlist_patch_is_idempotent()
     test_affiliate_short()
+    test_shopee_ad_card()
     test_surreal_lane()
     test_concert_lane()
     test_affiliate_release()

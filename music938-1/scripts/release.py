@@ -1022,6 +1022,9 @@ def release_one(item: dict, args) -> int:
         # the square cover, which is the wrong shape for a Short.
         if vt.exists() or vt.name in release_names:
             thumb = vt
+    jpg = thumb.with_suffix(".jpg")
+    if jpg.exists() and (not thumb.exists() or thumb.stat().st_size > 2_000_000):
+        thumb = jpg
     if not thumb.exists():
         jpg = thumb.with_suffix(".jpg")
         if jpg.exists():
