@@ -1278,6 +1278,61 @@
       "thumb_ok": true,
       "playlist_ok": true,
       "file": "short-aff-audio-interface-10.mp4"
+    },
+    {
+      "slug": "powerbank-11",
+      "kind": "affiliate",
+      "variant": "short-aff-powerbank-11",
+      "video_id": "clzAxVB5sSs",
+      "at": "2026-12-13T12:00:00+00:00",
+      "public": true,
+      "thumb_ok": true,
+      "playlist_ok": true,
+      "file": "short-aff-powerbank-11.mp4"
+    },
+    {
+      "slug": "gimbal-12",
+      "kind": "affiliate",
+      "variant": "short-aff-gimbal-12",
+      "video_id": "K-P5iQu4NfQ",
+      "at": "2026-12-15T04:54:00+00:00",
+      "public": true,
+      "thumb_ok": true,
+      "playlist_ok": true,
+      "file": "short-aff-gimbal-12.mp4"
+    },
+    {
+      "slug": "led-strip-13",
+      "kind": "affiliate",
+      "variant": "short-aff-led-strip-13",
+      "video_id": "gDqm4dgGJKY",
+      "at": "2026-12-15T10:54:00+00:00",
+      "public": true,
+      "thumb_ok": true,
+      "playlist_ok": true,
+      "file": "short-aff-led-strip-13.mp4"
+    },
+    {
+      "slug": "webcam-14",
+      "kind": "affiliate",
+      "variant": "short-aff-webcam-14",
+      "video_id": "rD4PAuMtWEA",
+      "at": "2026-12-15T16:54:00+00:00",
+      "public": true,
+      "thumb_ok": true,
+      "playlist_ok": true,
+      "file": "short-aff-webcam-14.mp4"
+    },
+    {
+      "slug": "projector-15",
+      "kind": "affiliate",
+      "variant": "short-aff-projector-15",
+      "video_id": "GxX91pSjbYU",
+      "at": "2026-12-16T04:54:00+00:00",
+      "public": true,
+      "thumb_ok": true,
+      "playlist_ok": true,
+      "file": "short-aff-projector-15.mp4"
     }
   ],
   "playlists": {

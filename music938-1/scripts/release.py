@@ -520,11 +520,14 @@ def describe_affiliate(card: dict) -> tuple[str, str, list[str]]:
     # old tag reached nobody who was shopping. The title and the hashtags now
     # carry the card's real query (`card["search"]`), because on a zero-follower
     # channel search is the only free discovery path.
-    title = f"{card['title']} | #Shorts"
+    ad = card.get("style") == "shopee-ad"
+    title = f"{card['title']} | {'Shopee | ' if ad else ''}#Shorts"
     search = card.get("search", "หูฟังบลูทูธ")
     desc = (
         f"⚠️ {AFF_DISCLOSURE}\n"
-        f"🛒 ดูสินค้า/สั่งซื้อ 👉 {link}\n\n"
+        f"🛒 ดูสินค้า/สั่งซื้อ 👉 {link}\n"
+        + ("🛒 Shopee โปรสินค้า — กดลิงก์ด้านล่าง\n" if ad else "")
+        + "\n"
         f"🎬 {hookline}\n"
         f"{bullets}\n"
         f"🎵 เพลงจาก ห้องเพลงของเรา — ค่ายเพลง AI\n\n"
@@ -1019,6 +1022,10 @@ def release_one(item: dict, args) -> int:
         # the square cover, which is the wrong shape for a Short.
         if vt.exists() or vt.name in release_names:
             thumb = vt
+    if not thumb.exists():
+        jpg = thumb.with_suffix(".jpg")
+        if jpg.exists():
+            thumb = jpg
     if not thumb.exists():
         thumb = fetch_media(thumb)
     if not thumb.exists():

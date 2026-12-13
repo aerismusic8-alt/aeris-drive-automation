@@ -10822,9 +10822,12 @@ def test_promo_site_converts_to_the_page() -> None:
     # Social reach is tiny; a search-indexable page needs no audience, so this is
     # where the affiliate funnel can actually get found. A page that lost the
     # section or the links would silently stop being a revenue surface.
-    for g in P.GUIDES:
+    guides = P._product_guides() or P.GUIDES
+    for g in guides:
         check(f'guide covers "{g["q"]}"', g["q"] in html)
-    check("guides link the affiliate URL", P.SHOPEE_URL in html)
+    check("guides link a product search",
+          "https://shopee.co.th/search?" in html
+          and "utm_content=youtube----" in html)
     check("the affiliate link is nofollow+sponsored",
           'rel="nofollow sponsored noopener"' in html)
     check("FAQ structured data is present",

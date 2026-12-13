@@ -110,11 +110,23 @@ def caption(product: dict, platform: str = "tiktok") -> str:
     # query, so it sent the funnel to nobody who was shopping for audio gear.
     hashtags = product.get("hashtags") or [product.get("search", "ของน่าซื้อ")]
     stag = " ".join("#" + x.replace(" ", "") for x in hashtags[:2])
+    if platform == "facebook" and product.get("style") == "shopee-ad":
+        return (f"🛒 Shopee โปรสินค้า | {head}\n{bullets}\n"
+                f"🛒 ดูราคา/สั่งซื้อ 👉 {url}\n"
+                f"⚠️ {DISCLOSURE}\n"
+                f"🎬 เพลงประกอบจาก ห้องเพลงของเรา · YouTube @aerismusicth\n"
+                f"{stag} #Shopee #ห้องเพลงของเรา")
     if platform == "facebook":
         return (f"{head}\n{bullets}\n"
                 f"🛒 ดูราคา/สั่งซื้อ 👉 {url}\n"
                 f"⚠️ {DISCLOSURE}\n"
                 f"🎬 เพลงประกอบจาก ห้องเพลงของเรา · YouTube @aerismusicth\n"
+                f"{stag} #Shopee #ห้องเพลงของเรา")
+    if platform == "youtube" and product.get("style") == "shopee-ad":
+        return (f"🛒 Shopee โปรสินค้า | {head}\n{bullets}\n"
+                f"🛒 ลิงก์สินค้า 👉 {url}\n"
+                f"⚠️ {DISCLOSURE}\n"
+                f"🎵 เพลงจาก ห้องเพลงของเรา\n"
                 f"{stag} #Shopee #ห้องเพลงของเรา")
     if platform == "youtube":
         return (f"{head}\n{bullets}\n"
@@ -134,6 +146,25 @@ def _esc(text: str) -> str:
             .replace("\n", r"\N"))
 
 
+def _wrap(text: str, width: int = 24) -> list[str]:
+    """Wrap a Thai hook without breaking the frame; libass does not reliably
+    wrap a `\\pos` line at the margins, and a clipped hook is unreadable."""
+    words = text.split()
+    lines: list[str] = []
+    cur = ""
+    for word in words:
+        candidate = f"{cur} {word}".strip()
+        if len(candidate) <= width:
+            cur = candidate
+        else:
+            if cur:
+                lines.append(cur)
+            cur = word
+    if cur:
+        lines.append(cur)
+    return lines or [""]
+
+
 def build_ass(product: dict, seconds: float) -> str:
     """The card's text layer: hook, bullets, price, disclosure, CTA.
 
@@ -146,7 +177,9 @@ def build_ass(product: dict, seconds: float) -> str:
     """
     # The opening line is the scroll-stopper, not the topic: Shorts are decided
     # in the first 3 seconds, so lead with the benefit or the question.
-    hookline = _esc(product.get("hookline") or product["title"])
+    hook_text = product.get("hookline") or product["title"]
+    hookline = _esc("\n".join(_wrap(hook_text, 28)) if product.get("style") == "shopee-ad"
+                    else hook_text)
     bullets = [_esc(b) for b in product.get("bullets", [])[:3]]
     price = _esc(product.get("price", ""))
 
@@ -168,6 +201,8 @@ Style: Bullet,{FONT},46,&H00F0FFFF,&H00F0FFFF,{OUTLINE},&H80000000,1,0,0,0,100,1
 Style: Price,{FONT},88,&H0000E0FF,&H0000E0FF,{OUTLINE},&H80000000,1,0,0,0,100,100,0.5,0,1,6,3,2,60,60,60,1
 Style: Note,{FONT},36,&H00CCCCCC,&H00CCCCCC,{OUTLINE},&H80000000,0,0,0,0,100,100,0.3,0,1,3,1,2,60,60,60,1
 Style: Cta,{FONT},56,&H0000FF88,&H0000FF88,{OUTLINE},&H80000000,1,0,0,0,100,100,0.4,0,1,5,2,2,60,60,60,1
+Style: AdBrand,{FONT},92,&H00FFFFFF,&H00FFFFFF,&H002D4DEE,&H002D4DEE,1,0,0,0,100,100,0.8,0,3,0,0,2,60,60,60,1
+Style: AdSub,{FONT},42,&H0000D7FF,&H0000D7FF,&H002D4DEE,&H002D4DEE,1,0,0,0,100,100,0.4,0,3,0,0,2,60,60,60,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -178,21 +213,29 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     # Vertical bands. The product image occupies the top ~45%; the text lives on
     # the dimmed lower half so it never fights the cover art.
+    ad = product.get("style") == "shopee-ad"
     y_hook, y_price = 1010, 1130
     y_bullets = [1250, 1330, 1410]
     y_cta, y_note = 1640, 1790
 
     ev: list[str] = []
+    if ad:
+        ev.append(f"Dialogue: 0,{ts(0)},{ts(seconds)},AdBrand,,0,0,0,,"
+                  f"{pos(540, 140)}{{\\fad(120,120)}}SHOPEE")
+        ev.append(f"Dialogue: 0,{ts(0.3)},{ts(seconds)},AdSub,,0,0,0,,"
+                  f"{pos(540, 240)}{{\\fad(120,120)}}โปรสินค้า · กดลิงก์ด้านล่าง")
+    hook_style = "{\\fs64}" if ad else ""
     ev.append(f"Dialogue: 0,{ts(0)},{ts(seconds)},Hook,,0,0,0,,"
-              f"{pos(540, y_hook)}{{\\fad(150,150)}}{hookline}")
+              f"{pos(540, y_hook)}{{\\fad(150,150)}}{hook_style}{hookline}")
     if price:
         ev.append(f"Dialogue: 0,{ts(0.5)},{ts(seconds)},Price,,0,0,0,,"
                   f"{pos(540, y_price)}{{\\fad(150,150)}}{price}")
     for b, y in zip(bullets, y_bullets):
         ev.append(f"Dialogue: 0,{ts(2.6)},{ts(seconds)},Bullet,,0,0,0,,"
                   f"{pos(540, y)}{{\\fad(140,140)}}• {b}")
+    cta_text = "» กดลิงก์ Shopee ด้านล่าง" if ad else "» กดลิงก์ด้านล่าง"
     ev.append(f"Dialogue: 0,{ts(1.6)},{ts(seconds)},Cta,,0,0,0,,"
-              f"{pos(540, y_cta)}{{\\fad(150,150)}}» กดลิงก์ด้านล่าง")
+              f"{pos(540, y_cta)}{{\\fad(150,150)}}{cta_text}")
     ev.append(f"Dialogue: 0,{ts(1.0)},{ts(seconds)},Note,,0,0,0,,"
               f"{pos(540, y_note)}{_esc(DISCLOSURE)}")
     return head + "\n".join(ev) + "\n"
@@ -257,6 +300,8 @@ def render(product: dict, out_dir: Path | None = None) -> Path:
     # A static product card fails clip_standard's "picture is not frozen" rule
     # (median frame difference 0.0). A slow push-in on the blurred backdrop
     # supplies real motion without moving the text layer.
+    ad_band = (f"drawbox=x=0:y=0:w={W}:h=300:color=0xEE4D2D@0.95:t=fill,"
+               if product.get("style") == "shopee-ad" else "")
     chain = (
         f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
         f"gblur=sigma=30,eq=brightness=-0.10:saturation=1.05,"
@@ -265,7 +310,7 @@ def render(product: dict, out_dir: Path | None = None) -> Path:
         f"[0:v]scale={cw}:-1[fg];"
         f"[bg][fg]overlay=x='(W-w)/2+55*sin(2*PI*t/5)':"
         f"y='{cy}+28*sin(2*PI*t/7)'[base];"
-        f"[base]drawbox=x=0:y={int(H*0.60)}:w={W}:h={int(H*0.40)}:"
+        f"[base]{ad_band}drawbox=x=0:y={int(H*0.60)}:w={W}:h={int(H*0.40)}:"
         f"color=black@0.42:t=fill[scrimd];"
         f"[scrimd]{ass_filter(ass_path)}[v]"
     )
@@ -283,7 +328,11 @@ def render(product: dict, out_dir: Path | None = None) -> Path:
          "-c:a", "aac", "-b:a", "192k", "-shortest",
          "-movflags", "+faststart", str(out)],
         check=True)
-    thumb_for(out, image)
+    thumb = thumb_for(out, image)
+    if thumb.stat().st_size > 2_000_000:
+        jpg = thumb.with_suffix(".jpg")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(thumb),
+                        "-q:v", "2", str(jpg)], check=True)
     return out
 
 
