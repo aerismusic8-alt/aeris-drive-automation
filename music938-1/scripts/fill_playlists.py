@@ -31,6 +31,11 @@ STATE = ROOT / "work" / "playlist-state.json"
 # the NAVIYA artist set are gone: K (2026-11-04) ordered the channel to be songs
 # only, so neither is a bucket a new upload can land in.
 BUCKETS = [
+    # Shopee ads also carry #Shorts, so this bucket must be tested first.
+    ("affiliate", "รีวิว/ก่อนซื้อ — หูฟัง & ลำโพง (คลิปพร้อมลิงก์)",
+     "รวมคลิปให้ความรู้ก่อนซื้อหูฟังและลำโพง พร้อมลิงก์พันธมิตร Shopee — "
+     "ดูราคา/สั่งซื้อได้จากลิงก์ในคำอธิบาย\n\nห้องเพลงของเรา · ค่ายเพลง AI",
+     lambda t: "Shopee" in t or "ก่อนซื้อ" in t),
     ("short", "ท่อนฮุก — เพลงไทยสั้น ๆ",
      "รวมท่อนฮุกของทุกเพลง ฟังสั้น ๆ ได้ใจความ\n\nห้องเพลงของเรา · ค่ายเพลง AI",
      lambda t: "#Shorts" in t or "ท่อนที่" in t),
