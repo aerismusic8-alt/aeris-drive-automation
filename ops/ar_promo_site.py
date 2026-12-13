@@ -173,6 +173,33 @@ GUIDES: list[dict] = [
 ]
 
 
+def _product_guides() -> list[dict]:
+    """The live buying-guide cards from the tracked product file.
+
+    Keeping the site and the video cards on one list means a new card cannot
+    go live on YouTube while the search page still points at headphones.
+    """
+    path = Path(__file__).resolve().parents[1] / "music938-1" / "work" / "affiliate-products.json"
+    if not path.exists():
+        return []
+    try:
+        products = json.loads(path.read_text(encoding="utf-8")).get("products", [])
+    except ValueError:
+        return []
+    return [{"q": p.get("search", p["title"]), "title": p["title"],
+             "intro": p.get("hookline", ""), "points": p.get("bullets", []),
+             "search": p.get("search", p["title"])} for p in products]
+
+
+def _product_url(guide: dict) -> str:
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "music938-1" / "scripts"))
+        import monetize  # noqa: PLC0415
+        return monetize.product_link(guide.get("search", guide["q"]), "youtube")
+    except Exception:  # noqa: BLE001 - a missing config must not break the site
+        return SHOPEE_URL
+
+
 def _guides_html() -> tuple[str, str]:
     """The buying-guide section + its FAQPage JSON-LD.
 
@@ -180,21 +207,21 @@ def _guides_html() -> tuple[str, str]:
     can rank for it, and each card links to the Shopee affiliate link.
     """
     cards, faqs = [], []
-    for g in GUIDES:
+    for g in (_product_guides() or GUIDES):
         pts = "".join(f"<li>{esc(p)}</li>" for p in g["points"])
         cards.append(
             f'    <article class="guide">\n'
             f'      <h3>{esc(g["title"])}</h3>\n'
             f'      <p class="sub" style="margin:6px 0 12px">{esc(g["intro"])}</p>\n'
             f'      <ul>{pts}</ul>\n'
-            f'      <a class="btn btn-primary" href="{SHOPEE_URL}" target="_blank" '
+            f'      <a class="btn btn-primary" href="{_product_url(g)}" target="_blank" '
             f'rel="nofollow sponsored noopener">ดูรุ่นที่แนะนำบน Shopee</a>\n'
             f'    </article>')
         faqs.append({"@type": "Question", "name": g["q"],
                      "acceptedAnswer": {"@type": "Answer",
                                         "text": g["intro"] + " " + " ".join(g["points"])}})
     section = (
-        '  <h2>คู่มือเลือกซื้อ หูฟัง &amp; ลำโพง</h2>\n'
+        '  <h2>คู่มือเลือกซื้อ Gadget &amp; Creator</h2>\n'
         '  <p class="sub">รวมคำถามที่คนถามบ่อยก่อนซื้อ — เลือกให้ตรงกับที่ใช้จริง</p>\n'
         '  <div class="grid">\n' + "\n".join(cards) + "\n  </div>")
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
