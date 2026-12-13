@@ -45,15 +45,6 @@
     "caption": "คนดีที่จากไป | ท่อนนี้คิดถึงใคร?\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 เพลงส้นทีนไรเนี่ย — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้ทำให้คิดถึงใคร? พิมพ์ชื่อไว้ได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #เพลงส้นทีนไรเนี่ย #ค่ายเพลงAI"
   },
   {
-    "id": "tiktok:mood-calm",
-    "platform": "tiktok",
-    "slug": "calm",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-calm.mp4",
-    "caption": "🎵 เพลงกล่อมนอน (เครื่องดนตรีจริง)\n🎧 ผ่อนคลาย หลับสบาย\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n🎧 กดติดตาม · ของน่าซื้อ 👉 https://s.shopee.co.th/60SrsstoP6\n🎬 ฟังเต็ม ๆ ได้ที่ YouTube @aerismusicth · เพจ FB ห้องเพลงของเรา\n#fyp #เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #TikTokเพลงไทย #ค่ายเพลงAI"
-  },
-  {
     "id": "facebook-page:text-mood",
     "platform": "facebook",
     "slug": "mood",
@@ -188,24 +179,6 @@
     "caption": "คนดีที่จากไป | ร้องต่อท่อนต่อไป\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ถ้าให้ร้องต่อ ท่อนต่อไปควรพูดว่าอะไร? คอมเมนต์บอกได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI"
   },
   {
-    "id": "facebook-page:mood-calm",
-    "platform": "facebook",
-    "slug": "calm",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-calm.mp4",
-    "caption": "🎵 เพลงกล่อมนอน (เครื่องดนตรีจริง)\n🎧 ผ่อนคลาย หลับสบาย\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n#เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #ค่ายเพลงAI"
-  },
-  {
-    "id": "tiktok:mood-epic",
-    "platform": "tiktok",
-    "slug": "epic",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-epic.mp4",
-    "caption": "🎵 เพลงยิ่งใหญ่ (เครื่องดนตรีจริง)\n🎧 ยิ่งใหญ่ กึกก้อง\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n🎧 กดติดตาม · ของน่าซื้อ 👉 https://s.shopee.co.th/60SrsstoP6\n🎬 ฟังเต็ม ๆ ได้ที่ YouTube @aerismusicth · เพจ FB ห้องเพลงของเรา\n#fyp #เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #TikTokเพลงไทย #ค่ายเพลงAI"
-  },
-  {
     "id": "facebook-page:photo-03-khit-thueng-thoe-thuk-khuen",
     "platform": "facebook",
     "slug": "03-khit-thueng-thoe-thuk-khuen",
@@ -232,24 +205,6 @@
     "caption": "ท่อนฮุกเพลงไหนของเราที่ติดหูคุณที่สุด? 🎵\nคอมเมนต์บอกได้เลย เดี๋ยวทำเวอร์ชันพิเศษให้\n💬 พิมพ์บอกได้เลย\n#ห้องเพลงของเรา #เพลงไทย #เพลงใหม่"
   },
   {
-    "id": "facebook-page:mood-epic",
-    "platform": "facebook",
-    "slug": "epic",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-epic.mp4",
-    "caption": "🎵 เพลงยิ่งใหญ่ (เครื่องดนตรีจริง)\n🎧 ยิ่งใหญ่ กึกก้อง\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n#เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #ค่ายเพลงAI"
-  },
-  {
-    "id": "tiktok:mood-hopeful",
-    "platform": "tiktok",
-    "slug": "hopeful",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-hopeful.mp4",
-    "caption": "🎵 เพลงมีความหวัง (เครื่องดนตรีจริง)\n🎧 เริ่มใหม่อีกครั้ง\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n🎧 กดติดตาม · ของน่าซื้อ 👉 https://s.shopee.co.th/60SrsstoP6\n🎬 ฟังเต็ม ๆ ได้ที่ YouTube @aerismusicth · เพจ FB ห้องเพลงของเรา\n#fyp #เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #TikTokเพลงไทย #ค่ายเพลงAI"
-  },
-  {
     "id": "facebook-page:link-hp-anc-02",
     "platform": "facebook",
     "slug": "hp-anc-02",
@@ -257,15 +212,6 @@
     "kind": "link",
     "link": "https://s.shopee.co.th/2qVq75ACtW",
     "caption": "🛒 หูฟังตัดเสียงรบกวน ยี่ห้อไหนดี ดู 3 จุดนี้\n• ช่วยตอนนั่งรถ/เครื่องบิน · ฟังเพลงเบา ๆ ได้ชัดขึ้น · ดูรุ่นก่อนตัดสินใจ\n👉 ดูราคา/สั่งซื้อ: https://s.shopee.co.th/2qVq75ACtW\n⚠️ โฆษณา · ได้ค่าคอมมิชชันจากการซื้อผ่านลิงก์นี้\n🎵 เพลงจาก ห้องเพลงของเรา\n#หูฟังตัดเสียงรบกวนยี่ห้อไหนดี #หูฟังบลูทูธ #Shopee #ห้องเพลงของเรา"
-  },
-  {
-    "id": "facebook-page:mood-hopeful",
-    "platform": "facebook",
-    "slug": "hopeful",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-hopeful.mp4",
-    "caption": "🎵 เพลงมีความหวัง (เครื่องดนตรีจริง)\n🎧 เริ่มใหม่อีกครั้ง\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n#เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #ค่ายเพลงAI"
   },
   {
     "id": "facebook-page:photo-04-saeng-chao-wan-mai",
@@ -277,15 +223,6 @@
     "caption": "🎨 แสงเช้าวันใหม่\n🎵 เพลงให้กำลังใจ เริ่มวันใหม่อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #ห้องเพลงของเรา #ค่ายเพลงAI"
   },
   {
-    "id": "tiktok:mood-mystic",
-    "platform": "tiktok",
-    "slug": "mystic",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-mystic.mp4",
-    "caption": "🎵 เพลงขลัง (เครื่องดนตรีจริง)\n🎧 ขลัง ๆ แบบไทย\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n🎧 กดติดตาม · ของน่าซื้อ 👉 https://s.shopee.co.th/60SrsstoP6\n🎬 ฟังเต็ม ๆ ได้ที่ YouTube @aerismusicth · เพจ FB ห้องเพลงของเรา\n#fyp #เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #TikTokเพลงไทย #ค่ายเพลงAI"
-  },
-  {
     "id": "facebook-page:short-song-63-mai-keng-rueang-ngo",
     "platform": "facebook",
     "slug": "63-mai-keng-rueang-ngo",
@@ -295,30 +232,12 @@
     "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI"
   },
   {
-    "id": "facebook-page:mood-mystic",
-    "platform": "facebook",
-    "slug": "mystic",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-mystic.mp4",
-    "caption": "🎵 เพลงขลัง (เครื่องดนตรีจริง)\n🎧 ขลัง ๆ แบบไทย\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n#เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #ค่ายเพลงAI"
-  },
-  {
     "id": "facebook-page:text-dedicate",
     "platform": "facebook",
     "slug": "dedicate",
     "hook": 0,
     "kind": "text",
     "caption": "มีเพลงหนึ่งที่คุณอยากส่งให้ใครสักคนไหม? 💌\nพิมพ์ชื่อเพลงที่อยากให้เราแต่งให้ได้เลย\n💬 พิมพ์บอกได้เลย\n#ห้องเพลงของเรา #เพลงไทย #เพลงใหม่"
-  },
-  {
-    "id": "tiktok:mood-sad",
-    "platform": "tiktok",
-    "slug": "sad",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-sad.mp4",
-    "caption": "🎵 เพลงเศร้า (เครื่องดนตรีจริง)\n🎧 สำหรับวันที่ใจไม่ไหว\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n🎧 กดติดตาม · ของน่าซื้อ 👉 https://s.shopee.co.th/60SrsstoP6\n🎬 ฟังเต็ม ๆ ได้ที่ YouTube @aerismusicth · เพจ FB ห้องเพลงของเรา\n#fyp #เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #TikTokเพลงไทย #ค่ายเพลงAI"
   },
   {
     "id": "facebook-page:photo-05-fon-tok-nai-chai",
@@ -330,15 +249,6 @@
     "caption": "🎨 ฝนตกในใจ\n🎵 เพลงผ่อนคลาย ฟังสบายทุกเวลา\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #ห้องเพลงของเรา #ค่ายเพลงAI"
   },
   {
-    "id": "facebook-page:mood-sad",
-    "platform": "facebook",
-    "slug": "sad",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-sad.mp4",
-    "caption": "🎵 เพลงเศร้า (เครื่องดนตรีจริง)\n🎧 สำหรับวันที่ใจไม่ไหว\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n#เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #ค่ายเพลงAI"
-  },
-  {
     "id": "facebook-page:link-spk-bedroom-03",
     "platform": "facebook",
     "slug": "spk-bedroom-03",
@@ -348,15 +258,6 @@
     "caption": "🛒 ลำโพงบลูทูธ ยี่ห้อไหนดี สำหรับห้องนอน\n• ห้องเล็กใช้ 10-20 วัตต์พอ · ดูการเชื่อมต่อ/แบต · วางใกล้นอนเลือกเสียงนุ่ม\n👉 ดูราคา/สั่งซื้อ: https://s.shopee.co.th/2qVq75ACtW\n⚠️ โฆษณา · ได้ค่าคอมมิชชันจากการซื้อผ่านลิงก์นี้\n🎵 เพลงจาก ห้องเพลงของเรา\n#ลำโพงบลูทูธยี่ห้อไหนดี #หูฟังบลูทูธ #Shopee #ห้องเพลงของเรา"
   },
   {
-    "id": "tiktok:mood-warm",
-    "platform": "tiktok",
-    "slug": "warm",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-warm.mp4",
-    "caption": "🎵 เพลงอบอุ่น (เครื่องดนตรีจริง)\n🎧 อบอุ่นใจ เหมือนได้พัก\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n🎧 กดติดตาม · ของน่าซื้อ 👉 https://s.shopee.co.th/60SrsstoP6\n🎬 ฟังเต็ม ๆ ได้ที่ YouTube @aerismusicth · เพจ FB ห้องเพลงของเรา\n#fyp #เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #TikTokเพลงไทย #ค่ายเพลงAI"
-  },
-  {
     "id": "tiktok:short-song-71-mai-tong-reep-rak-chan",
     "platform": "tiktok",
     "slug": "71-mai-tong-reep-rak-chan",
@@ -364,15 +265,6 @@
     "kind": "song",
     "video": "library/shorts/short-song-71-mai-tong-reep-rak-chan.mp4",
     "caption": "ไม่ต้องรีบรักฉัน | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n🎧 กดติดตาม · ของน่าซื้อ 👉 https://s.shopee.co.th/60SrsstoP6\n🎬 ฟังเต็ม ๆ ได้ที่ YouTube @aerismusicth · เพจ FB ห้องเพลงของเรา\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#fyp #เพลงไทย #เพลงใหม่ #ร้องต่อไหม #TikTokเพลงไทย #ค่ายเพลงAI"
-  },
-  {
-    "id": "facebook-page:mood-warm",
-    "platform": "facebook",
-    "slug": "warm",
-    "hook": 0,
-    "kind": "mood",
-    "video": "library/moods/mood-warm.mp4",
-    "caption": "🎵 เพลงอบอุ่น (เครื่องดนตรีจริง)\n🎧 อบอุ่นใจ เหมือนได้พัก\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n#เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #ค่ายเพลงAI"
   },
   {
     "id": "facebook-page:photo-06-doen-khon-diao",

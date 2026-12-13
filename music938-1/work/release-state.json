@@ -1242,7 +1242,7 @@
       "variant": "short-aff-ring-light-07",
       "video_id": "NMRkvIrwHpg",
       "at": "2026-12-13T10:54:50+00:00",
-      "public": true,
+      "public": false,
       "thumb_ok": true,
       "playlist_ok": true
     },
@@ -1252,7 +1252,7 @@
       "variant": "short-aff-tripod-08",
       "video_id": "Aw0ZGGE2sjg",
       "at": "2026-12-14T04:54:00+00:00",
-      "public": true,
+      "public": false,
       "thumb_ok": true,
       "playlist_ok": true,
       "file": "short-aff-tripod-08.mp4"
@@ -1263,7 +1263,7 @@
       "variant": "short-aff-sport-earbuds-09",
       "video_id": "ue3DG7Ryu-8",
       "at": "2026-12-14T10:54:00+00:00",
-      "public": true,
+      "public": false,
       "thumb_ok": true,
       "playlist_ok": true,
       "file": "short-aff-sport-earbuds-09.mp4"
@@ -1274,7 +1274,7 @@
       "variant": "short-aff-audio-interface-10",
       "video_id": "uDqceenJuzU",
       "at": "2026-12-14T16:54:00+00:00",
-      "public": true,
+      "public": false,
       "thumb_ok": true,
       "playlist_ok": true,
       "file": "short-aff-audio-interface-10.mp4"
