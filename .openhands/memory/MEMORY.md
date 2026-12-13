@@ -1,6 +1,6 @@
 # MEMORY — index
-**Capped 6 KB** (`ops/memory_guard.py`): rules/pointers only, detail in
-`MEMORY-ARCHIVE.md` + daily logs. **Read `.openhands/CHARTER.md` first.**
+**Capped 6 KB**; detail in archive + daily logs. **Read
+`.openhands/CHARTER.md` first.**
 
 ## 🔴 กฎถาวรข้อที่ 1 (K): ฟรีเท่านั้น — free only
 100% free: no paid API, subscription or credits. Free routes only — login-only web
@@ -77,9 +77,7 @@ inputs**.
 ## Art + NEW work
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the
 **release** is the catalogue.
-**Album rail:** `ops/album_gate.py` reads `music938-1/work/release-state.json`
-(not repo-root `work/`); 10 new songs → one long-form album. Album #1 is live
-(`ly39BTzS7OI`, 33.2 min); 5 songs wait for #2.
+**Album:** `ops/album_gate.py` reads `music938-1/work/release-state.json`; #1 live.
 **NO REPEATS, EVER (K 2026-11-21) — content, not names.** `ops/no_repeat.py` gates
 every MV: audio SHA-256, lyric shingle ≥90%, picture SHA-1 vs `picture-ledger.json`;
 <8 unused → refuse (fill the library). One palette per MV from 8. Keep
@@ -97,4 +95,4 @@ exempt from the 18–45 line brief and from `provenance.is_bed`.
 **K 11-29: cut work that earns nothing.**
 
 ## Recovery
-`ops/ax_vault.py` / `axvault:readme`; details in archive.
+`ops/ax_vault.py`; archive.
