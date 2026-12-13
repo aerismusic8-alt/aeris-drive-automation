@@ -1,11 +1,17 @@
 {
- "at": "2026-12-13T09:08:43+00:00",
+ "at": "2026-12-13T21:39:31+00:00",
  "findings": [
   {
    "key": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
    "severity": 0,
    "what": "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/49011415917 at 2026-12-12T18:41:37Z"
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/49144908289 at 2026-12-13T18:09:16Z"
+  },
+  {
+   "key": "silence:stale-reading",
+   "severity": 1,
+   "what": "the silence check is reading a 21h-old snapshot",
+   "detail": "a publish after 2026-12-13T00:23:35+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
   }
  ],
  "green": false
