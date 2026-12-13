@@ -1707,6 +1707,9 @@ def main() -> int:
             ok, why = pace_ok(state, plat)
             print(f"{plat:9} {done}/{total} posted   cadence: "
                   f"{'ready' if ok else 'hold - ' + why}")
+            if plat == "tiktok" and not os.environ.get("TT_POLICY_EMAIL"):
+                print(f"{plat:9} policy: blocked — TT_POLICY_EMAIL is unset "
+                      f"(K's order)")
         return 0
     if args.plan:
         todo = pending(queue, state, args.platform)
