@@ -37,7 +37,12 @@ TOOLS = ["yt_auth.py", "yt_publish.py", "yt_branding.py", "yt_video_status.py",
          "ax_vault.py", "yt_video_delete.py"]
 
 CH_TOKENS = {f"ch{i}": f"YT_CH{i}_REFRESH_TOKEN" for i in range(1, 5)}
-THAI_FONT_DIRS = ["/usr/share/fonts/truetype/tlwg", "/usr/share/fonts/opentype/tlwg"]
+THAI_FONT_DIRS = [
+    "/workspace/ax-tools/fonts/tlwg/truetype",
+    "/workspace/ax-tools/fonts/tlwg/opentype",
+    "/usr/share/fonts/truetype/tlwg",
+    "/usr/share/fonts/opentype/tlwg",
+]
 
 
 def _run(cmd, timeout=120):

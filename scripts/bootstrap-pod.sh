@@ -93,6 +93,14 @@ if [ "$CHECK_ONLY" = 0 ]; then
     cp -L /usr/share/sounds/sf3/* /workspace/ax-tools/soundfonts/ 2>/dev/null || true
     cp -L /usr/share/sounds/sf2/* /workspace/ax-tools/soundfonts/ 2>/dev/null || true
   fi
+  if [ -d /usr/share/fonts/truetype/tlwg ]; then
+    mkdir -p /workspace/ax-tools/fonts/tlwg/truetype \
+      /workspace/ax-tools/fonts/tlwg/opentype
+    cp -L /usr/share/fonts/truetype/tlwg/* \
+      /workspace/ax-tools/fonts/tlwg/truetype/ 2>/dev/null || true
+    cp -L /usr/share/fonts/opentype/tlwg/* \
+      /workspace/ax-tools/fonts/tlwg/opentype/ 2>/dev/null || true
+  fi
 fi
 
 # --- readiness: prove it, do not claim it ---
