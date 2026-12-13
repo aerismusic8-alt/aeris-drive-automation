@@ -860,6 +860,10 @@ def _used_ids(ids: set[str], assets: list[str]) -> set[str]:
     a fresh catalogue on every run and re-cut the same songs forever.
     """
     clips = [n[:-4] for n in assets if n.endswith(".mp4")]
+    # Bank clips are gitignored and do not ride the release, so a pod that just
+    # rendered one must count it here or the picker re-cuts the same song.
+    if OUT.exists():
+        clips += [p.stem for p in OUT.glob("*.mp4")]
     return {i for i in ids if any(i in c for c in clips)}
 
 

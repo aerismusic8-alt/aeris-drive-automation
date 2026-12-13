@@ -136,6 +136,23 @@ def test_clip_lane_resolves_song_prefixed_master() -> None:
         clip_lane.SONG_DIRS, clip_lane._reject_bed = old_dirs, old_reject
 
 
+def test_clip_lane_counts_local_bank_clip_as_used() -> None:
+    """A gitignored bank clip still means its song has been cut."""
+    import tempfile
+
+    import clip_lane
+
+    td = Path(tempfile.mkdtemp())
+    (td / "bank-song-abc-x.mp4").write_bytes(b"x")
+    old_out = clip_lane.OUT
+    try:
+        clip_lane.OUT = td
+        check("local bank clip marks its song used",
+              "abc" in clip_lane._used_ids({"abc"}, []))
+    finally:
+        clip_lane.OUT = old_out
+
+
 def test_yt_no_repeat_reads_ledger_id_from_key() -> None:
     """A ledger row is keyed by video id; it need not repeat `id` inside.
 
@@ -11468,6 +11485,7 @@ def main() -> int:
     test_yt_audit_reads_the_features_it_can_change()
     test_yt_no_repeat_reads_ledger_id_from_key()
     test_clip_lane_resolves_song_prefixed_master()
+    test_clip_lane_counts_local_bank_clip_as_used()
     test_clip_caption_points_at_the_long_form_volume()
     test_tiktok_auth_is_one_tap_and_offline_checkable()
     test_volume_ships_its_tracklist_to_the_gate()
