@@ -263,8 +263,8 @@ def youtube(clip: Path, *, when: str | None, privacy: str | None,
             # desired end state, not a failed upload; treating it as failure
             # makes `--limit` retry the same clip forever.
             return {"ok": True, "already": True, "detail": ["already on channel"]}
-        return {"ok": False,
-                "detail": (r.stdout or r.stderr).strip().splitlines()[-1:] or [""]}
+        tail = [line for line in out.splitlines() if line.strip()][-8:]
+        return {"ok": False, "detail": tail or [""]}
 
 
 def facebook(clip: Path, kind: str = "short") -> dict:

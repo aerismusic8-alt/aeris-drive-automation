@@ -342,5 +342,18 @@
  "ok": false,
  "id": null
  }
+ },
+ "bank-song-71-mai-tong-reep-rak-chan-thai-bus.mp4": {
+ "youtube": {
+ "ok": true,
+ "already": true,
+ "detail": [
+ "already on channel"
+ ]
+ },
+ "facebook": {
+ "ok": true,
+ "id": "4829469580665991"
+ }
  }
 }

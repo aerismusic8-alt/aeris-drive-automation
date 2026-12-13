@@ -153,15 +153,15 @@ def collisions(ch: str, title: str, video: str | None = None,
     led = load_ledger()
     if video and os.path.exists(video):
         vsha = sha256(video)
-        for rec in led.values():
+        for vid, rec in led.items():
             if rec.get("ch") == ch and rec.get("video_sha") == vsha:
-                why.append(f"same video file already uploaded: {rec['id']} "
+                why.append(f"same video file already uploaded: {vid} "
                            f"'{rec.get('title', '')[:60]}'")
     if thumb and os.path.exists(thumb):
         tsha = sha256(thumb)
-        for rec in led.values():
+        for vid, rec in led.items():
             if rec.get("ch") == ch and rec.get("thumb_sha") == tsha:
-                why.append(f"same thumbnail already used: {rec['id']} "
+                why.append(f"same thumbnail already used: {vid} "
                            f"'{rec.get('title', '')[:60]}'")
     return why
 

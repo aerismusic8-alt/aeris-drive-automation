@@ -117,6 +117,35 @@ def test_yt_no_repeat_sees_the_song_not_the_wrapper() -> None:
     assert yt_no_repeat.song_key("ดอกไม้ริมทาง") != base
 
 
+def test_yt_no_repeat_reads_ledger_id_from_key() -> None:
+    """A ledger row is keyed by video id; it need not repeat `id` inside.
+
+    `collisions()` used `rec['id']` and crashed with KeyError on older rows that
+    only have `ch`/`video_sha`/`title`, blocking every upload after the ledger
+    grew. The key is the id.
+    """
+    import tempfile
+
+    import yt_no_repeat
+
+    td = Path(tempfile.mkdtemp())
+    video = td / "v.mp4"
+    video.write_bytes(b"x")
+    ledger = td / "ledger.json"
+    ledger.write_text(json.dumps({"abc123": {
+        "ch": "ch3", "video_sha": yt_no_repeat.sha256(video), "title": "old"}}),
+        encoding="utf-8")
+    old_led, old_uploads = yt_no_repeat.LEDGER, yt_no_repeat.uploads
+    try:
+        yt_no_repeat.LEDGER = ledger
+        yt_no_repeat.uploads = lambda *a, **k: []
+        why = yt_no_repeat.collisions("ch3", "new title", str(video))
+        check("a ledger row without an id is read by its key",
+              "abc123" in " ".join(why))
+    finally:
+        yt_no_repeat.LEDGER, yt_no_repeat.uploads = old_led, old_uploads
+
+
 def test_every_upload_route_checks_for_repeats() -> None:
     """The gate has to sit at the chokepoint, or a rail will bypass it."""
     src = (Path(__file__).resolve().parents[2] / "ops" / "yt_publish.py").read_text(
@@ -11418,6 +11447,7 @@ def main() -> int:
     test_a_volume_refuses_to_repeat_the_previous_one()
     test_crosslink_appends_once_and_keeps_the_snippet()
     test_yt_audit_reads_the_features_it_can_change()
+    test_yt_no_repeat_reads_ledger_id_from_key()
     test_clip_caption_points_at_the_long_form_volume()
     test_tiktok_auth_is_one_tap_and_offline_checkable()
     test_volume_ships_its_tracklist_to_the_gate()
