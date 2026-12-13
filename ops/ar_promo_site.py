@@ -306,7 +306,8 @@ footer{{border-top:1px solid #1e1e2e;padding:34px 0;color:var(--dim);font-size:.
     <h1>เพลงไทย<em>ต้นฉบับ</em><br>จากใจถึงใจ</h1>
     <p>เพลงเศร้า · เพื่อชีวิต · ลูกทุ่ง · คาราโอเกะ — เพลงใหม่มาลงเพจเรื่อย ๆ<br>ติดตามเพจไว้ ไม่พลาดเพลงต่อไปครับ 🎶</p>
     <div class="cta">
-      <a class="btn btn-primary" href="{PAGE_URL}" target="_blank" rel="noopener">ติดตาม ห้องเพลงของเรา บน Facebook</a>
+      <a class="btn btn-primary" href="{SHOPEE_URL}" target="_blank" rel="nofollow sponsored noopener">ดูโปร Shopee ที่คัดแล้ว</a>
+      <a class="btn btn-ghost" href="{PAGE_URL}" target="_blank" rel="noopener">ติดตาม ห้องเพลงของเรา บน Facebook</a>
       <a class="btn btn-ghost" href="{channel_url}?sub_confirmation=1" target="_blank" rel="noopener">ฟังบน YouTube</a>
     </div>
   </div>
