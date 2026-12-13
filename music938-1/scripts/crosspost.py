@@ -976,6 +976,10 @@ def probe(platform: str | None = None) -> int:
         print("BLOCKED tiktok    TT_POLICY_EMAIL is unset — not publishing (K's order)")
         return 3
     names = [platform] if platform else list(PLATFORMS)
+    if "tiktok" in names and not os.environ.get("TT_POLICY_EMAIL"):
+        print("BLOCKED tiktok    TT_POLICY_EMAIL is unset — not publishing (K's order)")
+        names.remove("tiktok")
+        rc = 3
     # A paused surface (channel.json status) is not a live surface: report it
     # paused and skip it. rc 4 tells the rail "deliberately off" so it is neither
     # posted nor counted as a blocked login — this is what lets the FB pause stop
