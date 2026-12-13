@@ -5589,6 +5589,19 @@ def test_crosspost_engine() -> None:
     check("probe fails on a rejected token but stays green on a missing one",
           "rejected" in probe_body and "rc = 1" in probe_body)
 
+    # A committed queue that points at a deleted clip is a permanent stall: the
+    # poster cannot upload it, and the same dead head keeps eating the slot.
+    committed = json.loads((ROOT / "work" / "crosspost-queue.json").read_text())
+    missing = []
+    for item in committed:
+        for field in ("video", "image"):
+            value = item.get(field)
+            if value and not (Path(value).exists() or
+                              (ROOT / value).exists()):
+                missing.append((item["id"], value))
+    check("committed queue points at real media", not missing,
+          str(missing[:3]))
+
 
 def test_browser_ci_storage_state() -> None:
     """`browser.connect` must offer a CI mode that needs no cloud desktop.
