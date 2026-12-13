@@ -1,7 +1,7 @@
 {
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-13T03:52:36Z",
-  "status": "READ_FAILED=URLError: <urlopen error [WinError 10053] An established connection was aborted by the software in your host machine>",
-  "uptime_s": 759688,
+  "at": "2026-12-13T04:16:50Z",
+  "status": "NO_JOB",
+  "uptime_s": 761142,
   "branch": "ax-pc1"
 }
