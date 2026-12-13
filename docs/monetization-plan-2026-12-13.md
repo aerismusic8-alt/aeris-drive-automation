@@ -29,9 +29,9 @@ overhead and assets that produce cash matter more than a large top-line number.
 
 | Asset | Measured state | What it means |
 | --- | --- | --- |
-| AERIS ch3 | 86 videos, 24 subscribers | Real production proof; not yet a distribution moat |
+| AERIS ch3 | 91 videos, 24 subscribers | Real production proof; not yet a distribution moat |
 | AERIS catalogue | 85 distinct song uploads, 0 repeated | The content engine works and is auditable |
-| AERIS automation | 4,362 tests passing, 0 failed | Delivery can be repeated without hand-holding |
+| AERIS automation | 4,407 tests passing, 0 failed | Delivery can be repeated without hand-holding |
 | Facebook page | 4 followers, 13 confirmed posts | Small organic reach; not a sales channel by itself |
 | Affiliate Shorts | 5 live; 60 total views across them | Purchase-intent content exists, but traffic is the bottleneck |
 | Free tooling | ffmpeg, Python, local render rails, GitHub Actions | Delivery cost is near zero; no paid API needed |

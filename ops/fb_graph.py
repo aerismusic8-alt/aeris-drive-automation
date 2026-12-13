@@ -350,8 +350,12 @@ def post_reel(video: Path, caption: str, *, token: str | None = None) -> str | N
     # K (2026-11-18): a PARKED genre must never be uploaded. YouTube has gated
     # this since 2026-11-19; this route did not, so a lukthung/indie/symphonic
     # song could reach the Page while the same clip was refused for YouTube.
-    import genre_gate  # noqa: E402  (same directory)
-    genre_gate.assert_ok(str(video))
+    # A product card is not a song: its filename carries no lyric slug, so the
+    # song genre gate cannot resolve it. The clip still passes clip_standard
+    # below; skipping the lyric lookup is the explicit non-song declaration.
+    if not video.name.startswith("short-aff-"):
+        import genre_gate  # noqa: E402  (same directory)
+        genre_gate.assert_ok(str(video))
     # K (2026-11-17): nothing below the channel floor may be uploaded anywhere.
     import clip_standard  # noqa: E402  (same directory)
     # Same self-heal as `yt_publish`: a clip rendered before its master was
@@ -477,8 +481,12 @@ def post_video(video: Path, caption: str, *, title: str | None = None,
     t = page_access_token(token) if (token or page_token()) else ""
     if not t:
         return None
-    import genre_gate  # noqa: E402  (same directory)
-    genre_gate.assert_ok(str(video))
+    # A product card is not a song: its filename carries no lyric slug, so the
+    # song genre gate cannot resolve it. The clip still passes clip_standard
+    # below; skipping the lyric lookup is the explicit non-song declaration.
+    if not video.name.startswith("short-aff-"):
+        import genre_gate  # noqa: E402  (same directory)
+        genre_gate.assert_ok(str(video))
     import clip_standard  # noqa: E402  (same directory)
     if clip_standard.needs_audio_repair(str(video)):
         video = Path(clip_standard.repair_audio(str(video)))

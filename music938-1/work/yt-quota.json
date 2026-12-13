@@ -595,6 +595,32 @@
     }
    ],
    "updated": "2026-12-12T16:42:34+00:00"
+  },
+  "2026-12-13": {
+   "units": 300,
+   "calls": {
+    "channels.update": 2,
+    "thumbnails.set": 2,
+    "playlistItems.insert": 2
+   },
+   "updated": "2026-12-13T10:54:50+00:00",
+   "reserves": [
+    {
+     "purpose": "release 5 item(s)",
+     "units": 500,
+     "at": "2026-12-13T10:53:24+00:00"
+    },
+    {
+     "purpose": "release 5 item(s)",
+     "units": 500,
+     "at": "2026-12-13T10:53:50+00:00"
+    },
+    {
+     "purpose": "release 5 item(s)",
+     "units": 500,
+     "at": "2026-12-13T10:54:04+00:00"
+    }
+   ]
   }
  }
 }

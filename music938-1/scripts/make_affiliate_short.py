@@ -275,6 +275,8 @@ def render(product: dict, out_dir: Path | None = None) -> Path:
          "-t", f"{length:.3f}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
          "-pix_fmt", "yuv420p", "-r", str(FPS),
+         "-af", "loudnorm=I=-14:TP=-2.0:LRA=11,aresample=48000",
+         "-ar", "48000",
          "-c:a", "aac", "-b:a", "192k", "-shortest",
          "-movflags", "+faststart", str(out)],
         check=True)
