@@ -77,6 +77,9 @@ inputs**.
 ## Art + NEW work
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the
 **release** is the catalogue.
+**Album rail:** `ops/album_gate.py` reads `music938-1/work/release-state.json`
+(not repo-root `work/`); 10 new songs → one long-form album. Album #1 is live
+(`ly39BTzS7OI`, 33.2 min); 5 songs wait for #2.
 **NO REPEATS, EVER (K 2026-11-21) — content, not names.** `ops/no_repeat.py` gates
 every MV: audio SHA-256, lyric shingle ≥90%, picture SHA-1 vs `picture-ledger.json`;
 <8 unused → refuse (fill the library). One palette per MV from 8. Keep
