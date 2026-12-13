@@ -140,6 +140,17 @@ def available() -> bool:
     return bool(client_key() and client_secret() and refresh_token())
 
 
+def can_publish_public() -> bool:
+    """True only when this account may post publicly, not just hold a token.
+
+    An unaudited app still has a valid token but its only privacy option is
+    SELF_ONLY. A caller that treats `available()` as "postable" will retry the
+    same clip forever while every post is invisible.
+    """
+    info = creator_info()
+    return bool(info.get("ok")) and _privacy(info) != "SELF_ONLY"
+
+
 def exchange_code(code: str, redirect_uri: str) -> dict:
     """Trade the authorization code from our redirect page for the first tokens."""
     body = urllib.parse.urlencode({

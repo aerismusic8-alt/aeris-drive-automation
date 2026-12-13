@@ -10062,6 +10062,10 @@ def test_clip_lane_is_its_own_job() -> None:
     check("bank_publish reports a missing channel as skipped",
           "skipped" in bp and "no TikTok token" in bp)
     check("bank_publish never invents a title", "release.describe" in bp)
+    check("a duplicate YouTube upload is recorded as done",
+          "ALREADY_PUBLISHED" in bp and '"already": True' in bp)
+    check("an unaudited TikTok is not treated as postable",
+          "can_publish_public" in bp)
 
     # A channel with no credential must not hold a clip "pending" forever. On
     # 2026-11-21 the first real bank run posted to YouTube and Facebook, TikTok

@@ -88,6 +88,20 @@ def clip_title(clip: Path, kind: str = "short") -> str:
 CHORUS_LEDGER = Path(__file__).resolve().parent.parent / "music938-1" / "work" / "published-choruses.json"
 
 
+def _write_flat_json(path: Path, obj, *, sort_keys: bool = False) -> None:
+    """Write the one-space-per-line shape the existing ledgers already use.
+
+    `json.dumps(indent=1)` deepens nested lines, which rewrites the whole file
+    on every post. Keeping one leading space at every depth keeps the diff to the
+    row that actually changed.
+    """
+    lines = json.dumps(obj, ensure_ascii=False, indent=1,
+                       sort_keys=sort_keys).splitlines()
+    if len(lines) > 2:
+        lines = [lines[0]] + [" " + line.lstrip() for line in lines[1:-1]] + [lines[-1]]
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
 def chorus_key(clip: Path) -> str | None:
     """`<slug>#h<n>` — the identity of the audio inside a clip.
 
@@ -244,6 +258,11 @@ def youtube(clip: Path, *, when: str | None, privacy: str | None,
         if m:
             vid = m.group(1)
             return {"ok": True, "id": vid, "detail": [f"https://youtu.be/{vid}"]}
+        if "ALREADY_PUBLISHED" in out:
+            # The no-repeat guard found this song on the channel. That is the
+            # desired end state, not a failed upload; treating it as failure
+            # makes `--limit` retry the same clip forever.
+            return {"ok": True, "already": True, "detail": ["already on channel"]}
         return {"ok": False,
                 "detail": (r.stdout or r.stderr).strip().splitlines()[-1:] or [""]}
 
@@ -361,13 +380,16 @@ def main() -> int:
             return fb_graph.available()
         if ch == "tiktok":
             import tiktok_api  # noqa: PLC0415
-            return bool(getattr(tiktok_api, "available", lambda: True)())
+            if not getattr(tiktok_api, "available", lambda: True)():
+                return False
+            checker = getattr(tiktok_api, "can_publish_public", None)
+            return bool(checker()) if checker else True
         return False
 
     live = [ch for ch in wanted if can_post(ch)]
     for ch in wanted:
         if ch not in live:
-            print(f"channel {ch}: no credential, not counted for 'done' this run")
+            print(f"channel {ch}: no credential or not publishable, not counted for 'done' this run")
     if not live:
         raise SystemExit("no channel can post: nothing to do")
     rc = 0
@@ -377,7 +399,11 @@ def main() -> int:
     # reached YouTube but not TikTok is still picked up once TikTok works.
     def finished(c: Path) -> bool:
         rec = state.get(c.name, {})
-        return all(rec.get(ch, {}).get("ok") for ch in live)
+        if all(rec.get(ch, {}).get("ok") for ch in live):
+            return True
+        # A chorus already used on every live channel must not be re-picked
+        # merely because no state row was written for the skipped upload.
+        return bool(live) and all(chorus_blocked(c, choruses, ch) for ch in live)
 
     if a.limit and not a.clip:
         pending = [c for c in clips if not finished(c)]
@@ -400,16 +426,19 @@ def main() -> int:
             rc = 1
             continue
         print(f"GENRE OK {clip.name}  ({why})")
-        blocked = chorus_blocked(clip, choruses, wanted[0] if len(wanted) == 1 else None)
-        if blocked:
-            print(f"SKIP     {clip.name}: {blocked}")
+        blocked_by = {ch: chorus_blocked(clip, choruses, ch) for ch in live}
+        if blocked_by and all(blocked_by.values()):
+            print(f"SKIP     {clip.name}: {next(iter(blocked_by.values()))}")
             continue
         if a.dry_run:
             print(f"  title: {clip_title(clip, a.kind)}")
             continue
 
         done = state.setdefault(clip.name, {})
-        for ch in wanted:
+        for ch in live:
+            if blocked_by.get(ch):
+                print(f"  {ch:<9} skipped: {blocked_by[ch]}")
+                continue
             if done.get(ch, {}).get("ok"):
                 print(f"  {ch:<9} already done ({done[ch].get('id')})")
                 continue
@@ -428,14 +457,18 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001 - report, never crash the batch
                 res = {"ok": False, "detail": f"{type(e).__name__}: {e}"}
             done[ch] = res
-            tag = "posted" if res.get("ok") else (
-                f"skipped: {res['skipped']}" if res.get("skipped") else "FAILED")
+            if res.get("already"):
+                tag = "already published"
+            elif res.get("ok"):
+                tag = "posted"
+            else:
+                tag = (f"skipped: {res['skipped']}" if res.get("skipped")
+                       else "FAILED")
             print(f"  {ch:<9} {tag} {res.get('id') or res.get('detail') or ''}")
             if not res.get("ok") and not res.get("skipped"):
                 rc = 1
             STATE.parent.mkdir(parents=True, exist_ok=True)
-            STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2),
-                             encoding="utf-8")
+            _write_flat_json(STATE, state)
             if res.get("ok"):
                 key = chorus_key(clip)
                 if key:
@@ -447,9 +480,7 @@ def main() -> int:
                     if ch not in used:
                         entry["channels"] = used + [ch]
                     CHORUS_LEDGER.parent.mkdir(parents=True, exist_ok=True)
-                    CHORUS_LEDGER.write_text(
-                        json.dumps(choruses, ensure_ascii=False, indent=1, sort_keys=True),
-                        encoding="utf-8")
+                    _write_flat_json(CHORUS_LEDGER, choruses, sort_keys=True)
     return rc
 
 
