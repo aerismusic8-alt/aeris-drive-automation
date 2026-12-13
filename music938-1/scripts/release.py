@@ -514,7 +514,7 @@ def describe_affiliate(card: dict) -> tuple[str, str, list[str]]:
     """
     hookline = card.get("hookline") or card["title"]
     bullets = "\n".join(f"• {b}" for b in card.get("bullets", [])[:3])
-    link = monetize.link("youtube")
+    link = monetize.product_link(card.get("search", ""), "youtube")
     # Search-first packaging (2026-11-09). A Google Suggest pull showed
     # `ของน่าซื้อ` is a souvenir/gift term, not a headphone-buying term, so the
     # old tag reached nobody who was shopping. The title and the hashtags now
@@ -524,14 +524,15 @@ def describe_affiliate(card: dict) -> tuple[str, str, list[str]]:
     search = card.get("search", "หูฟังบลูทูธ")
     desc = (
         f"⚠️ {AFF_DISCLOSURE}\n"
-        f"🛒 ดูสินค้า/สั่งซื้อ: กดลิงก์ Shopee ที่หน้าโปรไฟล์ช่อง 👉 {link}\n\n"
+        f"🛒 ดูสินค้า/สั่งซื้อ 👉 {link}\n\n"
         f"🎬 {hookline}\n"
         f"{bullets}\n"
         f"🎵 เพลงจาก ห้องเพลงของเรา — ค่ายเพลง AI\n\n"
-        f"#{search.replace(' ', '')} #หูฟังบลูทูธ #ยี่ห้อไหนดี #Shopee #ห้องเพลงของเรา #Shorts"
+        f"#{search.replace(' ', '')} "
+        + " ".join("#" + x.replace(" ", "") for x in card.get("hashtags", []))
+        + " #Shopee #ห้องเพลงของเรา #Shorts"
     )
-    tags = [search, "หูฟังบลูทูธ", "หูฟัง", "ลำโพงบลูทูธ", "ยี่ห้อไหนดี",
-            "รีวิวหูฟัง", "Shopee", "ห้องเพลงของเรา", "shorts"]
+    tags = [search, *card.get("hashtags", []), "Shopee", "ห้องเพลงของเรา", "shorts"]
     return title[:100], desc[:4900], tags[:30]
 
 

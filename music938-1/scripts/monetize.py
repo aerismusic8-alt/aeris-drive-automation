@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlencode
 
 from common import ROOT
 
@@ -48,6 +49,30 @@ def link(surface: str = "") -> str:
     if surface and per.get(surface):
         return per[surface]
     return c.get("shopee_affiliate") or c.get("shopee_shop") or ""
+
+
+def product_link(search: str, surface: str = "youtube") -> str:
+    """A product-search link that still carries the affiliate attribution.
+
+    The per-surface Custom Links all point at a headphone search. Reusing one
+    for a microphone card sent the click to the wrong product, so the card
+    builds the same Shopee search URL for its own query and keeps the stable
+    affiliate parameters (`mmp_pid`, `utm_source`, `utm_campaign`) that the
+    dashboard minted. `utm_content` keeps the surface attribution.
+    """
+    c = config()
+    tracking = c.get("shopee_tracking") or {}
+    if not search or not tracking.get("mmp_pid"):
+        return link(surface)
+    params = {
+        "keyword": search,
+        "mmp_pid": tracking["mmp_pid"],
+        "utm_campaign": tracking.get("utm_campaign", ""),
+        "utm_medium": tracking.get("utm_medium", "affiliates"),
+        "utm_source": tracking.get("utm_source", tracking["mmp_pid"]),
+        "utm_content": f"{surface}----",
+    }
+    return "https://shopee.co.th/search?" + urlencode(params)
 
 
 def cta(surface: str = "youtube") -> str:

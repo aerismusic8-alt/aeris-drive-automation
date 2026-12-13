@@ -83,12 +83,14 @@ def claim_problem(product: dict) -> str | None:
 
 
 def _link_ok(url: str) -> bool:
-    return bool(re.match(r"https://s\.shopee\.co\.th/\w+", url or ""))
+    return bool(re.match(r"https://(?:s\.shopee\.co\.th/\w+|shopee\.co\.th/search\?)", url or ""))
 
 
-def link_for(platform: str) -> str:
-    """This surface's Shopee affiliate link (carries the surface in Sub_id)."""
+def link_for(platform: str, product: dict | None = None) -> str:
+    """The card's own product search, with surface attribution when possible."""
     import monetize  # noqa: PLC0415  local: keeps the module import-light
+    if product and product.get("search"):
+        return monetize.product_link(product["search"], platform)
     return monetize.link(platform)
 
 
@@ -101,29 +103,30 @@ def caption(product: dict, platform: str = "tiktok") -> str:
     title = product["title"]
     price = product.get("price", "")
     bullets = " · ".join(product.get("bullets", [])[:2])
-    url = link_for(platform)
+    url = link_for(platform, product)
     head = f"{title} {price}".strip()
     # The hashtag is the card's real search query, not the old `#ของน่าซื้อ` —
     # a Google Suggest pull (2026-11-09) showed that term is a souvenir/gift
     # query, so it sent the funnel to nobody who was shopping for audio gear.
-    stag = "#" + product.get("search", "หูฟังบลูทูธ").replace(" ", "")
+    hashtags = product.get("hashtags") or [product.get("search", "ของน่าซื้อ")]
+    stag = " ".join("#" + x.replace(" ", "") for x in hashtags[:2])
     if platform == "facebook":
         return (f"{head}\n{bullets}\n"
                 f"🛒 ดูราคา/สั่งซื้อ 👉 {url}\n"
                 f"⚠️ {DISCLOSURE}\n"
                 f"🎬 เพลงประกอบจาก ห้องเพลงของเรา · YouTube @aerismusicth\n"
-                f"{stag} #หูฟังบลูทูธ #Shopee #ห้องเพลงของเรา")
+                f"{stag} #Shopee #ห้องเพลงของเรา")
     if platform == "youtube":
         return (f"{head}\n{bullets}\n"
                 f"🛒 ลิงก์สินค้า 👉 {url}\n"
                 f"⚠️ {DISCLOSURE}\n"
                 f"🎵 เพลงจาก ห้องเพลงของเรา\n"
-                f"{stag} #หูฟังบลูทูธ #Shopee #ห้องเพลงของเรา")
+                f"{stag} #Shopee #ห้องเพลงของเรา")
     return (f"{head}\n{bullets}\n"
             f"🛒 กดลิงก์ 👉 {url}\n"
             f"⚠️ {DISCLOSURE}\n"
             f"🎵 เพลงจาก ห้องเพลงของเรา\n"
-            f"{stag} #หูฟังบลูทูธ #Shopee #ห้องเพลงของเรา")
+            f"{stag} #Shopee #ห้องเพลงของเรา")
 
 
 def _esc(text: str) -> str:
@@ -216,7 +219,7 @@ def render(product: dict, out_dir: Path | None = None) -> Path:
     # Validate every surface link up front so a bad link is caught at render
     # time, not after a clip has been posted with a dead link in it.
     for surface in ("tiktok", "facebook", "youtube"):
-        if not _link_ok(link_for(surface)):
+        if not _link_ok(link_for(surface, product)):
             raise SystemExit(
                 f"{product['id']}: no affiliate link for {surface} "
                 f"(check shopee_links in channel/monetization.json)")

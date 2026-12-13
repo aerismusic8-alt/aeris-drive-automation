@@ -541,18 +541,16 @@ def test_affiliate_short() -> None:
     tk = aff.caption(products[0], "tiktok")
     fb = aff.caption(products[0], "facebook")
     yt = aff.caption(products[0], "youtube")
-    check("tiktok caption carries the tiktok link",
-          monetize.link("tiktok") in tk)
-    check("facebook caption carries the facebook link",
-          monetize.link("facebook") in fb)
-    check("youtube caption carries the youtube link",
-          monetize.link("youtube") in yt)
+    for surface, cap in (("tiktok", tk), ("facebook", fb), ("youtube", yt)):
+        check(f"{surface} caption carries the {surface} product link",
+              f"utm_content={surface}----" in cap
+              and "https://shopee.co.th/search?" in cap)
     for name, cap in (("tiktok", tk), ("facebook", fb), ("youtube", yt)):
         check(f"{name} caption discloses the affiliate link",
               "ลิงก์พันธมิตร" in cap)
         check(f"{name} caption has Thai", has_thai(cap))
         check(f"{name} caption is not over-long",
-              len(cap) <= 400, f"{len(cap)}")
+              len(cap) <= 700, f"{len(cap)}")
 
     # The card's text must be positioned, or libass overprints every line.
     ass = aff.build_ass(products[0], 58.0)
@@ -809,8 +807,9 @@ def test_affiliate_release() -> None:
           f"missing {missing} from {t}")
     check("affiliate title fits 60 chars", len(t) <= 60, f"{len(t)}: {t}")
     check("affiliate title is a Short", "#Shorts" in t, t)
-    check("affiliate description carries the youtube link",
-          monetize.link("youtube") in d)
+    product_url = monetize.product_link(cards[0].get("search", ""), "youtube")
+    check("affiliate description carries the youtube product link",
+          product_url in d)
     check("affiliate description discloses the affiliate link",
           "ลิงก์พันธมิตร" in d)
     # A Short's description URL is not tappable (2026-11-05 advisor panel, 3/3),
@@ -819,9 +818,9 @@ def test_affiliate_release() -> None:
     head = "\n".join(d.splitlines()[:2])
     check("affiliate disclosure is above the fold", "ลิงก์พันธมิตร" in head,
           repr(head))
-    check("affiliate CTA points at the profile link",
-          "โปรไฟล์" in head, repr(head))
-    check("affiliate link is above the fold", monetize.link("youtube") in head,
+    check("affiliate CTA carries the product link",
+          product_url in head, repr(head))
+    check("affiliate link is above the fold", product_url in head,
           repr(head))
     check("affiliate description is Thai", has_thai(d))
     check("affiliate tags are present", bool(tags))
@@ -5425,8 +5424,10 @@ def test_crosspost_engine() -> None:
     if aff:
         check("affiliate cards are queued on both platforms",
               len(aff_items) == len(aff) * 2, f"{len(aff_items)}")
-        check("affiliate caption carries the surface link",
-              all("s.shopee.co.th" in it["caption"] for it in aff_items))
+        check("affiliate caption carries the surface product link",
+              all("https://shopee.co.th/search?" in it["caption"]
+                  and f"utm_content={it['platform']}----" in it["caption"]
+                  for it in aff_items))
         check("affiliate caption discloses the link",
               all("ลิงก์พันธมิตร" in it["caption"] for it in aff_items))
 

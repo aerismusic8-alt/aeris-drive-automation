@@ -17,5 +17,12 @@
     "contact": "https://www.facebook.com/profile.php?id=61595890900382",
     "text": "🎼 รับทำเพลงไทยสั่งทำ (Custom Song)\nอยากได้เพลงของตัวเอง? เพลงแทนใจ เพลงอวยพรวันเกิด เพลงให้ร้านค้า/แบรนด์ — ทำนอง + เนื้อร้อง + เสียงร้อง\nเริ่มต้น ฿990 / เพลง (แก้ได้ 2 ครั้ง)\nทักแชทเพจ {brand} 👉 https://www.facebook.com/profile.php?id=61595890900382",
     "_comment": "The first paid offer. The 2026-11-07 advisor panel said the near-term bottleneck is that nobody has a way to pay before the follower gates; this is that way. Price and scope are deliberate: ฿990 is a normal Thai AI-song commission, ~17 of them is the $500 goal. K owns the price if it should change."
+  },
+  "shopee_tracking": {
+    "mmp_pid": "an_15321030497",
+    "utm_campaign": "id_2CHCdk2Juar",
+    "utm_medium": "affiliates",
+    "utm_source": "an_15321030497",
+    "_comment": "Stable parameters copied from the live per-surface Custom Link redirect (2026-12-13). product_link() swaps the keyword so each card lands on its own search while keeping affiliate attribution."
   }
 }
