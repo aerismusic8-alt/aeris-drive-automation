@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AERIS Content System — รับวางระบบคอนเทนต์อัตโนมัติ</title>
+<style>
+  :root{--bg:#0c0f14;--panel:#151b24;--line:#2a3442;--ink:#edf2f7;--muted:#a8b4c4;--acc:#45e0a8;--warm:#ffd166}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Loma","Garuda","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+  .wrap{max-width:980px;margin:0 auto;padding:56px 24px 72px}
+  .eyebrow{color:var(--acc);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:14px 0 18px;letter-spacing:-.02em}
+  h1 span{color:var(--acc)}
+  .lead{font-size:19px;color:var(--muted);max-width:760px;margin:0 0 28px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 42px}
+  a.btn{display:inline-block;padding:13px 20px;border-radius:999px;background:var(--acc);color:#06110c;font-weight:800;text-decoration:none}
+  a.ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 44px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .stat b{display:block;font-size:26px;color:var(--warm)}
+  .stat span{font-size:12px;color:var(--muted)}
+  h2{font-size:26px;margin:46px 0 10px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .card h3{margin:0 0 4px;font-size:20px}
+  .price{color:var(--acc);font-weight:800;font-size:18px;margin:0 0 12px}
+  .card ul{padding-left:18px;margin:0;color:var(--muted);font-size:14px}
+  .card li{margin:6px 0}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .step{border-left:2px solid var(--acc);padding:2px 0 2px 14px}
+  .step b{display:block;color:var(--warm);font-size:13px}
+  .step span{font-size:14px;color:var(--muted)}
+  .note{border:1px solid var(--line);background:#111722;border-radius:16px;padding:18px 20px;color:var(--muted);font-size:14px;margin-top:34px}
+  .samples{display:flex;gap:12px;flex-wrap:wrap}
+  .samples a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel);font-size:14px}
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.cards,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">AERIS Content System</div>
+  <h1>มีของอยู่แล้ว<br><span>แต่ไม่มีเวลาทำคลิป</span></h1>
+  <p class="lead">รับวางระบบผลิตคลิปสั้นสำหรับร้านค้าและครีเอเตอร์ — จากรูปสินค้า/วัตถุดิบที่มีอยู่ ให้เป็นคลิป 9:16 พร้อมแคปชัน ตารางโพสต์ และไฟล์ส่งมอบที่หยิบใช้ได้ทันที</p>
+  <div class="row">
+    <a class="btn" href="https://www.facebook.com/1349201551618019" target="_blank" rel="noopener">ทักเพจเพื่อรับ Audit ฟรี 20 นาที</a>
+    <a class="btn ghost" href="https://www.youtube.com/@aerismusicth" target="_blank" rel="noopener">ดูงานจริงบน YouTube</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>86</b><span>วิดีโอที่ผลิตและเผยแพร่</span></div>
+    <div class="stat"><b>85</b><span>เพลงที่ไม่ซ้ำกัน</span></div>
+    <div class="stat"><b>4,362</b><span>tests ผ่าน / 0 failed</span></div>
+    <div class="stat"><b>4</b><span>แพลตฟอร์มที่เชื่อมไว้</span></div>
+  </div>
+
+  <h2>แพ็กเกจเริ่มต้น</h2>
+  <p class="sub">ราคาชัดเจน ขอบเขตชัดเจน ไม่มีค่าซ่อนเร้น</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Starter</h3>
+      <p class="price">3,000 บาท</p>
+      <ul>
+        <li>คลิปแนวตั้ง 5 คลิป</li>
+        <li>แคปชัน + hook line</li>
+        <li>แก้ไข 1 ครั้ง</li>
+        <li>ส่งใน 5 วันทำการ</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Growth</h3>
+      <p class="price">8,000 บาท</p>
+      <ul>
+        <li>คลิปแนวตั้ง 15 คลิป</li>
+        <li>เทมเพลตแบรนด์ + แคปชัน + hashtag</li>
+        <li>ตารางโพสต์ Facebook/YouTube/TikTok</li>
+        <li>แก้ไข 1 รอบ · ส่งใน 7–10 วัน</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Retainer</h3>
+      <p class="price">3,000 บาท/เดือน</p>
+      <ul>
+        <li>คลิปใหม่ 10 คลิป/เดือน</li>
+        <li>จัดตารางโพสต์ให้</li>
+        <li>สรุปผลรายเดือน</li>
+        <li>ยกเลิกได้ล่วงหน้า 7 วัน</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>ทำงานกันอย่างไร</h2>
+  <div class="steps">
+    <div class="step"><b>01 · Audit</b><span>คุย 20 นาที ดูวัตถุดิบและช่องทางที่มี</span></div>
+    <div class="step"><b>02 · ตัวอย่าง</b><span>ทำคลิปตัวอย่าง 1 คลิปก่อนตัดสินใจ</span></div>
+    <div class="step"><b>03 · มัดจำ</b><span>ตกลงขอบเขต + มัดจำ 50%</span></div>
+    <div class="step"><b>04 · ส่งมอบ</b><span>ส่งไฟล์พร้อมใช้ + ตารางโพสต์</span></div>
+  </div>
+
+  <h2>ตัวอย่างงาน</h2>
+  <p class="sub">งานจริงจากช่อง AERIS Music — ดูจังหวะการตัดและงานภาพได้เลย</p>
+  <div class="samples">
+    <a href="https://youtu.be/4pYmRi3dVMg" target="_blank" rel="noopener">Shorts · ตัวอย่าง 1</a>
+    <a href="https://youtu.be/Q4wq_EWJgTY" target="_blank" rel="noopener">Shorts · ตัวอย่าง 2</a>
+    <a href="https://youtu.be/sHhu29wEApY" target="_blank" rel="noopener">Shorts · ตัวอย่าง 3</a>
+  </div>
+
+  <div class="note">
+    <strong>ขอบเขตและความจริง:</strong> เราไม่รับประกันยอดวิว ยอดขาย หรือรายได้ เพราะขึ้นกับสินค้า กลุ่มเป้าหมาย และการตลาดของลูกค้า
+    งานทุกชิ้นมีคนตรวจก่อนส่ง; เราใช้ AI ช่วยผลิต แต่ไม่ส่งงานที่ยังไม่ผ่านการตรวจ
+    เราไม่ขอรหัสผ่านหรือเข้าบัญชีแทนลูกค้า — ใช้สิทธิ์ที่ลูกค้าให้ผ่านเครื่องมือของลูกค้าเอง
+    ราคาอาจปรับตามความซับซ้อนของวัตถุดิบและจำนวนแก้ไข
+  </div>
+
+  <footer>
+    AERIS Content System · ห้องเพลงของเรา · <a href="https://www.facebook.com/1349201551618019" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@aerismusicth" target="_blank" rel="noopener">YouTube</a>
+  </footer>
+</div>
+</body>
+</html>

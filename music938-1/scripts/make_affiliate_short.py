@@ -251,11 +251,17 @@ def render(product: dict, out_dir: Path | None = None) -> Path:
 
     cw = int(W * 0.92)
     cy = int(H * 0.06)
+    # A static product card fails clip_standard's "picture is not frozen" rule
+    # (median frame difference 0.0). A slow push-in on the blurred backdrop
+    # supplies real motion without moving the text layer.
     chain = (
         f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-        f"gblur=sigma=30,eq=brightness=-0.10:saturation=1.05[bg];"
+        f"gblur=sigma=30,eq=brightness=-0.10:saturation=1.05,"
+        f"zoompan=z='min(zoom+0.00035,1.06)':x='iw/2-(iw/zoom/2)':"
+        f"y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}[bg];"
         f"[0:v]scale={cw}:-1[fg];"
-        f"[bg][fg]overlay=(W-w)/2:{cy}[base];"
+        f"[bg][fg]overlay=x='(W-w)/2+55*sin(2*PI*t/5)':"
+        f"y='{cy}+28*sin(2*PI*t/7)'[base];"
         f"[base]drawbox=x=0:y={int(H*0.60)}:w={W}:h={int(H*0.40)}:"
         f"color=black@0.42:t=fill[scrimd];"
         f"[scrimd]{ass_filter(ass_path)}[v]"
