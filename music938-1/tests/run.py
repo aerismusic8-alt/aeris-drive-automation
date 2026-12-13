@@ -5031,6 +5031,10 @@ def test_album_gate_counts_new_songs() -> None:
 
     import album_gate as ag
 
+    check("the gate reads the pack's tracked ledger",
+          ag.RELEASES == ROOT / "work" / "release-state.json",
+          str(ag.RELEASES))
+
     def ledger(slugs: list[str], day: str = "2026-12-05",
                kind: str = "song", retired: bool = False) -> dict:
         return {"released": [

@@ -25,8 +25,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-RELEASES = ROOT / "work" / "release-state.json"
-WORK = ROOT / "work"
+# The pack's ledger is tracked; a repo-root `work/` does not exist on a fresh
+# checkout, so reading it made the gate count zero forever.
+WORK = ROOT / "music938-1" / "work"
+RELEASES = WORK / "release-state.json"
 EPOCH = "2026-12-01"   # K's rule, in UTC days
 BATCH = 10
 
