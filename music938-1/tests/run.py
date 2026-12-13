@@ -5589,6 +5589,24 @@ def test_crosspost_engine() -> None:
     check("probe fails on a rejected token but stays green on a missing one",
           "rejected" in probe_body and "rc = 1" in probe_body)
 
+    # K's order: no policy email means no TikTok publish, on either the API or
+    # the browser route. A valid token alone is not permission.
+    import os
+    old_policy = os.environ.pop("TT_POLICY_EMAIL", None)
+    try:
+        check("tiktok refuses without a policy email",
+              crosspost.post("tiktok", 1) == 3)
+    finally:
+        if old_policy is not None:
+            os.environ["TT_POLICY_EMAIL"] = old_policy
+    check("tiktok browser poster also refuses",
+          "TT_POLICY_EMAIL is unset" in
+          src.split("def post_tiktok(", 1)[1].split("\ndef ", 1)[0])
+    tiktok_src = (ROOT.parent / "ops" / "tiktok_api.py").read_text()
+    check("tiktok API poster also refuses",
+          "TT_POLICY_EMAIL is unset" in
+          tiktok_src.split("def post_video(", 1)[1].split("\ndef ", 1)[0])
+
     # A committed queue that points at a deleted clip is a permanent stall: the
     # poster cannot upload it, and the same dead head keeps eating the slot.
     committed = json.loads((ROOT / "work" / "crosspost-queue.json").read_text())

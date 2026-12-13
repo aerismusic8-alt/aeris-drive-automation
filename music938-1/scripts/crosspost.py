@@ -1087,6 +1087,9 @@ def _fill_caption(page, box, text: str) -> bool:
 
 
 def post_tiktok(page, video: Path, text: str) -> str | None:
+    if not os.environ.get("TT_POLICY_EMAIL"):
+        print("  tiktok: TT_POLICY_EMAIL is unset — refusing to publish (K's order)")
+        return None
     # K's hold. The browser composer reaches TikTok without passing through
     # `tiktok_api`, so the API-level gate does not cover this route.
     import hold_gate  # noqa: E402  (ops/ is on sys.path)
@@ -1341,6 +1344,9 @@ def post(platform: str, limit: int, only: str | None = None) -> int:
         # outage.
         print(f"{platform}: paused in channel.json — not posting (status=paused)")
         return 0
+    if platform == "tiktok" and not os.environ.get("TT_POLICY_EMAIL"):
+        print("tiktok: TT_POLICY_EMAIL is unset — refusing to publish (K's order)")
+        return 3
     state = load_state()
     queue = load_queue()
     todo = pending(queue, state, platform)

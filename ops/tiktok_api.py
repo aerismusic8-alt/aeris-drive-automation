@@ -256,6 +256,9 @@ def post_video(video: Path, caption: str, *, allow_private: bool = False) -> str
     """
     if not available():
         return None
+    if not os.environ.get("TT_POLICY_EMAIL"):
+        print("  tiktok: TT_POLICY_EMAIL is unset — refusing to publish (K's order)")
+        return None
     # K's hold: `_req` also serves token refresh and reads, so the gate belongs
     # on the publish entry point rather than the transport.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
