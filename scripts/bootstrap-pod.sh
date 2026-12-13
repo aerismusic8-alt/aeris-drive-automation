@@ -67,5 +67,15 @@ echo "[bootstrap] readiness:"
 cd "$REPO"
 python3 ops/ax_readiness.py 2>&1 | tail -30 || true
 echo
-echo "[bootstrap] done. For the cloud desktop (Duck.ai / Flow Music) run:"
-echo "  python3 .agents/skills/ax-cloud-desktop/scripts/bootstrap.py"
+DESKTOP="$REPO/.agents/skills/ax-cloud-desktop/scripts/bootstrap.py"
+if [ -f "$DESKTOP" ]; then
+  if [ "$CHECK_ONLY" = 1 ]; then
+    echo "[bootstrap] cloud desktop status:"
+    python3 "$DESKTOP" --status || true
+  else
+    echo "[bootstrap] cloud desktop (Xvfb/Chromium/CDP + saved login):"
+    python3 "$DESKTOP" || true
+  fi
+fi
+echo
+echo "[bootstrap] done."

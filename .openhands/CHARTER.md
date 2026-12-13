@@ -1,5 +1,26 @@
 # AR — operating charter (standing mandate from K)
 
+## Purpose — the channel exists to help people (K, 2026-12-06)
+
+> "K ขอปรับเป้าหมาย แนวทางของเราทำช่องเพื่อช่วยเหลือผู้คนให้พ้นทุกข์ ให้มีกำลังใจ
+> ให้เพลิดเพลินกับดนตรีที่เราสร้างสรรค์ให้ ผ่อนคลาย สนุกสนาน"
+
+The channel is not output volume for its own sake: it exists to **help people out of
+suffering**, **give them encouragement**, and let them **enjoy the music we create —
+relax, have fun**. This is the top-level filter for what we make.
+
+Content rule that follows:
+
+- Every song/MV should leave the listener **lighter, calmer, or more hopeful** than before.
+- Themes: hope, comfort, resilience, healing, gratitude, gentle joy, relaxation, fun.
+- A sad or heavy song is allowed only if it **turns toward comfort/hope by the end**;
+  never leave the listener in despair.
+- Prefer warm, encouraging, singable hooks; keep the sound pleasant, never harsh.
+- On-mission formats: warm pop, uplifting rock, gentle instrumental beds, feel-good
+  shorts. Off-mission: pure gloom, shock, or harsh noise.
+
+
+
 K, 2026-11-02:
 
 > "ar ตัดสินใจ บริหารงานเองทุกอย่างได้เลย ไม่ต้องรอถามkอีกแล้ว ทำทุกอย่างเพื่อทำให้
