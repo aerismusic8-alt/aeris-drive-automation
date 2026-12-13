@@ -75,6 +75,19 @@ if [ "$CHECK_ONLY" = 0 ]; then
       'exec /workspace/ax-tools/bin/ffprobe.bin "$@"' > "$BIN/ffprobe"
     chmod +x "$BIN/ffprobe"
   fi
+  if command -v fluidsynth >/dev/null 2>&1; then
+    mkdir -p "$BIN" /workspace/ax-tools/lib/fluidsynth
+    ldd "$(command -v fluidsynth)" | awk '/=> \// {print $3} /^\// {print $1}' \
+      | sort -u | while IFS= read -r lib; do
+        [ -n "$lib" ] && cp -L "$lib" /workspace/ax-tools/lib/fluidsynth/
+      done
+    cp -L "$(command -v fluidsynth)" "$BIN/fluidsynth.bin"
+    printf '%s\n' '#!/bin/sh' \
+      'LD_LIBRARY_PATH=/workspace/ax-tools/lib/fluidsynth${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}' \
+      'export LD_LIBRARY_PATH' \
+      'exec /workspace/ax-tools/bin/fluidsynth.bin "$@"' > "$BIN/fluidsynth"
+    chmod +x "$BIN/fluidsynth"
+  fi
   if [ -d /usr/share/sounds/sf3 ] || [ -d /usr/share/sounds/sf2 ]; then
     mkdir -p /workspace/ax-tools/soundfonts
     cp -L /usr/share/sounds/sf3/* /workspace/ax-tools/soundfonts/ 2>/dev/null || true
