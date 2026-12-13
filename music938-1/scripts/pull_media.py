@@ -70,6 +70,11 @@ def group_of(name: str) -> str | None:
     # used verbatim as the destination folder.
     if name.startswith("bank-") and name.endswith(".mp4"):
         return "bank"
+    # Long-form MVs and film edits share library/musicvideo. Without this rule
+    # `pull_media.fetch()` returns None and a fresh pod cannot restore the
+    # product the release already carries.
+    if name.startswith(("mv-", "film-")) and name.endswith(".mp4"):
+        return "musicvideo"
     if name.startswith("cover-") and name.endswith(".jpg"):
         return "covers"
     if name.startswith("thumb-") and name.endswith(".png"):

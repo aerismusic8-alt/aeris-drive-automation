@@ -3583,6 +3583,12 @@ def test_real_instrument_guard() -> None:
           PM.group_of("bank-song-34-x.mp4"))
     check("the bank group matches the real directory",
           (ROOT / "library" / "bank").name == PM.group_of("bank-x.mp4"))
+    check("pull_media routes an MV to musicvideo/",
+          PM.group_of("mv-07-huachai-si-thao-full.mp4") == "musicvideo",
+          PM.group_of("mv-07-huachai-si-thao-full.mp4"))
+    check("pull_media routes a film to musicvideo/",
+          PM.group_of("film-26-ban-lang-lek-khong-rao.mp4") == "musicvideo",
+          PM.group_of("film-26-ban-lang-lek-khong-rao.mp4"))
     # A differing local file must never be silently replaced. The release is
     # only refreshed when a rail uploads, so a master rendered after the last
     # upload lives nowhere else — masters are gitignored, so git cannot restore
