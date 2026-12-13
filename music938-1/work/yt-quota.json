@@ -597,11 +597,12 @@
    "updated": "2026-12-12T16:42:34+00:00"
   },
   "2026-12-13": {
-   "units": 150,
+   "units": 700,
    "calls": {
-    "channels.update": 3
+    "channels.update": 3,
+    "videos.update": 11
    },
-   "updated": "2026-12-13T23:42:43+00:00",
+   "updated": "2026-12-13T23:58:52+00:00",
    "reserves": [
     {
      "purpose": "release 5 item(s)",
