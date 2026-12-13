@@ -37,6 +37,11 @@ if Path(_BIN, "ffmpeg").exists() and _BIN not in os.environ.get("PATH", ""):
     os.environ["PATH"] = _BIN + os.pathsep + os.environ.get("PATH", "")
 
 SOUNDFONTS = [
+    # /workspace survives a pod recycle; /usr does not.
+    "/workspace/ax-tools/soundfonts/MuseScore_General_Full.sf3",
+    "/workspace/ax-tools/soundfonts/MuseScore_General.sf3",
+    "/workspace/ax-tools/soundfonts/FluidR3_GM.sf2",
+    "/workspace/ax-tools/soundfonts/default-GM.sf2",
     "/usr/share/sounds/sf3/MuseScore_General_Full.sf3",
     "/usr/share/sounds/sf3/MuseScore_General.sf3",
     "/usr/share/sounds/sf2/FluidR3_GM.sf2",

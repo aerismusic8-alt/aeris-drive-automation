@@ -5596,6 +5596,8 @@ def test_crosspost_engine() -> None:
     try:
         check("tiktok refuses without a policy email",
               crosspost.post("tiktok", 1) == 3)
+        check("tiktok probe reports the policy block",
+              crosspost.probe("tiktok") == 3)
     finally:
         if old_policy is not None:
             os.environ["TT_POLICY_EMAIL"] = old_policy

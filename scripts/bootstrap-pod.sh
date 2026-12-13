@@ -59,6 +59,27 @@ if [ "$CHECK_ONLY" = 0 ]; then
       fonts-thai-tlwg-ttf fonts-thai-tlwg-otf \
       xvfb openbox x11vnc websockify 2>&1 | tail -2
   fi
+  # apt lives in /usr, which a pod recycle wipes; /workspace survives. Keep a
+  # runnable ffprobe there so a test run after a recycle does not die before
+  # bootstrap can reinstall. The wrapper carries the matching shared libraries.
+  if command -v ffprobe >/dev/null 2>&1; then
+    mkdir -p "$BIN" /workspace/ax-tools/lib/ffprobe
+    ldd "$(command -v ffprobe)" | awk '/=> \// {print $3} /^\// {print $1}' \
+      | sort -u | while IFS= read -r lib; do
+        [ -n "$lib" ] && cp -L "$lib" /workspace/ax-tools/lib/ffprobe/
+      done
+    cp -L "$(command -v ffprobe)" "$BIN/ffprobe.bin"
+    printf '%s\n' '#!/bin/sh' \
+      'LD_LIBRARY_PATH=/workspace/ax-tools/lib/ffprobe${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}' \
+      'export LD_LIBRARY_PATH' \
+      'exec /workspace/ax-tools/bin/ffprobe.bin "$@"' > "$BIN/ffprobe"
+    chmod +x "$BIN/ffprobe"
+  fi
+  if [ -d /usr/share/sounds/sf3 ] || [ -d /usr/share/sounds/sf2 ]; then
+    mkdir -p /workspace/ax-tools/soundfonts
+    cp -L /usr/share/sounds/sf3/* /workspace/ax-tools/soundfonts/ 2>/dev/null || true
+    cp -L /usr/share/sounds/sf2/* /workspace/ax-tools/soundfonts/ 2>/dev/null || true
+  fi
 fi
 
 # --- readiness: prove it, do not claim it ---

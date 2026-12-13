@@ -972,6 +972,9 @@ def probe(platform: str | None = None) -> int:
     each and post to the ones that answer.
     """
     rc = 0
+    if platform == "tiktok" and not os.environ.get("TT_POLICY_EMAIL"):
+        print("BLOCKED tiktok    TT_POLICY_EMAIL is unset — not publishing (K's order)")
+        return 3
     names = [platform] if platform else list(PLATFORMS)
     # A paused surface (channel.json status) is not a live surface: report it
     # paused and skip it. rc 4 tells the rail "deliberately off" so it is neither
