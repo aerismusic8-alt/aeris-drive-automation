@@ -7509,6 +7509,11 @@ def test_phone_login() -> None:
     # capture path (watch(..., screencast=False)), not the stalled push.
     check("captures frames instead of screencast", "captureScreenshot" in lv
           and "VIEW.watch, body.get(\"id\"), False" in lv)
+    # A long-lived CDP socket can go quiet after navigation; without a re-attach
+    # the live view serves 503 while Chromium is healthy (seen 2026-12-05).
+    lvmod = (ROOT.parent / "ops" / "live_view.py").read_text()
+    check("re-attaches once when a capture goes quiet",
+          "capture: empty result" in lvmod and "self.watch(target)" in lvmod)
     # Only 12001 is reachable from outside, so phone_login's one-time Facebook
     # token pages run on a loopback port and are proxied through the live view
     # rather than duplicated. The surface shortcuts replace the rest of its job.

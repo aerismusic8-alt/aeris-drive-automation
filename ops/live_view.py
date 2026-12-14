@@ -227,8 +227,19 @@ class LiveView:
         """
         r = self._call("Page.captureScreenshot",
                        {"format": "jpeg", "quality": quality}, timeout=8)
+        if not (r and "result" in r):
+            # A long-lived CDP socket can go quiet after the tab navigates or the
+            # compositor drops the session. Re-attach once before giving up; the
+            # live view otherwise serves 503 while the browser is healthy.
+            target = (self._target or {}).get("id")
+            self._err = "capture: empty result"
+            if target and self.watch(target):
+                r = self._call("Page.captureScreenshot",
+                               {"format": "jpeg", "quality": quality}, timeout=8)
         try:
-            return base64.b64decode(r["result"]["data"])
+            data = base64.b64decode(r["result"]["data"])
+            self._err = ""
+            return data
         except Exception:
             return b""
 
