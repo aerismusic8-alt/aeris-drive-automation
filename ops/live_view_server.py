@@ -134,6 +134,50 @@ loadTabs();loadSurfaces();
 </script></body></html>"""
 
 
+MOBILE_PAGE = """<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AERIS — Mobile</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#f{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;touch-action:none}
+#hint{position:fixed;top:0;left:0;right:0;padding:5px 8px;background:#14121acc;
+color:#f2eef7;font:12px/1.4 system-ui,sans-serif;text-align:center;pointer-events:none}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px;
+background:#14121a;border-top:1px solid #3a3150}
+#txt{flex:1;min-width:0;font:18px system-ui,sans-serif;padding:12px;border-radius:10px;
+border:1px solid #3a3150;background:#fff;color:#000}
+#bar button{font:700 16px system-ui,sans-serif;padding:12px 14px;border:0;
+border-radius:10px;background:#f5b301;color:#1a1200}
+#bar button.alt{background:#2c2440;color:#fff}
+</style></head><body>
+<img id="f" alt="live">
+<div id="hint">แตะช่องบนจอ แล้วพิมพ์ในช่องล่าง · กด “ส่ง”</div>
+<div id="bar">
+  <input id="txt" placeholder="พิมพ์ที่นี่…" autocapitalize="off" autocorrect="off">
+  <button id="send">ส่ง</button>
+  <button id="enter" class="alt">⏎</button>
+</div>
+<script>
+const f=document.getElementById('f'), txt=document.getElementById('txt');
+f.src='/mjpeg?_='+Date.now();
+f.onerror=()=>setTimeout(()=>{f.src='/mjpeg?_='+Date.now();},1000);
+function post(o){return fetch('/input',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify(o)});}
+function uv(ev){const r=f.getBoundingClientRect(), nw=f.naturalWidth||1, nh=f.naturalHeight||1;
+  const s=Math.min(r.width/nw,r.height/nh), w=nw*s, h=nh*s;
+  const left=r.left+(r.width-w)/2, top=r.top+(r.height-h)/2;
+  return {u:(ev.clientX-left)/w, v:(ev.clientY-top)/h};}
+f.addEventListener('pointerdown',e=>{e.preventDefault();const p=uv(e);
+  post({t:'click',u:p.u,v:p.v});txt.focus();});
+f.addEventListener('wheel',e=>{e.preventDefault();const p=uv(e);
+  post({t:'scroll',u:p.u,v:p.v,dy:e.deltaY});},{passive:false});
+function send(){if(txt.value){post({t:'text',s:txt.value});txt.value='';}}
+document.getElementById('send').onclick=send;
+document.getElementById('enter').onclick=()=>post({t:'key',k:'Enter'});
+txt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send();}});
+</script></body></html>"""
+
+
 def apply_input(msg: dict) -> None:
     t = msg.get("t")
     if t == "click":
@@ -156,6 +200,36 @@ def apply_input(msg: dict) -> None:
 
 async def index(_req):
     return web.Response(text=PAGE, content_type="text/html", charset="utf-8")
+
+
+async def mobile(_req):
+    """A full-screen phone view: no header, no tab picker, 1:1 mobile layout."""
+    await asyncio.to_thread(VIEW.set_viewport, 390, 844, True)
+    await asyncio.to_thread(VIEW.reload)
+    return web.Response(text=MOBILE_PAGE, content_type="text/html", charset="utf-8")
+
+
+async def login(_req):
+    """Open TikTok's login page at phone size, on a dedicated short URL."""
+    def prepare() -> None:
+        pages = VIEW.pages()
+        t = next((p for p in pages
+                  if (p.get("url") or "").startswith("https://www.tiktok.com")), None)
+        VIEW.watch(t["id"] if t else None)
+        VIEW.set_viewport(390, 844, True)
+        VIEW.goto("https://www.tiktok.com/login")
+    await asyncio.to_thread(prepare)
+    return web.Response(text=MOBILE_PAGE, content_type="text/html", charset="utf-8")
+
+
+async def viewport(req):
+    try:
+        body = await req.json()
+    except Exception:
+        return web.json_response({"ok": False, "err": "bad json"}, status=400)
+    w, h = int(body.get("w", 390)), int(body.get("h", 844))
+    ok = await asyncio.to_thread(VIEW.set_viewport, w, h, bool(body.get("mobile", True)))
+    return web.json_response({"ok": ok, "w": w, "h": h})
 
 
 async def frame(_req):
@@ -315,6 +389,9 @@ def main() -> int:
         SERVE_DIR = Path(a.serve_dir)
     app = web.Application()
     app.router.add_get("/", index)
+    app.router.add_get("/m", mobile)
+    app.router.add_get("/login", login)
+    app.router.add_post("/viewport", viewport)
     app.router.add_get("/frame", frame)
     app.router.add_get("/mjpeg", mjpeg)
     app.router.add_get("/tabs", tabs)

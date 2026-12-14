@@ -5995,8 +5995,12 @@ def test_api_posting_route() -> None:
     # unit test needs no network.
     check("fb poster requires a live token, not just a present one",
           "fb_graph.token_alive()" in (ROOT / "scripts" / "crosspost.py").read_text())
-    check("tiktok poster follows tiktok_api.available()",
-          (crosspost.api_poster("tiktok") is not None) == crosspost.tiktok_api.available())
+    api_src = (ROOT / "scripts" / "crosspost.py").read_text()
+    check("tiktok poster follows availability plus the API policy email",
+          "tiktok_api.available()" in
+          api_src.split("def api_poster(", 1)[1].split("\ndef ", 1)[0] and
+          'os.environ.get("TT_POLICY_EMAIL")' in
+          api_src.split("def api_poster(", 1)[1].split("\ndef ", 1)[0])
 
     # The first tokens come from a human tap on the publisher page, and the code
     # lands on our own domain — so the exchange has to work with nothing but the

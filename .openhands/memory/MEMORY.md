@@ -91,7 +91,7 @@ exempt from the 18–45 line brief and from `provenance.is_bed`.
 **Vol.4: hold to 2026-12-15** or ≥5 new songs → `volume_series.deadline_decision()`;
 **overlap >0.8 = absolute veto**. New single ships ≤60 s at once. **A/B ends
 2026-12-18** (<20% gap = noise → round 2). **TikTok = pipeline test only**;
-`TT_POLICY_EMAIL` absent = **browser route**; API route requires it. Report pod recycling >3×/day.
+`TT_POLICY_EMAIL` absent = browser; API needs it. Report recycling >3×/day.
 **K 11-29: cut work that earns nothing.**
 
 ## Recovery

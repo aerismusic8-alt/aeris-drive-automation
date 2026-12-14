@@ -173,6 +173,22 @@ class LiveView:
         except Exception:
             pass
 
+    def set_viewport(self, width: int, height: int, mobile: bool = True) -> bool:
+        """Make the page render at phone size, so a phone screenshot is readable.
+
+        The desktop's 1492x735 window is what made the live view tiny on a
+        phone: the whole landscape page was scaled into a portrait screen. A
+        device-metrics override gives TikTok its own mobile layout at 1:1.
+        """
+        r = self._call("Emulation.setDeviceMetricsOverride", {
+            "width": int(width), "height": int(height),
+            "deviceScaleFactor": 1, "mobile": bool(mobile),
+        })
+        if mobile:
+            self._call("Emulation.setTouchEmulationEnabled", {"enabled": True})
+        self._refresh_metrics()
+        return bool(r and "result" in r)
+
     # --- read side ---------------------------------------------------------
 
     def capture(self, quality: int = 60) -> bytes:
