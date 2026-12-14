@@ -173,6 +173,34 @@ class LiveView:
         except Exception:
             pass
 
+    def select_text(self, needle: str) -> bool:
+        """Attach to the TikTok tab whose rendered text contains `needle`."""
+        for p in self.pages():
+            if "tiktok.com" not in (p.get("url") or ""):
+                continue
+            if not self.watch(p.get("id")):
+                continue
+            r = self._call("Runtime.evaluate", {
+                "expression": "document.body.innerText.includes(%r)" % needle,
+                "returnByValue": True,
+            })
+            if (r or {}).get("result", {}).get("result", {}).get("value"):
+                return True
+        return False
+
+    def set_window_size(self, width: int, height: int) -> bool:
+        """Resize the real browser window; survives CDP session detach."""
+        r = self._call("Browser.getWindowForTarget")
+        win = (r or {}).get("result", {}).get("windowId")
+        if not win:
+            return False
+        r = self._call("Browser.setWindowBounds", {
+            "windowId": win,
+            "bounds": {"width": int(width), "height": int(height),
+                       "windowState": "normal"},
+        })
+        return bool(r and "error" not in r)
+
     def set_viewport(self, width: int, height: int, mobile: bool = True) -> bool:
         """Make the page render at phone size, so a phone screenshot is readable.
 

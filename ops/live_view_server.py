@@ -159,8 +159,19 @@ border-radius:10px;background:#f5b301;color:#1a1200}
 </div>
 <script>
 const f=document.getElementById('f'), txt=document.getElementById('txt');
-f.src='/mjpeg?_='+Date.now();
-f.onerror=()=>setTimeout(()=>{f.src='/mjpeg?_='+Date.now();},1000);
+// iOS Safari does not render multipart/x-mixed-replace; poll a JPEG instead.
+async function tick(){
+  try{
+    const r=await fetch('/frame?_='+Date.now(),{cache:'no-store'});
+    if(r.ok){
+      const u=URL.createObjectURL(await r.blob()), old=f.src;
+      f.src=u;
+      if(old.startsWith('blob:'))URL.revokeObjectURL(old);
+    }
+  }catch(e){}
+  setTimeout(tick,350);
+}
+tick();
 function post(o){return fetch('/input',{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify(o)});}
 function uv(ev){const r=f.getBoundingClientRect(), nw=f.naturalWidth||1, nh=f.naturalHeight||1;
@@ -213,11 +224,40 @@ async def login(_req):
     """Open TikTok's login page at phone size, on a dedicated short URL."""
     def prepare() -> None:
         pages = VIEW.pages()
-        t = next((p for p in pages
+        t = next((p for p in pages if "/login" in (p.get("url") or "")), None) or \
+            next((p for p in pages
                   if (p.get("url") or "").startswith("https://www.tiktok.com")), None)
         VIEW.watch(t["id"] if t else None)
         VIEW.set_viewport(390, 844, True)
         VIEW.goto("https://www.tiktok.com/login")
+    await asyncio.to_thread(prepare)
+    return web.Response(text=MOBILE_PAGE, content_type="text/html", charset="utf-8")
+
+
+async def email_login(_req):
+    """Go straight to TikTok's email/password form, at phone size."""
+    def prepare() -> None:
+        pages = VIEW.pages()
+        t = next((p for p in pages if "/login" in (p.get("url") or "")), None) or \
+            next((p for p in pages
+                  if (p.get("url") or "").startswith("https://www.tiktok.com")), None)
+        VIEW.watch(t["id"] if t else None)
+        VIEW.set_viewport(390, 844, True)
+        VIEW.goto("https://www.tiktok.com/login/phone-or-email/email")
+    await asyncio.to_thread(prepare)
+    return web.Response(text=MOBILE_PAGE, content_type="text/html", charset="utf-8")
+
+
+async def code_page(_req):
+    """Show the verification-code tab as-is, without navigating."""
+    def prepare() -> None:
+        if not VIEW.select_text("Enter 6-digit code"):
+            pages = VIEW.pages()
+            t = next((p for p in pages
+                      if (p.get("url") or "").startswith("https://www.tiktok.com")), None)
+            if t:
+                VIEW.watch(t["id"])
+        VIEW.set_window_size(390, 844)
     await asyncio.to_thread(prepare)
     return web.Response(text=MOBILE_PAGE, content_type="text/html", charset="utf-8")
 
@@ -391,6 +431,8 @@ def main() -> int:
     app.router.add_get("/", index)
     app.router.add_get("/m", mobile)
     app.router.add_get("/login", login)
+    app.router.add_get("/email", email_login)
+    app.router.add_get("/code", code_page)
     app.router.add_post("/viewport", viewport)
     app.router.add_get("/frame", frame)
     app.router.add_get("/mjpeg", mjpeg)
