@@ -1,7 +1,7 @@
 {
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-14T03:05:28Z",
-  "status": "READ_FAILED=RemoteDisconnected: Remote end closed connection without response",
-  "uptime_s": 3565,
+  "at": "2026-12-14T03:15:38Z",
+  "status": "NO_JOB",
+  "uptime_s": 4176,
   "branch": "ax-pc1"
 }
