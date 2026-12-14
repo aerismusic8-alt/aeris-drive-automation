@@ -87,11 +87,13 @@ def facebook() -> dict:
 
 def tiktok() -> dict:
     import os  # noqa: PLC0415
+    has_policy = bool(os.environ.get("TT_POLICY_EMAIL"))
     return {
         "read": True,
         "token": bool(os.environ.get("TIKTOK_ACCESS_TOKEN")),
-        "policy_email": bool(os.environ.get("TT_POLICY_EMAIL")),
-        "blocked_by": "" if os.environ.get("TT_POLICY_EMAIL") else "TT_POLICY_EMAIL not set",
+        "policy_email": has_policy,
+        "route": "api" if has_policy else "browser",
+        "blocked_by": "",
     }
 
 
@@ -145,7 +147,7 @@ def levels(yt: dict, fb: dict) -> list[dict]:
 def blocked(fb: dict, tt: dict) -> list[str]:
     out = []
     if not tt["policy_email"]:
-        out.append("TikTok: `TT_POLICY_EMAIL` is unset — no policy email, no publish (K's order).")
+        out.append("TikTok API: `TT_POLICY_EMAIL` is unset — browser fallback is active.")
     if not fb.get("read"):
         out.append(f"Facebook: numbers unreadable here ({fb.get('note', '')}).")
     out.append("Clip length: free — K dropped the 90–600 s rule on 2026-11-29.")

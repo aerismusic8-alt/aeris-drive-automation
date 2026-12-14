@@ -5589,23 +5589,17 @@ def test_crosspost_engine() -> None:
     check("probe fails on a rejected token but stays green on a missing one",
           "rejected" in probe_body and "rc = 1" in probe_body)
 
-    # K's order: no policy email means no TikTok publish, on either the API or
-    # the browser route. A valid token alone is not permission.
-    import os
-    old_policy = os.environ.pop("TT_POLICY_EMAIL", None)
-    try:
-        check("tiktok refuses without a policy email",
-              crosspost.post("tiktok", 1) == 3)
-        check("tiktok probe reports the policy block",
-              crosspost.probe("tiktok") == 3)
-    finally:
-        if old_policy is not None:
-            os.environ["TT_POLICY_EMAIL"] = old_policy
-    check("tiktok browser poster also refuses",
-          "TT_POLICY_EMAIL is unset" in
+    # K (2026-12-13): the browser route is the simple route and must not need
+    # the API policy email. The API keeps its own guard; the browser poster and
+    # the dispatcher must not carry it.
+    check("tiktok browser poster does not require a policy email",
+          "TT_POLICY_EMAIL" not in
           src.split("def post_tiktok(", 1)[1].split("\ndef ", 1)[0])
+    check("tiktok dispatcher does not block the browser route",
+          "TT_POLICY_EMAIL is unset" not in
+          src.split("def post(", 1)[1].split("\ndef ", 1)[0])
     tiktok_src = (ROOT.parent / "ops" / "tiktok_api.py").read_text()
-    check("tiktok API poster also refuses",
+    check("tiktok API poster still refuses without a policy email",
           "TT_POLICY_EMAIL is unset" in
           tiktok_src.split("def post_video(", 1)[1].split("\ndef ", 1)[0])
 
