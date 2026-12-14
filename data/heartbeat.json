@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-14T00:59:58.716720+00:00",
-  "board_gap_h": 15.86,
+  "checked_at": "2026-12-14T15:43:16.017664+00:00",
+  "board_gap_h": 14.72,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-14T00:59:51Z",
+      "last_at": "2026-12-14T15:43:08Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 14,
       "paused": false,
-      "last_scheduled_at": "2026-12-14T00:59:51Z"
+      "last_scheduled_at": "2026-12-14T15:43:08Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-14T00:18:12Z",
+      "last_at": "2026-12-14T15:00:12Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-14T00:18:12Z"
+      "last_scheduled_at": "2026-12-14T15:00:12Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -50,7 +50,7 @@
     "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) @ 2026-12-13T18:08:40Z"
   ],
   "alerts": [
-    "heartbeat: the board itself was dark for 15.86h"
+    "heartbeat: the board itself was dark for 14.72h"
   ],
   "ok": false
 }
