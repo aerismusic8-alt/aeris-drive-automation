@@ -103,6 +103,7 @@ jobs:
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+          TT_POLICY_EMAIL: ${{ secrets.TT_POLICY_EMAIL }}
         run: |
           set -o pipefail
           CLIP="${{ github.event.inputs.clip }}"

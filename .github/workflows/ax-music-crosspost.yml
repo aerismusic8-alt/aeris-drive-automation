@@ -126,6 +126,7 @@ jobs:
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+          TT_POLICY_EMAIL: ${{ secrets.TT_POLICY_EMAIL }}
         run: |
           set -uo pipefail
           # A credential is the secret blob, the vault file (written by the step
@@ -222,6 +223,7 @@ jobs:
           TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+          TT_POLICY_EMAIL: ${{ secrets.TT_POLICY_EMAIL }}
           # The job token, as in ax-music-release.yml: fetch_media reads the
           # public media release with it. No personal PAT is stored.
           AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
