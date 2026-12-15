@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-14T15:43:16.017664+00:00",
-  "board_gap_h": 14.72,
+  "checked_at": "2026-12-15T00:09:31.009350+00:00",
+  "board_gap_h": 8.44,
   "rails": {
     "AX Rail Watchdog": {
       "last_at": "2026-12-14T15:43:08Z",
-      "last_conclusion": null,
+      "last_conclusion": "success",
       "fresh": true,
-      "max_age_h": 14,
+      "max_age_h": 24,
       "paused": false,
       "last_scheduled_at": "2026-12-14T15:43:08Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-14T15:00:12Z",
+      "last_at": "2026-12-14T16:07:04Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
@@ -47,10 +47,9 @@
     }
   },
   "red_last_24h": [
-    "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) @ 2026-12-13T18:08:40Z"
+    "AX Music MV (มิวสิควีดีโอ 4K) @ 2026-12-14T23:21:00Z",
+    "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) @ 2026-12-14T19:47:56Z"
   ],
-  "alerts": [
-    "heartbeat: the board itself was dark for 14.72h"
-  ],
-  "ok": false
+  "alerts": [],
+  "ok": true
 }

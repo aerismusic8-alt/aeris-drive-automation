@@ -96,6 +96,11 @@ def board_state() -> str:
     On 2026-12-03 the committed board was 714 h old and still said `ok: true`,
     because the runner wrote it and never committed it. A cold session that
     trusts the file without its age would repeat that mistake.
+
+    The age is judged against the window its writer actually achieves, read from
+    `heartbeat.BOARD_GAP_H` so the two can never drift: GitHub delivers the
+    hourly watchdog every ~10 h (measured over 50 runs), so a 4 h verdict called
+    a healthy board dark almost always.
     """
     path = ROOT / "data" / "heartbeat.json"
     try:
@@ -109,7 +114,13 @@ def board_state() -> str:
         return "unreadable checked_at"
     alerts = d.get("alerts") or []
     state = "ok" if d.get("ok") else f"{len(alerts)} alert(s)"
-    verdict = "TRUST" if age_h <= 4 else "DO NOT TRUST — the board is dark"
+    sys.path.insert(0, str(ROOT / "ops"))
+    try:
+        import heartbeat
+        window = float(heartbeat.BOARD_GAP_H)
+    except Exception as exc:
+        return f"{age_h:.1f}h old, {state} — unknown (cannot read the board window: {exc.__class__.__name__})"
+    verdict = "TRUST" if age_h <= window else "DO NOT TRUST — the board is dark"
     return f"{age_h:.1f}h old, {state} — {verdict}"
 
 

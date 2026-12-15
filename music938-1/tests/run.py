@@ -5741,6 +5741,31 @@ def test_crosspost_blocked_vs_empty() -> None:
               len(crosspost.pending(q, full_state, "tiktok")) == 0)
 
 
+def test_board_gap_window_matches_the_writer_it_has() -> None:
+    """The board's silence is judged against its writer, not against its cron.
+
+    The watchdog's schedule is hourly, but GitHub delivers a scheduled workflow
+    best-effort: measured over 50 runs (2026-11-30..2026-12-14) the gap is median
+    9.75 h, mean 10.6 h, max 19.64 h. The old 2 h window therefore flagged 49 of
+    those 50 gaps, which held the board permanently red and reopened the
+    `board-dark` self-dev gap 26 times — the same shape as a gate that can never
+    go green. A 14.72 h gap is a late cron; a gap past the window still pages.
+    """
+    section("heartbeat: the board's silence is judged against its writer")
+    import heartbeat
+
+    check("a late cron is not a dark board",
+          heartbeat.board_gap_alert(14.72) is None)
+    check("the window clears the worst gap measured",
+          heartbeat.board_gap_alert(19.64) is None)
+    check("a board past the window still pages",
+          (heartbeat.board_gap_alert(heartbeat.BOARD_GAP_H + 1) or "").startswith(
+              "heartbeat: the board itself was dark"))
+    check("no previous board is not a gap", heartbeat.board_gap_alert(None) is None)
+    check("the watchdog's own window is the same day",
+          heartbeat.EXPECTED["AX Rail Watchdog"] >= heartbeat.BOARD_GAP_H)
+
+
 def test_heartbeat_ignores_a_paused_rail() -> None:
     """A rail switched off in the UI is a decision, not a fault.
 
@@ -11765,6 +11790,7 @@ def main() -> int:
     test_state_files_are_addable()
     test_crosspost_blocked_vs_empty()
     test_heartbeat_ignores_a_paused_rail()
+    test_board_gap_window_matches_the_writer_it_has()
     test_crosspost_does_not_starve_outside_the_window()
     test_tiktok_api_route_needs_a_token_in_hand()
     test_affiliate_card_is_not_frozen()

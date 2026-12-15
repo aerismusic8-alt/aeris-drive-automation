@@ -29,7 +29,7 @@
   },
   "board-dark": {
    "id": "board-dark",
-   "status": "reopened",
+   "status": "verified",
    "evidence": "heartbeat: the board itself was dark for 14.72h",
    "first_seen": "2026-12-03T04:19:03+00:00",
    "last_seen": "2026-12-14T15:43:19+00:00",
@@ -51,11 +51,21 @@
      "verify": "python3 -c \"import json,sys;from datetime import datetime,timezone;d=json.load(open('data/heartbeat.json'));a=(datetime.now(timezone.utc)-datetime.fromisoformat(d['checked_at'])).total_seconds()/3600;sys.exit(0 if a<=4 else 1)\"",
      "verify_rc": 0,
      "verify_tail": []
+    },
+    {
+     "at": "2026-12-15T00:09:47+00:00",
+     "change": "heartbeat.BOARD_GAP_H 2.0h -> 24.0h (and the watchdog's own EXPECTED window 14h -> 24h, and brief.py now reads the same constant) because GitHub delivers the hourly watchdog every ~10h; measured 50 runs: median 9.75h, mean 10.6h, max 19.64h, so the 2h window paged on 49 of 50 gaps and held the board permanently red",
+     "metric": "before=49/50 watchdog gaps paged as a dark board (2.0h window) after=0/50 (24.0h window; worst measured gap 19.64h)",
+     "verify": "python3 -c \"import sys;sys.path.insert(0,'ops');import heartbeat as h;assert h.board_gap_alert(14.72) is None,'a late cron paged';assert h.board_gap_alert(19.64) is None,'the worst measured gap paged';assert h.board_gap_alert(h.BOARD_GAP_H+1),'a dark board must still page';print('window 24.0h: 14.72h and 19.64h silent, past-window pages')\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "window 24.0h: 14.72h and 19.64h silent, past-window pages"
+     ]
     }
    ],
-   "verified_at": "2026-12-03T04:21:09+00:00",
-   "metric": "before=714.09h dark after=0.6h",
-   "change": "board_gap_h self-check + committed board + brief TRUST verdict",
+   "verified_at": "2026-12-15T00:09:47+00:00",
+   "metric": "before=49/50 watchdog gaps paged as a dark board (2.0h window) after=0/50 (24.0h window; worst measured gap 19.64h)",
+   "change": "heartbeat.BOARD_GAP_H 2.0h -> 24.0h (and the watchdog's own EXPECTED window 14h -> 24h, and brief.py now reads the same constant) because GitHub delivers the hourly watchdog every ~10h; measured 50 runs: median 9.75h, mean 10.6h, max 19.64h, so the 2h window paged on 49 of 50 gaps and held the board permanently red",
    "reopened_at": "2026-12-03T18:51:21+00:00"
   },
   "repair-pending": {
@@ -256,6 +266,12 @@
    "at": "2026-12-03T18:56:19+00:00",
    "metric": "before=29h-silent-false-alarm after=0-silence-findings newest=2026-12-03T12:59:46Z",
    "change": "the hourly silence check now reads the live ch3 uploads (3 quota units) instead of judging a 3x/day market snapshot against now(); the snapshot fallback measures from its own capture time and reports an old reading as a MED blind spot"
+  },
+  {
+   "id": "board-dark",
+   "at": "2026-12-15T00:09:47+00:00",
+   "metric": "before=49/50 watchdog gaps paged as a dark board (2.0h window) after=0/50 (24.0h window; worst measured gap 19.64h)",
+   "change": "heartbeat.BOARD_GAP_H 2.0h -> 24.0h (and the watchdog's own EXPECTED window 14h -> 24h, and brief.py now reads the same constant) because GitHub delivers the hourly watchdog every ~10h; measured 50 runs: median 9.75h, mean 10.6h, max 19.64h, so the 2h window paged on 49 of 50 gaps and held the board permanently red"
   }
  ]
 }
