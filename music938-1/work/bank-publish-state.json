@@ -328,10 +328,9 @@
   },
   "bank-song-03-khit-thueng-thoe-thuk-khuen-bangkok-night.mp4": {
     "youtube": {
-      "ok": false,
-      "detail": [
-        "ALREADY_PUBLISHED"
-      ]
+      "ok": true,
+      "already": true,
+      "detail": "already on the channel"
     },
     "facebook": {
       "ok": true,
@@ -339,7 +338,7 @@
     },
     "tiktok": {
       "ok": false,
-      "id": null
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
   }
 }
