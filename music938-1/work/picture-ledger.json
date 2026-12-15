@@ -2399,7 +2399,359 @@
      "sha1": "0af59c22aa394137a3276a3930f33ccb80b000ef"
     }
    ]
+  },
+  "mv-11-sanya-chak-chai": {
+   "built": "2026-12-15T01:11:29Z",
+   "count": 34,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/nature/s020.jpg",
+     "sha1": "8dfcbc55380d13c648b1265fd995795d832683d9"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/nature/s021.jpg",
+     "sha1": "bc149573d2cc9767e8164ec56a03b75acd0c58d4"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/nature/s022.jpg",
+     "sha1": "4cc8cebf877ffbe98b0c5db25edf4c3a81094297"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/nature/s023.jpg",
+     "sha1": "3d38a42e14753b232376e738ab25b2a5a4f29a5f"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/nature/s024.jpg",
+     "sha1": "68f156de3587573025253822aecdf871070e2aee"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/nature/s025.jpg",
+     "sha1": "6073a45e94b5c13ae1ed1b5b371f506e352d5f54"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/nature/s026.jpg",
+     "sha1": "5489b2c63c13cff1f227852fd6eba23efddf57f5"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/nature/s027.jpg",
+     "sha1": "22dc0df175d20e212ca6354f933ce54a415cfcf9"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/nature/s028.jpg",
+     "sha1": "275f3e27f3fbf8fc1ba4e2577b44eb7b0e273578"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/nature/s029.jpg",
+     "sha1": "2be9da26fd702707b07a271c59140a234f0b4a2c"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/nature/s030.jpg",
+     "sha1": "dcb821fe4fa71d358c03f464ad6f6e58b50a4852"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/pictures/nature/s031.jpg",
+     "sha1": "9cf8ff4cff4745230c8fdd9ca4291fa0db93cb4f"
+    },
+    {
+     "shot": 12,
+     "key": "music938-1/library/pictures/nature/s032.jpg",
+     "sha1": "da6a7e66b126d4d6c867403edc80f43fd6a7462f"
+    },
+    {
+     "shot": 13,
+     "key": "music938-1/library/covers/cover-11-sanya-chak-chai.jpg",
+     "sha1": "784d8f1205c16fcb8aeb57bfd651f90ee618b7da"
+    },
+    {
+     "shot": 14,
+     "key": "music938-1/library/stories/story-11-sanya-chak-chai.jpg",
+     "sha1": "6c7b84d1965f139eef76dfadf681d6e368897fb5"
+    },
+    {
+     "shot": 15,
+     "key": "music938-1/library/pictures/nature/s010.jpg",
+     "sha1": "1f10551032c3192fb8eb5eb8286d42c998f736cd"
+    },
+    {
+     "shot": 16,
+     "key": "music938-1/library/pictures/nature/s011.jpg",
+     "sha1": "13bf90dc8e3d0047be63140bfc227e262ac452c9"
+    },
+    {
+     "shot": 17,
+     "key": "music938-1/library/pictures/nature/s012.jpg",
+     "sha1": "8dad61032f61778e6e34a90e36dd693076fa70f2"
+    },
+    {
+     "shot": 18,
+     "key": "music938-1/library/pictures/nature/s013.jpg",
+     "sha1": "e51e851e4b7793e1546027eead36582afac153f5"
+    },
+    {
+     "shot": 19,
+     "key": "music938-1/library/pictures/nature/s014.jpg",
+     "sha1": "c5bce03edb3b261b0a63e8f24ae891bdc239f3c4"
+    },
+    {
+     "shot": 20,
+     "key": "music938-1/library/pictures/nature/s015.jpg",
+     "sha1": "d336a86bb97aad8b1c0abd8e6c6ce32a62d463bf"
+    },
+    {
+     "shot": 21,
+     "key": "music938-1/library/pictures/nature/s016.jpg",
+     "sha1": "7cd4225246d9dbede4e85b33597337e136d74f04"
+    },
+    {
+     "shot": 22,
+     "key": "music938-1/library/pictures/nature/s017.jpg",
+     "sha1": "c02cfe1b4a46f809af156f92179f71b7ec99fd22"
+    },
+    {
+     "shot": 23,
+     "key": "music938-1/library/pictures/nature/s018.jpg",
+     "sha1": "72653cc567f8eff561c863aca161b33532e909c1"
+    },
+    {
+     "shot": 24,
+     "key": "music938-1/library/pictures/nature/s019.jpg",
+     "sha1": "d1b89114143636613f9ba5d4ed04a13a4845bd72"
+    },
+    {
+     "shot": 25,
+     "key": "music938-1/library/pictures/nature/s000.jpg",
+     "sha1": "0ccbd3535e745e9fd417eb77ed11f20b2bd25ea0"
+    },
+    {
+     "shot": 26,
+     "key": "music938-1/library/pictures/nature/s001.jpg",
+     "sha1": "cdadb412f00aca957329dc64b1265d88d3406c75"
+    },
+    {
+     "shot": 27,
+     "key": "music938-1/library/pictures/nature/s002.jpg",
+     "sha1": "9877bf8c895f4910b7959654fb266381134cd5f8"
+    },
+    {
+     "shot": 28,
+     "key": "music938-1/library/pictures/nature/s003.jpg",
+     "sha1": "757f3de21d68ecd951c6cf32acb85f690c10feae"
+    },
+    {
+     "shot": 29,
+     "key": "music938-1/library/pictures/nature/s006.jpg",
+     "sha1": "40080bfcaa051cb379f8457147e39c5af9306502"
+    },
+    {
+     "shot": 30,
+     "key": "music938-1/library/pictures/nature/s004.jpg",
+     "sha1": "67077c496b186e38a328eaf8b07dc345db0e599e"
+    },
+    {
+     "shot": 31,
+     "key": "music938-1/library/pictures/nature/s007.jpg",
+     "sha1": "898a1a455fb0592bc23dbf6c31d1ef4771214753"
+    },
+    {
+     "shot": 32,
+     "key": "music938-1/library/pictures/nature/s008.jpg",
+     "sha1": "4548914e8be937e626b4ef0368bfad77db016389"
+    },
+    {
+     "shot": 33,
+     "key": "music938-1/library/pictures/nature/s009.jpg",
+     "sha1": "4fdd5f2df099765a67a60c68f9cd8a32629f2c65"
+    }
+   ]
+  },
+  "mv-13-rak-thi-chak-pai": {
+   "built": "2026-12-15T01:52:15Z",
+   "count": 34,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/lesson/s010.jpg",
+     "sha1": "e91dfb27e486df33f3c6669fc113219410282ffe"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/lesson/s011.jpg",
+     "sha1": "9d7a0159e33e16c3639b54a761f454e43d66b25b"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/lesson/s012.jpg",
+     "sha1": "afeb1eca7e44ce4dda49908634a7425eca18d946"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/lesson/s013.jpg",
+     "sha1": "d950d7e26e9e7e3ce5a49e5773c894b65793c8f8"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/lesson/s014.jpg",
+     "sha1": "7bc5b451c77720b8e1a8a1931197d3bee72fa3dd"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/lesson/s015.jpg",
+     "sha1": "33a5b2b6b3608c62604cbc68222b2a86cd4cc54e"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/lesson/s016.jpg",
+     "sha1": "f53a4e5a358719353fbf34864bdb49f16d744afe"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/lesson/s017.jpg",
+     "sha1": "dbf34ae311d4ff091138cdf2fbdbd9c63896aa4b"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/lesson/s018.jpg",
+     "sha1": "c0fd6adc98c78d29b4140c47b1c3440ea0786b76"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/lesson/s019.jpg",
+     "sha1": "8242d9524873f6d4a275f1d16963cd8cf884ef94"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/lesson/s020.jpg",
+     "sha1": "e3a8dfe77a825f220e4eac115fc6059288d90a1b"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/pictures/lesson/s021.jpg",
+     "sha1": "0016a1aafc1e51de9c5aa5a9b8de585c1494f4af"
+    },
+    {
+     "shot": 12,
+     "key": "music938-1/library/pictures/lesson/s022.jpg",
+     "sha1": "39af8e649f1b07a9acfbe3c5f3c94af7ae2f7319"
+    },
+    {
+     "shot": 13,
+     "key": "music938-1/library/pictures/lesson/s023.jpg",
+     "sha1": "b8c235468f2af6879be2acea44664b9c7b92886d"
+    },
+    {
+     "shot": 14,
+     "key": "music938-1/library/pictures/lesson/s024.jpg",
+     "sha1": "926ea93cb4dc64d2e01e4050a5541db8137dcf30"
+    },
+    {
+     "shot": 15,
+     "key": "music938-1/library/pictures/lesson/s025.jpg",
+     "sha1": "976a9cb495134bd13658b04d5ac6b5010b595b6b"
+    },
+    {
+     "shot": 16,
+     "key": "music938-1/library/pictures/lesson/s026.jpg",
+     "sha1": "885622fb526ca1b553747d9a15402ff55687376b"
+    },
+    {
+     "shot": 17,
+     "key": "music938-1/library/pictures/lesson/s027.jpg",
+     "sha1": "8ba5d0bbf06a8db4cb9594821e0a81aeef787bd7"
+    },
+    {
+     "shot": 18,
+     "key": "music938-1/library/pictures/lesson/s028.jpg",
+     "sha1": "7a1300b7ce086ece218bfdecab2e71441ed3de80"
+    },
+    {
+     "shot": 19,
+     "key": "music938-1/library/pictures/lesson/s029.jpg",
+     "sha1": "0954d3e765f093f3ead38e5e64262ec848fc9186"
+    },
+    {
+     "shot": 20,
+     "key": "music938-1/library/pictures/lesson/s030.jpg",
+     "sha1": "494d25f590ca0c1554a44d8c3acfbb052888f417"
+    },
+    {
+     "shot": 21,
+     "key": "music938-1/library/pictures/lesson/s031.jpg",
+     "sha1": "b6b3d132aae46d855d375814911adf14ed3bc898"
+    },
+    {
+     "shot": 22,
+     "key": "music938-1/library/pictures/lesson/s032.jpg",
+     "sha1": "f5b9d382a51af14e2fe8fa87f71ca474fdc879e1"
+    },
+    {
+     "shot": 23,
+     "key": "music938-1/library/pictures/lesson/s033.jpg",
+     "sha1": "79aa2c05eb11a902e8263eed11f8c06ecb4b52c6"
+    },
+    {
+     "shot": 24,
+     "key": "music938-1/library/pictures/lesson/s034.jpg",
+     "sha1": "fa8a416a7580eb1ffb55972bd34d2beb92b0b1c4"
+    },
+    {
+     "shot": 25,
+     "key": "music938-1/library/pictures/lesson/s035.jpg",
+     "sha1": "8d85e5c57155f1cb0dd8d8014db645a523822bb7"
+    },
+    {
+     "shot": 26,
+     "key": "music938-1/library/pictures/lesson/s036.jpg",
+     "sha1": "21b024894a8ecbf585bb093b8298a27a6e0f0488"
+    },
+    {
+     "shot": 27,
+     "key": "music938-1/library/pictures/lesson/s037.jpg",
+     "sha1": "2ba281660e3d6ae1f67753e80c92bb5ccd37006b"
+    },
+    {
+     "shot": 28,
+     "key": "music938-1/library/pictures/lesson/s039.jpg",
+     "sha1": "b4588aa2a977377c2026bf10571801c44f26bb8f"
+    },
+    {
+     "shot": 29,
+     "key": "music938-1/library/covers/cover-13-rak-thi-chak-pai.jpg",
+     "sha1": "c328694c1daabab0cf29a834e120ceccc0c9d983"
+    },
+    {
+     "shot": 30,
+     "key": "music938-1/library/stories/story-13-rak-thi-chak-pai.jpg",
+     "sha1": "d6c4f595264fa548b309ccc5dc1122a1adf4f919"
+    },
+    {
+     "shot": 31,
+     "key": "music938-1/library/pictures/lesson/s000.jpg",
+     "sha1": "2ae3eb41ed5bdcbc8ec98884fbe47a89a31459c5"
+    },
+    {
+     "shot": 32,
+     "key": "music938-1/library/pictures/lesson/s001.jpg",
+     "sha1": "e14c8e605f8530d8b72c6c36bb6b0c75314ba10c"
+    },
+    {
+     "shot": 33,
+     "key": "music938-1/library/pictures/lesson/s002.jpg",
+     "sha1": "6e4ddd63f509c20b609536cc41276f76dd455f92"
+    }
+   ]
   }
  },
- "updated": "2026-12-13T21:38:27Z"
+ "updated": "2026-12-15T01:52:15Z"
 }
