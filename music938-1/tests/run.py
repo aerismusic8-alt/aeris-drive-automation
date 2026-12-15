@@ -10484,6 +10484,17 @@ def test_bank_publish_is_not_red_for_what_a_channel_refuses() -> None:
     check("the failure keeps its last line as the detail",
           broken["detail"] == ["KeyError: 'x'"])
 
+    # A platform cap is a retry, not a red run (the rail's own rule). It must not
+    # read as `skipped` either: a skip counts as done for that channel, so the
+    # clip would be marked finished without ever being posted.
+    capped = bp._yt_result(1, 'HTTP 400\n{"error": {"errors": [{"reason": '
+                              '"uploadLimitExceeded"}]}}\n')
+    check("a daily upload cap is reported as capped", capped.get("capped") is not None)
+    check("a capped channel is neither done nor skipped",
+          not capped["ok"] and not capped.get("skipped"))
+    check("a capped clip stays pending for the next tick",
+          bp.clip_finished({"youtube": capped}, ["youtube"]) is False)
+
     check("a TikTok publish is ok with its id",
           bp._tt_result("v_pub.123")["ok"] is True)
     unaudited = bp._tt_result(None)

@@ -229,6 +229,13 @@ def _yt_result(rc: int, out: str) -> dict:
     # tick (run 49376927065, 2026-12-14).
     if rc == 6 or "ALREADY_PUBLISHED" in out:
         return {"ok": True, "already": True, "detail": "already on the channel"}
+    # A platform cap is a retry, not a red run (this rail's own rule, stated in
+    # the workflow header): the clip stays pending and the next tick tries it
+    # again. It is neither `ok` (nothing was posted) nor `skipped` (a skip counts
+    # as done for that channel and would lose the clip), so `clip_finished` keeps
+    # it pending.
+    if "uploadLimitExceeded" in out or "quotaExceeded" in out:
+        return {"ok": False, "capped": "youtube daily upload cap"}
     return {"ok": False, "detail": out.strip().splitlines()[-1:] or [""]}
 
 
@@ -502,13 +509,15 @@ def main() -> int:
             done[ch] = res
             if res.get("ok"):
                 tag = "already on the channel" if res.get("already") else "posted"
+            elif res.get("capped"):
+                tag = f"capped: {res['capped']} (retry next tick)"
             elif res.get("skipped"):
                 tag = f"skipped: {res['skipped']}"
             else:
                 tag = "FAILED"
             note = "" if res.get("already") else (res.get("id") or res.get("detail") or "")
             print(f"  {ch:<9} {tag} {note}")
-            if not res.get("ok") and not res.get("skipped"):
+            if not res.get("ok") and not res.get("skipped") and not res.get("capped"):
                 rc = 1
             STATE.parent.mkdir(parents=True, exist_ok=True)
             STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2),
