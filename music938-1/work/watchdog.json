@@ -1,6 +1,18 @@
 {
- "at": "2026-12-15T00:05:01+00:00",
+ "at": "2026-12-15T00:05:47+00:00",
  "findings": [
+  {
+   "key": "rails:unreadable",
+   "severity": 1,
+   "what": "the run history could not be read",
+   "detail": "GitHub API did not answer — this is a blind spot, not a green"
+  },
+  {
+   "key": "silence:stale-reading",
+   "severity": 1,
+   "what": "the silence check is reading a 24h-old snapshot",
+   "detail": "a publish after 2026-12-13T23:58:54+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
+  },
   {
    "key": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
    "severity": 0,
@@ -12,12 +24,6 @@
    "severity": 0,
    "what": "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) failed",
    "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/49376927065 at 2026-12-14T19:48:54Z"
-  },
-  {
-   "key": "silence:stale-reading",
-   "severity": 1,
-   "what": "the silence check is reading a 24h-old snapshot",
-   "detail": "a publish after 2026-12-13T23:58:54+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
   }
  ],
  "green": false

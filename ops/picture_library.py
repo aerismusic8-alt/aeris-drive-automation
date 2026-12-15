@@ -121,8 +121,32 @@ def have_theme(doc: dict, theme: str) -> int:
     return sum(1 for r in doc["images"] if r.get("theme") == theme)
 
 
-def from_commons(theme: str, want: int, lib: Path, log=print) -> list[dict]:
-    """Download `want` 4K photographs for `theme`. Returns index rows."""
+def fresh_content(path: Path, spent: set[str], taken: set[str]) -> str | None:
+    """This file's SHA-1 if no MV has used it and it is not already taken here.
+
+    A file name proves nothing (K: "จะเปลี่ยนชื่อมาลอกก็ไม่ได้"), so the picture
+    library judges a new download by its bytes against the MV picture ledger.
+    """
+    import no_repeat  # noqa: PLC0415
+
+    digest = no_repeat.sha(path, "sha1")
+    if digest in spent or digest in taken:
+        return None
+    return digest
+
+
+def from_commons(theme: str, want: int, lib: Path, log=print,
+                 known_titles: set[str] | None = None,
+                 spent: set[str] | None = None) -> list[dict]:
+    """Download `want` 4K photographs for `theme` that no MV has used yet.
+
+    Commons answers the same query with the same well-known files, and the MV
+    no-repeat gate refuses any picture an earlier MV stamped. Measured
+    2026-12-15: 5 of 8 fresh downloads were already spent, so a `--want 10`
+    fill added 0 usable pictures and the MV rail died on "only 6 unused
+    picture(s) left". A fill therefore checks content against the ledger and
+    keeps walking pages until it has `want` pictures that are genuinely new.
+    """
     import stills_rail as sr  # noqa: PLC0415
     from PIL import Image  # noqa: PLC0415
 
@@ -132,49 +156,71 @@ def from_commons(theme: str, want: int, lib: Path, log=print) -> list[dict]:
     if not queries:
         return []
 
-    rows, seen = [], set()
-    random.shuffle(queries)
-    for q in queries:
-        if len(rows) >= want:
+    known = {t.strip().lower() for t in (known_titles or set()) if t}
+    spent = set(spent or ())
+    rows, taken, rejected = [], set(), 0
+    nums = [int(m.group(1)) for f in dest_dir.glob("s*")
+            if (m := re.match(r"s(\d+)", f.stem))]
+    start = (max(nums) + 1) if nums else 0
+    budget = max(want * 3, want + 8)     # a dead query set must not download forever
+    attempts = 0
+    while len(rows) < want and attempts < budget:
+        random.shuffle(queries)
+        progressed = False
+        for q in queries:
+            if len(rows) >= want or attempts >= budget:
+                break
+            # Commons only, not `search_multi`: Openverse's "large" tier answers
+            # with 1024-1280 px files, which the 4K floor then rejects, so
+            # interleaving it just wastes a download per slot.
+            items = sr.search(q, limit=8, min_width=MIN_W,
+                              offset=random.choice([0, 24, 48, 72, 96, 120, 144]))
+            items = [it for it in items
+                     if (it.get("title") or "").strip().lower() not in known]
+            if not items:
+                continue
+            batch = items[:want - len(rows)]
+            got = sr.download(batch, str(dest_dir), log=lambda *_: None, start=start)
+            start += len(batch)      # numbering is identity; never reuse a slot
+            attempts += len(batch)
+            progressed = progressed or bool(got)
+            for it in got:
+                p = Path(it["path"])
+                try:
+                    with Image.open(p) as im:
+                        w, h = im.size
+                except Exception:  # noqa: BLE001 - one bad file must not stop the fill
+                    p.unlink(missing_ok=True)
+                    rejected += 1
+                    continue
+                if max(w, h) < MIN_W:
+                    p.unlink(missing_ok=True)   # keep the library honestly 4K
+                    rejected += 1
+                    continue
+                digest = fresh_content(p, spent, taken)
+                if digest is None:
+                    p.unlink(missing_ok=True)   # an MV already used these bytes
+                    rejected += 1
+                    continue
+                taken.add(digest)
+                known.add((it.get("title") or "").strip().lower())
+                rows.append({
+                    "id": f"{theme}-{len(rows):04d}", "theme": theme,
+                    "file": f"{theme}/{p.name}", "w": w, "h": h,
+                    "title": it.get("title"), "licence": it.get("licence"),
+                    "credit": it.get("credit"), "origin": "Wikimedia Commons",
+                    "source": it.get("source"), "uses": 0, "at": _now(),
+                    "sha1": digest,
+                })
+            log(f"  [{theme}] {len(rows)}/{want} new from Commons")
+        if not progressed:
             break
-        # Commons only, not `search_multi`: Openverse's "large" tier answers with
-        # 1024-1280 px files, which the 4K floor then rejects, so interleaving it
-        # just wastes a download per slot.
-        # A rebuild used to fetch page one of every query, so a second run got the
-        # same files the ledger had already spent and the no-repeat gate refused
-        # the MV for lack of unused pictures. Walk a random page instead.
-        items = sr.search(q, limit=8, min_width=MIN_W,
-                          offset=random.choice([0, 24, 48, 72, 96]))
-        if not items:
-            continue
-        nums = [int(m.group(1)) for f in dest_dir.glob("s*")
-                if (m := re.match(r"s(\d+)", f.stem))]
-        got = sr.download(items[:want - len(rows)], str(dest_dir),
-                          log=lambda *_: None, start=(max(nums) + 1) if nums else 0)
-        for it in got:
-            p = Path(it["path"])
-            try:
-                with Image.open(p) as im:
-                    w, h = im.size
-            except Exception:  # noqa: BLE001 - one bad file must not stop the fill
-                p.unlink(missing_ok=True)
-                continue
-            if max(w, h) < MIN_W:
-                p.unlink(missing_ok=True)   # keep the library honestly 4K
-                continue
-            key = (it.get("title") or p.name)
-            if key in seen:
-                p.unlink(missing_ok=True)
-                continue
-            seen.add(key)
-            rows.append({
-                "id": f"{theme}-{len(rows):04d}", "theme": theme,
-                "file": f"{theme}/{p.name}", "w": w, "h": h,
-                "title": it.get("title"), "licence": it.get("licence"),
-                "credit": it.get("credit"), "origin": "Wikimedia Commons",
-                "source": it.get("source"), "uses": 0, "at": _now(),
-            })
-        log(f"  [{theme}] {len(rows)}/{want} from Commons")
+    if rejected:
+        log(f"  [{theme}] {rejected} download(s) dropped: already used by an MV, "
+            f"duplicate bytes, or below {MIN_W}px")
+    if len(rows) < want:
+        log(f"  [{theme}] Commons could only supply {len(rows)}/{want} unused "
+            f"picture(s) — try another theme or another day")
     return rows
 
 
@@ -217,6 +263,14 @@ def cmd_fill(a) -> int:
     lib = library()
     doc = load_index(lib)
     themes = list(THEMES) if a.all else [a.theme]
+    known = {r.get("title") or "" for r in doc["images"]}
+    try:
+        import no_repeat  # noqa: PLC0415
+
+        # Every picture an MV already stamped is off the shelf for good.
+        spent = no_repeat.spent("")
+    except Exception:  # noqa: BLE001 - no ledger means no history to avoid
+        spent = set()
     added = 0
     for theme in themes:
         short = max(0, a.want - have_theme(doc, theme)) if a.topup else a.want
@@ -225,11 +279,13 @@ def cmd_fill(a) -> int:
             continue
         print(f"{theme}: filling {short}")
         rows = (from_genart(theme, short, lib)
-                if theme == "abstract" else from_commons(theme, short, lib))
+                if theme == "abstract"
+                else from_commons(theme, short, lib, known_titles=known, spent=spent))
         doc["images"].extend(rows)
+        known.update(r.get("title") or "" for r in rows)
         added += len(rows)
         save_index(lib, doc)
-    print(f"fill: +{added} still(s) -> {lib} (total {len(doc['images'])})")
+    print(f"fill: +{added} new still(s) -> {lib} (total {len(doc['images'])})")
     return 0
 
 

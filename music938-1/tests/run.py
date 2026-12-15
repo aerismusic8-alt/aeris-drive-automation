@@ -1101,6 +1101,58 @@ def test_picture_library_is_4k() -> None:
           ga.SIZES["print"][0] >= 3840, f"print={ga.SIZES['print']}")
 
 
+def test_picture_fill_counts_only_new_pictures() -> None:
+    """A fill must add pictures no MV has used — not re-buy the same bytes.
+
+    The defect this pins (2026-12-15): `from_commons` counted every download as
+    new and only deduped by title inside one call, so a fill re-downloaded files
+    earlier MVs had already stamped. Measured on the live ledger: 5 of 8 fresh
+    downloads were already spent, the rail reported "+10 still(s)", the MV gate
+    then saw 6 unused and refused the render. Names prove nothing, so the
+    decision is made on the bytes.
+    """
+    section("picture fill counts only new pictures")
+    import hashlib
+    import importlib.util
+    import tempfile
+
+    ops = ROOT.parent / "ops"
+    spec = importlib.util.spec_from_file_location("picture_library", ops / "picture_library.py")
+    pl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pl)
+
+    with tempfile.TemporaryDirectory() as td:
+        a = Path(td) / "s000.jpg"
+        b = Path(td) / "s001.jpg"       # same bytes, different name
+        c = Path(td) / "s002.jpg"
+        a.write_bytes(b"picture-bytes-A")
+        b.write_bytes(b"picture-bytes-A")
+        c.write_bytes(b"picture-bytes-B")
+        digest_a = hashlib.sha1(b"picture-bytes-A").hexdigest()
+
+        check("a picture an MV already used is never new",
+              pl.fresh_content(a, {digest_a}, set()) is None)
+        taken: set[str] = set()
+        got = pl.fresh_content(a, set(), taken)
+        check("a picture no MV used is new", got == digest_a)
+        taken.add(got)
+        check("a renamed copy of the same bytes is not new",
+              pl.fresh_content(b, set(), taken) is None)
+        check("different bytes are new",
+              pl.fresh_content(c, set(), taken) is not None)
+
+    # The rail must ask for at least what the run spends: an MV holds ~12
+    # pictures and no picture may be reused, so a quota below that starves the
+    # gate no matter how honest the fill is.
+    wf = (ROOT.parent / ".github" / "workflows" / "ax-music-mv.yml").read_text(encoding="utf-8")
+    fill_line = next((ln for ln in wf.splitlines() if "picture_library.py fill" in ln), "")
+    check("the MV rail asks the fill for what its MVs spend",
+          '--want "$want"' in fill_line and "want=$(( ${COUNT" in wf,
+          f"fill line: {fill_line.strip()}")
+    check("the fill passes the spent set to the downloader",
+          "spent=spent" in (ops / "picture_library.py").read_text(encoding="utf-8"))
+
+
 def test_image_bank_harvest_is_bounded() -> None:
     """Six image-bank runs spent the full 120-minute cap and committed nothing.
 
@@ -11880,6 +11932,7 @@ def main() -> int:
     test_stock_bank_scales_and_stays_licensed()
     test_genart_is_original_reproducible_print_art()
     test_picture_library_is_4k()
+    test_picture_fill_counts_only_new_pictures()
     test_image_bank_harvest_is_bounded()
     test_image_bank_skips_spent_queries()
     test_clip_length_is_free()

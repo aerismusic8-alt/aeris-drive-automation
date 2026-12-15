@@ -228,6 +228,30 @@
    "verified_at": "2026-12-03T18:56:19+00:00",
    "metric": "before=29h-silent-false-alarm after=0-silence-findings newest=2026-12-03T12:59:46Z",
    "change": "the hourly silence check now reads the live ch3 uploads (3 quota units) instead of judging a 3x/day market snapshot against now(); the snapshot fallback measures from its own capture time and reports an old reading as a MED blind spot"
+  },
+  "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)": {
+   "id": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-15T00:32:49+00:00",
+   "last_seen": "2026-12-15T00:32:49+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-15T00:32:50+00:00",
+     "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives.",
+     "metric": "before=6-unused-of-20-gate-refused after=32-new-unused-per-fill-11-spent-dropped",
+     "verify": "python3 -c \"import importlib.util,sys;spec=importlib.util.spec_from_file_location('t','music938-1/tests/run.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.test_picture_fill_counts_only_new_pictures();m.test_picture_library_is_4k();print('checks',m.PASS,'fail',m.FAIL);sys.exit(1 if m.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "checks 12 fail 0"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-15T00:32:50+00:00",
+   "metric": "before=6-unused-of-20-gate-refused after=32-new-unused-per-fill-11-spent-dropped",
+   "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives."
   }
  },
  "closed": [
@@ -272,6 +296,12 @@
    "at": "2026-12-15T00:09:47+00:00",
    "metric": "before=49/50 watchdog gaps paged as a dark board (2.0h window) after=0/50 (24.0h window; worst measured gap 19.64h)",
    "change": "heartbeat.BOARD_GAP_H 2.0h -> 24.0h (and the watchdog's own EXPECTED window 14h -> 24h, and brief.py now reads the same constant) because GitHub delivers the hourly watchdog every ~10h; measured 50 runs: median 9.75h, mean 10.6h, max 19.64h, so the 2h window paged on 49 of 50 gaps and held the board permanently red"
+  },
+  {
+   "id": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
+   "at": "2026-12-15T00:32:50+00:00",
+   "metric": "before=6-unused-of-20-gate-refused after=32-new-unused-per-fill-11-spent-dropped",
+   "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives."
   }
  ]
 }

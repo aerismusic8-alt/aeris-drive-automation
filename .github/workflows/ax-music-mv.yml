@@ -113,11 +113,20 @@ jobs:
             echo "no publishable song without an MV — nothing to do"
             exit 0
           fi
+          failed=""
           for slug in $SLUGS; do
             echo "::group::render $slug at ${HEIGHT}px"
             # The 4K picture shelf first: an AI scene answers at 1024 px and
             # softens the moment the camera moves. Filling the song's own theme
             # keeps every shot a real 3840 px still.
+            #
+            # One MV spends up to ~12 unused pictures and the no-repeat gate
+            # refuses every picture an earlier MV stamped, so the shelf must grow
+            # by at least what the run spends. `--want 10` was below one MV's
+            # spend and counted re-downloads of already-spent files as new, so the
+            # rail filled, then died on "only 6 unused picture(s) left"
+            # (2026-12-15).
+            want=$(( ${COUNT:-2} * 12 + 8 ))
             theme=$(python3 - "$slug" <<'PY'
           import sys
           sys.path.insert(0, "music938-1/scripts")
@@ -126,18 +135,34 @@ jobs:
           print(mv.MOOD_THEMES.get((meta.get("mood") or "").lower(), "city"))
           PY
             )
-            python3 ops/picture_library.py fill --theme "$theme" --want 10 || true
+            python3 ops/picture_library.py fill --theme "$theme" --want "$want" || true
             # The hook cut, not the whole song: `clip_standard` refuses a
             # 90-600 s upload unless it is registered in special-releases.json
             # (K 2026-11-26 -- that band is the channel's worst), so a full-song
             # render could only ever be deleted by the floor after 30 minutes of
             # encoding. 58 s is the length the other rails publish.
-            python3 music938-1/scripts/make_music_video.py "$slug" \
-              --height "$HEIGHT" --full
+            if ! python3 music938-1/scripts/make_music_video.py "$slug" \
+              --height "$HEIGHT" --full; then
+              # A 4K render costs ~30 minutes; one starved song must not throw
+              # away the MV that already finished beside it (2026-12-15: the
+              # second slug hit the picture gate and the push step was skipped,
+              # so the good MV never reached the media store either). The step
+              # still fails at the end, so the run stays red and the watchdog
+              # keeps its signal; the next run re-plans this slug.
+              echo "::warning::render failed for $slug — leaving it for the next run"
+              failed="$failed $slug"
+            fi
             echo "::endgroup::"
           done
+          if [ -n "$failed" ]; then
+            echo "::error::no MV for:$failed"
+            exit 1
+          fi
 
       - name: Push the MVs to the media store
+        # A render that finished beside a failed one still gets shipped; the
+        # render step has already marked the run red.
+        if: always()
         env:
           AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -174,6 +199,9 @@ jobs:
         # K, 2026-11-21: "อันไหนใช้กับ mv ไหนต้อง stamp ไว้เลย". The stamp was
         # written into the runner's throwaway checkout and never committed, so
         # mv-53 and mv-54 shipped with no record of which pictures they used.
+        # `always()`: an MV that did render used its pictures, whatever a
+        # sibling slug did.
+        if: always()
         run: |
           set -euo pipefail
           git config user.name "ax-mv-rail"
