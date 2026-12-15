@@ -61,11 +61,21 @@
      "verify_tail": [
       "window 24.0h: 14.72h and 19.64h silent, past-window pages"
      ]
+    },
+    {
+     "at": "2026-12-15T11:22:21+00:00",
+     "change": "ops/brain.py candidates() ranked verified gaps by their lifetime seen count, so board-dark (seen 26) sat at the front of every wake forever and was ordered 66 of 205 wakes, including at 03:23Z after its 00:09Z verification. A verified gap now needs evidence newer than its own verification, or a proof older than RECHECK_DAYS (14d), to be ordered again, and verified gaps rank oldest-proof-first so a passing recheck moves to the back. The wake workflow folds self_dev.py --scan into the ledger before choosing, so the queue cannot go blind.",
+     "metric": "before=board-dark ordered 66 of 205 wakes, again at 03:23Z after its 00:09Z verification after=board_gap_h=10.81 with no dark-board alert, board-dark not a candidate, 0 candidates from an all-verified ledger",
+     "verify": "python3 -c 'import sys;sys.path.insert(0,\"ops\");import heartbeat as h;d=h.collect();assert not any(\"dark\" in a for a in d[\"alerts\"]),d[\"alerts\"];print(\"board_gap_h=%.2f dark-board-alerts=0\"%d[\"board_gap_h\"])' && python3 -c 'import sys;sys.path.insert(0,\"music938-1/tests\");import run;run.test_the_brain_does_not_reorder_a_gap_it_already_closed();raise SystemExit(1 if run.FAIL else 0)'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "  ok   the committed ledger does not order a verified board-dark first"
+     ]
     }
    ],
-   "verified_at": "2026-12-15T00:09:47+00:00",
-   "metric": "before=49/50 watchdog gaps paged as a dark board (2.0h window) after=0/50 (24.0h window; worst measured gap 19.64h)",
-   "change": "heartbeat.BOARD_GAP_H 2.0h -> 24.0h (and the watchdog's own EXPECTED window 14h -> 24h, and brief.py now reads the same constant) because GitHub delivers the hourly watchdog every ~10h; measured 50 runs: median 9.75h, mean 10.6h, max 19.64h, so the 2h window paged on 49 of 50 gaps and held the board permanently red",
+   "verified_at": "2026-12-15T11:22:21+00:00",
+   "metric": "before=board-dark ordered 66 of 205 wakes, again at 03:23Z after its 00:09Z verification after=board_gap_h=10.81 with no dark-board alert, board-dark not a candidate, 0 candidates from an all-verified ledger",
+   "change": "ops/brain.py candidates() ranked verified gaps by their lifetime seen count, so board-dark (seen 26) sat at the front of every wake forever and was ordered 66 of 205 wakes, including at 03:23Z after its 00:09Z verification. A verified gap now needs evidence newer than its own verification, or a proof older than RECHECK_DAYS (14d), to be ordered again, and verified gaps rank oldest-proof-first so a passing recheck moves to the back. The wake workflow folds self_dev.py --scan into the ledger before choosing, so the queue cannot go blind.",
    "reopened_at": "2026-12-03T18:51:21+00:00"
   },
   "repair-pending": {
@@ -332,6 +342,12 @@
    "at": "2026-12-15T08:16:51+00:00",
    "metric": "before=bank rail red 4 days on one clip, 21 of 38 pending clips unpublishable after=0 clips with an unexplained failure, queue advanced past the blocked ones, bank-song-47 published to facebook 1717281719804278",
    "change": "bank_publish treated a channel refusing a clip as a rail failure: youtube rc6/ALREADY_PUBLISHED and tiktok post_video None were recorded FAILED, so the same clip stayed pending and the rail went red on every tick for 4 days (runs 49011415917, 49144908289, 49376927065). It also asked the chorus ledger without a channel and counted a token-only TikTok as a channel that could post, so 21 of 38 pending clips could never clear. Now: rc6/ALREADY_PUBLISHED is ok+already, post_video None is a channel-level skip, tiktok_api.can_publish() answers whether this process can actually post, chorus blocking is per channel, and the planner records a clip no live channel can take and moves on."
+  },
+  {
+   "id": "board-dark",
+   "at": "2026-12-15T11:22:21+00:00",
+   "metric": "before=board-dark ordered 66 of 205 wakes, again at 03:23Z after its 00:09Z verification after=board_gap_h=10.81 with no dark-board alert, board-dark not a candidate, 0 candidates from an all-verified ledger",
+   "change": "ops/brain.py candidates() ranked verified gaps by their lifetime seen count, so board-dark (seen 26) sat at the front of every wake forever and was ordered 66 of 205 wakes, including at 03:23Z after its 00:09Z verification. A verified gap now needs evidence newer than its own verification, or a proof older than RECHECK_DAYS (14d), to be ordered again, and verified gaps rank oldest-proof-first so a passing recheck moves to the back. The wake workflow folds self_dev.py --scan into the ledger before choosing, so the queue cannot go blind."
   }
  ]
 }

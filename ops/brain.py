@@ -48,6 +48,13 @@ REPO = "aerismusic8-alt/aeris-drive-automation"
 # arrived, which the caller cannot know, so they are skipped.
 RANK = {"open": 0, "reopened": 1, "verified": 2}
 
+# A verified gap is only worth another wake when there is something new to say:
+# evidence stamped after the fix, or a proof old enough to be worth re-checking.
+# Ranking verified gaps by their lifetime `seen` count instead pinned the
+# loudest-ever gap at the front forever — `board-dark` was ordered 66 of 205
+# wakes, including once *after* it had been verified, so no other gap got a turn.
+RECHECK_DAYS = 14.0
+
 ACCEPTANCE = {
     "board:": "re-run the board command that produced the evidence line and show "
               "the count changed, or say plainly that it cannot change and why",
@@ -73,15 +80,42 @@ def acceptance_for(gap_id: str) -> str:
             "does not close on an opinion")
 
 
-def candidates(doc: dict) -> list[dict]:
+def _has_fresh_evidence(gap: dict) -> bool:
+    """Evidence stamped after the fix was verified is news; older is the same news."""
+    verified_at = str(gap.get("verified_at") or "")
+    if not verified_at:
+        return True
+    return str(gap.get("last_seen") or "") > verified_at
+
+
+def _recheck_due(gap: dict, at: datetime | None = None) -> bool:
+    """A proof older than RECHECK_DAYS is worth looking at again, whatever it says."""
+    verified_at = gap.get("verified_at")
+    if not verified_at:
+        return True
+    then = datetime.fromisoformat(verified_at)
+    return ((at or datetime.now(timezone.utc)) - then).total_seconds() / 86400 >= RECHECK_DAYS
+
+
+def candidates(doc: dict, at: datetime | None = None) -> list[dict]:
     out = []
     for gap in doc.get("gaps", {}).values():
         status = gap.get("status", "")
         if status not in RANK:
             continue
+        if status == "verified" and not (_has_fresh_evidence(gap)
+                                         or _recheck_due(gap, at)):
+            continue
         out.append(gap)
-    out.sort(key=lambda g: (RANK[g["status"]], -int(g.get("seen", 1)),
-                            g.get("last_seen", "")))
+
+    def rank_key(g: dict) -> tuple:
+        if g["status"] == "verified":
+            # oldest proof first, so a recheck that passes moves the gap to the
+            # back of the queue instead of leaving it in front for good
+            return (RANK["verified"], 0, g.get("verified_at", ""), g.get("last_seen", ""))
+        return (RANK[g["status"]], -int(g.get("seen", 1)), "", g.get("last_seen", ""))
+
+    out.sort(key=rank_key)
     return out
 
 
@@ -374,7 +408,9 @@ def show_log() -> int:
         return 0
     rows = [json.loads(x) for x in LOG.read_text(encoding="utf-8").splitlines() if x.strip()]
     started = [r for r in rows if r.get("event") == "started"]
-    print(f"{len(started)} wake(s), {len(rows) - len(started)} order(s) written")
+    ordered = [r for r in rows if r.get("event") == "ordered"]
+    idle = [r for r in rows if r.get("event") == "idle"]
+    print(f"{len(started)} wake(s), {len(ordered)} order(s), {len(idle)} idle")
     for r in rows[-10:]:
         print(f"  {r['at']}  {r['event']:<8} {r.get('gap', '')[:56]}")
     return 0
@@ -436,6 +472,12 @@ def main() -> int:
         picks = candidates(doc)
         if not picks:
             print("no open or verified gaps — the brain has nothing to do")
+            # Record the decision, or "the brain ran and found nothing" is
+            # indistinguishable from "the brain never ran" in the log.
+            LOG.parent.mkdir(parents=True, exist_ok=True)
+            with LOG.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"at": now(), "event": "idle",
+                                     "gap": ""}, ensure_ascii=False) + "\n")
             return 0
         gap = picks[0]
 

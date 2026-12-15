@@ -5825,6 +5825,74 @@ def test_board_gap_window_matches_the_writer_it_has() -> None:
           heartbeat.EXPECTED["AX Rail Watchdog"] >= heartbeat.BOARD_GAP_H)
 
 
+def test_the_brain_does_not_reorder_a_gap_it_already_closed() -> None:
+    """A closed gap must leave the queue, or it is the only gap that ever runs.
+
+    Measured on `music938-1/work/brain-log.jsonl`: `board-dark` was ordered 66 of
+    205 wakes — and ordered again at 2026-12-15T03:23Z, *after* it was verified at
+    00:09Z. The cause was the tie-breaker: verified gaps were ranked by their
+    lifetime `seen` count, so the loudest gap the account ever had sat at the
+    front for good and no other gap got a turn. A verified gap now has to earn a
+    wake with evidence newer than its own proof, or a proof old enough to be worth
+    re-checking.
+    """
+    section("brain: a closed gap leaves the queue")
+    from datetime import datetime, timedelta, timezone
+    import brain
+
+    now = datetime(2026, 12, 15, 11, 0, tzinfo=timezone.utc)
+
+    def stamp(days: float) -> str:
+        return (now - timedelta(days=days)).isoformat(timespec="seconds")
+
+    board_dark = {"id": "board-dark", "status": "verified", "seen": 26,
+                  "last_seen": stamp(0.45), "verified_at": stamp(0.44)}
+    due_proof = {"id": "silence:no-publish", "status": "verified", "seen": 1,
+                 "last_seen": stamp(20), "verified_at": stamp(20)}
+    recent = {"id": "refused:x", "status": "verified", "seen": 6,
+              "last_seen": stamp(5), "verified_at": stamp(3)}
+    back_again = {"id": "rails:failed:y", "status": "verified", "seen": 1,
+                  "last_seen": stamp(0.1), "verified_at": stamp(0.5)}
+    open_gap = {"id": "refused:z", "status": "open", "seen": 2,
+                "last_seen": stamp(1)}
+
+    doc = {"gaps": {g["id"]: g for g in
+                    (board_dark, due_proof, recent, back_again, open_gap)}}
+    picks = [g["id"] for g in brain.candidates(doc, at=now)]
+
+    check("a gap verified minutes ago is not ordered again",
+          "board-dark" not in picks)
+    check("its 26 sightings do not outrank a real gap",
+          picks and picks[0] == "refused:z")
+    check("a recently proven gap stays quiet",
+          "refused:x" not in picks)
+    check("evidence newer than the proof is a candidate again",
+          "rails:failed:y" in picks)
+    check("a proof older than the recheck window comes back",
+          "silence:no-publish" in picks)
+    check("nothing rots past the recheck window",
+          brain.RECHECK_DAYS >= 7)
+
+    # Rotation: a recheck that passes must move the gap to the back, or the
+    # oldest verified gap is the permanent winner by another route.
+    a = {"id": "a", "status": "verified", "seen": 1, "last_seen": stamp(40),
+         "verified_at": stamp(40)}
+    b = {"id": "b", "status": "verified", "seen": 1, "last_seen": stamp(20),
+         "verified_at": stamp(20)}
+    order = [g["id"] for g in brain.candidates({"gaps": {"a": a, "b": b}}, at=now)]
+    check("verified gaps rotate: oldest proof first", order == ["a", "b"], str(order))
+
+    # The live ledger is the case that prompted this: the board is not dark, so
+    # the gap must not be the wake's order.
+    try:
+        live = json.loads((ROOT / "work" / "self-dev.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        live = {}
+    live_ids = [g["id"] for g in brain.candidates(live)]
+    check("the committed ledger does not order a verified board-dark first",
+          not live_ids or live_ids[0] != "board-dark", str(live_ids[:3]))
+
+
 def test_heartbeat_ignores_a_paused_rail() -> None:
     """A rail switched off in the UI is a decision, not a fault.
 
@@ -12076,6 +12144,7 @@ def main() -> int:
     test_crosspost_blocked_vs_empty()
     test_heartbeat_ignores_a_paused_rail()
     test_board_gap_window_matches_the_writer_it_has()
+    test_the_brain_does_not_reorder_a_gap_it_already_closed()
     test_crosspost_does_not_starve_outside_the_window()
     test_tiktok_api_route_needs_a_token_in_hand()
     test_affiliate_card_is_not_frozen()

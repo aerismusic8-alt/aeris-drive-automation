@@ -97,6 +97,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Fold the evidence into the ledger
+        run: python3 ops/self_dev.py --scan
       - name: Decide what is worth waking for
         run: python3 ops/brain.py --order
       - name: Wake
@@ -113,7 +115,8 @@ jobs:
         run: |
           git config user.name openhands
           git config user.email openhands@all-hands.dev
-          git add -f music938-1/work/brain-order.json music938-1/work/brain-log.jsonl || true
+          git add -f music938-1/work/brain-order.json music938-1/work/brain-log.jsonl \
+                     music938-1/work/self-dev.json || true
           if git diff --cached --quiet; then
             echo "no change"
             exit 0
