@@ -1,7 +1,7 @@
 {
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-15T10:07:27Z",
-  "status": "READ_FAILED=URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
-  "uptime_s": 115285,
+  "at": "2026-12-15T10:17:38Z",
+  "status": "NO_JOB",
+  "uptime_s": 115895,
   "branch": "ax-pc1"
 }
