@@ -41,6 +41,10 @@
     "facebook": {
       "ok": true,
       "id": "1707872850942658"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "20-khop-khun-thi-yang-hai-chai#h1 is already on youtube, facebook, tiktok (ขอบคุณที่ยังหายใจ | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
     }
   },
   "mv-07-huachai-si-thao-full.mp4": {
@@ -69,6 +73,10 @@
     "facebook": {
       "ok": true,
       "id": "959635417005908"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "07-huachai-si-thao#h1 is already on youtube, facebook, tiktok (หัวใจสีเทา | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
     }
   },
   "bank-song-09-phleng-khong-khon-nueai-city-night-rain-neon.mp4": {
@@ -82,6 +90,10 @@
     "facebook": {
       "ok": true,
       "id": "1674506741073305"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "09-phleng-khong-khon-nueai#h1 is already on youtube, facebook, tiktok (เพลงของคนเหนื่อย | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
     }
   },
   "bank-song-10-dok-mai-rim-thang-night-city-neon-rain.mp4": {
@@ -95,6 +107,10 @@
     "facebook": {
       "ok": true,
       "id": "2126307224679833"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "10-dok-mai-rim-thang#h1 is already on youtube, facebook, tiktok (ดอกไม้ริมทาง | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
     }
   },
   "bank-song-12-khuen-thi-mai-mi-dao-night-city-neon-rain.mp4": {
@@ -108,6 +124,10 @@
     "facebook": {
       "ok": true,
       "id": "2247569252771833"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "12-khuen-thi-mai-mi-dao#h1 is already on youtube, facebook, tiktok (คืนที่ไม่มีดาว | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
     }
   },
   "bank-song-34-wan-tham-mada-thi-phi-set-v34-warm-sunset-city-street-everyday.mp4": {
@@ -121,6 +141,10 @@
     "facebook": {
       "ok": true,
       "id": "4559027841094125"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "34-wan-tham-mada-thi-phi-set-v34#h1 is already on youtube, facebook, tiktok (วันธรรมดาที่พิเศษยามค่ำ | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
     }
   },
   "bank-song-49-luai-mai-yut-v49-night-city-neon-street-crowd.mp4": {
@@ -134,6 +158,10 @@
     "facebook": {
       "ok": true,
       "id": "3227346684128240"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "49-luai-mai-yut-v49#h1 is already on youtube, facebook, tiktok (จัดเต็มทุกบาร์ในฝัน | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
     }
   },
   "bank-song-46-party-khuen-ni-mai-yut-v46-party-night-city-neon-lights.mp4": {
@@ -147,6 +175,10 @@
     "facebook": {
       "ok": true,
       "id": "1889105422436682"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "46-party-khuen-ni-mai-yut-v46#h1 is already on youtube, facebook, tiktok (คืนนี้มันส์สุดยามค่ำ | ร้องต่อไหม? #Shorts (ng52AF5L2gA)); a second upload of the same chorus is a repeat"
     }
   },
   "bank-song-51-wan-di-thi-dai-choe-warm-morning-street-guitar.mp4": {
@@ -160,6 +192,10 @@
     "facebook": {
       "ok": true,
       "id": "4484529145129314"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "51-wan-di-thi-dai-choe#h1 is already on youtube, facebook, tiktok (วันดีที่ได้เจอ | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
     }
   },
   "mv-34-wan-tham-mada-thi-phi-set-v34-full.mp4": {
@@ -335,6 +371,90 @@
     "facebook": {
       "ok": true,
       "id": "1162403823344886"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
+  },
+  "bank-song-05-fon-tok-nai-chai-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "05-fon-tok-nai-chai#h1 is already on youtube, facebook, tiktok (ฝนตกในใจ | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "05-fon-tok-nai-chai#h1 is already on youtube, facebook, tiktok (ฝนตกในใจ | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "05-fon-tok-nai-chai#h1 is already on youtube, facebook, tiktok (ฝนตกในใจ | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-13-rak-thi-chak-pai-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "13-rak-thi-chak-pai#h1 is already on youtube, facebook, tiktok (รักที่จากไป | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "13-rak-thi-chak-pai#h1 is already on youtube, facebook, tiktok (รักที่จากไป | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "13-rak-thi-chak-pai#h1 is already on youtube, facebook, tiktok (รักที่จากไป | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-24-yut-mai-yom-night-city-neon-rain.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "24-yut-mai-yom#h1 is already on youtube, facebook, tiktok (ยืนหยัดไม่ยอม | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "24-yut-mai-yom#h1 is already on youtube, facebook, tiktok (ยืนหยัดไม่ยอม | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "24-yut-mai-yom#h1 is already on youtube, facebook, tiktok (ยืนหยัดไม่ยอม | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-46-party-khuen-ni-mai-yut-v46-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "46-party-khuen-ni-mai-yut-v46#h1 is already on youtube, facebook, tiktok (คืนนี้มันส์สุดยามค่ำ | ร้องต่อไหม? #Shorts (ng52AF5L2gA)); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "46-party-khuen-ni-mai-yut-v46#h1 is already on youtube, facebook, tiktok (คืนนี้มันส์สุดยามค่ำ | ร้องต่อไหม? #Shorts (ng52AF5L2gA)); a second upload of the same chorus is a repeat"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "46-party-khuen-ni-mai-yut-v46#h1 is already on youtube, facebook, tiktok (คืนนี้มันส์สุดยามค่ำ | ร้องต่อไหม? #Shorts (ng52AF5L2gA)); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-49-luai-mai-yut-v49-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "49-luai-mai-yut-v49#h1 is already on youtube, facebook, tiktok (จัดเต็มทุกบาร์ในฝัน | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "49-luai-mai-yut-v49#h1 is already on youtube, facebook, tiktok (จัดเต็มทุกบาร์ในฝัน | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "49-luai-mai-yut-v49#h1 is already on youtube, facebook, tiktok (จัดเต็มทุกบาร์ในฝัน | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-17-wan-thi-fa-pen-chai-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "17-wan-thi-fa-pen-chai#h1 is already on youtube, facebook (bank-song-17-wan-thi-fa-pen-chai-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "17-wan-thi-fa-pen-chai#h1 is already on youtube, facebook (bank-song-17-wan-thi-fa-pen-chai-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
     },
     "tiktok": {
       "ok": false,
