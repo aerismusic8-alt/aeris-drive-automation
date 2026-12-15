@@ -217,6 +217,21 @@ def make_thumb(clip: Path, out: Path) -> Path:
     return out
 
 
+def _yt_result(rc: int, out: str) -> dict:
+    """Read `yt_publish`'s exit code and output into a channel result."""
+    m = re.search(r"video id ([A-Za-z0-9_-]{6,})", out)
+    if m:
+        vid = m.group(1)
+        return {"ok": True, "id": vid, "detail": [f"https://youtu.be/{vid}"]}
+    # rc 6 is `yt_no_repeat` refusing a clip the channel already has. That is
+    # the guard doing its job and the goal state for this channel, not a
+    # failure: read as FAILED it kept the clip pending and the rail red on every
+    # tick (run 49376927065, 2026-12-14).
+    if rc == 6 or "ALREADY_PUBLISHED" in out:
+        return {"ok": True, "already": True, "detail": "already on the channel"}
+    return {"ok": False, "detail": out.strip().splitlines()[-1:] or [""]}
+
+
 def youtube(clip: Path, *, when: str | None, privacy: str | None,
             kind: str = "short") -> dict:
     """Upload through `yt_publish`, which enforces both gates itself."""
@@ -239,13 +254,7 @@ def youtube(clip: Path, *, when: str | None, privacy: str | None,
         else:
             cmd += ["--now"]
         r = subprocess.run(cmd, capture_output=True, text=True)
-        out = (r.stdout or "") + (r.stderr or "")
-        m = re.search(r"video id ([A-Za-z0-9_-]{6,})", out)
-        if m:
-            vid = m.group(1)
-            return {"ok": True, "id": vid, "detail": [f"https://youtu.be/{vid}"]}
-        return {"ok": False,
-                "detail": (r.stdout or r.stderr).strip().splitlines()[-1:] or [""]}
+        return _yt_result(r.returncode, (r.stdout or "") + (r.stderr or ""))
 
 
 def facebook(clip: Path, kind: str = "short") -> dict:
@@ -268,13 +277,37 @@ def facebook(clip: Path, kind: str = "short") -> dict:
     return {"ok": bool(vid), "id": vid}
 
 
+def _tt_result(res: str | None) -> dict:
+    """Read `tiktok_api.post_video`'s answer into a channel result."""
+    if res:
+        return {"ok": True, "id": res}
+    # `post_video` returns None when it will not post at all: no usable token,
+    # or an unaudited app that TikTok refuses (SELF_ONLY only). That is the
+    # channel being unreachable, not this clip failing, and it does not change
+    # until the app review passes — so it is a skip, never a red run
+    # (run 49376927065, 2026-12-14).
+    return {"ok": False,
+            "skipped": "tiktok cannot post (unaudited app or browser route)"}
+
+
 def tiktok(clip: Path, kind: str = "short") -> dict:
     import tiktok_api  # noqa: PLC0415
 
     if not getattr(tiktok_api, "available", lambda: True)():
         return {"ok": False, "skipped": "no TikTok token"}
-    res = tiktok_api.post_video(clip, build_caption(clip, kind))
-    return {"ok": bool(res), "id": res}
+    return _tt_result(tiktok_api.post_video(clip, build_caption(clip, kind)))
+
+
+def clip_finished(rec: dict, live: list[str]) -> bool:
+    """Is this clip done on every channel that can post right now?
+
+    A channel-level skip ("no token", "an unaudited app") counts as done: it is
+    the same answer for every clip, so treating it as pending pins `--limit` to
+    one clip forever. The skip stays in the record, so a clip can still be
+    retried by name once that channel works.
+    """
+    return all(rec.get(ch, {}).get("ok") or rec.get(ch, {}).get("skipped")
+               for ch in live)
 
 
 def genre_verdict(clip: Path) -> tuple[bool, str]:
@@ -372,18 +405,13 @@ def main() -> int:
         raise SystemExit("no channel can post: nothing to do")
     rc = 0
 
-    # A small batch must advance, not retry the same clip forever. A clip is
-    # "done" only when every *reachable* channel has posted it, so a clip that
-    # reached YouTube but not TikTok is still picked up once TikTok works.
-    def finished(c: Path) -> bool:
-        rec = state.get(c.name, {})
-        return all(rec.get(ch, {}).get("ok") for ch in live)
-
     if a.limit and not a.clip:
-        pending = [c for c in clips if not finished(c)]
+        total = len(clips)
+        pending = [c for c in clips
+                   if not clip_finished(state.get(c.name, {}), live)]
         clips = pending[:a.limit]
         if not clips:
-            print(f"nothing pending: all {len(pending)} bank clips are published")
+            print(f"nothing pending: all {total} bank clips are published")
             return 0
         print(f"batch: {len(clips)} of {len(pending)} pending clips")
 
@@ -428,8 +456,12 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001 - report, never crash the batch
                 res = {"ok": False, "detail": f"{type(e).__name__}: {e}"}
             done[ch] = res
-            tag = "posted" if res.get("ok") else (
-                f"skipped: {res['skipped']}" if res.get("skipped") else "FAILED")
+            if res.get("ok"):
+                tag = "already on the channel" if res.get("already") else "posted"
+            elif res.get("skipped"):
+                tag = f"skipped: {res['skipped']}"
+            else:
+                tag = "FAILED"
             print(f"  {ch:<9} {tag} {res.get('id') or res.get('detail') or ''}")
             if not res.get("ok") and not res.get("skipped"):
                 rc = 1

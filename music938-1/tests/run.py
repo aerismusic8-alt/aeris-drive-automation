@@ -10435,6 +10435,92 @@ def test_clip_lane_is_its_own_job() -> None:
         check(f"{name} body is ASCII for PowerShell", not bad,
               f"{len(bad)} non-ASCII line(s): {bad[:2]}")
 
+def test_bank_publish_is_not_red_for_what_a_channel_refuses() -> None:
+    """A channel saying "I already have this" is not a failure of the rail.
+
+    Run 49376927065 (2026-12-14) went red with `youtube FAILED
+    ['ALREADY_PUBLISHED']` and `tiktok FAILED`. Both are the guard working: the
+    no-repeat gate refuses a clip ch3 already carries, and `post_video` returns
+    None while the app is unaudited. Recorded as FAILED they kept the clip
+    pending and the rail red on every tick, so the next clip never shipped.
+    """
+    section("a channel that refuses a clip does not paint the rail red")
+    import bank_publish as bp  # noqa: PLC0415
+
+    posted = bp._yt_result(0, "posted\nvideo id dQw4w9WgXcQ\n")
+    check("a real upload is posted with its id",
+          posted["ok"] and posted["id"] == "dQw4w9WgXcQ")
+    check("a real upload is not marked 'already'", not posted.get("already"))
+
+    already = bp._yt_result(6, "refusing to upload: song already on ch3\n"
+                               "ALREADY_PUBLISHED\n")
+    check("rc 6 from the no-repeat gate is the goal state, not a failure",
+          already["ok"] is True)
+    check("the refusal is reported as 'already on the channel'",
+          already.get("already") is True)
+    check("a marker alone is enough, even at rc 0",
+          bp._yt_result(0, "ALREADY_PUBLISHED")["ok"] is True)
+    broken = bp._yt_result(1, "Traceback (most recent call last):\nKeyError: 'x'\n")
+    check("an unexpected error is still a failure", broken["ok"] is False)
+    check("the failure keeps its last line as the detail",
+          broken["detail"] == ["KeyError: 'x'"])
+
+    check("a TikTok publish is ok with its id",
+          bp._tt_result("v_pub.123")["ok"] is True)
+    unaudited = bp._tt_result(None)
+    check("TikTok returning None is a skip, not a failure",
+          unaudited["ok"] is False and bool(unaudited.get("skipped")))
+    check("the skip names the real cause",
+          "unaudited" in unaudited["skipped"])
+
+    # The queue rule: a clip is done on every channel that can post, and a
+    # channel-level skip is the same answer for every clip -- counting it as
+    # pending pinned `--limit 1` to one clip forever.
+    live = ["youtube", "facebook", "tiktok"]
+    done = {"youtube": {"ok": True, "already": True},
+            "facebook": {"ok": True, "id": "1"},
+            "tiktok": {"ok": False, "skipped": "no TikTok token"}}
+    check("a clip the channels posted or refused is finished",
+          bp.clip_finished(done, live) is True)
+    check("a clip with an unexplained failure stays pending",
+          bp.clip_finished({"youtube": {"ok": True},
+                            "facebook": {"ok": True},
+                            "tiktok": {"ok": False, "detail": "boom"}}, live)
+          is False)
+    check("a channel dropped for this run is not required",
+          bp.clip_finished({"youtube": {"ok": True}}, ["youtube"]) is True)
+    check("an untouched clip is pending", bp.clip_finished({}, live) is False)
+
+    # The state file is the only record of what shipped: a clip recorded as
+    # ALREADY_PUBLISHED before this fix must read as done without a new upload.
+    import json as _json
+    import tempfile as _tempfile
+    _td = Path(_tempfile.mkdtemp())
+    _bank = _td / "bank"
+    _bank.mkdir()
+    _posted, _fresh = "bank-a-already.mp4", "bank-z-fresh.mp4"
+    for _n in (_posted, _fresh):
+        (_bank / _n).write_bytes(b"x")
+    _state = _td / "state.json"
+    _state.write_text(_json.dumps({_posted: {
+        "youtube": {"ok": True, "already": True, "detail": "already on the channel"},
+        "facebook": {"ok": True, "id": "1"},
+        "tiktok": {"ok": False, "skipped": "no TikTok token"}}}), encoding="utf-8")
+    _old_bank, _old_state, _old_argv = bp.BANK, bp.STATE, sys.argv
+    try:
+        bp.BANK, bp.STATE = _bank, _state
+        sys.argv = ["bank_publish.py", "--limit", "1", "--dry-run"]
+        import io as _io
+        import contextlib as _cl
+        _buf = _io.StringIO()
+        with _cl.redirect_stdout(_buf):
+            bp.main()
+        _out = _buf.getvalue()
+    finally:
+        bp.BANK, bp.STATE, sys.argv = _old_bank, _old_state, _old_argv
+    check("an already-published clip does not hold the queue",
+          _fresh in _out, _out.strip().splitlines()[:3])
+
 def test_pc1_put_retries_conflict() -> None:
     """`Repo.put` must survive the 409 the worker itself creates.
 
@@ -11907,6 +11993,7 @@ def main() -> int:
     test_memory_guard()
     test_a_bed_never_reaches_a_clip()
     test_clip_lane_is_its_own_job()
+    test_bank_publish_is_not_red_for_what_a_channel_refuses()
     test_brand_identity()
     test_watchdog()
     test_watchdog_silence_reads_a_current_reading()
