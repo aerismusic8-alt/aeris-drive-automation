@@ -540,5 +540,21 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-59-khon-thi-yang-wai-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "detail": [
+        "thumbnail below the standard: has real detail"
+      ]
+    },
+    "facebook": {
+      "ok": true,
+      "id": "1474325781495856"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
   }
 }
