@@ -10521,6 +10521,67 @@ def test_bank_publish_is_not_red_for_what_a_channel_refuses() -> None:
     check("an already-published clip does not hold the queue",
           _fresh in _out, _out.strip().splitlines()[:3])
 
+def test_bank_publish_advances_past_a_chorus_it_cannot_post() -> None:
+    """A clip whose chorus is everywhere must not cost the rail a tick.
+
+    Measured 2026-12-15: of 38 pending bank clips, 21 had a chorus already on
+    every channel. Each one was picked, skipped, and left pending, so `--limit 1`
+    would spend 21 daily ticks publishing nothing before reaching a free clip.
+    """
+    section("a clip whose chorus is everywhere does not hold the queue")
+    import bank_publish as bp  # noqa: PLC0415
+    import contextlib as _cl  # noqa: PLC0415
+    import io as _io  # noqa: PLC0415
+    import json as _json  # noqa: PLC0415
+    import tempfile as _tempfile  # noqa: PLC0415
+
+    blocked_name = "bank-song-07-huachai-si-thao-night-city-neon-rain.mp4"
+    free_name = "bank-song-58-jep-jon-pho-laeo-bangkok-night.mp4"
+    key = "07-huachai-si-thao#h1"
+
+    def drive(names: list[str], state_doc: dict, *argv: str) -> tuple[str, dict]:
+        td = Path(_tempfile.mkdtemp())
+        bank = td / "bank"
+        bank.mkdir()
+        for n in names:
+            (bank / n).write_bytes(b"x")
+        ledger = td / "choruses.json"
+        ledger.write_text(_json.dumps({key: {
+            "first": "an earlier upload",
+            "channels": ["youtube", "facebook", "tiktok"]}}), encoding="utf-8")
+        state = td / "state.json"
+        state.write_text(_json.dumps(state_doc), encoding="utf-8")
+        old = (bp.BANK, bp.STATE, bp.CHORUS_LEDGER, sys.argv)
+        buf = _io.StringIO()
+        try:
+            bp.BANK, bp.STATE, bp.CHORUS_LEDGER = bank, state, ledger
+            sys.argv = ["bank_publish.py", *argv]
+            with _cl.redirect_stdout(buf):
+                bp.main()
+        finally:
+            bp.BANK, bp.STATE, bp.CHORUS_LEDGER, sys.argv = old
+        return buf.getvalue(), _json.loads(state.read_text(encoding="utf-8"))
+
+    out, _ = drive([blocked_name, free_name], {}, "--limit", "1", "--dry-run")
+    check("a chorus-blocked clip is not the one the tick picks",
+          free_name in out and blocked_name not in out, out.strip().splitlines()[:3])
+    check("the run says how many clips can never be posted",
+          "can never be posted" in out, out.strip().splitlines()[:3])
+
+    # A real run over only the blocked clip must record the skip and finish, so
+    # the next tick starts on a fresh clip. Nothing is uploaded: the planner
+    # filters the clip out before any channel is contacted.
+    hold = ROOT.parent / "ops" / "PUBLISH-HOLD"
+    if not hold.exists():
+        out2, state2 = drive([blocked_name], {}, "--limit", "1")
+        rec = state2.get(blocked_name, {})
+        check("the blocked clip is recorded as skipped, not left pending",
+              bool(rec) and all(r.get("skipped") for r in rec.values()), rec)
+        check("a recorded skip makes the clip finished",
+              bp.clip_finished(rec, list(rec)) is True)
+        check("nothing is pending afterwards",
+              "nothing pending" in out2, out2.strip().splitlines()[:3])
+
 def test_pc1_put_retries_conflict() -> None:
     """`Repo.put` must survive the 409 the worker itself creates.
 
@@ -11994,6 +12055,7 @@ def main() -> int:
     test_a_bed_never_reaches_a_clip()
     test_clip_lane_is_its_own_job()
     test_bank_publish_is_not_red_for_what_a_channel_refuses()
+    test_bank_publish_advances_past_a_chorus_it_cannot_post()
     test_brand_identity()
     test_watchdog()
     test_watchdog_silence_reads_a_current_reading()

@@ -405,11 +405,42 @@ def main() -> int:
         raise SystemExit("no channel can post: nothing to do")
     rc = 0
 
+    def blocked_channels(c: Path) -> dict[str, str]:
+        """Why each channel that can post may not take this clip (empty = free)."""
+        return {ch: why for ch in live
+                if (why := chorus_blocked(c, choruses, ch))}
+
+    def record_skips(c: Path, blocked: dict[str, str]) -> None:
+        rec = state.setdefault(c.name, {})
+        for ch, why in blocked.items():
+            rec.setdefault(ch, {"ok": False, "skipped": why})
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2),
+                         encoding="utf-8")
+
     if a.limit and not a.clip:
         total = len(clips)
-        pending = [c for c in clips
-                   if not clip_finished(state.get(c.name, {}), live)]
+
+        pending = []
+        nowhere = 0
+        for c in clips:
+            if clip_finished(state.get(c.name, {}), live):
+                continue
+            why = blocked_channels(c)
+            # The chorus ledger is history: a chorus every channel already
+            # carries can never be posted again. Left pending it cost one tick
+            # each -- measured 2026-12-15, 21 of 38 pending clips were in this
+            # state, three weeks of publishing nothing before a free one.
+            if why and len(why) == len(live):
+                nowhere += 1
+                if not a.dry_run:
+                    record_skips(c, why)
+                continue
+            pending.append(c)
         clips = pending[:a.limit]
+        if nowhere:
+            print(f"{nowhere} clip(s) can never be posted: every channel already "
+                  f"has that chorus")
         if not clips:
             print(f"nothing pending: all {total} bank clips are published")
             return 0
@@ -428,10 +459,15 @@ def main() -> int:
             rc = 1
             continue
         print(f"GENRE OK {clip.name}  ({why})")
-        blocked = chorus_blocked(clip, choruses, wanted[0] if len(wanted) == 1 else None)
+        blocked = blocked_channels(clip)
         if blocked:
-            print(f"SKIP     {clip.name}: {blocked}")
-            continue
+            print(f"SKIP     {clip.name}: {next(iter(blocked.values()))}")
+            if len(blocked) == len(live):
+                if not a.dry_run:
+                    record_skips(clip, blocked)
+                continue
+            # Some channel can still take it: a chorus on YouTube must not stop
+            # the Facebook post. Only the channels in `blocked` are refused.
         if a.dry_run:
             print(f"  title: {clip_title(clip, a.kind)}")
             continue
@@ -442,7 +478,9 @@ def main() -> int:
                 print(f"  {ch:<9} already done ({done[ch].get('id')})")
                 continue
             try:
-                if ch == "youtube":
+                if ch in blocked:
+                    res = {"ok": False, "skipped": blocked[ch]}
+                elif ch == "youtube":
                     res = youtube(clip, when=a.schedule, privacy=a.privacy,
                                   kind=a.kind)
                 elif ch == "facebook":
