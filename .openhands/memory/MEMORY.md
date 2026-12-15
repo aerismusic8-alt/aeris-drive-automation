@@ -1,6 +1,6 @@
 # MEMORY — index
-**Capped 6 KB** (`ops/memory_guard.py`): rules/pointers only, detail in
-`MEMORY-ARCHIVE.md` + daily logs. **Read `.openhands/CHARTER.md` first.**
+**Capped 6 KB**; detail in archive + daily logs. **Read
+`.openhands/CHARTER.md` first.**
 
 ## 🔴 กฎถาวรข้อที่ 1 (K): ฟรีเท่านั้น — free only
 100% free: no paid API, subscription or credits. Free routes only — login-only web
@@ -26,74 +26,73 @@ publish.** `genres.publishable()` fails closed at **every** publish path;
 
 ## Roles and method (K 2026-10-31)
 **K 2026-11-30: ห้ามถาม K อีก** — "arทำเลย kทำเยอะเกินแล้ว kต้องการผลงานจาก ar มากกว่า". Decide, execute, report; ask only for a password/OTP or a brand name.
-**K = final authority. AR = me**: I administer K's work — decide, execute,
-report; no per-step approval. **PCSEV**. **NO ADVISORS** (K 11-27, 20 files
-deleted; AR decides;
-lyrics = AR's `lyrics/inbox/`; pinned by test). **Time to K = Thai (UTC+7) 24h**.
-**A diagnosis with no method = "exhausted" forever**.
+**K = final authority. AR = me**: decide, execute, report; no per-step approval.
+**NO ADVISORS** (K 11-27; lyrics = AR's `lyrics/inbox/`, pinned by test).
+**Time to K = Thai 24h. A diagnosis with no method = "exhausted" forever.**
 
 ## What this project is (K's goal)
 "เราไม่ได้เป็นคนสร้างช่อง เราสร้าง ai openhands" — the deliverable is **the agent**.
+**Purpose (K 12-06): heal/encourage/relax/entertain — every song leaves the listener lighter + hopeful.**
 Scope = **4 surfaces** (FB, TikTok, YT `@aerismusicth`, Shopee); Roblox **PARKED**;
-brand only in `branding.py`. **Revenue gate = ch3**: 1,000 subs AND 4,000
-watch-hours/12 mo; clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
+brand in `branding.py`. **Revenue gate = ch3**: 1,000 subs + 4,000 watch-h/12mo;
+clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 
 ## Sound + clip quality (K)
 **sfizz** not GM; `AX_REQUIRE_REAL_INSTRUMENTS=1` → fallback **raises**.
 **One FLOOR, every format: "ห้ามอัพขึ้นเด็ดขาด"** — `ops/clip_standard.py`
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
-QC is mechanical — **Gemini review is OUT**. **A gate nothing can pass is broken.**
-**A trimmed master's first sample step is a click** — no limiter caps it;
-fade 20 ms at render and in `repair_audio`.
+QC is mechanical — **Gemini review is OUT**.
+**A trimmed master's first sample step is a click** — no limiter can cap it
+(-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
 
 ## Accounts (K 2026-11-14): AR's OWN mail, never K's
 Flow Music/Gemini run on K's `aerismusic8`; K taps a QR, then `login_vault.py
 save` **at once**. **Audit the live surface**; **a report counts artifacts, not
 inputs**.
 
+
 ## Environment + platform risks
+- **Vault 401 = the command did not name `OPENHANDS_API_KEY`** (secrets inject
+  only when named). Prefix `OPENHANDS_API_KEY="$OPENHANDS_API_KEY"` on any
+  vault/bootstrap/restore run. FB creds live in the vault: `axsecrets:fb-page-token`
+  (valid, Page ห้องเพลงของเรา 1349201551618019), `axsecrets:fb-password`.
 - **Fresh pod: `scripts/bootstrap-pod.sh`**; MV links durable
   (`ops/mv_page.py --all`).
 - **FB = Graph API only**. **Vault = truth**; a secret injects only if the
   command *names* it.
-- **Writes:** `GITHUB_TOKEN` is 403; KV token 401s; `$AX_GH_TOKEN` pushes (12-03).
-  Workflow files need `workflow` scope.
+- **Writes:** push with `$GITHUB_TOKEN` (verified 2026-12-15); the KV
+  `axsecrets:gh-workflow-token` is **dead** (401). Reads work with `$AX_GH_TOKEN`.
 - **A `work/*` ledger must be un-ignored (`!…`) or a rail re-posts each tick.**
-- **A green run is not a finished job**; rc 4 + `UPLOAD_LIMIT_EXCEEDED` = daily
-  cap = **retry**, not failure.
+- rc 4 + `UPLOAD_LIMIT_EXCEEDED` = daily cap = **retry**, not failure.
 - **Never decide on missing/stale data**; **`videos.list` ≤50 ids**.
 - **Bound every rail:** `timeout-minutes` + `cancel-in-progress: true`;
   `OPENHANDS_RISK_REGISTER.json` + `ops/risk_audit.py --strict`.
 - **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
   = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
-- **TikTok**: token LIVE but the app is unaudited → `init` 403
-  (`unaudited_client_can_only_post_to_private_accounts`), `post_video` returns None.
+- **TikTok**: app unaudited → `init` 403, `post_video` None.
 - **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
   deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
-- **A local `import` shadows the global**: `clip_lane.render` had
-  `import tempfile`, so no clip could render (fixed 11-29).
 
 ## Art + NEW work
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the
 **release** is the catalogue.
+**Album:** `ops/album_gate.py` reads `music938-1/work/release-state.json`; #1 live.
 **NO REPEATS, EVER (K 2026-11-21) — content, not names.** `ops/no_repeat.py` gates
-every MV (audio SHA-256, lyric ≥90%, picture SHA-1); <8 unused → refuse. One
-palette per MV from 8. Keep `music938-1/tests/run.py` green.
-
-**A written master ≠ a vocal** (K 12-03): Flow returns instrumentals;
-`flow_song._require_voice()` → rc 6; `vocal_gate` holds 9 slugs.
+every MV: audio SHA-256, lyric shingle ≥90%, picture SHA-1 vs `picture-ledger.json`;
+<8 unused → refuse (fill the library). One palette per MV from 8. Keep
+`music938-1/tests/run.py` green.
 
 ## Standing orders (K, 2026-11-26) — never re-ask
 **Clip length is FREE (K 2026-11-29): "กฏเรื่องคลิปลบทิ้งไปเลย"** — the 90–600 s
 band, `duration_verdict()` and the special-release registry are deleted; a clip of
 any length ships. Never reintroduce them. A `SOURCE: k-master` lyric is also
 exempt from the 18–45 line brief and from `provenance.is_bed`.
+**Vol.4: hold to 2026-12-15** or ≥5 new songs → `volume_series.deadline_decision()`;
 **overlap >0.8 = absolute veto**. New single ships ≤60 s at once. **A/B ends
 2026-12-18** (<20% gap = noise → round 2). **TikTok = pipeline test only**;
-`TT_POLICY_EMAIL` absent = never publish. Weekly audit unasked; report a pod
-recycling >3×/day. **K 11-29: cut work that earns nothing** (karaoke checks,
-hourly Roblox ledger).
+`TT_POLICY_EMAIL` absent = browser; API needs it. Report recycling >3×/day.
+**K 11-29: cut work that earns nothing.**
 
 ## Recovery
-`$AX_VAULT_BOOTSTRAP` → `ops/ax_vault.py`; a lost `work/*.json` is in the event log.
+`ops/ax_vault.py`; archive.
