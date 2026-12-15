@@ -460,5 +460,70 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-52-phuean-kan-talot-pai-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "52-phuean-kan-talot-pai#h1 is already on youtube, facebook (bank-song-52-phuean-kan-talot-pai-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "52-phuean-kan-talot-pai#h1 is already on youtube, facebook (bank-song-52-phuean-kan-talot-pai-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-53-mai-mi-wan-yom-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "53-mai-mi-wan-yom#h1 is already on youtube, facebook (bank-song-53-mai-mi-wan-yom-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "53-mai-mi-wan-yom#h1 is already on youtube, facebook (bank-song-53-mai-mi-wan-yom-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-54-khae-thoe-yim-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "54-khae-thoe-yim#h1 is already on youtube, facebook (bank-song-54-khae-thoe-yim-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "54-khae-thoe-yim#h1 is already on youtube, facebook (bank-song-54-khae-thoe-yim-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-55-yang-khit-thueng-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "55-yang-khit-thueng#h1 is already on youtube, facebook (bank-song-55-yang-khit-thueng-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "55-yang-khit-thueng#h1 is already on youtube, facebook (bank-song-55-yang-khit-thueng-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-56-wing-pai-hai-sut-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "56-wing-pai-hai-sut#h1 is already on youtube, facebook (bank-song-56-wing-pai-hai-sut-h1-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "56-wing-pai-hai-sut#h1 is already on youtube, facebook (bank-song-56-wing-pai-hai-sut-h1-night-city-neon-rain-street.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-47-luai-mai-yut-bangkok-night.mp4": {
+    "youtube": {
+      "ok": true,
+      "already": true,
+      "detail": "already on the channel"
+    },
+    "facebook": {
+      "ok": true,
+      "id": "1717281719804278"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
   }
 }
