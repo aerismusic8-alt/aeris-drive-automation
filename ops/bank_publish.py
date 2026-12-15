@@ -462,7 +462,8 @@ def main() -> int:
                 tag = f"skipped: {res['skipped']}"
             else:
                 tag = "FAILED"
-            print(f"  {ch:<9} {tag} {res.get('id') or res.get('detail') or ''}")
+            note = "" if res.get("already") else (res.get("id") or res.get("detail") or "")
+            print(f"  {ch:<9} {tag} {note}")
             if not res.get("ok") and not res.get("skipped"):
                 rc = 1
             STATE.parent.mkdir(parents=True, exist_ok=True)
