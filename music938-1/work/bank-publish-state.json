@@ -525,5 +525,20 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-58-jep-jon-pho-laeo-bangkok-night.mp4": {
+    "youtube": {
+      "ok": true,
+      "already": true,
+      "detail": "already on the channel"
+    },
+    "facebook": {
+      "ok": true,
+      "id": "1765033165139699"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
   }
 }
