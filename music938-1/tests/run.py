@@ -2117,10 +2117,17 @@ def test_compass_is_the_one_direction() -> None:
         # (correlation ~1.0) where a real song's is 0.4-0.8, and `is_bed` is the
         # only thing that tells them apart. On 2026-11-21 five beds sat in
         # `library/songs/` and every song lane listed all five.
-        want = {s for s in real if genres.publishable(s)[0]
+        # The third filter is the vocal gate: a master whose vocal never rendered
+        # is byte-for-byte its karaoke, so `songs()` refuses it too (2026-12-03).
+        # Leaving it out of `want` made this check red while `songs()` was right.
+        import vocal_gate  # noqa: E402
+        mute = vocal_gate.quarantined()
+        want = {s for s in real if genres.publishable(s)[0] and s not in mute
                 and not provenance.is_bed(ROOT / "library" / "songs" / f"song-{s}.mp3")}
         check("the compass drops the parked ones", set(kept) == want,
               f"kept {len(kept)} vs want {len(want)}")
+        check("the compass never offers a master with no vocal",
+              not (set(kept) & mute))
         check("the compass never offers a synthesised bed",
               not any(provenance.is_bed(ROOT / "library" / "songs" / f"song-{s}.mp3")
                       for s in kept))

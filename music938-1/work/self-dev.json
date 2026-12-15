@@ -252,6 +252,30 @@
    "verified_at": "2026-12-15T00:32:50+00:00",
    "metric": "before=6-unused-of-20-gate-refused after=32-new-unused-per-fill-11-spent-dropped",
    "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives."
+  },
+  "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)": {
+   "id": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-15T08:16:47+00:00",
+   "last_seen": "2026-12-15T08:16:47+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-15T08:16:51+00:00",
+     "change": "bank_publish treated a channel refusing a clip as a rail failure: youtube rc6/ALREADY_PUBLISHED and tiktok post_video None were recorded FAILED, so the same clip stayed pending and the rail went red on every tick for 4 days (runs 49011415917, 49144908289, 49376927065). It also asked the chorus ledger without a channel and counted a token-only TikTok as a channel that could post, so 21 of 38 pending clips could never clear. Now: rc6/ALREADY_PUBLISHED is ok+already, post_video None is a channel-level skip, tiktok_api.can_publish() answers whether this process can actually post, chorus blocking is per channel, and the planner records a clip no live channel can take and moves on.",
+     "metric": "before=bank rail red 4 days on one clip, 21 of 38 pending clips unpublishable after=0 clips with an unexplained failure, queue advanced past the blocked ones, bank-song-47 published to facebook 1717281719804278",
+     "verify": "python3 -c \"import sys; sys.path[:0]=[\\\"music938-1/tests\\\",\\\"ops\\\",\\\"music938-1/scripts\\\"]; sys.argv=[\\\"run.py\\\"]; import run; run.test_bank_publish_is_not_red_for_what_a_channel_refuses(); run.test_bank_publish_advances_past_a_chorus_it_cannot_post(); run.test_clip_lane_is_its_own_job(); print(run.PASS, run.FAIL); sys.exit(1 if run.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "84 0"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-15T08:16:51+00:00",
+   "metric": "before=bank rail red 4 days on one clip, 21 of 38 pending clips unpublishable after=0 clips with an unexplained failure, queue advanced past the blocked ones, bank-song-47 published to facebook 1717281719804278",
+   "change": "bank_publish treated a channel refusing a clip as a rail failure: youtube rc6/ALREADY_PUBLISHED and tiktok post_video None were recorded FAILED, so the same clip stayed pending and the rail went red on every tick for 4 days (runs 49011415917, 49144908289, 49376927065). It also asked the chorus ledger without a channel and counted a token-only TikTok as a channel that could post, so 21 of 38 pending clips could never clear. Now: rc6/ALREADY_PUBLISHED is ok+already, post_video None is a channel-level skip, tiktok_api.can_publish() answers whether this process can actually post, chorus blocking is per channel, and the planner records a clip no live channel can take and moves on."
   }
  },
  "closed": [
@@ -302,6 +326,12 @@
    "at": "2026-12-15T00:32:50+00:00",
    "metric": "before=6-unused-of-20-gate-refused after=32-new-unused-per-fill-11-spent-dropped",
    "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives."
+  },
+  {
+   "id": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
+   "at": "2026-12-15T08:16:51+00:00",
+   "metric": "before=bank rail red 4 days on one clip, 21 of 38 pending clips unpublishable after=0 clips with an unexplained failure, queue advanced past the blocked ones, bank-song-47 published to facebook 1717281719804278",
+   "change": "bank_publish treated a channel refusing a clip as a rail failure: youtube rc6/ALREADY_PUBLISHED and tiktok post_video None were recorded FAILED, so the same clip stayed pending and the rail went red on every tick for 4 days (runs 49011415917, 49144908289, 49376927065). It also asked the chorus ledger without a channel and counted a token-only TikTok as a channel that could post, so 21 of 38 pending clips could never clear. Now: rc6/ALREADY_PUBLISHED is ok+already, post_video None is a channel-level skip, tiktok_api.can_publish() answers whether this process can actually post, chorus blocking is per channel, and the planner records a clip no live channel can take and moves on."
   }
  ]
 }

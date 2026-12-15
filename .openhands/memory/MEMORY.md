@@ -61,8 +61,7 @@ inputs**.
   (`ops/mv_page.py --all`).
 - **FB = Graph API only**. **Vault = truth**; a secret injects only if the
   command *names* it.
-- **Writes:** push with `$GITHUB_TOKEN` (verified 2026-12-15); the KV
-  `axsecrets:gh-workflow-token` is **dead** (401). Reads work with `$AX_GH_TOKEN`.
+- **Writes:** push with `$GITHUB_TOKEN`; the KV gh-workflow-token is dead. Reads: `$AX_GH_TOKEN`.
 - **A `work/*` ledger must be un-ignored (`!…`) or a rail re-posts each tick.**
 - rc 4 + `UPLOAD_LIMIT_EXCEEDED` = daily cap = **retry**, not failure.
 - **Never decide on missing/stale data**; **`videos.list` ≤50 ids**.
@@ -70,7 +69,7 @@ inputs**.
   `OPENHANDS_RISK_REGISTER.json` + `ops/risk_audit.py --strict`.
 - **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
   = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
-- **TikTok**: app unaudited → `init` 403, `post_video` None.
+- **TikTok**: unaudited → `init` 403, `post_video` None; CI creds ≠ ability → `can_publish()`.
 - **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
   deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
 
