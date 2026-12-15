@@ -436,8 +436,19 @@ def main() -> int:
 
         pending = []
         nowhere = 0
+        gated = 0
         for c in clips:
             if clip_finished(state.get(c.name, {}), live):
+                continue
+            # A gate refusal is the gate working, not a rail failure, and the
+            # clip cannot be posted until its song is re-rendered or unparked.
+            # Left in the batch it went red on the first one every tick and the
+            # other clips never shipped (run 49497149244, 2026-12-15: the first
+            # pending clip was cut from a master whose vocal never rendered).
+            ok, why = genre_verdict(c)
+            if not ok:
+                gated += 1
+                print(f"BLOCKED  {c.name}: {why}")
                 continue
             why = blocked_channels(c)
             # The chorus ledger is history: a chorus every channel already
@@ -454,7 +465,14 @@ def main() -> int:
         if nowhere:
             print(f"{nowhere} clip(s) can never be posted: every channel already "
                   f"has that chorus")
+        if gated:
+            print(f"{gated} clip(s) blocked at the gate: re-render the song, "
+                  f"not a rail failure")
         if not clips:
+            if gated:
+                print(f"nothing publishable: {gated} of {total} clip(s) blocked at "
+                      f"the gate")
+                return 1
             print(f"nothing pending: all {total} bank clips are published")
             return 0
         print(f"batch: {len(clips)} of {len(pending)} pending clips")
@@ -469,6 +487,8 @@ def main() -> int:
         ok, why = genre_verdict(clip)
         if not ok:
             print(f"BLOCKED  {clip.name}: {why}")
+            # Only an explicit `--clip` reaches here: the planner already dropped
+            # the gated ones. A request that published nothing exits non-zero.
             rc = 1
             continue
         print(f"GENRE OK {clip.name}  ({why})")

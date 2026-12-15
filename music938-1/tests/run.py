@@ -10551,6 +10551,62 @@ def test_bank_publish_is_not_red_for_what_a_channel_refuses() -> None:
     check("an already-published clip does not hold the queue",
           _fresh in _out, _out.strip().splitlines()[:3])
 
+def test_bank_publish_advances_past_a_clip_the_gate_refuses() -> None:
+    """A clip the gate refuses must not go red and must not hold the queue.
+
+    Run 49497149244 (2026-12-15) went red with `BLOCKED bank-song-57-...: no
+    voice measured` — the first pending clip was cut from a master whose vocal
+    never rendered. The gate was right, but `rc = 1` on the first blocked clip
+    meant every tick died there and the other pending clips never shipped. A gate
+    refusal is a property of the clip (it needs a re-render), so the planner
+    drops it and the batch moves on.
+    """
+    section("a clip the gate refuses does not paint the rail red")
+    import bank_publish as bp  # noqa: PLC0415
+    import contextlib as _cl  # noqa: PLC0415
+    import io as _io  # noqa: PLC0415
+    import json as _json  # noqa: PLC0415
+    import tempfile as _tempfile  # noqa: PLC0415
+
+    blocked_name = "bank-song-57-khuen-ni-mai-tong-khit-arai-v57-bangkok-night.mp4"
+    free_name = "bank-song-58-jep-jon-pho-laeo-bangkok-night.mp4"
+
+    td = Path(_tempfile.mkdtemp())
+    bank = td / "bank"
+    bank.mkdir()
+    for n in (blocked_name, free_name):
+        (bank / n).write_bytes(b"x")
+    state = td / "state.json"
+    state.write_text("{}", encoding="utf-8")
+    ledger = td / "choruses.json"
+    ledger.write_text("{}", encoding="utf-8")
+
+    def fake_verdict(clip: Path) -> tuple[bool, str]:
+        if clip.name == blocked_name:
+            return False, "no voice measured (ops/vocal_gate.py) — re-render"
+        return True, "genre 'pop' is active"
+
+    old = (bp.BANK, bp.STATE, bp.CHORUS_LEDGER, bp.genre_verdict, sys.argv)
+    buf = _io.StringIO()
+    rc = 0
+    try:
+        bp.BANK, bp.STATE, bp.CHORUS_LEDGER = bank, state, ledger
+        bp.genre_verdict = fake_verdict
+        sys.argv = ["bank_publish.py", "--limit", "1", "--dry-run"]
+        with _cl.redirect_stdout(buf):
+            rc = bp.main()
+    finally:
+        bp.BANK, bp.STATE, bp.CHORUS_LEDGER, bp.genre_verdict, sys.argv = old
+    out = buf.getvalue()
+    check("the refused clip is reported as blocked", "BLOCKED" in out,
+          out.strip().splitlines()[:3])
+    check("the tick picks the clip the gate accepts", free_name in out,
+          out.strip().splitlines()[:4])
+    check("the run says how many clips the gate refuses",
+          "blocked at the gate" in out, out.strip().splitlines()[:4])
+    check("a gate refusal alone does not fail the run", rc == 0, rc)
+
+
 def test_bank_publish_advances_past_a_chorus_it_cannot_post() -> None:
     """A clip whose chorus is everywhere must not cost the rail a tick.
 
@@ -12085,6 +12141,7 @@ def main() -> int:
     test_a_bed_never_reaches_a_clip()
     test_clip_lane_is_its_own_job()
     test_bank_publish_is_not_red_for_what_a_channel_refuses()
+    test_bank_publish_advances_past_a_clip_the_gate_refuses()
     test_bank_publish_advances_past_a_chorus_it_cannot_post()
     test_brand_identity()
     test_watchdog()
