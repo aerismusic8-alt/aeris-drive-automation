@@ -140,6 +140,31 @@ def available() -> bool:
     return bool(client_key() and client_secret() and refresh_token())
 
 
+def _vault_reachable() -> bool:
+    v = _vault()
+    if v is None:
+        return False
+    try:
+        v.ensure_anchor()
+        return True
+    except BaseException:  # noqa: BLE001 — CI has no vault; ensure_anchor exits
+        return False
+
+
+def can_publish() -> bool:
+    """Can *this process* publish to TikTok right now?
+
+    `available()` only says the client credentials exist. A run with no access
+    token can still post where the refresh token may be rotated, and CI must not
+    rotate it (`_put` cannot write the vault), so `post_video` returns None there
+    before it makes any API call. Measured 2026-12-15: every CI run recorded
+    TikTok as a failed channel for that reason alone.
+    """
+    if not available():
+        return False
+    return bool(access_token()) or _vault_reachable()
+
+
 def exchange_code(code: str, redirect_uri: str) -> dict:
     """Trade the authorization code from our redirect page for the first tokens."""
     body = urllib.parse.urlencode({

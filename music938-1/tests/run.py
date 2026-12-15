@@ -10354,6 +10354,18 @@ def test_clip_lane_is_its_own_job() -> None:
     check("bank_publish gates on the genre", "genre_verdict" in bp)
     check("bank_publish reports a missing channel as skipped",
           "skipped" in bp and "no TikTok token" in bp)
+    check("bank_publish asks whether TikTok can publish, not just for a token",
+          "can_publish" in bp)
+    import tiktok_api as _tt  # noqa: PLC0415
+    check("tiktok_api can answer whether this process may publish",
+          hasattr(_tt, "can_publish"))
+    _old_av = _tt.available
+    _tt.available = lambda: False
+    try:
+        check("no credentials means TikTok cannot publish",
+              _tt.can_publish() is False)
+    finally:
+        _tt.available = _old_av
     check("bank_publish never invents a title", "release.describe" in bp)
 
     # A channel with no credential must not hold a clip "pending" forever. On
@@ -10395,8 +10407,8 @@ def test_clip_lane_is_its_own_job() -> None:
     check("a published clip is not re-picked when a channel has no token",
           _fresh in _out and f"BLOCKED  {_posted}" not in _out,
           _out.strip().splitlines()[:3])
-    check("a channel with no credential is named in the run",
-          "tiktok: no credential" in _out)
+    check("a channel that cannot post is named in the run",
+          "tiktok: cannot post right now" in _out)
 
     # The hold blocks uploads, not inspection. A `--dry-run` must stay usable
     # while the hold is on (it is the only way to check the pipeline then), and a

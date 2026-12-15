@@ -394,13 +394,19 @@ def main() -> int:
             return fb_graph.available()
         if ch == "tiktok":
             import tiktok_api  # noqa: PLC0415
-            return bool(getattr(tiktok_api, "available", lambda: True)())
+            # `available()` only says a token exists. CI cannot rotate the
+            # refresh token, so it can never post; asking `can_publish` keeps a
+            # channel that is unreachable here from being counted as a channel
+            # that refused the clip.
+            probe = getattr(tiktok_api, "can_publish", None) \
+                or getattr(tiktok_api, "available", lambda: True)
+            return bool(probe())
         return False
 
     live = [ch for ch in wanted if can_post(ch)]
     for ch in wanted:
         if ch not in live:
-            print(f"channel {ch}: no credential, not counted for 'done' this run")
+            print(f"channel {ch}: cannot post right now, not counted for 'done' this run")
     if not live:
         raise SystemExit("no channel can post: nothing to do")
     rc = 0
