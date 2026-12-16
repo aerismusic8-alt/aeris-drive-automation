@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T06:36:22+00:00",
+ "at": "2026-12-16T10:08:06+00:00",
  "findings": [
   {
    "key": "rails:failed:AX YouTube Audit (weekly)",
@@ -18,12 +18,6 @@
    "severity": 0,
    "what": "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) failed",
    "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/49674872684 at 2026-12-15T23:34:37Z"
-  },
-  {
-   "key": "silence:stale-reading",
-   "severity": 1,
-   "what": "the silence check is reading a 25h-old snapshot",
-   "detail": "a publish after 2026-12-15T05:28:25+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
   }
  ],
  "green": false
