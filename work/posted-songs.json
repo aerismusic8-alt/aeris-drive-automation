@@ -62,5 +62,11 @@
   "slug": "14-phleng-klom-khong-mae",
   "video": "/home/runner/work/aeris-drive-automation/aeris-drive-automation/music938-1/library/musicvideo/mv-14-phleng-klom-khong-mae-full.mp4",
   "youtube": "https://youtu.be/o3Uso1VJzQo"
+ },
+ {
+  "slug": "01-khon-di-thi-chak-pai",
+  "video": "/home/runner/work/aeris-drive-automation/aeris-drive-automation/music938-1/library/shorts/short-song-h3-01-khon-di-thi-chak-pai.mp4",
+  "youtube": "https://youtu.be/WKgOAl03QRo",
+  "hook": true
  }
 ]
