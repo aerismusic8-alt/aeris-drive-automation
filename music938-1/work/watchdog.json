@@ -1,6 +1,12 @@
 {
- "at": "2026-12-16T02:19:41+00:00",
+ "at": "2026-12-16T03:52:39+00:00",
  "findings": [
+  {
+   "key": "rails:failed:AX YouTube Audit (weekly)",
+   "severity": 0,
+   "what": "AX YouTube Audit (weekly) failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/49703821624 at 2026-12-16T02:42:31Z"
+  },
   {
    "key": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
    "severity": 0,
@@ -16,7 +22,7 @@
   {
    "key": "silence:stale-reading",
    "severity": 1,
-   "what": "the silence check is reading a 21h-old snapshot",
+   "what": "the silence check is reading a 22h-old snapshot",
    "detail": "a publish after 2026-12-15T05:28:25+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
   }
  ],
