@@ -6358,6 +6358,7 @@ def test_tiktok_api_route_needs_a_token_in_hand() -> None:
 
     class FakeApi:
         token = ""
+        public = True
 
         @staticmethod
         def available() -> bool:
@@ -6366,6 +6367,10 @@ def test_tiktok_api_route_needs_a_token_in_hand() -> None:
         @classmethod
         def access_token(cls) -> str:
             return cls.token
+
+        @classmethod
+        def public_ok(cls) -> bool:
+            return cls.public
 
         @staticmethod
         def post_video(*a, **k) -> str:
@@ -6379,6 +6384,9 @@ def test_tiktok_api_route_needs_a_token_in_hand() -> None:
         FakeApi.token = "tok"
         check("a live access token selects the API route",
               crosspost.api_poster("tiktok") is not None)
+        FakeApi.public = False
+        check("an unaudited SELF_ONLY token falls back to the browser",
+              crosspost.api_poster("tiktok") is None)
     finally:
         crosspost.tiktok_api = real
 
@@ -6392,14 +6400,15 @@ def test_affiliate_card_is_not_frozen() -> None:
 
     Measured 2026-12-05: all three pending affiliate shorts failed the vertical
     profile with "picture is not frozen — median 0.0 (min 0.03)", so they could
-    never be posted. The renderer now drifts a slow zoom across the blurred bed
-    (measured 0.061-0.075 on the re-rendered clips), which is real motion on a
-    still card without touching the baked-in text.
+    never be posted. The renderer now zooms the whole card, not only the blurred
+    bed: the foreground still kept the centre static (median 0.006 on the
+    2026-12-16 render), which the floor still read as frozen. A 28% drift is real
+    motion without touching the baked-in text.
     """
     section("affiliate: the card moves")
     src = (ROOT / "scripts" / "make_affiliate_short.py").read_text()
-    check("the bed carries a zoom", "zoompan=" in src)
-    check("the zoom advances with the frame count", "0.10*on/" in src)
+    check("the card carries a zoom", "zoompan=" in src)
+    check("the zoom advances with the frame count", "0.28*on/" in src)
     check("the zoom targets the profile size", ":d=1:s={W}x{H}" in src)
 
 
