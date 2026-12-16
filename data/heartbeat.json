@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-16T06:35:59.961831+00:00",
-  "board_gap_h": 17.88,
+  "checked_at": "2026-12-16T17:59:36.687671+00:00",
+  "board_gap_h": 11.39,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-16T06:35:51Z",
+      "last_at": "2026-12-16T17:59:22Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-16T06:35:51Z"
+      "last_scheduled_at": "2026-12-16T17:59:22Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-16T06:12:10Z",
+      "last_at": "2026-12-16T17:39:36Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-16T06:12:10Z"
+      "last_scheduled_at": "2026-12-16T17:39:36Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -47,12 +47,14 @@
     }
   },
   "red_last_24h": [
+    "AX Memory Guard @ 2026-12-16T08:31:09Z",
+    "AX Memory Guard @ 2026-12-16T08:14:34Z",
+    "AX Memory Guard @ 2026-12-16T07:29:02Z",
     "AX Memory Guard @ 2026-12-16T05:37:40Z",
     "AX YouTube Audit (weekly) @ 2026-12-16T04:44:46Z",
     "AX YouTube Audit (weekly) @ 2026-12-16T02:42:22Z",
     "AX Music MV (มิวสิควีดีโอ 4K) @ 2026-12-16T01:30:15Z",
-    "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) @ 2026-12-15T23:33:13Z",
-    "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) @ 2026-12-15T08:25:11Z"
+    "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) @ 2026-12-15T23:33:13Z"
   ],
   "alerts": [],
   "ok": true
