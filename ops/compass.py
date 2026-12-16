@@ -230,7 +230,9 @@ def songs(lane: str, *, available: list[str] | None = None) -> list[str]:
 
     import genres  # noqa: PLC0415  (music938-1/scripts)
     import provenance  # noqa: PLC0415  (music938-1/scripts)
+    import vocal_gate  # noqa: PLC0415
 
+    no_voice = vocal_gate.quarantined()
     songs_dir = ROOT / "music938-1" / "library" / "songs"
     if available is None:
         available = sorted(p.stem[len("song-"):] for p in songs_dir.glob("song-*.mp3"))
@@ -247,6 +249,11 @@ def songs(lane: str, *, available: list[str] | None = None) -> list[str]:
         # a song (the 2026-11-07 bug, reachable again).
         path = songs_dir / f"song-{slug}.mp3"
         if path.exists() and provenance.is_bed(path):
+            continue
+        # A master whose vocal never rendered is an instrumental: the file on
+        # disk is byte-for-byte the karaoke (K, 2026-12-03). It stays in the
+        # catalogue only until it is re-rendered, so no lane may list it.
+        if slug in no_voice:
             continue
         kept.append(slug)
     return kept
@@ -286,6 +293,10 @@ def is_publishable(slug: str) -> tuple[bool, str]:
         return False, "no master on disk (run music938-1/scripts/pull_media.py)"
     if provenance.is_bed(path):
         return False, "a synthesised bed, not a sung song"
+    import vocal_gate  # noqa: PLC0415
+
+    if slug in vocal_gate.quarantined():
+        return False, "no voice measured (ops/vocal_gate.py) — re-render before publishing"
     return True, why
 
 

@@ -695,6 +695,20 @@ def test_read_live_distinguishes_a_bug_from_a_quota():
             assert False, "403 must raise QuotaError"
         except audit.QuotaError:
             pass
+
+        # The upload walk itself is the first call that meets a spent pool:
+        # channels.list answers 403 quotaExceeded, and yt_auth raises QuotaError
+        # rather than a KeyError on the missing `items`.
+        def _spent(tok):
+            raise yt_auth.QuotaError("channels", 403, {
+                "error": {"code": 403, "errors": [{"reason": "quotaExceeded"}]}})
+
+        yt_auth.all_upload_ids = _spent
+        try:
+            audit.read_live()
+            assert False, "a spent pool on the upload walk must raise QuotaError"
+        except audit.QuotaError:
+            pass
     finally:
         yt_auth.all_upload_ids, yt_auth.get_videos = orig_ids, orig_get
         yt_auth.access_token = orig_tok

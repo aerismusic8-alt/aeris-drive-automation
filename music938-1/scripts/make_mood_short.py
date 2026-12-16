@@ -40,7 +40,7 @@ THUMBS = ROOT / "library" / "thumbs"
 STATE = ROOT / "work" / "mood-clips-state.json"
 # Bump to force a re-render after a renderer change; `--once` skips a mood whose
 # clip is already on disk at this version.
-STATE_VERSION = 3
+STATE_VERSION = 4
 
 W, H, FPS = 1080, 1920, 30
 # Well under the 60 s Shorts ceiling; long enough to hear the harmony turn once.
@@ -205,6 +205,11 @@ def render(mood: str, *, seconds: float = CLIP_SECONDS) -> Path:
          "-t", f"{seconds:.3f}",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
          "-pix_fmt", "yuv420p", "-r", str(FPS),
+         # The clip floor is 48 kHz and -16..-10 LUFS; the bed arrives at 44.1 kHz
+         # and around -25 LUFS, so an encode that copies both fails the gate for
+         # every mood clip (measured on all six on 2026-12-03).
+         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+         "-ar", "48000", "-ac", "2",
          "-c:a", "aac", "-b:a", "192k", "-shortest",
          "-movflags", "+faststart", str(p["out"])],
         check=True)

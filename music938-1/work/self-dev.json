@@ -30,11 +30,11 @@
   "board-dark": {
    "id": "board-dark",
    "status": "verified",
-   "evidence": "heartbeat: the board itself was dark for 714.09h",
+   "evidence": "heartbeat: the board itself was dark for 14.72h",
    "first_seen": "2026-12-03T04:19:03+00:00",
-   "last_seen": "2026-12-03T04:20:36+00:00",
-   "seen": 3,
-   "reopened": 1,
+   "last_seen": "2026-12-14T15:43:19+00:00",
+   "seen": 26,
+   "reopened": 2,
    "attempts": [
     {
      "at": "2026-12-03T04:20:33+00:00",
@@ -51,12 +51,32 @@
      "verify": "python3 -c \"import json,sys;from datetime import datetime,timezone;d=json.load(open('data/heartbeat.json'));a=(datetime.now(timezone.utc)-datetime.fromisoformat(d['checked_at'])).total_seconds()/3600;sys.exit(0 if a<=4 else 1)\"",
      "verify_rc": 0,
      "verify_tail": []
+    },
+    {
+     "at": "2026-12-15T00:09:47+00:00",
+     "change": "heartbeat.BOARD_GAP_H 2.0h -> 24.0h (and the watchdog's own EXPECTED window 14h -> 24h, and brief.py now reads the same constant) because GitHub delivers the hourly watchdog every ~10h; measured 50 runs: median 9.75h, mean 10.6h, max 19.64h, so the 2h window paged on 49 of 50 gaps and held the board permanently red",
+     "metric": "before=49/50 watchdog gaps paged as a dark board (2.0h window) after=0/50 (24.0h window; worst measured gap 19.64h)",
+     "verify": "python3 -c \"import sys;sys.path.insert(0,'ops');import heartbeat as h;assert h.board_gap_alert(14.72) is None,'a late cron paged';assert h.board_gap_alert(19.64) is None,'the worst measured gap paged';assert h.board_gap_alert(h.BOARD_GAP_H+1),'a dark board must still page';print('window 24.0h: 14.72h and 19.64h silent, past-window pages')\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "window 24.0h: 14.72h and 19.64h silent, past-window pages"
+     ]
+    },
+    {
+     "at": "2026-12-15T11:22:21+00:00",
+     "change": "ops/brain.py candidates() ranked verified gaps by their lifetime seen count, so board-dark (seen 26) sat at the front of every wake forever and was ordered 66 of 205 wakes, including at 03:23Z after its 00:09Z verification. A verified gap now needs evidence newer than its own verification, or a proof older than RECHECK_DAYS (14d), to be ordered again, and verified gaps rank oldest-proof-first so a passing recheck moves to the back. The wake workflow folds self_dev.py --scan into the ledger before choosing, so the queue cannot go blind.",
+     "metric": "before=board-dark ordered 66 of 205 wakes, again at 03:23Z after its 00:09Z verification after=board_gap_h=10.81 with no dark-board alert, board-dark not a candidate, 0 candidates from an all-verified ledger",
+     "verify": "python3 -c 'import sys;sys.path.insert(0,\"ops\");import heartbeat as h;d=h.collect();assert not any(\"dark\" in a for a in d[\"alerts\"]),d[\"alerts\"];print(\"board_gap_h=%.2f dark-board-alerts=0\"%d[\"board_gap_h\"])' && python3 -c 'import sys;sys.path.insert(0,\"music938-1/tests\");import run;run.test_the_brain_does_not_reorder_a_gap_it_already_closed();raise SystemExit(1 if run.FAIL else 0)'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "  ok   the committed ledger does not order a verified board-dark first"
+     ]
     }
    ],
-   "verified_at": "2026-12-03T04:21:09+00:00",
-   "metric": "before=714.09h dark after=0.6h",
-   "change": "board_gap_h self-check + committed board + brief TRUST verdict",
-   "reopened_at": "2026-12-03T04:20:36+00:00"
+   "verified_at": "2026-12-15T11:22:21+00:00",
+   "metric": "before=board-dark ordered 66 of 205 wakes, again at 03:23Z after its 00:09Z verification after=board_gap_h=10.81 with no dark-board alert, board-dark not a candidate, 0 candidates from an all-verified ledger",
+   "change": "ops/brain.py candidates() ranked verified gaps by their lifetime seen count, so board-dark (seen 26) sat at the front of every wake forever and was ordered 66 of 205 wakes, including at 03:23Z after its 00:09Z verification. A verified gap now needs evidence newer than its own verification, or a proof older than RECHECK_DAYS (14d), to be ordered again, and verified gaps rank oldest-proof-first so a passing recheck moves to the back. The wake workflow folds self_dev.py --scan into the ledger before choosing, so the queue cannot go blind.",
+   "reopened_at": "2026-12-03T18:51:21+00:00"
   },
   "repair-pending": {
    "id": "repair-pending",
@@ -185,6 +205,98 @@
    "verified_at": "2026-12-03T09:24:14+00:00",
    "metric": "before=44 after=0",
    "change": "audited 43 no-id rows against 62 live ch3 uploads: backfilled 4 live song rows (K7NjtW5YrzE/_MntwwVwBhU/0odhiX5ZS94/mdnRFGciK9w), retired 32 deleted Shorts/duplicates; heartbeat._unconfirmed_rows now skips done/retired/duplicate rows"
+  },
+  "refused:facebook-page-mood-epic": {
+   "id": "refused:facebook-page-mood-epic",
+   "status": "cleared",
+   "evidence": "facebook-page:mood-epic: clip below the standard: no wasted black bars (tallest black band 7.5% of height (max 6%))",
+   "first_seen": "2026-12-03T18:51:21+00:00",
+   "last_seen": "2026-12-04T19:09:52+00:00",
+   "seen": 3,
+   "reopened": 0,
+   "attempts": [],
+   "cleared_at": "2026-12-05T05:35:22+00:00"
+  },
+  "silence:no-publish": {
+   "id": "silence:no-publish",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-03T18:56:15+00:00",
+   "last_seen": "2026-12-03T18:56:15+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-03T18:56:19+00:00",
+     "change": "the hourly silence check now reads the live ch3 uploads (3 quota units) instead of judging a 3x/day market snapshot against now(); the snapshot fallback measures from its own capture time and reports an old reading as a MED blind spot",
+     "metric": "before=29h-silent-false-alarm after=0-silence-findings newest=2026-12-03T12:59:46Z",
+     "verify": "python3 ops/watchdog.py >/dev/null 2>&1; python3 -c \"import json,sys;d=json.load(open(\\\"music938-1/work/watchdog.json\\\"));sys.exit(0 if not any(f[\\\"key\\\"]==\\\"silence:no-publish\\\" for f in d[\\\"findings\\\"]) else 1)\"",
+     "verify_rc": 0,
+     "verify_tail": []
+    }
+   ],
+   "verified_at": "2026-12-03T18:56:19+00:00",
+   "metric": "before=29h-silent-false-alarm after=0-silence-findings newest=2026-12-03T12:59:46Z",
+   "change": "the hourly silence check now reads the live ch3 uploads (3 quota units) instead of judging a 3x/day market snapshot against now(); the snapshot fallback measures from its own capture time and reports an old reading as a MED blind spot"
+  },
+  "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)": {
+   "id": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-15T00:32:49+00:00",
+   "last_seen": "2026-12-15T00:32:49+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-15T00:32:50+00:00",
+     "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives.",
+     "metric": "before=6-unused-of-20-gate-refused after=32-new-unused-per-fill-11-spent-dropped",
+     "verify": "python3 -c \"import importlib.util,sys;spec=importlib.util.spec_from_file_location('t','music938-1/tests/run.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.test_picture_fill_counts_only_new_pictures();m.test_picture_library_is_4k();print('checks',m.PASS,'fail',m.FAIL);sys.exit(1 if m.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "checks 12 fail 0"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-15T00:32:50+00:00",
+   "metric": "before=6-unused-of-20-gate-refused after=32-new-unused-per-fill-11-spent-dropped",
+   "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives."
+  },
+  "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)": {
+   "id": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-15T08:16:47+00:00",
+   "last_seen": "2026-12-16T02:44:46+00:00",
+   "seen": 1,
+   "reopened": 1,
+   "attempts": [
+    {
+     "at": "2026-12-15T08:16:51+00:00",
+     "change": "bank_publish treated a channel refusing a clip as a rail failure: youtube rc6/ALREADY_PUBLISHED and tiktok post_video None were recorded FAILED, so the same clip stayed pending and the rail went red on every tick for 4 days (runs 49011415917, 49144908289, 49376927065). It also asked the chorus ledger without a channel and counted a token-only TikTok as a channel that could post, so 21 of 38 pending clips could never clear. Now: rc6/ALREADY_PUBLISHED is ok+already, post_video None is a channel-level skip, tiktok_api.can_publish() answers whether this process can actually post, chorus blocking is per channel, and the planner records a clip no live channel can take and moves on.",
+     "metric": "before=bank rail red 4 days on one clip, 21 of 38 pending clips unpublishable after=0 clips with an unexplained failure, queue advanced past the blocked ones, bank-song-47 published to facebook 1717281719804278",
+     "verify": "python3 -c \"import sys; sys.path[:0]=[\\\"music938-1/tests\\\",\\\"ops\\\",\\\"music938-1/scripts\\\"]; sys.argv=[\\\"run.py\\\"]; import run; run.test_bank_publish_is_not_red_for_what_a_channel_refuses(); run.test_bank_publish_advances_past_a_chorus_it_cannot_post(); run.test_clip_lane_is_its_own_job(); print(run.PASS, run.FAIL); sys.exit(1 if run.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "84 0"
+     ]
+    },
+    {
+     "at": "2026-12-16T02:44:54+00:00",
+     "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes.",
+     "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
+     "verify": "python3 -c \"import importlib.util,sys;spec=importlib.util.spec_from_file_location('t','music938-1/tests/run.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.test_bank_thumb_comes_from_a_frame_that_passes_the_floor();print('checks',m.PASS,'fail',m.FAIL);sys.exit(1 if m.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "checks 3 fail 0"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-16T02:44:54+00:00",
+   "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
+   "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes.",
+   "reopened_at": "2026-12-16T02:44:46+00:00"
   }
  },
  "closed": [
@@ -217,6 +329,60 @@
    "at": "2026-12-03T09:24:14+00:00",
    "metric": "before=44 after=0",
    "change": "audited 43 no-id rows against 62 live ch3 uploads: backfilled 4 live song rows (K7NjtW5YrzE/_MntwwVwBhU/0odhiX5ZS94/mdnRFGciK9w), retired 32 deleted Shorts/duplicates; heartbeat._unconfirmed_rows now skips done/retired/duplicate rows"
+  },
+  {
+   "id": "silence:no-publish",
+   "at": "2026-12-03T18:56:19+00:00",
+   "metric": "before=29h-silent-false-alarm after=0-silence-findings newest=2026-12-03T12:59:46Z",
+   "change": "the hourly silence check now reads the live ch3 uploads (3 quota units) instead of judging a 3x/day market snapshot against now(); the snapshot fallback measures from its own capture time and reports an old reading as a MED blind spot"
+  },
+  {
+   "id": "board-dark",
+   "at": "2026-12-15T00:09:47+00:00",
+   "metric": "before=49/50 watchdog gaps paged as a dark board (2.0h window) after=0/50 (24.0h window; worst measured gap 19.64h)",
+   "change": "heartbeat.BOARD_GAP_H 2.0h -> 24.0h (and the watchdog's own EXPECTED window 14h -> 24h, and brief.py now reads the same constant) because GitHub delivers the hourly watchdog every ~10h; measured 50 runs: median 9.75h, mean 10.6h, max 19.64h, so the 2h window paged on 49 of 50 gaps and held the board permanently red"
+  },
+  {
+   "id": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
+   "at": "2026-12-15T00:32:50+00:00",
+   "metric": "before=6-unused-of-20-gate-refused after=32-new-unused-per-fill-11-spent-dropped",
+   "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives."
+  },
+  {
+   "id": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
+   "at": "2026-12-15T08:16:51+00:00",
+   "metric": "before=bank rail red 4 days on one clip, 21 of 38 pending clips unpublishable after=0 clips with an unexplained failure, queue advanced past the blocked ones, bank-song-47 published to facebook 1717281719804278",
+   "change": "bank_publish treated a channel refusing a clip as a rail failure: youtube rc6/ALREADY_PUBLISHED and tiktok post_video None were recorded FAILED, so the same clip stayed pending and the rail went red on every tick for 4 days (runs 49011415917, 49144908289, 49376927065). It also asked the chorus ledger without a channel and counted a token-only TikTok as a channel that could post, so 21 of 38 pending clips could never clear. Now: rc6/ALREADY_PUBLISHED is ok+already, post_video None is a channel-level skip, tiktok_api.can_publish() answers whether this process can actually post, chorus blocking is per channel, and the planner records a clip no live channel can take and moves on."
+  },
+  {
+   "id": "board-dark",
+   "at": "2026-12-15T11:22:21+00:00",
+   "metric": "before=board-dark ordered 66 of 205 wakes, again at 03:23Z after its 00:09Z verification after=board_gap_h=10.81 with no dark-board alert, board-dark not a candidate, 0 candidates from an all-verified ledger",
+   "change": "ops/brain.py candidates() ranked verified gaps by their lifetime seen count, so board-dark (seen 26) sat at the front of every wake forever and was ordered 66 of 205 wakes, including at 03:23Z after its 00:09Z verification. A verified gap now needs evidence newer than its own verification, or a proof older than RECHECK_DAYS (14d), to be ordered again, and verified gaps rank oldest-proof-first so a passing recheck moves to the back. The wake workflow folds self_dev.py --scan into the ledger before choosing, so the queue cannot go blind."
+  },
+  {
+   "id": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
+   "at": "2026-12-16T02:25:00+00:00",
+   "metric": "before=run 49693297417 rendered 0 MV and died on FileNotFoundError lyrics/release.txt; has_mv() was disk-only on a fresh runner so the plan never advanced past the first songs after=dispatch 49694483477 green: plan 14-phleng-klom-khong-mae, mv-14-phleng-klom-khong-mae-full.mp4 2160x3840 211.1s 22 shots, clip floor ok, pushed to media-938 (518 MB), posted to ch3, picture ledger stamped",
+   "change": "The MV rail's song plan was captured from stdout (`SLUGS=$(python3 ...)`) and release._release_asset_names() printed its 'release listing unavailable ... using disk only' fallback on **stdout**. The Render step carried no AX_GH_TOKEN, so the media listing went out unauthenticated and hit GitHub's 60 req/hour per-IP budget; the note became the first slug ('release'), make_music_video tried to load lyrics/release.txt and the day produced no MV. Fixed in three layers: the diagnostics in _release_asset_names() and merge_ledger() go to stderr; the rail writes its plan to $RUNNER_TEMP/mv-plan.txt and reads it with `SLUGS=$(cat \"$PLAN\")` so no stray print can become a slug; the Render step gets AX_GH_TOKEN (has_mv() and the live ledger are API reads) and a planned slug must have a lyric file. test_mv_plan_is_data_not_logs pins all of it. The watchdog entry clears on the next scheduled run (05:40Z), which is the only event check_rails counts."
+  },
+  {
+   "id": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
+   "at": "2026-12-16T02:44:54+00:00",
+   "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
+   "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes."
+  },
+  {
+   "id": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
+   "at": "2026-12-16T04:18:20+00:00",
+   "metric": "before=run 49674872684 (schedule) youtube FAILED thumbnail; dispatch 49716478854 would have been the proof after=dispatch 49716478854 green, youtube posted SeKJkt-MQsE, ledger bank-song-59 youtube ok",
+   "change": "End-to-end proof on the real rail, after the frame-choice fix: dispatched the bank rail for the exact clip that failed (bank-song-59-khon-thi-yang-wai-bangkok-night.mp4) and it went green in 58 s — 'youtube posted SeKJkt-MQsE', 'facebook already done', tiktok still skipped as an unaudited app. The ledger (bank-publish-state.json) records youtube ok id SeKJkt-MQsE. The 03:25Z scheduled tick did not fire at all (checked to 04:20Z, other scheduled rails fired at 03:38/03:42/03:50), so the watchdog's newest-schedule record still points at the 23:33Z failure until the next scheduled tick runs green — a scheduler delay, not a code path."
+  },
+  {
+   "id": "rails:failed:AX YouTube Audit (weekly)",
+   "at": "2026-12-16T04:25:02+00:00",
+   "metric": "before=run 49703821624 exit 1, KeyError: 'items' from yt_auth.uploads_playlist (channels.list answered 403 quotaExceeded); weekly cron fired 12.2/19.7/20.8 h late after=the same command prints 'channels HTTP 403 quotaExceeded' plus which pool and which hour; cron is daily 08:50Z with an idempotent ISO-week guard, so a missed or late tick retries the next day; 13 checks in test_the_weekly_audit_reads_a_fresh_quota_pool, 122 targeted checks green",
+   "change": "Cause read from the artifact: the job died on KeyError: 'items' because channels.list answered 403 quotaExceeded - the shared 10,000-unit pool for the Pacific day was already spent (the 03:38Z release run hit the same 403 and fell back to the RSS feed). Three fixes, each pinned by a test: (1) ops/yt_auth.py grew ApiError/QuotaError plus _raise_for(), so uploads_playlist, all_upload_ids, cmd_whoami and apply_monetize.upload_ids name the API reason instead of indexing a missing key; (2) ops/yt_audit.py turns a spent pool into a message naming the pool and the hour, and gained --weekly, which exits before any API call when ops/audits already holds a report for the current ISO week; (3) the rail's cron moved off the pool-day tail AND off a weekly tick: `0 7 * * 2` produced runs at 12-02T03:46Z (20.8 h late), 12-08T19:11Z (12.2 h late) and 12-16T02:42Z (19.7 h late) while the hourly rails fired on time, so one late tick cost a whole week. It is now `50 8 * * *`: every day at 08:50Z (00:50 PST / 01:50 PDT, just after the Pacific reset), and the week guard keeps it to one report per ISO week - six ticks in seven spend zero units. A tick that still meets a spent pool is red with the cause named and the next day retries. aeris938-2/scripts/live_audit.py catches the new QuotaError; test_read_live_distinguishes_a_bug_from_a_quota covers the upload walk. Next scheduled tick (2026-12-17T08:50Z) writes this week's report and turns the record green. Left for the next wake, with evidence: yt_quota.py prices videos.insert at 0 on the claim that uploads have a separate bucket, while ax-music-release.yml says the opposite and Google's cost table puts videos.insert at 1600 units from the same pool - the ledger read 0 used for the very day the API answered quotaExceeded, so reserve() can never refuse and no read-only rail is safe late in the day. Pricing it correctly is a publishing-path change and needs its own wake."
   }
  ]
 }

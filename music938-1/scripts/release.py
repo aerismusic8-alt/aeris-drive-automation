@@ -257,11 +257,18 @@ def all_slugs() -> list[str]:
 
 
 def _release_asset_names() -> set:
-    """Names of the media on the release, or empty if it cannot be read."""
+    """Names of the media on the release, or empty if it cannot be read.
+
+    The diagnostic goes to **stderr**, never stdout. `ax-music-mv.yml` builds its
+    song plan with `SLUGS=$(python3 ...)`, so a line on stdout becomes a "song":
+    on 2026-12-16 the unauthenticated listing hit GitHub's rate limit, this note
+    became the first slug, and the rail tried to render `lyrics/release.txt`.
+    """
     try:
         return set(_media_assets().keys())
     except Exception as exc:  # offline, bad token: fall back to what is on disk
-        print(f"release listing unavailable ({type(exc).__name__}); using disk only")
+        print(f"release listing unavailable ({type(exc).__name__}); using disk only",
+              file=sys.stderr)
         return set()
 
 
@@ -442,7 +449,8 @@ def merge_ledger(state: dict) -> dict:
             seen.add(key(r))
             added += 1
     if added:
-        print(f"[i] merged {added} release(s) from the live ledger on main")
+        print(f"[i] merged {added} release(s) from the live ledger on main",
+              file=sys.stderr)
     for k, v in (live.get("playlists") or {}).items():
         state.setdefault("playlists", {}).setdefault(k, v)
     return state

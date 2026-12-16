@@ -70,6 +70,48 @@ def access_token(ch, timeout=60):
     return body["access_token"]
 
 
+class ApiError(RuntimeError):
+    """A YouTube Data API call that did not answer 200.
+
+    The API reports its failures in the body, not the status line alone, and a
+    403 body has no `items` key. Indexing the body directly turned every one of
+    them into a bare `KeyError: 'items'`, which reads like a bug in our code and
+    hides the one thing worth knowing: which limit was hit.
+    """
+
+    def __init__(self, path: str, status: int, body: dict):
+        self.path, self.status, self.body = path, status, body
+        error = body.get("error") if isinstance(body, dict) else None
+        self.reason = ""
+        if isinstance(error, dict):
+            errors = error.get("errors") or []
+            if errors and isinstance(errors[0], dict):
+                self.reason = errors[0].get("reason", "") or ""
+            message = error.get("message", "")
+        else:
+            message = str(body)[:200]
+        super().__init__(f"{path} HTTP {status} {self.reason or message}".strip())
+
+
+class QuotaError(ApiError):
+    """The shared 10,000-unit pool for this Pacific day is spent.
+
+    `videos.list`, `channels.list`, `thumbnails.set` and `videos.insert` all draw
+    on that one pool, so it is spent by the day's publishing long before the day
+    ends. A caller that reads late in the Pacific day gets this, not a bug.
+    """
+
+
+def _raise_for(path: str, status: int, body: dict) -> None:
+    if status == 403 and isinstance(body, dict):
+        error = body.get("error") or {}
+        errors = error.get("errors") or []
+        reason = errors[0].get("reason", "") if errors and isinstance(errors[0], dict) else ""
+        if reason == "quotaExceeded":
+            raise QuotaError(path, status, body)
+    raise ApiError(path, status, body)
+
+
 def api_get(path, token, **params):
     url = f"{API}/{path}"
     if params:
@@ -130,7 +172,13 @@ def api_request(path, token, payload, method="PUT", **params):
 
 def uploads_playlist(token):
     st, body = api_get("channels", token, part="contentDetails", mine="true")
-    return body["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    if st != 200:
+        _raise_for("channels", st, body)
+    items = body.get("items") or []
+    if not items:
+        raise ApiError("channels", st, {"error": {
+            "message": "channels.list returned no items for this token"}})
+    return items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
 
 
 def all_upload_ids(token, cap=500):
@@ -139,6 +187,8 @@ def all_upload_ids(token, cap=500):
     while len(ids) < cap:
         st, body = api_get("playlistItems", token, part="contentDetails",
                            playlistId=pl, maxResults=50, **({"pageToken": page} if page else {}))
+        if st != 200:
+            _raise_for("playlistItems", st, body)
         ids += [i["contentDetails"]["videoId"] for i in body.get("items", [])]
         page = body.get("nextPageToken")
         if not page:
@@ -154,11 +204,17 @@ def cmd_whoami(args):
         try:
             tok = access_token(ch)
             st, body = api_get("channels", tok, part="snippet,statistics", mine="true")
-            it = body["items"][0]
+            if st != 200:
+                _raise_for("channels", st, body)
+            items = body.get("items") or []
+            if not items:
+                raise ApiError("channels", st, {"error": {
+                    "message": "no channel on this token's account"}})
+            it = items[0]
             s = it["statistics"]
             print(f"{ch} {it['id']} {it['snippet']['title']!r} "
                   f"subs={s.get('subscriberCount')} videos={s.get('videoCount')}")
-        except SystemExit as e:
+        except (SystemExit, ApiError) as e:
             print(f"{ch} ERROR {e}")
 
 

@@ -60,10 +60,12 @@ API = "https://api.github.com"
 # The windows are deliberately loose. GitHub delivers a scheduled workflow on a
 # public repo best-effort, and in practice an hourly cron here lands every ~6-7
 # hours under load (measured 2026-11-03: the hourly watchdog ran at 23:53 and
-# 06:48). A tight window would just page on the throttling. These catch a rail
-# that has genuinely stopped, not one that is merely late.
+# 06:48; re-measured 2026-12-14 over 50 runs: median 9.75 h, max 19.64 h, so the
+# watchdog's own window is a day). A tight window would just page on the
+# throttling. These catch a rail that has genuinely stopped, not one that is
+# merely late.
 EXPECTED = {
-    "AX Rail Watchdog": 14,
+    "AX Rail Watchdog": 24,
     "AX Music Crosspost (FB Reels + TikTok)": 16,
     "AX Roblox Live State": 16,
     "AX Music Daily Release (Actions fallback)": 40,
@@ -76,6 +78,15 @@ CRON_RAILS = {
     "AX Rail Watchdog",
     "AX Music Crosspost (FB Reels + TikTok)",
     "AX Roblox Live State",
+    "AX Music Daily Release (Actions fallback)",
+    "AX Music Daily Dashboard",
+}
+
+# A rail switched off by hand is silent by design; these four are not allowed to
+# be, because nothing else watches the channel, the queue or the board.
+MUST_BE_ACTIVE = {
+    "AX Rail Watchdog",
+    "AX Music Crosspost (FB Reels + TikTok)",
     "AX Music Daily Release (Actions fallback)",
     "AX Music Daily Dashboard",
 }
@@ -186,9 +197,23 @@ def _unconfirmed_rows(rows: list[dict] | None = None) -> list[str]:
 
 BOARD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
                       "data", "heartbeat.json")
-# The board is meant to be written hourly. Twice that is the point at which a
-# missing file stops being "a late run" and starts being "the monitor is off".
-BOARD_GAP_H = 2.0
+# The board's writer is the AX Rail Watchdog cron, and GitHub delivers a
+# scheduled workflow best-effort: measured over 50 watchdog runs
+# (2026-11-30..2026-12-14) the gap between runs is median 9.75 h, mean 10.6 h,
+# max 19.64 h — against a nominal hourly cron. So the board's age cannot be
+# judged against the cron string. A 2 h window flagged 49 of those 50 gaps,
+# which held the board permanently red and reopened `board-dark` 26 times. A
+# whole day is the honest line: past 24 h at least two scheduled slots were
+# lost, or the runner wrote the board and the commit step dropped it — the
+# 2026-12-03 fault, which is the failure this check exists to catch.
+BOARD_GAP_H = 24.0
+
+
+def board_gap_alert(gap_h: float | None) -> str | None:
+    """The alert for a board nobody rewrote, or None when its silence is normal."""
+    if gap_h is not None and gap_h > BOARD_GAP_H:
+        return f"heartbeat: the board itself was dark for {gap_h}h"
+    return None
 
 
 def _previous_checked_at() -> str:
@@ -214,9 +239,11 @@ def collect() -> dict:
     # Workflow creation dates, so a just-shipped rail is not flagged for a cron
     # that has simply not had its first slot yet.
     wf_created: dict[str, str] = {}
+    wf_state: dict[str, str] = {}
     try:
         for w in _get(f"{API}/repos/{REPO}/actions/workflows?per_page=100").get("workflows", []):
             wf_created[w["name"]] = w.get("created_at", "")
+            wf_state[w["name"]] = w.get("state", "active")
     except Exception:
         pass
 
@@ -228,12 +255,23 @@ def collect() -> dict:
         if last_at:
             age = now - datetime.fromisoformat(last_at.replace("Z", "+00:00"))
             fresh = age <= timedelta(hours=max_age_h)
+        # A rail switched off in the Actions UI is a decision, not a fault: on
+        # 2026-12-05 the board spent days paging about "AX Roblox Live State:
+        # cron has never fired" for a goal K parked, while AX Token Heartbeat sat
+        # disabled and silent. Read the state, record it, and alert only when a
+        # rail that must be live is off.
+        paused = wf_state.get(name) == "disabled_manually"
         rails[name] = {
             "last_at": last_at,
             "last_conclusion": (last or {}).get("conclusion"),
             "fresh": fresh,
             "max_age_h": max_age_h,
+            "paused": paused,
         }
+        if paused:
+            if name in MUST_BE_ACTIVE:
+                alerts.append(f"{name}: switched off, but this rail must be live")
+            continue
         # A rail can look healthy while its cron never fires at all: the manual
         # runs are green, so nothing is red, yet the schedule is dead. That is
         # how AX Music Daily Release behaved — only workflow_dispatch runs ever
@@ -273,8 +311,8 @@ def collect() -> dict:
     # The board is the one thing that says "everything else is awake", so its own
     # silence is the worst failure it can have: on 2026-12-03 the committed file
     # was a month old and still said `ok: true`, because the runner wrote it but
-    # never committed it. A gap wider than two cron intervals is an alert in its
-    # own right, not a footnote.
+    # never committed it. That is still an alert in its own right — measured
+    # against the cadence its writer actually achieves, not its cron string.
     prev = _previous_checked_at()
     gap_h = None
     if prev:
@@ -283,8 +321,9 @@ def collect() -> dict:
                 prev.replace("Z", "+00:00"))).total_seconds() / 3600, 2)
         except ValueError:
             gap_h = None
-    if gap_h is not None and gap_h > BOARD_GAP_H:
-        alerts.append(f"heartbeat: the board itself was dark for {gap_h}h")
+    gap_alert = board_gap_alert(gap_h)
+    if gap_alert:
+        alerts.append(gap_alert)
 
     pending = _pending_repairs()
     if pending:
@@ -329,7 +368,7 @@ def main() -> int:
     if heal and report.get("rails"):
         healed = []
         for name, info in report["rails"].items():
-            if info.get("fresh") or name not in FILES:
+            if info.get("fresh") or name not in FILES or info.get("paused"):
                 continue
             if _dispatch(FILES[name]):
                 healed.append(name)
@@ -342,7 +381,7 @@ def main() -> int:
         f.write("\n")
 
     if report.get("ok"):
-        print("ALL GREEN —", ", ".join(f"{k}:{v['last_conclusion']}" for k, v in report.get("rails", {}).items()))
+        print("ALL GREEN —", ", ".join(f"{k}:{v.get('last_conclusion')}" for k, v in report.get("rails", {}).items()))
     else:
         print("PROBLEMS:")
         for a in report.get("alerts", []):

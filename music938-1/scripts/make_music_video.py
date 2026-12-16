@@ -94,6 +94,18 @@ MOVES: dict[str, str] = {
              "crop={w}:{h}:x='(iw-{w})/2':y='(ih-{h})/2',"
              "zoompan=z='min(1+{zr}*on/{n},{zmax})':d=1:"
              "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={w}x{h}:fps={fps}"),
+    # A card (cover art, story poster) has its title baked into the pixels, so it
+    # must never be cropped: a 16:9 card cropped into a 9:16 frame loses both ends
+    # of the title — seen on mv-01, where "คนดีที่จากไป" was cut at the edges. Fit
+    # it whole over a blurred fill of itself, with the same slow zoom as the rest
+    # so the shot is not a frozen still.
+    "fit": ("split[a][b];"
+            "[a]scale={w}:{h}:force_original_aspect_ratio=increase,"
+            "crop={w}:{h},gblur=sigma=30,eq=brightness=-0.12[bg];"
+            "[b]scale={w}:{h}:force_original_aspect_ratio=decrease[fg];"
+            "[bg][fg]overlay=(W-w)/2:(H-h)/2,"
+            "zoompan=z='min(1+{zr}*on/{n},{zmax})':d=1:"
+            "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={w}x{h}:fps={fps}"),
     "pull": ("scale={ow}:{oh}:force_original_aspect_ratio=increase,"
              "crop={w}:{h}:x='(iw-{w})/2':y='(ih-{h})/2',"
              "zoompan=z='max({zmax}-{zr}*on/{n},1.0)':d=1:"
@@ -258,8 +270,11 @@ def library_scenes(slug: str, want: int, log=print) -> list[Path]:
     for r in mine[:want]:
         r["uses"] = (r.get("uses") or 0) + 1
     if picked:
+        # `present` is the spent-filtered view, so writing it back would drop
+        # every picture another MV has used from the catalogue for good
+        # (measured 2026-12-05: 104 stills on disk, 84 in the index).
         try:
-            idx.write_text(json.dumps({"images": present}, ensure_ascii=False, indent=1))
+            idx.write_text(json.dumps({"images": rows}, ensure_ascii=False, indent=1))
         except OSError:
             pass
         log(f"  [mv] {len(picked)} scene(s) from the 4K library ({theme})")
@@ -399,9 +414,14 @@ def build(slug: str, *, seconds: float | None = None, full: bool = False,
           ffmpeg: str = "ffmpeg", force_scenes: bool = False,
           equalizer: bool = False, palette: str | None = None,
           start: float | None = None) -> dict:
-    song = SONGS / f"song-{slug}.mp3"
+    # The lossless master when the renderer left one behind: an MV muxed from a
+    # 192 kbps MP3 inherits its 16 kHz ceiling, which is exactly the "4K sound"
+    # K ruled out. Fall back to the MP3 only when no WAV exists.
+    song = SONGS / f"song-{slug}.wav"
     if not song.exists():
-        raise SystemExit(f"no song: {song}")
+        song = SONGS / f"song-{slug}.mp3"
+    if not song.exists():
+        raise SystemExit(f"no song: {SONGS}/song-{slug}.[wav|mp3]")
     # An MV is a publish, so the genre rule applies. It is asked of the
     # compass, which is the one place that answers it.
     sys.path.insert(0, str(ROOT.parent / "ops"))
@@ -450,9 +470,11 @@ def build(slug: str, *, seconds: float | None = None, full: bool = False,
             except Exception as e:  # noqa: BLE001 - a missing scene must not kill the video
                 print(f"  scene {name} unavailable: {type(e).__name__}: {str(e)[:100]}",
                       file=sys.stderr)
+    cards: set[Path] = set()
     for p in (COVERS / f"cover-{slug}.jpg", STORIES / f"story-{slug}.jpg"):
         if p.exists():
             sources.append(p)
+            cards.add(p)
     if not sources:
         raise SystemExit(f"no art at all for {slug}")
 
@@ -490,7 +512,7 @@ def build(slug: str, *, seconds: float | None = None, full: bool = False,
 
     for i in range(n_shots):
         src = sources[i]
-        move = MOVE_ORDER[i % len(MOVE_ORDER)]
+        move = "fit" if src in cards else MOVE_ORDER[i % len(MOVE_ORDER)]
         out = WORK / f"shot-{slug}-{i:02d}.mp4"
         render_shot(src, move, shot, out, ffmpeg=ffmpeg)
         shots.append(out)
@@ -598,8 +620,8 @@ def main() -> int:
     ap.add_argument("--palette", help="equalizer palette; default is this MV's own")
     ap.add_argument("--eq", action="store_true",
                     help="draw the equalizer from the song instead of the wave bar")
-    ap.add_argument("--height", type=int, default=1920,
-                    help="output height; 3840 for a 4K vertical MV (default 1920)")
+    ap.add_argument("--height", type=int, default=3840,
+                    help="output height; 3840 is the 4K floor K set (2026-12-05)")
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args()
 

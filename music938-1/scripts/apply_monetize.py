@@ -34,18 +34,26 @@ MAX_DESC = 4900
 
 
 def upload_ids(token: str) -> list[str]:
-    _, ch = yt_auth._request(
+    st, ch = yt_auth._request(
         f"https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id={CHANNEL_ID}",
         headers={"Authorization": f"Bearer {token}"})
-    uploads = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    if st != 200:
+        yt_auth._raise_for("channels", st, ch)
+    items = ch.get("items") or []
+    if not items:
+        raise yt_auth.ApiError("channels", st, {"error": {
+            "message": f"channel {CHANNEL_ID} returned no items"}})
+    uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
     ids, page = [], None
     while True:
         url = ("https://www.googleapis.com/youtube/v3/playlistItems"
                f"?part=snippet&playlistId={uploads}&maxResults=50")
         if page:
             url += f"&pageToken={page}"
-        _, pl = yt_auth._request(url, headers={"Authorization": f"Bearer {token}"})
-        ids += [i["snippet"]["resourceId"]["videoId"] for i in pl["items"]]
+        st, pl = yt_auth._request(url, headers={"Authorization": f"Bearer {token}"})
+        if st != 200:
+            yt_auth._raise_for("playlistItems", st, pl)
+        ids += [i["snippet"]["resourceId"]["videoId"] for i in pl.get("items", [])]
         page = pl.get("nextPageToken")
         if not page:
             return ids

@@ -32,6 +32,7 @@ SECTIONS = ("verse", "chorus", "bridge")
 # Loudness target for the finished song. -14 LUFS is the streaming norm and sits
 # above the -17 used for the narration pipeline, because a song is not competing
 # with speech.
+MONO_MIN_CORR = 0.2   # below this a mix thins out on a mono speaker
 TARGET_LUFS = -14.0
 # The karaoke backing sits this far under the song, so a singer's voice has room.
 KARAOKE_OFFSET_DB = 3.0
@@ -141,6 +142,13 @@ def pitched(syllable: str, semitones: float, target_s: float) -> np.ndarray:
 # --- song assembly ---------------------------------------------------------
 
 def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> dict:
+    # A machine that cannot sing must not render a song at all. Without this the
+    # per-syllable failure below is swallowed and the master is written as the
+    # backing alone — nine did, and six reached a compilation album.
+    ok, why = tts.available()
+    if not ok:
+        raise SystemExit(f"{lyric_path.stem}: REFUSED before rendering — {why}")
+
     meta = parse_lyrics(lyric_path)
     slug = lyric_path.stem
     key = meta.get("key", "Am")
@@ -220,6 +228,23 @@ def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> 
                                  "start": round(line_start, 3),
                                  "end": round(cursor, 3), "tokens": tok_rows})
 
+    # A silent vocal must never reach a master. Each syllable's synthesis is
+    # wrapped in `except Exception` (a missing Piper model, a bad phoneme), so a
+    # total failure used to be swallowed one note at a time and the song shipped
+    # as an instrumental — nine masters did, and six of them went out inside a
+    # compilation album before anyone heard it (K, 2026-12-03).
+    sung = [t for ln in timing_lines for t in ln["tokens"] if not t["space"]]
+    voiced = [t for t in sung if t["rms"] > 0.0]
+    vocal_rms = float(np.sqrt((vocal.astype(np.float64) ** 2).mean()))
+    if not sung:
+        raise SystemExit(f"{slug}: the lyric produced no notes — nothing to sing")
+    if vocal_rms < 1e-4 or len(voiced) < 0.5 * len(sung):
+        raise SystemExit(
+            f"{slug}: REFUSED — the vocal did not render "
+            f"({len(voiced)}/{len(sung)} syllables voiced, rms {vocal_rms:.2e}).\n"
+            "  A song without its voice is an instrumental, not a song. Fix the "
+            "TTS (Piper voice/model present?) and render again.")
+
     # --- backing ---
     backing = _backing(sections, chords, spb, total, mood, rng)
 
@@ -276,8 +301,35 @@ def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> 
     kara_mp3 = common.LIBRARY / "songs" / f"karaoke-{slug}.mp3"
     km = _measure_loudnorm(inst_wav, target=kara_target)
     _apply_loudnorm(inst_wav, kara_wav, km, target=kara_target)
-    common.ffmpeg(["-i", str(song_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(song_mp3)])
-    common.ffmpeg(["-i", str(kara_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(kara_mp3)])
+    # 320 kbps, not 192: a 192k encode lowpasses at 16 kHz (measured on the whole
+    # library, 2026-12-05 — energy above 16 kHz was digital silence), so every MV
+    # and Short muxed from it was capped there. 320k keeps the band to ~20 kHz.
+    # A phone speaker plays the mono sum. Measured on the library (2026-12-05),
+    # 16 of 92 masters sat at -0.11..0.07 correlation and song-57 lost 3.4 dB in
+    # mono; this path builds a dual-mono mix, so the guard is the tripwire for
+    # any future widening stage rather than a check on today's output.
+    corr = audio.mono_correlation(np.asarray(mix, dtype=np.float32))
+    if corr < MONO_MIN_CORR:
+        raise SystemExit(
+            f"mix cancels in mono: L/R correlation {corr:.2f} (need >= "
+            f"{MONO_MIN_CORR}). Narrow the stereo width before rendering {slug}.")
+    print(f"  mono correlation {corr:.2f}")
+    common.ffmpeg(["-i", str(song_wav), "-c:a", "libmp3lame", "-b:a", "320k", str(song_mp3)])
+    common.ffmpeg(["-i", str(kara_wav), "-c:a", "libmp3lame", "-b:a", "320k", str(kara_mp3)])
+
+    # Last line of defence: listen to the two files that were just written. The
+    # karaoke is this same backing with the voice removed, so a master that
+    # matches it has no voice in it, whatever the code above believes.
+    sys.path.insert(0, str(common.ROOT / "ops"))
+    import vocal_gate  # noqa: PLC0415
+
+    twin = vocal_gate.twin_correlation(song_mp3)
+    if twin is not None and twin > vocal_gate.LIMITS["twin_max"]:
+        for leftover in (song_mp3, kara_mp3, song_wav, kara_wav):
+            Path(leftover).unlink(missing_ok=True)
+        raise SystemExit(
+            f"{slug}: REFUSED — the written master is the karaoke "
+            f"(correlation {twin:.3f}); it has no voice. Nothing was kept.")
 
     timing = {
         "slug": slug, "title": title, "subtitle": subtitle, "key": key, "mood": mood,
@@ -301,6 +353,8 @@ def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> 
         "mood": mood, "tempo": tempo, "voice": voice,
         "integrated_lufs": common.integrated_lufs(song_mp3),
         "source": "offline-engine", "seed": seed,
+        "vocal_rms": round(vocal_rms, 6),
+        "syllables_sung": len(voiced), "syllables": len(sung),
         "karaoke_file": str(kara_mp3.relative_to(common.ROOT)),
         "cover_file": str(cover.relative_to(common.ROOT)) if cover else None,
     }

@@ -1189,6 +1189,58 @@ def test_picture_library_is_4k() -> None:
           ga.SIZES["print"][0] >= 3840, f"print={ga.SIZES['print']}")
 
 
+def test_picture_fill_counts_only_new_pictures() -> None:
+    """A fill must add pictures no MV has used — not re-buy the same bytes.
+
+    The defect this pins (2026-12-15): `from_commons` counted every download as
+    new and only deduped by title inside one call, so a fill re-downloaded files
+    earlier MVs had already stamped. Measured on the live ledger: 5 of 8 fresh
+    downloads were already spent, the rail reported "+10 still(s)", the MV gate
+    then saw 6 unused and refused the render. Names prove nothing, so the
+    decision is made on the bytes.
+    """
+    section("picture fill counts only new pictures")
+    import hashlib
+    import importlib.util
+    import tempfile
+
+    ops = ROOT.parent / "ops"
+    spec = importlib.util.spec_from_file_location("picture_library", ops / "picture_library.py")
+    pl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pl)
+
+    with tempfile.TemporaryDirectory() as td:
+        a = Path(td) / "s000.jpg"
+        b = Path(td) / "s001.jpg"       # same bytes, different name
+        c = Path(td) / "s002.jpg"
+        a.write_bytes(b"picture-bytes-A")
+        b.write_bytes(b"picture-bytes-A")
+        c.write_bytes(b"picture-bytes-B")
+        digest_a = hashlib.sha1(b"picture-bytes-A").hexdigest()
+
+        check("a picture an MV already used is never new",
+              pl.fresh_content(a, {digest_a}, set()) is None)
+        taken: set[str] = set()
+        got = pl.fresh_content(a, set(), taken)
+        check("a picture no MV used is new", got == digest_a)
+        taken.add(got)
+        check("a renamed copy of the same bytes is not new",
+              pl.fresh_content(b, set(), taken) is None)
+        check("different bytes are new",
+              pl.fresh_content(c, set(), taken) is not None)
+
+    # The rail must ask for at least what the run spends: an MV holds ~12
+    # pictures and no picture may be reused, so a quota below that starves the
+    # gate no matter how honest the fill is.
+    wf = (ROOT.parent / ".github" / "workflows" / "ax-music-mv.yml").read_text(encoding="utf-8")
+    fill_line = next((ln for ln in wf.splitlines() if "picture_library.py fill" in ln), "")
+    check("the MV rail asks the fill for what its MVs spend",
+          '--want "$want"' in fill_line and "want=$(( ${COUNT" in wf,
+          f"fill line: {fill_line.strip()}")
+    check("the fill passes the spent set to the downloader",
+          "spent=spent" in (ops / "picture_library.py").read_text(encoding="utf-8"))
+
+
 def test_image_bank_harvest_is_bounded() -> None:
     """Six image-bank runs spent the full 120-minute cap and committed nothing.
 
@@ -1809,6 +1861,105 @@ def test_yt_audit_reads_the_features_it_can_change() -> None:
           "vid or 'x'" in src)
 
 
+def test_the_weekly_audit_reads_a_fresh_quota_pool() -> None:
+    """A read-only weekly audit must not read the pool in its last hour.
+
+    2026-12-16: `AX YouTube Audit (weekly)` died on `KeyError: 'items'` at 07:00
+    UTC (23:00 PST). `channels.list` had answered 403 `quotaExceeded`, because the
+    shared 10,000-unit pool is spent by the day's uploads and thumbnail repairs
+    and 23:00 is the last hour of the Pacific quota day — the release rail hit
+    the same 403 an hour later. Two things were wrong, and both are pinned here:
+    the hour the audit reads, and the fact that a spent pool looked like a bug in
+    our own code instead of like a quota.
+    """
+    section("the weekly audit reads a fresh quota pool")
+    wf = ROOT.parent / ".github" / "workflows" / "ax-yt-audit-weekly.yml"
+    src = wf.read_text(encoding="utf-8")
+    crons = [ln.split(":", 1)[1].strip().strip("'\"")
+             for ln in src.splitlines() if ln.strip().startswith("- cron:")]
+    check("the audit still runs on a schedule", bool(crons), str(crons))
+    if not crons:
+        return
+    hour = int(crons[0].split()[1])
+    # The pool resets at Pacific midnight: 08:00 UTC in PST, 07:00 UTC in PDT. A
+    # reading before 08:00 UTC can land in the previous, spent day.
+    check("the audit reads after the Pacific reset", hour >= 8, crons[0])
+    # By mid-day the day's uploads (1600 units each) and thumbnail repairs (50
+    # each) have taken the pool; the audit needs the morning.
+    check("the audit does not read in the tail of the pool day", hour < 12, crons[0])
+    # A weekly cron is not fired on time on this repo: `0 7 * * 2` produced runs
+    # 12.2, 19.7 and 20.8 hours late while the hourly rails fired on time. One
+    # late tick used to cost a whole week, so the cron is daily and the script's
+    # week guard keeps it to one report per ISO week.
+    check("the audit retries every day, not once a week",
+          crons[0].split()[2] == "*", crons[0])
+    check("the rail runs the idempotent weekly guard", "--weekly" in src, "")
+
+    import yt_auth  # noqa: PLC0415
+
+    quota = {"error": {"code": 403, "message": "quota",
+                       "errors": [{"reason": "quotaExceeded", "message": "quota"}]}}
+    orig_get, orig_tok = yt_auth.api_get, yt_auth.access_token
+    try:
+        yt_auth.api_get = lambda *a, **k: (403, quota)
+        raised: BaseException | None = None
+        try:
+            yt_auth.uploads_playlist("tok")
+        except BaseException as exc:  # noqa: BLE001
+            raised = exc
+        check("a spent pool is a QuotaError, not a KeyError",
+              isinstance(raised, yt_auth.QuotaError), repr(raised))
+        check("the error names the API reason",
+              "quotaExceeded" in str(raised), str(raised))
+
+        yt_auth.access_token = lambda ch, timeout=60: "tok"
+        import yt_audit  # noqa: PLC0415
+
+        msg = ""
+        try:
+            yt_audit.main(["--ch", "ch3", "--out", ""])
+        except SystemExit as exc:
+            msg = str(exc)
+        check("the audit names the cause instead of crashing",
+              "quotaExceeded" in msg, msg)
+        check("the audit says which pool and which hour to fix",
+              "Pacific" in msg and "pool" in msg, msg)
+    finally:
+        yt_auth.api_get, yt_auth.access_token = orig_get, orig_tok
+
+    # The week guard: a report already written for this ISO week means the tick
+    # does nothing at all — no token, no API call, no units.
+    import tempfile
+    from datetime import datetime, timezone
+    import yt_audit as audit
+
+    with tempfile.TemporaryDirectory() as td:
+        audits = Path(td)
+        now = datetime.now(timezone.utc)
+        this_week = audits / f"yt-audit-{now:%Y-%m-%d}.md"
+        this_week.write_text("# audit\n", encoding="utf-8")
+        check("this week's report is recognised",
+              audit.report_for_week(audits, now) == this_week, "")
+        calls = []
+        orig_ids2 = yt_auth.all_upload_ids
+        yt_auth.all_upload_ids = lambda tok: calls.append(tok) or []
+        try:
+            rc = audit.main(["--ch", "ch3", "--weekly", "--audits", str(audits),
+                             "--out", str(audits / "should-not-exist.md")])
+            check("a week already audited spends nothing", rc == 0 and not calls, str(calls))
+            check("a week already audited writes no second report",
+                  not (audits / "should-not-exist.md").exists(), "")
+            # Last week's report does not satisfy this week.
+            from datetime import timedelta
+            old = audits / f"yt-audit-{now - timedelta(days=8):%Y-%m-%d}.md"
+            old.write_text("# audit\n", encoding="utf-8")
+            this_week.unlink()
+            check("last week's report does not count",
+                  audit.report_for_week(audits, now) is None, str(old))
+        finally:
+            yt_auth.all_upload_ids = orig_ids2
+
+
 def test_clip_caption_points_at_the_long_form_volume() -> None:
     """A clip and the hour of music behind it must not be separate worlds.
 
@@ -2193,10 +2344,17 @@ def test_compass_is_the_one_direction() -> None:
         # (correlation ~1.0) where a real song's is 0.4-0.8, and `is_bed` is the
         # only thing that tells them apart. On 2026-11-21 five beds sat in
         # `library/songs/` and every song lane listed all five.
-        want = {s for s in real if genres.publishable(s)[0]
+        # The third filter is the vocal gate: a master whose vocal never rendered
+        # is byte-for-byte its karaoke, so `songs()` refuses it too (2026-12-03).
+        # Leaving it out of `want` made this check red while `songs()` was right.
+        import vocal_gate  # noqa: E402
+        mute = vocal_gate.quarantined()
+        want = {s for s in real if genres.publishable(s)[0] and s not in mute
                 and not provenance.is_bed(ROOT / "library" / "songs" / f"song-{s}.mp3")}
         check("the compass drops the parked ones", set(kept) == want,
               f"kept {len(kept)} vs want {len(want)}")
+        check("the compass never offers a master with no vocal",
+              not (set(kept) & mute))
         check("the compass never offers a synthesised bed",
               not any(provenance.is_bed(ROOT / "library" / "songs" / f"song-{s}.mp3")
                       for s in kept))
@@ -4096,6 +4254,78 @@ def test_mv_rail_renders_the_product() -> None:
                   for r in cp.LANES.values()))
 
 
+def test_mv_plan_is_data_not_logs() -> None:
+    """The MV rail's song plan must be data; a log line on stdout became a "song".
+
+    2026-12-16, run 49693297417: the Render step built its plan with
+    `SLUGS=$(python3 ...)`. `release._release_asset_names()` falls back to
+    "using disk only" when the release listing cannot be read, and it printed
+    that note on **stdout**. The Render step carried no `AX_GH_TOKEN`, so the
+    unauthenticated listing hit GitHub's 60 req/hour per-IP limit, the note
+    became the first slug, and the rail tried to render `lyrics/release.txt`:
+
+        ##[group]render release at 3840px
+        FileNotFoundError: .../music938-1/lyrics/release.txt
+
+    So the day produced no MV at all and the run went red. Two things must hold:
+    the diagnostics stay off stdout, and the rail reads its plan from a file
+    instead of trusting whatever a helper prints.
+    """
+    section("the MV plan is data, not a log line")
+    import contextlib
+    import io
+    sys.path.insert(0, str(ROOT.parent / "ops"))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import release
+
+    # Fault injection: the listing is unreachable (offline, bad token, rate
+    # limit). The function must still answer, and its note must go to stderr.
+    real_assets, real_live = release._media_assets, release._live_ledger
+    out, err = io.StringIO(), io.StringIO()
+    try:
+        release._media_assets = lambda: (_ for _ in ()).throw(
+            RuntimeError("HTTP 403 rate limit"))
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            names = release._release_asset_names()
+        check("an unreadable release listing still answers", names == set(),
+              str(names))
+        check("its note does not land on stdout", out.getvalue() == "",
+              repr(out.getvalue()[:120]))
+        check("its note is on stderr instead", "unavailable" in err.getvalue(),
+              repr(err.getvalue()[:120]))
+
+        # The live-ledger merge is the same shape: it runs inside the plan's
+        # `$(...)` too, so an "[i] merged ..." line would become the first slug.
+        release._live_ledger = lambda: {"released": [
+            {"slug": "51-wan-di-thi-dai-choe", "kind": "mv"}]}
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            merged = release.merge_ledger({"released": []})
+        check("the ledger merge still merges", len(merged["released"]) == 1,
+              str(merged))
+        check("the merge note does not land on stdout", out.getvalue() == "",
+              repr(out.getvalue()[:120]))
+        check("the merge note is on stderr instead",
+              "merged" in err.getvalue(), repr(err.getvalue()[:120]))
+    finally:
+        release._media_assets, release._live_ledger = real_assets, real_live
+
+    # And the rail itself must not capture a helper's stdout as its plan.
+    src = (ROOT.parent / ".github" / "workflows" / "ax-music-mv.yml").read_text(
+        encoding="utf-8")
+    check("the MV rail reads its plan from a file",
+          'SLUGS=$(cat "$PLAN")' in src and "mv-plan.txt" in src)
+    check("the MV rail no longer captures the plan from stdout",
+          "SLUGS=$(python3" not in src)
+    # `has_mv` and the live ledger are API reads; unauthenticated they are a
+    # 60 req/hour blind spot on a shared runner IP, which is what made the
+    # listing fail in the first place.
+    render = src.split("- name: Render", 1)[1].split("- name: Push", 1)[0]
+    check("the render step reads the API with a token", "AX_GH_TOKEN" in render)
+    check("a planned slug must be a real song",
+          'music938-1/lyrics/$slug.txt' in src)
+
+
 def test_genres() -> None:
     section("genres (WIRING: catalogue is open, any genre)")
     import genres
@@ -5367,56 +5597,21 @@ def test_crosspost_engine() -> None:
     # mood clip is queued on both platforms; the Facebook-only photo and link
     # formats are added on top of that pair, so the count is the video items
     # times two plus those extras.
-    extras = [it for it in q if it.get("kind") in ("photo", "link", "text")]
-    check("every short is queued on both platforms",
-          len(q) == (len(shorts) + len(aff) + len(sur) + len(con) + len(moods)) * 2
-          + len(extras),
-          f"{len(q)} vs ({len(shorts)}+{len(aff)}+{len(sur)}+{len(con)}+"
-          f"{len(moods)})*2+{len(extras)}")
+    # K (2026-12-05): only the video lanes are queued. The feed formats (cover-art
+    # photo, text status, Shopee link) and the product cards were deleted by order,
+    # and the hourly augment step must not put them back.
+    check("every video item is queued on both platforms",
+          len(q) == (len(shorts) + len(sur) + len(con)) * 2,
+          f"{len(q)} vs ({len(shorts)}+{len(sur)}+{len(con)})*2")
+    check("no feed format is queued",
+          not [it for it in q if it.get("kind") in ("photo", "link", "text")])
+    check("no mood or product card is queued",
+          not [it for it in q if it.get("kind") in ("mood", "affiliate")])
     check("ids are unique", len({it["id"] for it in q}) == len(q))
 
-    # The mood clips (K's approved real-instrument beds) must be queued on both
-    # surfaces, carry the AI-performance disclosure, and caption in Thai.
-    mood_items = [it for it in q if it.get("kind") == "mood"]
-    if moods:
-        check("mood clips are queued on both platforms",
-              len(mood_items) == len(moods) * 2, f"{len(mood_items)}")
-        check("mood caption discloses the AI performance",
-              all("สร้างด้วย AI" in it["caption"] for it in mood_items))
-        check("mood caption is Thai",
-              all(any("\u0e00" <= ch <= "\u0e7f" for ch in it["caption"])
-                  for it in mood_items))
-        check("mood caption carries the Shopee link",
-              all("s.shopee.co.th" in it["caption"] for it in mood_items))
-
-    # The Facebook-only formats exist and only on Facebook: a photo is a feed
-    # post and a link post is a Shopee card, neither of which the TikTok video
-    # API can publish, so neither may appear on the TikTok surface.
-    photos = [it for it in q if it.get("kind") == "photo"]
-    links = [it for it in q if it.get("kind") == "link"]
-    texts = [it for it in q if it.get("kind") == "text"]
-    check("cover-art photos are queued", len(photos) > 0, f"{len(photos)}")
-    check("Shopee link posts are queued", len(links) > 0, f"{len(links)}")
-    check("text statuses are queued", len(texts) > 0, f"{len(texts)}")
-    check("photo/link formats are Facebook-only",
-          all(it["platform"] == "facebook" for it in photos + links))
-    # A text post is the page talking, not selling: no file and no link, and it
-    # must ask something so a reader can answer (K, 2026-11-18).
-    check("a text item carries no file and no link",
-          all(not it.get("video") and not it.get("image") and not it.get("link")
-              for it in texts))
-    check("every text prompt ends in a question",
-          all("?" in it["caption"] for it in texts))
-    check("a photo item carries an image, not a video",
-          all(it.get("image") and not it.get("video") for it in photos))
-    check("a link item carries a link, not a file",
-          all(it.get("link") and not it.get("video") for it in links))
-    check("link caption carries the Shopee link and the ad disclosure",
-          all("s.shopee.co.th" in it["caption"] and "โฆษณา" in it["caption"]
-              for it in links))
-    check("photo caption differs from that song's Reel caption",
-          all(it["caption"] != crosspost.caption(it["slug"], "facebook", 1)
-              for it in photos if not it["slug"].startswith("compilation")))
+    # The augment step runs on every tick; with the formats off it must add
+    # nothing back (it returned 0 without touching the committed queue).
+    check("the augment step adds no feed format", crosspost.augment_formats() == 0)
 
     # A karaoke Short must resolve to its song slug, not its whole stem, or the
     # caption reads "short-karaoke-01-..." and every link/lyric line is wrong.
@@ -5441,19 +5636,15 @@ def test_crosspost_engine() -> None:
         check(f"{it['platform']}: slug resolves to a real short",
               (ROOT / it["video"]).exists())
 
-    # An affiliate card is captioned by the affiliate module, not the song
-    # caption: it must carry the affiliate link and the disclosure, and be
-    # marked as an affiliate item so it can be told apart in the queue.
-    aff_items = [it for it in q if it.get("kind") == "affiliate"]
+    # The product cards are off the queue with the other feed formats (K
+    # 2026-12-05). The caption contract still has to hold for when they return,
+    # so it is checked against a card built directly rather than from the queue.
     if aff:
-        check("affiliate cards are queued on both platforms",
-              len(aff_items) == len(aff) * 2, f"{len(aff_items)}")
-        check("affiliate caption carries the surface product link",
-              all("https://shopee.co.th/search?" in it["caption"]
-                  and f"utm_content={it['platform']}----" in it["caption"]
-                  for it in aff_items))
+        card = crosspost.affiliate_items()[0]
+        check("affiliate caption carries the surface link",
+              "s.shopee.co.th" in card["caption"])
         check("affiliate caption discloses the link",
-              all("ลิงก์พันธมิตร" in it["caption"] for it in aff_items))
+              "ลิงก์พันธมิตร" in card["caption"])
 
     # A posted item must never come back as pending.
     state = {"posted": {t["id"]: {"at": "x", "url": "y"}}}
@@ -5495,32 +5686,9 @@ def test_crosspost_engine() -> None:
               all(any("\u0e00" <= ch <= "\u0e7f" for ch in it["caption"])
                   for it in con_items))
 
-    # A product card must not sit behind the whole song backlog: at the daily cap
-    # a surface would not reach one for over a week. The build folds a card pair
-    # in after every 6 items, and the later photo/link passes shift it by a few
-    # slots, so it must still land in the first dozen.
-    if aff_items:
-        first_aff = min(i for i, it in enumerate(q) if it.get("kind") == "affiliate")
-        check("the first affiliate card is near the front of the queue",
-              first_aff <= 12, f"index {first_aff}")
-        # Interleaving must not drop or duplicate anything.
-        check("interleaving keeps every item exactly once",
-              len({it["id"] for it in q}) == len(q))
-
-    # The three Facebook formats must be spread through the queue, not bunched at
-    # the front or the back: a run of Reels with all photos at the tail would
-    # read as a wall of the same format.
-    if photos:
-        idx = [i for i, it in enumerate(q) if it.get("kind") == "photo"]
-        check("photos are spread through the queue",
-              idx[0] < len(q) // 3 and idx[-1] > len(q) * 2 // 3,
-              f"{idx[0]}..{idx[-1]} of {len(q)}")
-        # A fixed stride spends the photos and leaves a photo-less tail: 32
-        # photos at every=3 ran out at item 138 of 279, so the last 140 items
-        # read as wall-to-wall Reels. The stride has to widen to cover the queue.
-        check("the photo stride widens to cover the whole queue",
-              "spread=True" in (ROOT / "scripts" / "crosspost.py").read_text(
-                  encoding="utf-8"))
+    # Interleaving must not drop or duplicate anything.
+    check("interleaving keeps every item exactly once",
+          len({it["id"] for it in q}) == len(q))
 
     # A stored post URL carries tracking params, so the readback must compare on
     # the stable /reel/<id> part or it returns the previous post every run.
@@ -5966,6 +6134,416 @@ def test_crosspost_blocked_vs_empty() -> None:
               len(crosspost.pending(q, empty_state, "tiktok")) > 0)
         check("pending count is zero once everything is posted",
               len(crosspost.pending(q, full_state, "tiktok")) == 0)
+
+
+def test_board_gap_window_matches_the_writer_it_has() -> None:
+    """The board's silence is judged against its writer, not against its cron.
+
+    The watchdog's schedule is hourly, but GitHub delivers a scheduled workflow
+    best-effort: measured over 50 runs (2026-11-30..2026-12-14) the gap is median
+    9.75 h, mean 10.6 h, max 19.64 h. The old 2 h window therefore flagged 49 of
+    those 50 gaps, which held the board permanently red and reopened the
+    `board-dark` self-dev gap 26 times — the same shape as a gate that can never
+    go green. A 14.72 h gap is a late cron; a gap past the window still pages.
+    """
+    section("heartbeat: the board's silence is judged against its writer")
+    import heartbeat
+
+    check("a late cron is not a dark board",
+          heartbeat.board_gap_alert(14.72) is None)
+    check("the window clears the worst gap measured",
+          heartbeat.board_gap_alert(19.64) is None)
+    check("a board past the window still pages",
+          (heartbeat.board_gap_alert(heartbeat.BOARD_GAP_H + 1) or "").startswith(
+              "heartbeat: the board itself was dark"))
+    check("no previous board is not a gap", heartbeat.board_gap_alert(None) is None)
+    check("the watchdog's own window is the same day",
+          heartbeat.EXPECTED["AX Rail Watchdog"] >= heartbeat.BOARD_GAP_H)
+
+
+def test_the_brain_does_not_reorder_a_gap_it_already_closed() -> None:
+    """A closed gap must leave the queue, or it is the only gap that ever runs.
+
+    Measured on `music938-1/work/brain-log.jsonl`: `board-dark` was ordered 66 of
+    205 wakes — and ordered again at 2026-12-15T03:23Z, *after* it was verified at
+    00:09Z. The cause was the tie-breaker: verified gaps were ranked by their
+    lifetime `seen` count, so the loudest gap the account ever had sat at the
+    front for good and no other gap got a turn. A verified gap now has to earn a
+    wake with evidence newer than its own proof, or a proof old enough to be worth
+    re-checking.
+    """
+    section("brain: a closed gap leaves the queue")
+    from datetime import datetime, timedelta, timezone
+    import brain
+
+    now = datetime(2026, 12, 15, 11, 0, tzinfo=timezone.utc)
+
+    def stamp(days: float) -> str:
+        return (now - timedelta(days=days)).isoformat(timespec="seconds")
+
+    board_dark = {"id": "board-dark", "status": "verified", "seen": 26,
+                  "last_seen": stamp(0.45), "verified_at": stamp(0.44)}
+    due_proof = {"id": "silence:no-publish", "status": "verified", "seen": 1,
+                 "last_seen": stamp(20), "verified_at": stamp(20)}
+    recent = {"id": "refused:x", "status": "verified", "seen": 6,
+              "last_seen": stamp(5), "verified_at": stamp(3)}
+    back_again = {"id": "rails:failed:y", "status": "verified", "seen": 1,
+                  "last_seen": stamp(0.1), "verified_at": stamp(0.5)}
+    open_gap = {"id": "refused:z", "status": "open", "seen": 2,
+                "last_seen": stamp(1)}
+
+    doc = {"gaps": {g["id"]: g for g in
+                    (board_dark, due_proof, recent, back_again, open_gap)}}
+    picks = [g["id"] for g in brain.candidates(doc, at=now)]
+
+    check("a gap verified minutes ago is not ordered again",
+          "board-dark" not in picks)
+    check("its 26 sightings do not outrank a real gap",
+          picks and picks[0] == "refused:z")
+    check("a recently proven gap stays quiet",
+          "refused:x" not in picks)
+    check("evidence newer than the proof is a candidate again",
+          "rails:failed:y" in picks)
+    check("a proof older than the recheck window comes back",
+          "silence:no-publish" in picks)
+    check("nothing rots past the recheck window",
+          brain.RECHECK_DAYS >= 7)
+
+    # Rotation: a recheck that passes must move the gap to the back, or the
+    # oldest verified gap is the permanent winner by another route.
+    a = {"id": "a", "status": "verified", "seen": 1, "last_seen": stamp(40),
+         "verified_at": stamp(40)}
+    b = {"id": "b", "status": "verified", "seen": 1, "last_seen": stamp(20),
+         "verified_at": stamp(20)}
+    order = [g["id"] for g in brain.candidates({"gaps": {"a": a, "b": b}}, at=now)]
+    check("verified gaps rotate: oldest proof first", order == ["a", "b"], str(order))
+
+    # The live ledger is the case that prompted this: the board is not dark, so
+    # the gap must not be the wake's order.
+    try:
+        live = json.loads((ROOT / "work" / "self-dev.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        live = {}
+    live_ids = [g["id"] for g in brain.candidates(live)]
+    check("the committed ledger does not order a verified board-dark first",
+          not live_ids or live_ids[0] != "board-dark", str(live_ids[:3]))
+
+
+def test_heartbeat_ignores_a_paused_rail() -> None:
+    """A rail switched off in the UI is a decision, not a fault.
+
+    On 2026-12-05 the board paged "AX Roblox Live State: cron has never fired"
+    for days — the Roblox goal is PARKED, so the rail had been switched off by
+    hand — while AX Token Heartbeat sat disabled and silent, unmentioned. The
+    board must read the workflow state: silence is fine where a rail is paused,
+    and a rail that must be live is an alert when it is off.
+    """
+    section("heartbeat: a paused rail is quiet, a needed one is not")
+    from datetime import datetime, timedelta, timezone
+    import heartbeat
+
+    now = datetime.now(timezone.utc)
+    fresh = (now - timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    runs = [{"name": n, "created_at": fresh, "conclusion": "success",
+             "event": "schedule"}
+            for n in heartbeat.EXPECTED if n != "AX Roblox Live State"]
+    runs.append({"name": "AX Roblox Live State", "created_at": "2026-11-21T00:38:00Z",
+                 "conclusion": "success", "event": "schedule"})
+    workflows = [{"name": n, "created_at": "2026-01-01T00:00:00Z", "state": "active"}
+                 for n in heartbeat.EXPECTED]
+    for w in workflows:
+        if w["name"] == "AX Roblox Live State":
+            w["state"] = "disabled_manually"
+
+    def fake_get(url: str) -> dict:
+        if "/actions/runs" in url:
+            return {"workflow_runs": runs}
+        if "/actions/workflows" in url:
+            return {"workflows": workflows}
+        return {}
+
+    real_get, real_prev, real_pending, real_unconf = (
+        heartbeat._get, heartbeat._previous_checked_at,
+        heartbeat._pending_repairs, heartbeat._unconfirmed_rows)
+    heartbeat._get = fake_get
+    heartbeat._previous_checked_at = lambda: now.isoformat()
+    heartbeat._pending_repairs = lambda: 0
+    heartbeat._unconfirmed_rows = lambda: []
+    try:
+        report = heartbeat.collect()
+    finally:
+        heartbeat._get, heartbeat._previous_checked_at = real_get, real_prev
+        heartbeat._pending_repairs, heartbeat._unconfirmed_rows = real_pending, real_unconf
+
+    check("a paused rail is recorded as paused",
+          report["rails"]["AX Roblox Live State"].get("paused") is True)
+    check("a paused rail raises no alert",
+          not any("Roblox Live State" in a for a in report["alerts"]))
+
+    # The same board with a rail that must be live switched off has to page.
+    workflows = [dict(w) for w in workflows]
+    for w in workflows:
+        if w["name"] == "AX Music Crosspost (FB Reels + TikTok)":
+            w["state"] = "disabled_manually"
+    heartbeat._get = fake_get
+    heartbeat._previous_checked_at = lambda: now.isoformat()
+    heartbeat._pending_repairs = lambda: 0
+    heartbeat._unconfirmed_rows = lambda: []
+    try:
+        report = heartbeat.collect()
+    finally:
+        heartbeat._get, heartbeat._previous_checked_at = real_get, real_prev
+        heartbeat._pending_repairs, heartbeat._unconfirmed_rows = real_pending, real_unconf
+    check("a paused rail that must be live is an alert",
+          any("Crosspost" in a and "must be live" in a for a in report["alerts"]))
+
+
+def test_crosspost_does_not_starve_outside_the_window() -> None:
+    """The 18-23 ICT window is a preference; a day of silence outranks it.
+
+    GitHub throttles the hourly crosspost cron: on 2026-12-04/05 it fired at
+    07:20, 15:41 and 00:32 ICT — none inside the window — so Facebook went 34 h
+    and TikTok 14 days without a post while 60 clips waited and every run stayed
+    green. Past STARVE_HOURS a surface posts on the first run that finds work.
+    """
+    section("crosspost: the evening window is not a lockout")
+    import time
+    import crosspost
+
+    now = time.time()
+
+    def state_posted_hours_ago(hours: float | None) -> dict:
+        if hours is None:
+            return {"posted": {}}
+        at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - hours * 3600))
+        return {"posted": {"facebook-page:probe": {"at": at, "url": "u"}}}
+
+    real_window = crosspost.in_peak_window
+    crosspost.in_peak_window = lambda now=None: False   # always outside the window
+    try:
+        ok, why = crosspost.window_allows(state_posted_hours_ago(2), "facebook", now)
+        check("a recent post stays quiet outside the window", ok is False)
+        check("the reason names the window", "peak window" in why)
+
+        ok, why = crosspost.window_allows(state_posted_hours_ago(crosspost.STARVE_HOURS + 4),
+                                         "facebook", now)
+        check("a starved surface posts outside the window", ok is True)
+        check("the reason says it is posting anyway", "posting anyway" in why)
+
+        ok, _ = crosspost.window_allows(state_posted_hours_ago(None), "tiktok", now)
+        check("a surface that never posted waits for the window", ok is False)
+    finally:
+        crosspost.in_peak_window = real_window
+
+    ok, why = crosspost.window_allows({"posted": {}}, "tiktok", now)
+    check("inside the window anything may post",
+          ok is (crosspost.in_peak_window(now)) or ok is True)
+
+
+def test_tiktok_api_route_needs_a_token_in_hand() -> None:
+    """App keys are not a credential; the API route needs the access token.
+
+    `available()` only checks that the client key/secret/refresh token exist. On
+    a runner there is no vault to write a rotated token back to, so the API route
+    had nothing to spend and returned None without a word — TikTok posted nothing
+    for 14 days (measured 2026-12-05) while the browser session was signed in.
+    Without a token the rail must fall back to the browser route instead.
+    """
+    section("crosspost: the TikTok API route needs a token")
+    import crosspost
+
+    class FakeApi:
+        token = ""
+
+        @staticmethod
+        def available() -> bool:
+            return True
+
+        @classmethod
+        def access_token(cls) -> str:
+            return cls.token
+
+        @staticmethod
+        def post_video(*a, **k) -> str:
+            return "publish-id"
+
+    real = crosspost.tiktok_api
+    crosspost.tiktok_api = FakeApi
+    try:
+        check("no access token falls back to the browser route",
+              crosspost.api_poster("tiktok") is None)
+        FakeApi.token = "tok"
+        check("a live access token selects the API route",
+              crosspost.api_poster("tiktok") is not None)
+    finally:
+        crosspost.tiktok_api = real
+
+    src = (ROOT / "scripts" / "crosspost.py").read_text()
+    check("a silent poster is not explained by a line that does not exist",
+          "reason in the abort line above" not in src)
+
+
+def test_affiliate_card_is_not_frozen() -> None:
+    """An affiliate card is a still; the clip floor refuses a still.
+
+    Measured 2026-12-05: all three pending affiliate shorts failed the vertical
+    profile with "picture is not frozen — median 0.0 (min 0.03)", so they could
+    never be posted. The renderer now drifts a slow zoom across the blurred bed
+    (measured 0.061-0.075 on the re-rendered clips), which is real motion on a
+    still card without touching the baked-in text.
+    """
+    section("affiliate: the card moves")
+    src = (ROOT / "scripts" / "make_affiliate_short.py").read_text()
+    check("the bed carries a zoom", "zoompan=" in src)
+    check("the zoom advances with the frame count", "0.10*on/" in src)
+    check("the zoom targets the profile size", ":d=1:s={W}x{H}" in src)
+
+
+def test_session_secret_is_trimmed_to_cookies() -> None:
+    """One login must survive without the vault, or K logs in for nothing.
+
+    The rails read `AERIS_STORAGE_STATE_B64`, which nothing refreshed while the
+    vault key was dead (2026-12-05). The full blob is ~680 KB and an Actions
+    secret caps at 48 KB, so only the cookie set can ride the secret — and a
+    session that does not fit must be refused, never truncated.
+    """
+    section("session: a login survives without the vault")
+    import vault_session as v
+
+    state = {
+        "cookies": [{"domain": ".tiktok.com", "name": "a", "value": "b"},
+                    {"domain": ".google.com", "name": "x", "value": "y"}],
+        "origins": [{"origin": "https://www.tiktok.com",
+                     "localStorage": [{"name": "k", "value": "v"}]}],
+    }
+    trimmed = v.trimmed_state(state)
+    check("only the posting surfaces survive",
+          [c["domain"] for c in trimmed["cookies"]] == [".tiktok.com"])
+    check("origins never reach the 48 KB secret", trimmed["origins"] == [])
+    check("an empty session is not pushed", v.push_secret({}) == 1)
+    big = {"cookies": [{"domain": ".tiktok.com", "name": f"c{i}", "value": "v" * 400}
+                       for i in range(120)]}
+    check("a session past the cap is refused, not truncated",
+          v.push_secret(big) == 1)
+    src = (ROOT.parent / "ops" / "vault_session.py").read_text()
+    check("saving a login pushes the secret too",
+          "push_secret({\"cookies\": cookies" in src)
+
+
+def test_mv_title_cards_are_not_cropped() -> None:
+    """A card has its title in the pixels, so it must be fitted, never cropped.
+
+    Seen on mv-01 by eye (2026-12-05): the cover card is 16:9 with the Thai title
+    baked in, and cropping it into a 9:16 frame cut "คนดีที่จากไป" at both ends.
+    Photos still fill the frame — only the card sources get the fitted move.
+    """
+    section("MV: a title card is fitted, not cropped")
+    import make_music_video as mv
+
+    check("there is a fitted move", "fit" in mv.MOVES)
+    fit = mv.MOVES.get("fit", "")
+    check("the card is scaled to fit, not to fill",
+          "force_original_aspect_ratio=decrease" in fit)
+    check("it is set on a blurred fill of itself", "gblur" in fit)
+    check("it still moves", "zoompan" in fit)
+    check("a photo still fills the frame",
+          all("force_original_aspect_ratio=increase" in m
+              for k, m in mv.MOVES.items() if k != "fit"))
+    src = (ROOT / "scripts" / "make_music_video.py").read_text(encoding="utf-8")
+    check("the cover and story cards are marked as cards",
+          "cards.add(p)" in src)
+    check("a card shot uses the fitted move",
+          'move = "fit" if src in cards' in src)
+    # The picture floor K set is 4K, and the audio must not inherit an MP3 ceiling.
+    check("4K is the default height", "default=3840" in src)
+    check("a lossless master is preferred", 'f"song-{slug}.wav"' in src)
+    song_src = (ROOT / "scripts" / "make_song.py").read_text(encoding="utf-8")
+    check("the song encode keeps the high band", '"-b:a", "320k"' in song_src)
+
+
+def test_listen_measures_what_a_listener_hears() -> None:
+    """The meters are checked against signals whose answer is known.
+
+    K (2026-12-05) asked for the professional listening methods and for them to
+    be used, so the instruments have to be trustworthy before they judge a
+    master: BS.1770 loudness, Annex 2 true peak at 4x, flat-top clipping, the
+    encoder cliff, and mono cancellation.
+    """
+    section("listen: the instruments answer known signals")
+    import listen as L
+    import numpy as np
+
+    sr = 48000
+    rng = np.random.default_rng(0)
+    noise = (rng.normal(0, 0.08, (sr * 2, 2))).astype(np.float32)
+    check("a full-band signal has no encoder cliff", L.cutoff(noise, sr) == 0.0)
+
+    # fs/4 sine sampled 45 degrees off its peaks: no sample reaches 0.9, but the
+    # reconstructed waveform does — that is what Annex 2 oversampling is for.
+    t = np.arange(sr) / sr
+    sine = (0.9 * np.sin(2 * np.pi * 12000 * t + np.pi / 4)).astype(np.float32)
+    sample_peak = 20 * np.log10(float(np.abs(sine).max()))
+    tp = L.true_peak(np.stack([sine, sine], 1))
+    check("true peak sees the inter-sample overshoot",
+          tp > sample_peak + 0.5, f"{tp} dBTP vs sample peak {sample_peak:.2f}")
+
+    square = np.sign(np.sin(2 * np.pi * 100 * t)).astype(np.float32) * 0.9999
+    c = L.clipping(np.stack([square, square], 1), sr)
+    check("flat-topped peaks are graded", c["worst"] in ("MODERATE", "SEVERE"),
+          f"{c['worst']} over {c['events']} runs")
+    quiet = (0.3 * np.sin(2 * np.pi * 440 * t)).astype(np.float32)
+    check("a clean tone is not called clipped",
+          L.clipping(np.stack([quiet, quiet], 1), sr)["worst"] == "CLEAN")
+
+    loud = L.loudness(np.stack([quiet * 3, quiet * 3], 1), sr)["lufs"]
+    soft = L.loudness(np.stack([quiet, quiet], 1), sr)["lufs"]
+    check("10 dB of level reads as ~10 LU", abs((loud - soft) - 9.5) < 1.0,
+          f"{loud} vs {soft}")
+
+    check("identical channels are mono-safe",
+          L.mono_correlation(np.stack([quiet, quiet], 1)) > 0.99)
+    check("an inverted channel is caught",
+          L.mono_correlation(np.stack([quiet, -quiet], 1)) < -0.99)
+
+    # A 192k MP3 of full-band noise must show its cliff; the WAV must not.
+    import tempfile
+    from pathlib import Path as _P
+    ff, _ = L._bins()
+    with tempfile.TemporaryDirectory() as d:
+        wav, mp3 = _P(d) / "n.wav", _P(d) / "n.mp3"
+        import subprocess as _sp
+        _sp.run([ff, "-v", "error", "-f", "lavfi", "-i", "anoisesrc=c=pink:r=48000:d=6",
+                 "-ac", "2", "-c:a", "pcm_s16le", "-y", str(wav)], check=True)
+        _sp.run([ff, "-v", "error", "-i", str(wav), "-c:a", "libmp3lame",
+                 "-b:a", "192k", "-y", str(mp3)], check=True)
+        cut = L.measure(mp3)["cutoff_khz"]
+        check("the 192k cliff is found", 15.0 <= cut <= 19.5, f"{cut} kHz")
+        check("the lossless source has none", L.measure(wav)["cutoff_khz"] == 0.0)
+
+    check("the A/B/X page is built from real audio", callable(L.page))
+
+
+def test_mixes_stay_mono_safe() -> None:
+    """A phone speaker plays the mono sum, so a wide mix must not cancel.
+
+    Measured 2026-12-05: 16 of 92 masters sit at -0.11..0.07 L/R correlation and
+    song-57's mono sum is 3.4 dB below its stereo level. The renderer now refuses
+    to write a master under the floor.
+    """
+    section("mix: a phone speaker hears the sum")
+    import audio
+    import numpy as np
+
+    t = np.arange(4800, dtype=np.float32)
+    tone = np.sin(t / 10.0).astype(np.float32)
+    check("a dual-mono mix is safe",
+          audio.mono_correlation(np.stack([tone, tone], 1)) > 0.99)
+    check("an anti-phase mix is caught",
+          audio.mono_correlation(np.stack([tone, -tone], 1)) < -0.99)
+    src = (ROOT / "scripts" / "make_song.py").read_text(encoding="utf-8")
+    check("the renderer measures its own mix", "audio.mono_correlation(" in src)
+    check("and refuses below the floor",
+          "corr < MONO_MIN_CORR" in src and "raise SystemExit" in src)
 
 
 def test_api_posting_route() -> None:
@@ -8380,6 +8958,59 @@ def test_thumb_standard_is_a_floor() -> None:
           {n: ok for n, ok, _ in ts.check(square)}.get("16:9 or 9:16") is False)
 
 
+def test_bank_thumb_comes_from_a_frame_that_passes_the_floor() -> None:
+    """The bank thumbnail is a chosen frame, not a fixed timestamp.
+
+    Run 49674872684 (2026-12-15) went red because `make_thumb` grabbed the frame
+    at 1.5 s — inside the title card, on a dark night still — and measured 0.08 %
+    edges, under the floor's 0.20 %. The clip's own body held frames at 6-15 %.
+    A fixed timestamp cannot promise a frame the floor accepts, so the sampler
+    walks the body and keeps the best one. Proven on a clip built for it: a flat
+    card first, a detailed picture after.
+    """
+    section("bank thumbnail (the frame is chosen, not fixed)")
+    import importlib.util
+    import tempfile
+    ops = ROOT.parent / "ops"
+
+    def load(name: str, path: Path):
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    bp = load("bank_publish_thumb", ops / "bank_publish.py")
+    ts = load("thumb_standard_bank", ops / "thumb_standard.py")
+
+    check("the sampler skips the title and follow cards",
+          min(bp.THUMB_FRACTIONS) >= 0.05 and max(bp.THUMB_FRACTIONS) <= 0.90,
+          str(bp.THUMB_FRACTIONS))
+
+    d = Path(tempfile.mkdtemp())
+    clip = d / "bank-song-01-flat-open.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error",
+         "-f", "lavfi", "-i", "color=c=0x0d0d10:s=720x1280:r=30:d=3",
+         "-f", "lavfi", "-i", "testsrc2=s=720x1280:r=30:d=6",
+         "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]", "-map", "[v]",
+         "-pix_fmt", "yuv420p", str(clip)], check=True)
+
+    old = d / "old-1.5s.jpg"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-ss", "1.5", "-i", str(clip),
+         "-frames:v", "1",
+         "-vf", "scale=1280:720:force_original_aspect_ratio=increase,"
+                "crop=1280:720", str(old)], check=True)
+    rows = {n: ok for n, ok, _ in ts.check(str(old))}
+    check("the old fixed 1.5 s frame is the bug it was",
+          rows.get("has real detail") is False)
+
+    thumb = bp.make_thumb(clip, d / "thumb.jpg")
+    bad = [n for n, ok, _ in ts.check(str(thumb)) if not ok]
+    check("the chosen frame passes the thumbnail floor", not bad,
+          "; ".join(bad))
+
+
 def test_a_blank_picture_can_never_ship() -> None:
     """A cover whose picture failed must not be saved, and must not pass upload.
 
@@ -10211,6 +10842,18 @@ def test_clip_lane_is_its_own_job() -> None:
     check("bank_publish gates on the genre", "genre_verdict" in bp)
     check("bank_publish reports a missing channel as skipped",
           "skipped" in bp and "no TikTok token" in bp)
+    check("bank_publish asks whether TikTok can publish, not just for a token",
+          "can_publish" in bp)
+    import tiktok_api as _tt  # noqa: PLC0415
+    check("tiktok_api can answer whether this process may publish",
+          hasattr(_tt, "can_publish"))
+    _old_av = _tt.available
+    _tt.available = lambda: False
+    try:
+        check("no credentials means TikTok cannot publish",
+              _tt.can_publish() is False)
+    finally:
+        _tt.available = _old_av
     check("bank_publish never invents a title", "release.describe" in bp)
     check("a duplicate YouTube upload is recorded as done",
           "ALREADY_PUBLISHED" in bp and '"already": True' in bp)
@@ -10266,8 +10909,8 @@ def test_clip_lane_is_its_own_job() -> None:
     check("a published clip is not re-picked when a channel has no token",
           _fresh in _out and f"BLOCKED  {_posted}" not in _out,
           _out.strip().splitlines()[:3])
-    check("a channel with no credential is named in the run",
-          "tiktok: no credential" in _out)
+    check("a channel that cannot post is named in the run",
+          "tiktok: cannot post right now" in _out)
 
     # The hold blocks uploads, not inspection. A `--dry-run` must stay usable
     # while the hold is on (it is the only way to check the pipeline then), and a
@@ -10305,6 +10948,220 @@ def test_clip_lane_is_its_own_job() -> None:
         bad = [ln for ln in body if any(ord(c) > 127 for c in ln)]
         check(f"{name} body is ASCII for PowerShell", not bad,
               f"{len(bad)} non-ASCII line(s): {bad[:2]}")
+
+def test_bank_publish_is_not_red_for_what_a_channel_refuses() -> None:
+    """A channel saying "I already have this" is not a failure of the rail.
+
+    Run 49376927065 (2026-12-14) went red with `youtube FAILED
+    ['ALREADY_PUBLISHED']` and `tiktok FAILED`. Both are the guard working: the
+    no-repeat gate refuses a clip ch3 already carries, and `post_video` returns
+    None while the app is unaudited. Recorded as FAILED they kept the clip
+    pending and the rail red on every tick, so the next clip never shipped.
+    """
+    section("a channel that refuses a clip does not paint the rail red")
+    import bank_publish as bp  # noqa: PLC0415
+
+    posted = bp._yt_result(0, "posted\nvideo id dQw4w9WgXcQ\n")
+    check("a real upload is posted with its id",
+          posted["ok"] and posted["id"] == "dQw4w9WgXcQ")
+    check("a real upload is not marked 'already'", not posted.get("already"))
+
+    already = bp._yt_result(6, "refusing to upload: song already on ch3\n"
+                               "ALREADY_PUBLISHED\n")
+    check("rc 6 from the no-repeat gate is the goal state, not a failure",
+          already["ok"] is True)
+    check("the refusal is reported as 'already on the channel'",
+          already.get("already") is True)
+    check("a marker alone is enough, even at rc 0",
+          bp._yt_result(0, "ALREADY_PUBLISHED")["ok"] is True)
+    broken = bp._yt_result(1, "Traceback (most recent call last):\nKeyError: 'x'\n")
+    check("an unexpected error is still a failure", broken["ok"] is False)
+    check("the failure keeps its last line as the detail",
+          broken["detail"] == ["KeyError: 'x'"])
+
+    # A platform cap is a retry, not a red run (the rail's own rule). It must not
+    # read as `skipped` either: a skip counts as done for that channel, so the
+    # clip would be marked finished without ever being posted.
+    capped = bp._yt_result(1, 'HTTP 400\n{"error": {"errors": [{"reason": '
+                              '"uploadLimitExceeded"}]}}\n')
+    check("a daily upload cap is reported as capped", capped.get("capped") is not None)
+    check("a capped channel is neither done nor skipped",
+          not capped["ok"] and not capped.get("skipped"))
+    check("a capped clip stays pending for the next tick",
+          bp.clip_finished({"youtube": capped}, ["youtube"]) is False)
+
+    check("a TikTok publish is ok with its id",
+          bp._tt_result("v_pub.123")["ok"] is True)
+    unaudited = bp._tt_result(None)
+    check("TikTok returning None is a skip, not a failure",
+          unaudited["ok"] is False and bool(unaudited.get("skipped")))
+    check("the skip names the real cause",
+          "unaudited" in unaudited["skipped"])
+
+    # The queue rule: a clip is done on every channel that can post, and a
+    # channel-level skip is the same answer for every clip -- counting it as
+    # pending pinned `--limit 1` to one clip forever.
+    live = ["youtube", "facebook", "tiktok"]
+    done = {"youtube": {"ok": True, "already": True},
+            "facebook": {"ok": True, "id": "1"},
+            "tiktok": {"ok": False, "skipped": "no TikTok token"}}
+    check("a clip the channels posted or refused is finished",
+          bp.clip_finished(done, live) is True)
+    check("a clip with an unexplained failure stays pending",
+          bp.clip_finished({"youtube": {"ok": True},
+                            "facebook": {"ok": True},
+                            "tiktok": {"ok": False, "detail": "boom"}}, live)
+          is False)
+    check("a channel dropped for this run is not required",
+          bp.clip_finished({"youtube": {"ok": True}}, ["youtube"]) is True)
+    check("an untouched clip is pending", bp.clip_finished({}, live) is False)
+
+    # The state file is the only record of what shipped: a clip recorded as
+    # ALREADY_PUBLISHED before this fix must read as done without a new upload.
+    import json as _json
+    import tempfile as _tempfile
+    _td = Path(_tempfile.mkdtemp())
+    _bank = _td / "bank"
+    _bank.mkdir()
+    _posted, _fresh = "bank-a-already.mp4", "bank-z-fresh.mp4"
+    for _n in (_posted, _fresh):
+        (_bank / _n).write_bytes(b"x")
+    _state = _td / "state.json"
+    _state.write_text(_json.dumps({_posted: {
+        "youtube": {"ok": True, "already": True, "detail": "already on the channel"},
+        "facebook": {"ok": True, "id": "1"},
+        "tiktok": {"ok": False, "skipped": "no TikTok token"}}}), encoding="utf-8")
+    _old_bank, _old_state, _old_argv = bp.BANK, bp.STATE, sys.argv
+    try:
+        bp.BANK, bp.STATE = _bank, _state
+        sys.argv = ["bank_publish.py", "--limit", "1", "--dry-run"]
+        import io as _io
+        import contextlib as _cl
+        _buf = _io.StringIO()
+        with _cl.redirect_stdout(_buf):
+            bp.main()
+        _out = _buf.getvalue()
+    finally:
+        bp.BANK, bp.STATE, sys.argv = _old_bank, _old_state, _old_argv
+    check("an already-published clip does not hold the queue",
+          _fresh in _out, _out.strip().splitlines()[:3])
+
+def test_bank_publish_advances_past_a_clip_the_gate_refuses() -> None:
+    """A clip the gate refuses must not go red and must not hold the queue.
+
+    Run 49497149244 (2026-12-15) went red with `BLOCKED bank-song-57-...: no
+    voice measured` — the first pending clip was cut from a master whose vocal
+    never rendered. The gate was right, but `rc = 1` on the first blocked clip
+    meant every tick died there and the other pending clips never shipped. A gate
+    refusal is a property of the clip (it needs a re-render), so the planner
+    drops it and the batch moves on.
+    """
+    section("a clip the gate refuses does not paint the rail red")
+    import bank_publish as bp  # noqa: PLC0415
+    import contextlib as _cl  # noqa: PLC0415
+    import io as _io  # noqa: PLC0415
+    import json as _json  # noqa: PLC0415
+    import tempfile as _tempfile  # noqa: PLC0415
+
+    blocked_name = "bank-song-57-khuen-ni-mai-tong-khit-arai-v57-bangkok-night.mp4"
+    free_name = "bank-song-58-jep-jon-pho-laeo-bangkok-night.mp4"
+
+    td = Path(_tempfile.mkdtemp())
+    bank = td / "bank"
+    bank.mkdir()
+    for n in (blocked_name, free_name):
+        (bank / n).write_bytes(b"x")
+    state = td / "state.json"
+    state.write_text("{}", encoding="utf-8")
+    ledger = td / "choruses.json"
+    ledger.write_text("{}", encoding="utf-8")
+
+    def fake_verdict(clip: Path) -> tuple[bool, str]:
+        if clip.name == blocked_name:
+            return False, "no voice measured (ops/vocal_gate.py) — re-render"
+        return True, "genre 'pop' is active"
+
+    old = (bp.BANK, bp.STATE, bp.CHORUS_LEDGER, bp.genre_verdict, sys.argv)
+    buf = _io.StringIO()
+    rc = 0
+    try:
+        bp.BANK, bp.STATE, bp.CHORUS_LEDGER = bank, state, ledger
+        bp.genre_verdict = fake_verdict
+        sys.argv = ["bank_publish.py", "--limit", "1", "--dry-run"]
+        with _cl.redirect_stdout(buf):
+            rc = bp.main()
+    finally:
+        bp.BANK, bp.STATE, bp.CHORUS_LEDGER, bp.genre_verdict, sys.argv = old
+    out = buf.getvalue()
+    check("the refused clip is reported as blocked", "BLOCKED" in out,
+          out.strip().splitlines()[:3])
+    check("the tick picks the clip the gate accepts", free_name in out,
+          out.strip().splitlines()[:4])
+    check("the run says how many clips the gate refuses",
+          "blocked at the gate" in out, out.strip().splitlines()[:4])
+    check("a gate refusal alone does not fail the run", rc == 0, rc)
+
+
+def test_bank_publish_advances_past_a_chorus_it_cannot_post() -> None:
+    """A clip whose chorus is everywhere must not cost the rail a tick.
+
+    Measured 2026-12-15: of 38 pending bank clips, 21 had a chorus already on
+    every channel. Each one was picked, skipped, and left pending, so `--limit 1`
+    would spend 21 daily ticks publishing nothing before reaching a free clip.
+    """
+    section("a clip whose chorus is everywhere does not hold the queue")
+    import bank_publish as bp  # noqa: PLC0415
+    import contextlib as _cl  # noqa: PLC0415
+    import io as _io  # noqa: PLC0415
+    import json as _json  # noqa: PLC0415
+    import tempfile as _tempfile  # noqa: PLC0415
+
+    blocked_name = "bank-song-07-huachai-si-thao-night-city-neon-rain.mp4"
+    free_name = "bank-song-58-jep-jon-pho-laeo-bangkok-night.mp4"
+    key = "07-huachai-si-thao#h1"
+
+    def drive(names: list[str], state_doc: dict, *argv: str) -> tuple[str, dict]:
+        td = Path(_tempfile.mkdtemp())
+        bank = td / "bank"
+        bank.mkdir()
+        for n in names:
+            (bank / n).write_bytes(b"x")
+        ledger = td / "choruses.json"
+        ledger.write_text(_json.dumps({key: {
+            "first": "an earlier upload",
+            "channels": ["youtube", "facebook", "tiktok"]}}), encoding="utf-8")
+        state = td / "state.json"
+        state.write_text(_json.dumps(state_doc), encoding="utf-8")
+        old = (bp.BANK, bp.STATE, bp.CHORUS_LEDGER, sys.argv)
+        buf = _io.StringIO()
+        try:
+            bp.BANK, bp.STATE, bp.CHORUS_LEDGER = bank, state, ledger
+            sys.argv = ["bank_publish.py", *argv]
+            with _cl.redirect_stdout(buf):
+                bp.main()
+        finally:
+            bp.BANK, bp.STATE, bp.CHORUS_LEDGER, sys.argv = old
+        return buf.getvalue(), _json.loads(state.read_text(encoding="utf-8"))
+
+    out, _ = drive([blocked_name, free_name], {}, "--limit", "1", "--dry-run")
+    check("a chorus-blocked clip is not the one the tick picks",
+          free_name in out and blocked_name not in out, out.strip().splitlines()[:3])
+    check("the run says how many clips can never be posted",
+          "can never be posted" in out, out.strip().splitlines()[:3])
+
+    # A real run over only the blocked clip must record the skip and finish, so
+    # the next tick starts on a fresh clip. Nothing is uploaded: the planner
+    # filters the clip out before any channel is contacted.
+    hold = ROOT.parent / "ops" / "PUBLISH-HOLD"
+    if not hold.exists():
+        out2, state2 = drive([blocked_name], {}, "--limit", "1")
+        rec = state2.get(blocked_name, {})
+        check("the blocked clip is recorded as skipped, not left pending",
+              bool(rec) and all(r.get("skipped") for r in rec.values()), rec)
+        check("a recorded skip makes the clip finished",
+              bp.clip_finished(rec, list(rec)) is True)
+        check("nothing is pending afterwards",
+              "nothing pending" in out2, out2.strip().splitlines()[:3])
 
 def test_pc1_put_retries_conflict() -> None:
     """`Repo.put` must survive the 409 the worker itself creates.
@@ -10756,6 +11613,66 @@ def test_watchdog() -> None:
     # on it every hour would train K to ignore the watchdog.
     check("reports the k-free audit", "k_free_status" in src)
     check("the k-free audit is not an alert", "problems.append" not in src.split("k_free_status")[1].split("now = datetime")[0])
+
+
+def test_watchdog_silence_reads_a_current_reading() -> None:
+    """Silence must be judged from a current reading, not a stale snapshot.
+
+    2026-12-03: Vol.5 went public at 12:59 while the market snapshot had been
+    taken at 12:52. The hourly check compared that 12:52 reading against `now`
+    and reported "nothing published for 29h" about a channel that had published
+    seven minutes after the reading. So: the check reads the live channel first,
+    and when it must fall back to the snapshot it measures from the instant the
+    snapshot was taken. A real silence must still be a HIGH.
+    """
+    section("watchdog silence (a stale reading is not a silent channel)")
+    import importlib.util
+    from datetime import datetime, timedelta, timezone
+    import tempfile
+
+    spec = importlib.util.spec_from_file_location(
+        "ax_watchdog", ROOT.parent / "ops" / "watchdog.py")
+    wd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wd)
+
+    tmp = Path(tempfile.mkdtemp())
+    wd.HOLD = tmp / "PUBLISH-HOLD"          # does not exist: the hold is lifted
+    wd.SNAPSHOT = tmp / "market-snapshot.json"
+
+    def at(hours_ago: float) -> str:
+        return (datetime.now(timezone.utc) - timedelta(hours=hours_ago)).isoformat()
+
+    def snap(taken_hours_ago: float, newest_hours_before_taken: float) -> None:
+        wd.SNAPSHOT.write_text(json.dumps({
+            "at": at(taken_hours_ago),
+            "videos": {"v1": {"published": at(taken_hours_ago
+                                              + newest_hours_before_taken)}},
+        }), encoding="utf-8")
+
+    wd.newest_live_upload = lambda: (at(2), "live")
+    check("a fresh live publish is silent-free", wd.check_silence() == [])
+
+    wd.newest_live_upload = lambda: (at(30), "live")
+    got = wd.check_silence()
+    check("a live read past the limit is still a HIGH",
+          any(f["key"] == "silence:no-publish" and f["severity"] == wd.HIGH for f in got))
+
+    wd.newest_live_upload = lambda: (None, "test: no credentials")
+    snap(taken_hours_ago=10, newest_hours_before_taken=2)
+    check("the reading's own age is not channel silence",
+          not any(f["key"] == "silence:no-publish" for f in wd.check_silence()))
+
+    snap(taken_hours_ago=2, newest_hours_before_taken=28)
+    check("the fallback still catches a real silence",
+          any(f["key"] == "silence:no-publish" and f["severity"] == wd.HIGH
+              for f in wd.check_silence()))
+
+    snap(taken_hours_ago=30, newest_hours_before_taken=1)
+    got = wd.check_silence()
+    check("an old reading is reported as a blind spot",
+          any(f["key"] == "silence:stale-reading" and f["severity"] == wd.MED for f in got))
+    check("an old reading is not turned into a silence claim",
+          not any(f["key"] == "silence:no-publish" for f in got))
 
 
 def test_fill_playlists() -> None:
@@ -11302,7 +12219,7 @@ def test_peak_window() -> None:
     body = (ROOT / "scripts" / "crosspost.py").read_text(encoding="utf-8") \
         .split("def post(", 1)[1].split("\ndef ", 1)[0]
     check("post() checks the window before spending a slot",
-          "in_peak_window()" in body and body.index("in_peak_window()") < body.index("pace_ok("))
+          "window_allows(" in body and body.index("window_allows(") < body.index("pace_ok("))
 
 
 def test_a_song_is_posted_once_per_surface() -> None:
@@ -11371,6 +12288,185 @@ def test_nothing_uploads_before_the_thumbnail_is_measured() -> None:
           "pillow" in wf.lower())
 
 
+def test_song_rail_refuses_an_instrumental_take() -> None:
+    """Flow can hand back an instrumental, and the rail must not call it a song.
+
+    This is the real leak (K, 2026-12-03): the Flow rail switches Instrumental
+    mode off, but the model can still return a vocal-less take, and the karaoke
+    is built from the same stems — so the "song" is byte-for-byte its own
+    karaoke. Nine masters were written that way and six shipped inside a
+    compilation album.
+
+    The rail now asks twice: is the vocal stem carrying energy, and does the
+    finished master differ from its karaoke at all. A refusal exits 6, and
+    `build_songs` regenerates instead of cataloguing it.
+    """
+    section("song rail (an instrumental take is not a song)")
+    src = (ROOT / "scripts" / "flow_song.py").read_text(encoding="utf-8")
+    assert "_require_voice(out, kar, slug, stems)" in src, \
+        "flow_song no longer asks whether the take has a voice"
+    assert 'raise SystemExit(6)' in src, "a no-vocal take must be a retryable refusal"
+    rail = (ROOT / "scripts" / "build_songs.py").read_text(encoding="utf-8")
+    assert 'return "NO_VOCAL", data' in rail and '[no-vocal]' in rail, \
+        "build_songs must retry a no-vocal take instead of skipping the slug forever"
+
+    # Behaviour, on the real files when the catalogue is on disk.
+    import shutil, tempfile
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("flow_song", ROOT / "scripts" / "flow_song.py")
+    try:
+        fs = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(fs)
+    except BaseException as exc:  # playwright missing on a bare pod
+        print(f"    rail module not loadable here ({type(exc).__name__}); source checks only")
+        return
+    songs = ROOT / "library" / "songs"
+    pairs = {"instrumental": "66-wan-di-thi-dai-choe", "song": "51-wan-di-thi-dai-choe"}
+    for slug in pairs.values():
+        if not (songs / f"song-{slug}.mp3").exists() or not (songs / f"karaoke-{slug}.mp3").exists():
+            print("    catalogue not on disk; source checks only")
+            return
+    with tempfile.TemporaryDirectory() as tmp:
+        for kind, slug in pairs.items():
+            song = Path(tmp) / f"song-{kind}.mp3"
+            kara = Path(tmp) / f"karaoke-{kind}.mp3"
+            shutil.copy(songs / f"song-{slug}.mp3", song)
+            shutil.copy(songs / f"karaoke-{slug}.mp3", kara)
+            try:
+                fs._require_voice(song, kara, kind, None)
+            except SystemExit as exc:
+                assert kind == "instrumental", f"a real song was refused ({exc})"
+                assert exc.code == 6, exc.code
+                assert not song.exists() and not kara.exists(), \
+                    "a refused take must leave nothing behind"
+            else:
+                assert kind == "song", "an instrumental take was accepted"
+                assert song.exists() and kara.exists()
+    print("    instrumental take refused (rc 6, files removed); a sung take passes")
+
+def test_vocal_gate_listens() -> None:
+    """A song without its voice is not a song (K, 2026-12-03).
+
+    Nine masters were rendered with a silent vocal — the per-syllable TTS call is
+    wrapped in `except Exception`, so a total failure was swallowed one note at a
+    time — and six of them shipped inside compilation Vol.5. Every technical rule
+    passed: 48 kHz, -14 LUFS, no clipping. Only listening finds this.
+
+    The gate compares a master against its own karaoke (same backing, voice
+    removed): with a voice r = 0.53..0.79, without one r = 0.998. This pins the
+    decision, the fail-closed branch, and that both compass forms refuse a
+    quarantined slug.
+    """
+    section("vocal gate (a song without a voice is not a song)")
+    import importlib.util
+    ops = ROOT.parent / "ops"
+    spec = importlib.util.spec_from_file_location("vocal_gate", ops / "vocal_gate.py")
+    vg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vg)
+
+    twin, man = vg.twin_correlation, vg.manifest_entry
+    try:
+        vg.manifest_entry = lambda p: None
+        vg.twin_correlation = lambda p: 0.998      # the master *is* the karaoke
+        assert vg.measure("song-x.mp3")["has_voice"] is False
+        vg.twin_correlation = lambda p: 0.61       # a voice sits on the backing
+        assert vg.measure("song-x.mp3")["has_voice"] is True
+        vg.twin_correlation = lambda p: None       # no twin: fall back to the manifest
+        vg.manifest_entry = lambda p: {"vocal_rms": 0.021}
+        assert vg.measure("song-x.mp3")["has_voice"] is True
+        vg.manifest_entry = lambda p: None         # nothing known: refuse
+        assert vg.measure("song-x.mp3")["has_voice"] is False
+        try:
+            vg.assert_voice("song-x.mp3")
+        except SystemExit as exc:
+            assert "instrumental" in str(exc), exc
+        else:
+            raise AssertionError("assert_voice let an unproven master through")
+    finally:
+        vg.twin_correlation, vg.manifest_entry = twin, man
+
+    # Both compass forms must agree about a quarantined slug.
+    import compass  # noqa: PLC0415  (ops/)
+    ledger = vg.QUARANTINE
+    original = ledger.read_text(encoding="utf-8") if ledger.exists() else None
+    slug = "51-wan-di-thi-dai-choe"
+    try:
+        import json as _json
+        ledger.write_text(_json.dumps({"slugs": [slug], "unproven": []}), encoding="utf-8")
+        assert slug in vg.quarantined()
+        ok, why = compass.is_publishable(slug)
+        assert not ok and "no voice" in why, (ok, why)
+        listed = compass.songs("compilation")
+        assert slug not in listed, "the list form still offers a quarantined song"
+    finally:
+        if original is None:
+            ledger.unlink(missing_ok=True)
+        else:
+            ledger.write_text(original, encoding="utf-8")
+
+    # And the render refuses to write such a master in the first place.
+    src = (ROOT / "scripts" / "make_song.py").read_text(encoding="utf-8")
+    assert "the vocal did not render" in src, "make_song no longer refuses a silent vocal"
+    assert '"vocal_rms"' in src, "make_song no longer records the vocal in the manifest"
+    print("    twin 0.998 -> instrumental, 0.61 -> song, no evidence -> refused")
+
+def test_publish_paths_bind_every_gate_they_name() -> None:
+    """A gate named in an `except` clause must be imported in that function.
+
+    On 2026-12-03 the crosspost rail died every tick with
+    `NameError: name 'clip_standard' is not defined` at the `except
+    clip_standard.GateUnavailable` line, and the wrapper printed the friendly
+    "facebook: nothing posted this run (cadence hold or signed out)" — so 75
+    Facebook posts sat in the queue while every run reported success. A missing
+    import is invisible to `py_compile` and to a test that only checks that the
+    gate exists.
+    """
+    section("publish paths (every gate they name is bound)")
+    import ast
+
+    gates = {"clip_standard", "genre_gate", "thumb_standard"}
+    checked = 0
+    for rel in ("music938-1/scripts/crosspost.py", "ops/yt_publish.py",
+                "ops/bank_publish.py", "ops/trivia_publish.py", "ops/fb_graph.py",
+                "ops/tiktok_api.py"):
+        path = ROOT.parent / rel
+        if not path.exists():
+            continue
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        module_bound = set()
+        for node in tree.body:
+            if isinstance(node, ast.Import):
+                module_bound.update(a.asname or a.name.split(".")[0] for a in node.names)
+            elif isinstance(node, ast.ImportFrom):
+                module_bound.update(a.asname or a.name for a in node.names)
+            elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                for t in targets:
+                    if isinstance(t, ast.Name):
+                        module_bound.add(t.id)
+
+        for fn in [n for n in ast.walk(tree)
+                   if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]:
+            used, bound = set(), set()
+            for node in ast.walk(fn):
+                if isinstance(node, ast.Name) and node.id in gates:
+                    if isinstance(node.ctx, ast.Load):
+                        used.add(node.id)
+                    else:
+                        bound.add(node.id)
+                elif isinstance(node, (ast.Import, ast.ImportFrom)):
+                    for a in node.names:
+                        bound.add(a.asname or a.name.split(".")[0])
+                elif isinstance(node, ast.arg):
+                    bound.add(node.arg)
+            missing = used - bound - module_bound
+            checked += 1
+            assert not missing, (
+                f"{rel}:{fn.name} names {sorted(missing)} but never imports it — "
+                "the run would die with NameError at the moment the gate is needed")
+    assert checked > 50, f"only {checked} functions scanned — the walker is broken"
+    print(f"    {checked} publish-path functions name their gates only after binding them")
+
 def test_pc1_reads_the_users_chrome_not_systems() -> None:
     """The worker runs as SYSTEM; SYSTEM has never opened a browser.
 
@@ -11422,17 +12518,22 @@ def main() -> int:
     test_brief_reads_artifacts()
     test_mv_renders_4k()
     test_mv_rail_renders_the_product()
+    test_mv_plan_is_data_not_logs()
     test_genre_gate_blocks_parked_lanes()
     test_arrangement_no_repeat()
     test_song_analysis()
     test_thumb_contrast()
     test_thumb_standard_is_a_floor()
+    test_bank_thumb_comes_from_a_frame_that_passes_the_floor()
     test_a_blank_picture_can_never_ship()
     test_no_repeat_gate()
     test_mv_palettes_never_repeat()
     test_peak_window()
     test_the_page_spends_its_slots_on_reels_not_photos()
     test_pc1_reads_the_users_chrome_not_systems()
+    test_publish_paths_bind_every_gate_they_name()
+    test_vocal_gate_listens()
+    test_song_rail_refuses_an_instrumental_take()
     test_nothing_uploads_before_the_thumbnail_is_measured()
     test_eq_overlay_is_drawn_from_the_song()
     test_mv_shots_cannot_freeze()
@@ -11473,6 +12574,16 @@ def main() -> int:
     test_promote_concert_leads_the_feeds()
     test_state_files_are_addable()
     test_crosspost_blocked_vs_empty()
+    test_heartbeat_ignores_a_paused_rail()
+    test_board_gap_window_matches_the_writer_it_has()
+    test_the_brain_does_not_reorder_a_gap_it_already_closed()
+    test_crosspost_does_not_starve_outside_the_window()
+    test_tiktok_api_route_needs_a_token_in_hand()
+    test_affiliate_card_is_not_frozen()
+    test_session_secret_is_trimmed_to_cookies()
+    test_mv_title_cards_are_not_cropped()
+    test_listen_measures_what_a_listener_hears()
+    test_mixes_stay_mono_safe()
     test_api_posting_route()
     test_crosspost_pace_and_captions()
     test_every_page_post_carries_the_paid_offer()
@@ -11530,8 +12641,12 @@ def main() -> int:
     test_memory_guard()
     test_a_bed_never_reaches_a_clip()
     test_clip_lane_is_its_own_job()
+    test_bank_publish_is_not_red_for_what_a_channel_refuses()
+    test_bank_publish_advances_past_a_clip_the_gate_refuses()
+    test_bank_publish_advances_past_a_chorus_it_cannot_post()
     test_brand_identity()
     test_watchdog()
+    test_watchdog_silence_reads_a_current_reading()
     test_fill_playlists()
     test_playlist_patch_is_idempotent()
     test_affiliate_short()
@@ -11555,6 +12670,7 @@ def main() -> int:
     test_stock_bank_scales_and_stays_licensed()
     test_genart_is_original_reproducible_print_art()
     test_picture_library_is_4k()
+    test_picture_fill_counts_only_new_pictures()
     test_image_bank_harvest_is_bounded()
     test_image_bank_skips_spent_queries()
     test_clip_length_is_free()
@@ -11575,6 +12691,7 @@ def main() -> int:
     test_yt_no_repeat_reads_ledger_id_from_key()
     test_clip_lane_resolves_song_prefixed_master()
     test_clip_lane_counts_local_bank_clip_as_used()
+    test_the_weekly_audit_reads_a_fresh_quota_pool()
     test_clip_caption_points_at_the_long_form_volume()
     test_tiktok_auth_is_one_tap_and_offline_checkable()
     test_volume_ships_its_tracklist_to_the_gate()

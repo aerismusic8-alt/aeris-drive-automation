@@ -119,9 +119,10 @@ def check_video(v: dict, exp: dict, comps: dict[str, int]) -> list[str]:
 def read_live() -> list[dict]:
     """Every live upload, or QuotaError when the pool is spent.
 
-    `all_upload_ids` walks channels.list + playlistItems.list, which index
-    `body["items"]` directly; a 403 quota body has no `items`, so that surfaces
-    as a KeyError rather than an HTTP status. Treat it as "quota", not a crash.
+    `all_upload_ids` walks channels.list + playlistItems.list and raises
+    `yt_auth.QuotaError` when the shared pool for this Pacific day is spent (it
+    used to surface as a bare `KeyError`, because a 403 body has no `items`).
+    Treat it as "quota", not a crash.
 
     `videos.list` takes at most 50 ids per call, so a channel past 50 uploads
     must be read in chunks (ops/yt_auth.get_videos). Joining every id into one
@@ -131,9 +132,9 @@ def read_live() -> list[dict]:
     tok = yt_auth.access_token("ch3")
     try:
         ids = yt_auth.all_upload_ids(tok)
-    except KeyError:
-        raise QuotaError("channels.list/playlistItems.list returned no items "
-                         "(quota spent or API error)")
+    except yt_auth.QuotaError:
+        raise QuotaError("channels.list/playlistItems.list answered 403 "
+                         "quotaExceeded (the pool for this Pacific day is spent)")
     if not ids:
         return []
     st, items = yt_auth.get_videos(tok, ids, part="snippet,status")

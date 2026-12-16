@@ -389,6 +389,14 @@ Do not confuse this with QC. **QC is still mandatory** and still blocks:
 - `ops/genre_gate.py` — fun-only genres; a parked genre never publishes.
 - `ops/thumb_standard.py` — the thumbnail floor.
 
+A thumbnail is a **chosen** frame, never a timestamp. `bank_publish.make_thumb`
+used a fixed 1.5 s, which on a clip that opens with a title card over a dark
+night still measured 0.08 % edges against the floor's 0.20 %: YouTube refused the
+poster and the rail went red (run 49674872684, 2026-12-15) while the clip itself
+held 6–15 % frames. It now samples the body (0.08–0.88, title and follow cards
+skipped) and keeps the frame the floor likes best. Any new poster maker does the
+same: sample, score with `thumb_standard`, and let the floor pick.
+
 The distinction that matters: those measure the artifact and run anywhere. The
 Gemini review needed a signed-in desktop, so on a runner its absence was
 permanent — a rail that can never go green is not a gate. Its rubric was also

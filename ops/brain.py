@@ -34,6 +34,8 @@ SELF_DEV = ROOT / "music938-1" / "work" / "self-dev.json"
 ORDER = ROOT / "music938-1" / "work" / "brain-order.json"
 LOG = ROOT / "music938-1" / "work" / "brain-log.jsonl"
 WATCH_STATE = ROOT / "music938-1" / "work" / "watchdog-state.json"
+LEASE = ROOT / "music938-1" / "work" / "brain-lease.json"
+LEASE_TTL_MIN = 90
 # an unresolved finding escalates once, then waits: a silence that lasts six
 # hours must not start six conversations
 COOLDOWN = {0: 6.0, 1: 12.0, 2: 24.0}
@@ -45,6 +47,13 @@ REPO = "aerismusic8-alt/aeris-drive-automation"
 # and must not silently rot. abandoned gaps are only worth a wake if new evidence
 # arrived, which the caller cannot know, so they are skipped.
 RANK = {"open": 0, "reopened": 1, "verified": 2}
+
+# A verified gap is only worth another wake when there is something new to say:
+# evidence stamped after the fix, or a proof old enough to be worth re-checking.
+# Ranking verified gaps by their lifetime `seen` count instead pinned the
+# loudest-ever gap at the front forever — `board-dark` was ordered 66 of 205
+# wakes, including once *after* it had been verified, so no other gap got a turn.
+RECHECK_DAYS = 14.0
 
 ACCEPTANCE = {
     "board:": "re-run the board command that produced the evidence line and show "
@@ -71,15 +80,42 @@ def acceptance_for(gap_id: str) -> str:
             "does not close on an opinion")
 
 
-def candidates(doc: dict) -> list[dict]:
+def _has_fresh_evidence(gap: dict) -> bool:
+    """Evidence stamped after the fix was verified is news; older is the same news."""
+    verified_at = str(gap.get("verified_at") or "")
+    if not verified_at:
+        return True
+    return str(gap.get("last_seen") or "") > verified_at
+
+
+def _recheck_due(gap: dict, at: datetime | None = None) -> bool:
+    """A proof older than RECHECK_DAYS is worth looking at again, whatever it says."""
+    verified_at = gap.get("verified_at")
+    if not verified_at:
+        return True
+    then = datetime.fromisoformat(verified_at)
+    return ((at or datetime.now(timezone.utc)) - then).total_seconds() / 86400 >= RECHECK_DAYS
+
+
+def candidates(doc: dict, at: datetime | None = None) -> list[dict]:
     out = []
     for gap in doc.get("gaps", {}).values():
         status = gap.get("status", "")
         if status not in RANK:
             continue
+        if status == "verified" and not (_has_fresh_evidence(gap)
+                                         or _recheck_due(gap, at)):
+            continue
         out.append(gap)
-    out.sort(key=lambda g: (RANK[g["status"]], -int(g.get("seen", 1)),
-                            g.get("last_seen", "")))
+
+    def rank_key(g: dict) -> tuple:
+        if g["status"] == "verified":
+            # oldest proof first, so a recheck that passes moves the gap to the
+            # back of the queue instead of leaving it in front for good
+            return (RANK["verified"], 0, g.get("verified_at", ""), g.get("last_seen", ""))
+        return (RANK[g["status"]], -int(g.get("seen", 1)), "", g.get("last_seen", ""))
+
+    out.sort(key=rank_key)
     return out
 
 
@@ -136,11 +172,90 @@ closes a gap on a guess.
 
 
 def write_order(order: dict) -> None:
+    try:
+        alert = json.loads(ORDER.read_text()).get("auth_alert")
+    except BaseException:
+        alert = None
+    if alert and "auth_alert" not in order:
+        order["auth_alert"] = alert
     ORDER.write_text(json.dumps(order, ensure_ascii=False, indent=1) + "\n")
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps({"at": order["wake"], "event": "ordered",
                              "gap": order["gap"]}, ensure_ascii=False) + "\n")
+
+
+def _escalate_auth(detail: str) -> None:
+    """The platform rejected the key: file one issue, not three red runs a day.
+
+    An API key cannot be minted from inside a pod — that needs a signed-in
+    session on app.all-hands.dev — so a wake that dies on 401 is a rail that can
+    never go green. K (2026-12-05): "Remote ไปทำแทน K". The durable record is a
+    GitHub issue that names the one action only the account owner can take, and
+    the run stays quiet instead of repeating the same red three times a day.
+    """
+    token = os.environ.get("AX_GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    title = "AX wake blocked: the OpenHands API key is rejected"
+    body = (
+        "`ops/brain.py --wake` cannot start a session. The platform answered "
+        "`401 NoCredentialsError`, and the same key fails from the pod, so it is "
+        "expired rather than misconfigured.\n\n"
+        f"```\n{detail.strip()}\n```\n\n"
+        "**The one fix, and only the account owner can do it**: sign in at "
+        "https://app.all-hands.dev/settings/api-keys, create a new API key, and "
+        "replace the repository secret `OPENHANDS_API_KEY` (Settings → Secrets "
+        "and variables → Actions). The wake loop resumes on the next tick with "
+        "no other change.\n\n"
+        "_Filed automatically by `ops/brain.py`; it will not open a second copy "
+        "while this one is open._")
+    if not token:
+        print("::warning::OpenHands API key rejected and no GITHUB_TOKEN to file it")
+        return
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    # The issue *list* lags a few seconds behind a create, which filed the same
+    # alert twice within one test. The marker is written by this function and
+    # committed by the workflow, and the single-issue GET is strongly consistent.
+    try:
+        known = json.loads(ORDER.read_text()).get("auth_alert", {}).get("number")
+    except BaseException:
+        known = None
+    if known:
+        try:
+            one = urllib.request.Request(
+                f"https://api.github.com/repos/{REPO}/issues/{known}", headers=headers)
+            with urllib.request.urlopen(one, timeout=30) as resp:
+                if json.loads(resp.read() or b"{}").get("state") == "open":
+                    print(f"::warning::{title} (issue #{known} already open)")
+                    return
+        except BaseException:
+            pass
+    payload = json.dumps({"title": title, "body": body, "labels": ["ax-wake"]}).encode()
+    req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/issues",
+                                 data=payload, method="POST",
+                                 headers={**headers, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            made = json.loads(resp.read() or b"{}")
+        try:
+            order = json.loads(ORDER.read_text())
+        except BaseException:
+            order = {}
+        order["auth_alert"] = {"number": made.get("number"),
+                               "url": made.get("html_url"), "at": now()}
+        ORDER.write_text(json.dumps(order, ensure_ascii=False, indent=1) + "\n")
+        print(f"::warning::{title} — filed {made.get('html_url')}")
+    except urllib.error.HTTPError as exc:
+        # The label may not exist; the issue still has to land.
+        if exc.code == 422:
+            payload = json.dumps({"title": title, "body": body}).encode()
+            req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/issues",
+                                         data=payload, method="POST",
+                                         headers={**headers, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                made = json.loads(resp.read() or b"{}")
+            print(f"::warning::{title} — filed {made.get('html_url')}")
+        else:
+            print(f"::warning::{title} — could not file: HTTP {exc.code}")
 
 
 def start(order: dict, prompt: str | None = None) -> dict:
@@ -162,6 +277,12 @@ def start(order: dict, prompt: str | None = None) -> dict:
             started = json.loads(resp.read() or b"{}")
     except urllib.error.HTTPError as exc:
         detail = exc.read()[:400].decode("utf-8", "replace")
+        if exc.code in (401, 403):
+            _escalate_auth(f"HTTP {exc.code} {detail}")
+            with LOG.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"at": now(), "event": "auth-expired",
+                                     "gap": order.get("gap")}, ensure_ascii=False) + "\n")
+            raise SystemExit(0)
         raise SystemExit(f"start failed: HTTP {exc.code} {detail}")
     # POST answers with a start task, not a conversation. Poll it until it is
     # READY and record the real app_conversation_id — passing a start-task id to
@@ -189,6 +310,31 @@ def start(order: dict, prompt: str | None = None) -> dict:
                              "conversation": started.get("app_conversation_id")},
                             ensure_ascii=False) + "\n")
     return started
+
+
+def lease_live() -> dict | None:
+    """A wake that is still running holds the brain; a second one must wait.
+
+    Two dispatches at 12:13 on 2026-12-03 both ordered the same gap and one lost
+    its push — three sessions answering the same question with different fixes is
+    what that looks like from outside. The lease makes "one gap, one owner" a
+    rule instead of a hope. It expires on its own so a crashed wake cannot lock
+    the brain out.
+    """
+    if not LEASE.exists():
+        return None
+    try:
+        held = json.loads(LEASE.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+    age_min = (datetime.now(timezone.utc)
+               - datetime.fromisoformat(held["at"])).total_seconds() / 60
+    return held if age_min < LEASE_TTL_MIN else None
+
+
+def take_lease(gap: str, conversation: str | None) -> None:
+    LEASE.write_text(json.dumps({"at": now(), "gap": gap, "conversation": conversation,
+                                 "ttl_min": LEASE_TTL_MIN}, ensure_ascii=False) + "\n")
 
 
 def watch_order(findings: list[dict]) -> dict:
@@ -262,7 +408,9 @@ def show_log() -> int:
         return 0
     rows = [json.loads(x) for x in LOG.read_text(encoding="utf-8").splitlines() if x.strip()]
     started = [r for r in rows if r.get("event") == "started"]
-    print(f"{len(started)} wake(s), {len(rows) - len(started)} order(s) written")
+    ordered = [r for r in rows if r.get("event") == "ordered"]
+    idle = [r for r in rows if r.get("event") == "idle"]
+    print(f"{len(started)} wake(s), {len(ordered)} order(s), {len(idle)} idle")
     for r in rows[-10:]:
         print(f"  {r['at']}  {r['event']:<8} {r.get('gap', '')[:56]}")
     return 0
@@ -307,6 +455,7 @@ def main() -> int:
             print("dry run — not starting a conversation")
             return 0
         started = start(order, watch_prompt(order))
+        take_lease(order["gap"], started.get("app_conversation_id") or started.get("id"))
         state.update({f["key"]: now() for f in fresh})
         WATCH_STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n")
         print(f"started:    {started.get('app_conversation_id') or started.get('id')}")
@@ -323,6 +472,12 @@ def main() -> int:
         picks = candidates(doc)
         if not picks:
             print("no open or verified gaps — the brain has nothing to do")
+            # Record the decision, or "the brain ran and found nothing" is
+            # indistinguishable from "the brain never ran" in the log.
+            LOG.parent.mkdir(parents=True, exist_ok=True)
+            with LOG.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"at": now(), "event": "idle",
+                                     "gap": ""}, ensure_ascii=False) + "\n")
             return 0
         gap = picks[0]
 
@@ -334,12 +489,18 @@ def main() -> int:
     print(f"evidence:   {order['evidence'][:110]}")
     print(f"acceptance: {order['acceptance'][:110]}")
     if a.wake:
+        held = lease_live()
+        if held:
+            print(f"skipped: {held['gap'][:60]} is held by {held.get('conversation')} "
+                  f"since {held['at']} — one owner at a time")
+            return 0
         age = last_wake_age_hours()
         if age < a.min_gap_hours:
             print(f"skipped: last wake {age:.1f}h ago (min {a.min_gap_hours:.0f}h) — "
                   "a wake that fires before the last one finished is thrash")
             return 0
         started = start(order)
+        take_lease(order["gap"], started.get("app_conversation_id") or started.get("id"))
         print(f"started:    {started.get('app_conversation_id') or started.get('id')}")
     return 0
 

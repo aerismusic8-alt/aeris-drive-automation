@@ -539,6 +539,16 @@ def check(path: str, profile: str | None = None) -> list[tuple[str, bool, str]]:
             sm = silence_max(path)
             add("no dead silence", sm <= limit,
                 f"longest gap {sm}s (max {limit}s)")
+        # Measured on every clip and printed in the report; a profile opts into
+        # blocking with `band_min` once its masters carry a full band.
+        band = bandwidth(path)
+        bmin = _thresh(p, "band_min", None)
+        if bmin is not None:
+            add("audio keeps its high band", band >= bmin,
+                f"{band:.4f} above 15 kHz (min {bmin})")
+        else:
+            add("audio band measured", True,
+                f"{band:.4f} of energy above 15 kHz (192k masters sit under 0.001)")
 
     if (p.get("motion_median_min") is not None or p.get("motion_max") is not None
             or p.get("text_px_min") is not None):
@@ -565,6 +575,35 @@ def check(path: str, profile: str | None = None) -> list[tuple[str, bool, str]]:
             f"picture band std {std} (min {ps}), {flat}% one tone "
             f"(max {FLOOR['picture_flat_pct_max']}%)")
     return res
+
+
+def bandwidth(path: str) -> float:
+    """Share of the spectrum above 15 kHz, 0..1, or -1 when unreadable.
+
+    The loudness and true-peak rules both pass a track that was encoded at
+    192 kbps and lowpassed at 16 kHz, and every MV muxed from such a master
+    inherits the ceiling. Measured on our own library (2026-12-05): above 16 kHz
+    the spectrum is digital silence (-95 dB against a -57 dB band below it), so a
+    "4K" clip carried telephone-bandwidth highs. A lossless or 320k source keeps
+    0.5% or more of its energy up there; a 192k one is under 0.001%.
+
+    Reported on every clip; a profile may gate on it with `band_min`.
+    """
+    import numpy as np  # noqa: PLC0415
+
+    raw = subprocess.run(
+        [ffmpeg(), "-v", "error", "-ss", "20", "-t", "4", "-i", path,
+         "-vn", "-ac", "1", "-ar", "48000", "-f", "s16le", "-"],
+        capture_output=True).stdout
+    if len(raw) < 48000:
+        return -1.0
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    spec = np.abs(np.fft.rfft(x * np.hanning(len(x)))) ** 2
+    freqs = np.fft.rfftfreq(len(x), 1 / 48000)
+    total = float(spec.sum())
+    if total <= 0:
+        return -1.0
+    return float(spec[freqs > 15000].sum() / total)
 
 
 def assert_ok(path: str, profile: str | None = None) -> None:

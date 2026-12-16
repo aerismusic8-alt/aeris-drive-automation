@@ -1,41 +1,45 @@
 {
-  "checked_at": "2026-12-03T09:24:54.168051+00:00",
-  "board_gap_h": 0.01,
+  "checked_at": "2026-12-15T12:43:18.771296+00:00",
+  "board_gap_h": 12.22,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-03T04:22:32Z",
-      "last_conclusion": "success",
+      "last_at": "2026-12-15T12:43:11Z",
+      "last_conclusion": null,
       "fresh": true,
-      "max_age_h": 14,
-      "last_scheduled_at": "2026-12-02T16:51:58Z"
+      "max_age_h": 24,
+      "paused": false,
+      "last_scheduled_at": "2026-12-15T12:43:11Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-03T04:10:46Z",
+      "last_at": "2026-12-15T12:18:29Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
-      "last_scheduled_at": "2026-12-02T11:27:10Z"
+      "paused": false,
+      "last_scheduled_at": "2026-12-15T12:18:29Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
       "last_conclusion": null,
       "fresh": false,
       "max_age_h": 16,
-      "last_scheduled_at": null
+      "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-02T12:46:38Z",
+      "last_at": "2026-12-15T04:55:38Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
-      "last_scheduled_at": "2026-12-02T05:40:56Z"
+      "paused": false,
+      "last_scheduled_at": "2026-12-15T04:55:38Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-02T05:59:16Z",
+      "last_at": "2026-12-15T05:27:37Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
-      "last_scheduled_at": "2026-12-02T05:59:16Z"
+      "paused": false,
+      "last_scheduled_at": "2026-12-15T05:27:37Z"
     },
     "AX Music Repairs": {
       "pending": 0,
@@ -43,12 +47,10 @@
     }
   },
   "red_last_24h": [
-    "AX Music Compilation Release @ 2026-12-02T13:09:45Z",
-    "AX Music Compilation Release @ 2026-12-02T12:51:16Z"
+    "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) @ 2026-12-15T08:25:11Z",
+    "AX Music MV (มิวสิควีดีโอ 4K) @ 2026-12-14T23:21:00Z",
+    "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) @ 2026-12-14T19:47:56Z"
   ],
-  "alerts": [
-    "AX Roblox Live State: cron has never fired (only manual runs)",
-    "AX Roblox Live State: never ran"
-  ],
-  "ok": false
+  "alerts": [],
+  "ok": true
 }

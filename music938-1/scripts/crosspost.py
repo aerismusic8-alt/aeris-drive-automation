@@ -429,6 +429,8 @@ def build_queue() -> list[dict]:
     # item of the exhibit/song stream, so a live take is reached on the first day
     # while the two new lanes share the top of the feed.
     base = interleave(base, concert_items(), every=3, chunk=1)
+    if not FEED_FORMATS:
+        return base
     # The mood clips — the real-instrument beds K approved (2026-11-09) — one at a
     # time and spaced, so six clips that share a shape do not land as a burst.
     base = interleave(base, mood_items(), every=4, chunk=1)
@@ -744,8 +746,16 @@ def pending(queue: list[dict], state: dict, platform: str | None) -> list[dict]:
     # under a new wrapper. Once a (surface, song) pair is posted, its other
     # items are spent — the song waits for a new master, not a new clip.
     spent = {(it["platform"], it.get("slug")) for it in queue if it["id"] in done}
+    # K (2026-12-03): an instrumental is not a song. The queue was already
+    # holding posts for masters whose vocal never rendered, so the gate has to
+    # sit here too, not only in the album builder.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ops"))
+    import vocal_gate  # noqa: PLC0415
+
+    no_voice = vocal_gate.quarantined()
     live = [it for it in queue
             if it["id"] not in done
+            and it.get("slug") not in no_voice
             and (platform is None or it["platform"] == platform)
             and (it["platform"], it.get("slug")) not in spent]
     return video_first([it for it in live if it["id"] not in refused]
@@ -887,6 +897,36 @@ def pace_ok(state: dict, platform: str, now: float | None = None,
 # K (2026-11-30): the feed is awake in the Thai evening. Outside this window the
 # rail stays quiet instead of spending a daily slot on a post nobody scrolls past.
 PEAK_HOURS_ICT = (18, 23)
+
+# The evening window is a preference, not a reason for a surface to go a whole
+# day silent. GitHub throttles this cron: it fired at 07:20, 15:41 and 00:32 ICT
+# on 2026-12-04/05 — none of them inside 18-23 — so Facebook and TikTok posted
+# nothing for two days while 60 clips waited and every run stayed green. Past
+# this many hours a surface posts on the first run that finds work, whatever the
+# clock says.
+STARVE_HOURS = 20
+
+
+def window_allows(state: dict, platform: str, now: float | None = None) -> tuple[bool, str]:
+    """May `platform` post right now, clock-wise? Returns (allowed, reason)."""
+    if in_peak_window(now):
+        return True, "inside the peak window (18-23 ICT)"
+    starved = hours_since_post(state, platform, now)
+    if starved is None:
+        return False, "outside the peak window (18-23 ICT) - quiet until the evening"
+    if starved < STARVE_HOURS:
+        return False, (f"outside the peak window (18-23 ICT) - last post "
+                       f"{starved:.1f}h ago, quiet until the evening")
+    return True, (f"outside the peak window, but {platform} has not posted in "
+                  f"{starved:.1f}h - posting anyway so the surface does not go silent")
+
+
+def hours_since_post(state: dict, platform: str, now: float | None = None) -> float | None:
+    """Hours since the last successful post on `platform`; None if it never has."""
+    times = _posted_times(state, platform)
+    if not times:
+        return None
+    return ((time.time() if now is None else now) - times[-1]) / 3600
 
 
 def in_peak_window(now: float | None = None) -> bool:
@@ -1301,9 +1341,16 @@ def api_poster(platform: str):
     if platform == "facebook" and fb_graph is not None \
             and fb_graph.available() and fb_graph.token_alive():
         return fb_graph.post_reel
-    if platform == "tiktok" and tiktok_api is not None and tiktok_api.available() \
-            and os.environ.get("TT_POLICY_EMAIL"):
-        return tiktok_api.post_video
+    if platform == "tiktok" and tiktok_api is not None and tiktok_api.available():
+        # `available()` only means the app keys exist. On a runner there is no
+        # vault, so the rotating refresh token cannot be written back and the API
+        # route has no access token to spend — it returned None on every post and
+        # said nothing, which is why TikTok went 14 days without one (measured
+        # 2026-12-05) while the browser session was signed in the whole time.
+        # Only take the API route when a token is actually in hand.
+        if tiktok_api.access_token():
+            return tiktok_api.post_video
+        print("  tiktok: app keys present but no access token here — using the browser route")
     return None
 
 
@@ -1335,6 +1382,8 @@ def _publish_api(platform: str, it: dict, media, api) -> str | None:
 
 
 def post(platform: str, limit: int, only: str | None = None) -> int:
+    import clip_standard  # noqa: F401  (ops/ is on sys.path; the except clause below names it)
+
     if platform in _paused():
         # channel.json status=paused. Refuse at the source, not only in the rail:
         # a re-enabled workflow or a manual `grow.py facebook --post` must not be
@@ -1374,8 +1423,9 @@ def post(platform: str, limit: int, only: str | None = None) -> int:
     # Base surface rules only (hourly gap + daily cap). The per-format link cap
     # is checked per item, so a link-blocked head of the queue does not abort a
     # run that could still post a photo or a Reel.
-    if not in_peak_window():
-        print("outside the peak window (18-23 ICT) - quiet until the evening")
+    window_ok, why = window_allows(state, platform)
+    print(why)
+    if not window_ok:
         return 0
     allowed, why = pace_ok(state, platform)
     if not allowed:
@@ -1452,7 +1502,7 @@ def post(platform: str, limit: int, only: str | None = None) -> int:
                     url = POSTERS[it["platform"]](pg, media, it["caption"])
                 if url is None:
                     print(f"  {it['id']}: not published — left pending "
-                          f"(reason in the abort line above)")
+                          f"(the poster gave no reason; see its log lines above)")
                     continue
                 real = url if api is not None else newest_post_url(pg, it["platform"], seen=_posted_urls(state))
                 if not real:
@@ -1504,6 +1554,13 @@ def post(platform: str, limit: int, only: str | None = None) -> int:
     return 0 if posted else 1
 
 
+# K (2026-12-05): "ลบทิ้งให้หมด อย่าให้เหลืออีก" — the feed formats are gone. The
+# hourly augment step re-added the cover-art photos, text statuses and Shopee link
+# cards on every tick, which is why FB still had pending posts after the first
+# delete order (2026-11-20). Off by default; turn it back on only if K asks by name.
+FEED_FORMATS = False
+
+
 # --- cli --------------------------------------------------------------------
 
 def augment_formats() -> int:
@@ -1518,6 +1575,9 @@ def augment_formats() -> int:
     whose cover is absent (observed 2026-11-18: 41 photos -> 20). Returns the
     number of format items now in the queue.
     """
+    if not FEED_FORMATS:
+        print("feed formats are off (K 2026-12-05) — nothing to augment")
+        return 0
     if not QUEUE.exists():
         return 0
     cur = json.loads(QUEUE.read_text(encoding="utf-8"))
@@ -1695,9 +1755,6 @@ def main() -> int:
             ok, why = pace_ok(state, plat)
             print(f"{plat:9} {done}/{total} posted   cadence: "
                   f"{'ready' if ok else 'hold - ' + why}")
-            if plat == "tiktok" and not os.environ.get("TT_POLICY_EMAIL"):
-                print(f"{plat:9} route: browser fallback "
-                      f"(API needs TT_POLICY_EMAIL)")
         return 0
     if args.plan:
         todo = pending(queue, state, args.platform)

@@ -1,6 +1,6 @@
 name: AX YouTube Audit (weekly)
 
-# Re-reads the channel and rewrites ops/audits/yt-audit-<date>.md every week.
+# Re-reads the channel and rewrites ops/audits/yt-audit-<date>.md once a week.
 #
 # K's standing order (2026-11-26): the audit may re-run weekly without asking.
 # It is read-only against YouTube (videos.list only) and writes one file, so a
@@ -11,9 +11,23 @@ name: AX YouTube Audit (weekly)
 
 on:
   schedule:
-    # 07:00 UTC on Tuesdays: after Monday's compilation run, so the report
-    # describes what actually shipped that week.
-    - cron: '0 7 * * 2'
+    # 08:50 UTC *every day*, not once a week. The weekly report is written by the
+    # first tick of each ISO week; the rest exit before spending a single unit
+    # (`--weekly`). Two measurements decided this:
+    #
+    # 1. A weekly cron is not fired on time here. `0 7 * * 2` produced runs at
+    #    12-02T03:46Z (20.8 h late), 12-08T19:11Z (12.2 h late) and
+    #    12-16T02:42Z (19.7 h late) - while the hourly rails fired on time the
+    #    same nights. One late tick used to cost a whole week.
+    # 2. 08:50 UTC is 00:50 PST / 01:50 PDT, just after the Pacific midnight reset
+    #    of the shared 10,000-unit pool. The old 07:00 UTC was 23:00 PST, the last
+    #    hour of the pool day, and the day's publishing had already spent it: the
+    #    2026-12-16 run died on `KeyError: 'items'` because channels.list answered
+    #    403 quotaExceeded, and the release rail hit the same 403 an hour later.
+    #
+    # A read-only audit needs ~25 units. It does not need a bigger share; it needs
+    # a fresh pool and more than one chance to find one.
+    - cron: '50 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -39,9 +53,11 @@ jobs:
         run: |
           set -euo pipefail
           out="ops/audits/yt-audit-$(date -u +%F).md"
-          python3 ops/yt_audit.py --ch ch3 --out "$out"
-          { echo "### Audit written"; echo '```'; tail -20 "$out"; echo '```'; } \
-            >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          python3 ops/yt_audit.py --ch ch3 --weekly --out "$out"
+          if [ -f "$out" ]; then
+            { echo "### Audit written"; echo '```'; tail -20 "$out"; echo '```'; } \
+              >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          fi
 
       - name: Commit the report
         run: |

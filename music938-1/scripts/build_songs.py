@@ -163,6 +163,10 @@ def run_one(slug: str, force: bool) -> tuple[str, dict | None]:
         return "RATE_LIMITED", data
     if proc.returncode == 5 or (data or {}).get("status") == "TOO_SHORT":
         return "TOO_SHORT", data
+    # Flow handed back an instrumental: not a song, and worth one more roll of
+    # the dice rather than a silent pass into the catalogue.
+    if proc.returncode == 6 or (data or {}).get("status") == "NO_VOCAL":
+        return "NO_VOCAL", data
     if proc.returncode != 0:
         return "ERROR", {"rc": proc.returncode, "err": (proc.stderr or "")[-300:]}
     return "OK", data
@@ -195,6 +199,14 @@ def build_one(slug: str, force: bool, gap: int, results: dict, lock: threading.L
             backoff += 1
             log(f"[429] {slug}: throttled, retrying in {int(wait)}s "
                 f"(hour {_hour_utc()}Z)")
+            time.sleep(wait)
+            continue
+        if status == "NO_VOCAL":
+            # Rendered, but the take carries no voice. Regenerate instead of
+            # keeping a master that is really an instrumental.
+            backoff += 1
+            wait = BACKOFF_STEPS[min(backoff, len(BACKOFF_STEPS) - 1)]
+            log(f"[no-vocal] {slug}: {data}, retrying in {wait}s")
             time.sleep(wait)
             continue
         if status == "TOO_SHORT":

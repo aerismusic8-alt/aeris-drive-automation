@@ -1,11 +1,11 @@
 # ห้องเพลงของเรา — ความคืบหน้า (อัตโนมัติ)
 
-อัพเดท: 2026-12-02 05:59 UTC
+อัพเดท: 2026-12-16 03:51 UTC
 
 ## เป้าหมาย monetize
-- ผู้ติดตาม: 15 / 1,000   [.................... 1%]
-- ยอดดูรวม: 3861
-- วิดีโอทั้งหมด: 62
+- ผู้ติดตาม: 25 / 1,000   [.................... 2%]
+- ยอดดูรวม: 8727
+- วิดีโอทั้งหมด: 94
 
 ## ระบบที่รันอัตโนมัติ (GitHub Actions, ไม่ใช้ sandbox)
 - `ax-music-release` 09:00Z — ปล่อย 6 คลิป/วัน (ตั้งเวลา public กระจาย)
@@ -13,12 +13,12 @@
 - `ax-music-dashboard` 07:20Z — เขียนหน้านี้ + รายงาน
 
 ## เนื้อหาที่ปล่อยแล้ว (ledger)
-- รวม 90 รายการ: affiliate=5, karaoke=6, short=45, song=34
+- รวม 126 รายการ: affiliate=15, karaoke=6, short=55, song=50
 - เพลย์ลิสต์: karaoke=PLYqvExU9-SLE, song=PLeA2Vf8N8O5c, short=PLKlARHtRpKkI, compilation=PLQyOtKueeTgs, naviya=PLA2A_jek56jw, mood-sad=PLEAzEDjP3vgk, mood-warm=PLUQemmr8-kPw, mood-hopeful=PLeLdgn9BjlEY
 
 ## ครอสโพสต์
-- โพสต์แล้ว: facebook=60, facebook-page=33, tiktok=45
-- คิวคงเหลือ: facebook=75, tiktok=14
+- โพสต์แล้ว: facebook=60, facebook-page=36, tiktok=45
+- คิวคงเหลือ: facebook=3, tiktok=3
 
 ## หมายเหตุ
 - ตัวเลขจาก YouTube Data API (subs/views/likes/comments).

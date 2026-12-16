@@ -24,6 +24,7 @@ import argparse
 import re
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,6 +38,11 @@ sys.path.insert(0, str(ROOT / "music938-1" / "scripts"))
 BANK = ROOT / "music938-1" / "library" / "bank"
 STATE = ROOT / "music938-1" / "work" / "bank-publish-state.json"
 VOLUMES = ROOT / "music938-1" / "work" / "volume-series-state.json"
+
+# Where `make_thumb` samples a clip, as fractions of its length. The first and
+# last tenths hold the title and follow cards, so they are skipped.
+THUMB_FRACTIONS = (0.08, 0.18, 0.28, 0.38, 0.48, 0.58, 0.68, 0.78, 0.88)
+
 
 
 def _branding():
@@ -86,20 +92,6 @@ def clip_title(clip: Path, kind: str = "short") -> str:
 
 
 CHORUS_LEDGER = Path(__file__).resolve().parent.parent / "music938-1" / "work" / "published-choruses.json"
-
-
-def _write_flat_json(path: Path, obj, *, sort_keys: bool = False) -> None:
-    """Write the one-space-per-line shape the existing ledgers already use.
-
-    `json.dumps(indent=1)` deepens nested lines, which rewrites the whole file
-    on every post. Keeping one leading space at every depth keeps the diff to the
-    row that actually changed.
-    """
-    lines = json.dumps(obj, ensure_ascii=False, indent=1,
-                       sort_keys=sort_keys).splitlines()
-    if len(lines) > 2:
-        lines = [lines[0]] + [" " + line.lstrip() for line in lines[1:-1]] + [lines[-1]]
-    path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def chorus_key(clip: Path) -> str | None:
@@ -216,19 +208,85 @@ def build_caption(clip: Path, kind: str = "short", long_form: str = "") -> str:
     ])
 
 
+def _clip_seconds(clip: Path) -> float:
+    """The clip's length in seconds; 0.0 when ffprobe cannot say."""
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=nw=1:nk=1", str(clip)],
+        capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
 def make_thumb(clip: Path, out: Path) -> Path:
-    """A 1280x720 cover from a frame of the clip itself.
+    """A 1280x720 cover from the most detailed frame of the clip itself.
 
     Picking a frame from the clip guarantees the thumbnail matches the video,
     and it avoids a second image source that could drift from what was reviewed.
+
+    The frame is chosen, not fixed. The opening carries the title card, and on a
+    dark night still the 1.5 s frame measured 0.08 % edges, so the thumbnail
+    floor refused the poster while the clip itself was fine (run 49674872684,
+    2026-12-15: YouTube FAILED "has real detail" and the run went red). Sample
+    the body of the clip and keep the frame the floor likes best; a clip with no
+    passable frame still fails the gate, with that frame as the evidence.
     """
-    subprocess.run(
-        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-         "-ss", "1.5", "-i", str(clip), "-frames:v", "1",
-         "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
-         str(out)],
-        check=True)
+    import thumb_standard  # noqa: PLC0415
+
+    seconds = _clip_seconds(clip)
+    # Without a duration, walk a fixed ladder instead: a seek past the end
+    # simply yields no frame and is skipped.
+    stamps = ([seconds * f for f in THUMB_FRACTIONS] if seconds > 1
+              else [1.5, 5.0, 10.0, 15.0, 20.0, 30.0])
+
+    def grab(ts: float, path: Path) -> bool:
+        return subprocess.run(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+             "-ss", f"{ts:.3f}", "-i", str(clip), "-frames:v", "1",
+             "-vf", "scale=1280:720:force_original_aspect_ratio=increase,"
+                    "crop=1280:720",
+             str(path)],
+            check=False).returncode == 0
+
+    best_score: tuple[int, float] | None = None
+    best: Path | None = None
+    with tempfile.TemporaryDirectory() as td:
+        for i, ts in enumerate(stamps):
+            cand = Path(td) / f"thumb-{i}.jpg"
+            if not grab(ts, cand):
+                continue
+            fails = sum(1 for _, ok, _ in thumb_standard.check(str(cand)) if not ok)
+            score = (-fails, thumb_standard.measure(str(cand))["detail_pct"])
+            if best_score is None or score > best_score:
+                best_score, best = score, cand
+        if best is None:
+            raise SystemExit(f"no frame could be read from {clip.name}")
+        shutil.copyfile(best, out)
     return out
+
+
+def _yt_result(rc: int, out: str) -> dict:
+    """Read `yt_publish`'s exit code and output into a channel result."""
+    m = re.search(r"video id ([A-Za-z0-9_-]{6,})", out)
+    if m:
+        vid = m.group(1)
+        return {"ok": True, "id": vid, "detail": [f"https://youtu.be/{vid}"]}
+    # rc 6 is `yt_no_repeat` refusing a clip the channel already has. That is
+    # the guard doing its job and the goal state for this channel, not a
+    # failure: read as FAILED it kept the clip pending and the rail red on every
+    # tick (run 49376927065, 2026-12-14).
+    if rc == 6 or "ALREADY_PUBLISHED" in out:
+        return {"ok": True, "already": True, "detail": "already on the channel"}
+    # A platform cap is a retry, not a red run (this rail's own rule, stated in
+    # the workflow header): the clip stays pending and the next tick tries it
+    # again. It is neither `ok` (nothing was posted) nor `skipped` (a skip counts
+    # as done for that channel and would lose the clip), so `clip_finished` keeps
+    # it pending.
+    if "uploadLimitExceeded" in out or "quotaExceeded" in out:
+        return {"ok": False, "capped": "youtube daily upload cap"}
+    return {"ok": False, "detail": out.strip().splitlines()[-1:] or [""]}
 
 
 def youtube(clip: Path, *, when: str | None, privacy: str | None,
@@ -253,18 +311,7 @@ def youtube(clip: Path, *, when: str | None, privacy: str | None,
         else:
             cmd += ["--now"]
         r = subprocess.run(cmd, capture_output=True, text=True)
-        out = (r.stdout or "") + (r.stderr or "")
-        m = re.search(r"video id ([A-Za-z0-9_-]{6,})", out)
-        if m:
-            vid = m.group(1)
-            return {"ok": True, "id": vid, "detail": [f"https://youtu.be/{vid}"]}
-        if "ALREADY_PUBLISHED" in out:
-            # The no-repeat guard found this song on the channel. That is the
-            # desired end state, not a failed upload; treating it as failure
-            # makes `--limit` retry the same clip forever.
-            return {"ok": True, "already": True, "detail": ["already on channel"]}
-        tail = [line for line in out.splitlines() if line.strip()][-8:]
-        return {"ok": False, "detail": tail or [""]}
+        return _yt_result(r.returncode, (r.stdout or "") + (r.stderr or ""))
 
 
 def facebook(clip: Path, kind: str = "short") -> dict:
@@ -287,13 +334,37 @@ def facebook(clip: Path, kind: str = "short") -> dict:
     return {"ok": bool(vid), "id": vid}
 
 
+def _tt_result(res: str | None) -> dict:
+    """Read `tiktok_api.post_video`'s answer into a channel result."""
+    if res:
+        return {"ok": True, "id": res}
+    # `post_video` returns None when it will not post at all: no usable token,
+    # or an unaudited app that TikTok refuses (SELF_ONLY only). That is the
+    # channel being unreachable, not this clip failing, and it does not change
+    # until the app review passes — so it is a skip, never a red run
+    # (run 49376927065, 2026-12-14).
+    return {"ok": False,
+            "skipped": "tiktok cannot post (unaudited app or browser route)"}
+
+
 def tiktok(clip: Path, kind: str = "short") -> dict:
     import tiktok_api  # noqa: PLC0415
 
     if not getattr(tiktok_api, "available", lambda: True)():
         return {"ok": False, "skipped": "no TikTok token"}
-    res = tiktok_api.post_video(clip, build_caption(clip, kind))
-    return {"ok": bool(res), "id": res}
+    return _tt_result(tiktok_api.post_video(clip, build_caption(clip, kind)))
+
+
+def clip_finished(rec: dict, live: list[str]) -> bool:
+    """Is this clip done on every channel that can post right now?
+
+    A channel-level skip ("no token", "an unaudited app") counts as done: it is
+    the same answer for every clip, so treating it as pending pins `--limit` to
+    one clip forever. The skip stays in the record, so a clip can still be
+    retried by name once that channel works.
+    """
+    return all(rec.get(ch, {}).get("ok") or rec.get(ch, {}).get("skipped")
+               for ch in live)
 
 
 def genre_verdict(clip: Path) -> tuple[bool, str]:
@@ -380,36 +451,79 @@ def main() -> int:
             return fb_graph.available()
         if ch == "tiktok":
             import tiktok_api  # noqa: PLC0415
-            if not getattr(tiktok_api, "available", lambda: True)():
-                return False
-            checker = getattr(tiktok_api, "can_publish_public", None)
-            return bool(checker()) if checker else True
+            # `available()` only says a token exists. CI cannot rotate the
+            # refresh token, so it can never post; asking `can_publish` keeps a
+            # channel that is unreachable here from being counted as a channel
+            # that refused the clip.
+            probe = getattr(tiktok_api, "can_publish", None) \
+                or getattr(tiktok_api, "available", lambda: True)
+            return bool(probe())
         return False
 
     live = [ch for ch in wanted if can_post(ch)]
     for ch in wanted:
         if ch not in live:
-            print(f"channel {ch}: no credential or not publishable, not counted for 'done' this run")
+            print(f"channel {ch}: cannot post right now, not counted for 'done' this run")
     if not live:
         raise SystemExit("no channel can post: nothing to do")
     rc = 0
 
-    # A small batch must advance, not retry the same clip forever. A clip is
-    # "done" only when every *reachable* channel has posted it, so a clip that
-    # reached YouTube but not TikTok is still picked up once TikTok works.
-    def finished(c: Path) -> bool:
-        rec = state.get(c.name, {})
-        if all(rec.get(ch, {}).get("ok") for ch in live):
-            return True
-        # A chorus already used on every live channel must not be re-picked
-        # merely because no state row was written for the skipped upload.
-        return bool(live) and all(chorus_blocked(c, choruses, ch) for ch in live)
+    def blocked_channels(c: Path) -> dict[str, str]:
+        """Why each channel that can post may not take this clip (empty = free)."""
+        return {ch: why for ch in live
+                if (why := chorus_blocked(c, choruses, ch))}
+
+    def record_skips(c: Path, blocked: dict[str, str]) -> None:
+        rec = state.setdefault(c.name, {})
+        for ch, why in blocked.items():
+            rec.setdefault(ch, {"ok": False, "skipped": why})
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2),
+                         encoding="utf-8")
 
     if a.limit and not a.clip:
-        pending = [c for c in clips if not finished(c)]
+        total = len(clips)
+
+        pending = []
+        nowhere = 0
+        gated = 0
+        for c in clips:
+            if clip_finished(state.get(c.name, {}), live):
+                continue
+            # A gate refusal is the gate working, not a rail failure, and the
+            # clip cannot be posted until its song is re-rendered or unparked.
+            # Left in the batch it went red on the first one every tick and the
+            # other clips never shipped (run 49497149244, 2026-12-15: the first
+            # pending clip was cut from a master whose vocal never rendered).
+            ok, why = genre_verdict(c)
+            if not ok:
+                gated += 1
+                print(f"BLOCKED  {c.name}: {why}")
+                continue
+            why = blocked_channels(c)
+            # The chorus ledger is history: a chorus every channel already
+            # carries can never be posted again. Left pending it cost one tick
+            # each -- measured 2026-12-15, 21 of 38 pending clips were in this
+            # state, three weeks of publishing nothing before a free one.
+            if why and len(why) == len(live):
+                nowhere += 1
+                if not a.dry_run:
+                    record_skips(c, why)
+                continue
+            pending.append(c)
         clips = pending[:a.limit]
+        if nowhere:
+            print(f"{nowhere} clip(s) can never be posted: every channel already "
+                  f"has that chorus")
+        if gated:
+            print(f"{gated} clip(s) blocked at the gate: re-render the song, "
+                  f"not a rail failure")
         if not clips:
-            print(f"nothing pending: all {len(pending)} bank clips are published")
+            if gated:
+                print(f"nothing publishable: {gated} of {total} clip(s) blocked at "
+                      f"the gate")
+                return 1
+            print(f"nothing pending: all {total} bank clips are published")
             return 0
         print(f"batch: {len(clips)} of {len(pending)} pending clips")
 
@@ -423,27 +537,33 @@ def main() -> int:
         ok, why = genre_verdict(clip)
         if not ok:
             print(f"BLOCKED  {clip.name}: {why}")
+            # Only an explicit `--clip` reaches here: the planner already dropped
+            # the gated ones. A request that published nothing exits non-zero.
             rc = 1
             continue
         print(f"GENRE OK {clip.name}  ({why})")
-        blocked_by = {ch: chorus_blocked(clip, choruses, ch) for ch in live}
-        if blocked_by and all(blocked_by.values()):
-            print(f"SKIP     {clip.name}: {next(iter(blocked_by.values()))}")
-            continue
+        blocked = blocked_channels(clip)
+        if blocked:
+            print(f"SKIP     {clip.name}: {next(iter(blocked.values()))}")
+            if len(blocked) == len(live):
+                if not a.dry_run:
+                    record_skips(clip, blocked)
+                continue
+            # Some channel can still take it: a chorus on YouTube must not stop
+            # the Facebook post. Only the channels in `blocked` are refused.
         if a.dry_run:
             print(f"  title: {clip_title(clip, a.kind)}")
             continue
 
         done = state.setdefault(clip.name, {})
-        for ch in live:
-            if blocked_by.get(ch):
-                print(f"  {ch:<9} skipped: {blocked_by[ch]}")
-                continue
+        for ch in wanted:
             if done.get(ch, {}).get("ok"):
                 print(f"  {ch:<9} already done ({done[ch].get('id')})")
                 continue
             try:
-                if ch == "youtube":
+                if ch in blocked:
+                    res = {"ok": False, "skipped": blocked[ch]}
+                elif ch == "youtube":
                     res = youtube(clip, when=a.schedule, privacy=a.privacy,
                                   kind=a.kind)
                 elif ch == "facebook":
@@ -457,18 +577,21 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001 - report, never crash the batch
                 res = {"ok": False, "detail": f"{type(e).__name__}: {e}"}
             done[ch] = res
-            if res.get("already"):
-                tag = "already published"
-            elif res.get("ok"):
-                tag = "posted"
+            if res.get("ok"):
+                tag = "already on the channel" if res.get("already") else "posted"
+            elif res.get("capped"):
+                tag = f"capped: {res['capped']} (retry next tick)"
+            elif res.get("skipped"):
+                tag = f"skipped: {res['skipped']}"
             else:
-                tag = (f"skipped: {res['skipped']}" if res.get("skipped")
-                       else "FAILED")
-            print(f"  {ch:<9} {tag} {res.get('id') or res.get('detail') or ''}")
-            if not res.get("ok") and not res.get("skipped"):
+                tag = "FAILED"
+            note = "" if res.get("already") else (res.get("id") or res.get("detail") or "")
+            print(f"  {ch:<9} {tag} {note}")
+            if not res.get("ok") and not res.get("skipped") and not res.get("capped"):
                 rc = 1
             STATE.parent.mkdir(parents=True, exist_ok=True)
-            _write_flat_json(STATE, state)
+            STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2),
+                             encoding="utf-8")
             if res.get("ok"):
                 key = chorus_key(clip)
                 if key:
@@ -480,7 +603,9 @@ def main() -> int:
                     if ch not in used:
                         entry["channels"] = used + [ch]
                     CHORUS_LEDGER.parent.mkdir(parents=True, exist_ok=True)
-                    _write_flat_json(CHORUS_LEDGER, choruses, sort_keys=True)
+                    CHORUS_LEDGER.write_text(
+                        json.dumps(choruses, ensure_ascii=False, indent=1, sort_keys=True),
+                        encoding="utf-8")
     return rc
 
 

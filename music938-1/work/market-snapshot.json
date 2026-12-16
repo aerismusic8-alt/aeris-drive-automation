@@ -1,12 +1,23 @@
 {
-  "at": "2026-12-02T05:59:59+00:00",
+  "at": "2026-12-15T05:28:25+00:00",
   "channel": "ch3",
   "channel_stats": {
-    "subs": 15,
-    "views": 3861,
-    "videos": 62
+    "subs": 25,
+    "views": 8727,
+    "videos": 94
   },
   "videos": {
+    "K7NjtW5YrzE": {
+      "video_id": "K7NjtW5YrzE",
+      "slug": "01-khon-di-thi-chak-pai",
+      "kind": "song",
+      "public": true,
+      "title": "คนดีที่จากไป 💔 | MV เต็มเพลง",
+      "published": "2026-11-29T12:02:43Z",
+      "views": 84,
+      "likes": 0,
+      "comments": 0
+    },
     "msgz1QSlw6s": {
       "video_id": "msgz1QSlw6s",
       "slug": "02-rak-thi-mai-mi-wan-chop",
@@ -14,8 +25,19 @@
       "public": true,
       "title": "รักที่ไม่มีวันจบ — เพลงอบอุ่น ฟังแล้วใจนุ่ม",
       "published": "2026-11-04T07:54:50Z",
-      "views": 50,
+      "views": 51,
       "likes": 0,
+      "comments": 0
+    },
+    "_MntwwVwBhU": {
+      "video_id": "_MntwwVwBhU",
+      "slug": "03-khit-thueng-thoe-thuk-khuen",
+      "kind": "song",
+      "public": true,
+      "title": "คิดถึงเธอทุกคืน 💔 | MV เต็มเพลง",
+      "published": "2026-11-30T17:52:33Z",
+      "views": 54,
+      "likes": 1,
       "comments": 0
     },
     "5jkqF21D5i4": {
@@ -45,7 +67,7 @@
       "slug": "hp-budget-01",
       "kind": "affiliate",
       "public": true,
-      "title": "3 จุดที่ควรดู ก่อนซื้อหูฟังบลูทูธ #ของน่าซื้อ #Shorts",
+      "title": "หูฟังบลูทูธ ราคาไม่เกิน 500 เลือกยังไง | #Shorts",
       "published": "2026-11-06T14:44:54Z",
       "views": 27,
       "likes": 0,
@@ -56,10 +78,21 @@
       "slug": "hp-anc-02",
       "kind": "affiliate",
       "public": true,
-      "title": "หูฟังตัดเสียงรบกวน คุ้มกับเงินที่จ่ายไหม #ของน่าซื้อ #Shorts",
+      "title": "หูฟังตัดเสียงรบกวน ยี่ห้อไหนดี ดู 3 จุดนี้ | #Shorts",
       "published": "2026-11-06T18:44:44Z",
       "views": 25,
       "likes": 0,
+      "comments": 0
+    },
+    "A1IR-b8ZCcI": {
+      "video_id": "A1IR-b8ZCcI",
+      "slug": "06-doen-khon-diao",
+      "kind": "short",
+      "public": true,
+      "title": "เดินคนเดียว | ร้องต่อไหม? #Shorts",
+      "published": "2026-11-19T18:23:02Z",
+      "views": 1317,
+      "likes": 5,
       "comments": 0
     },
     "XMbDw6ggVe4": {
@@ -67,7 +100,7 @@
       "slug": "spk-bedroom-03",
       "kind": "affiliate",
       "public": true,
-      "title": "เลือกลำโพงบลูทูธให้เหมาะกับห้องนอน #ของน่าซื้อ #Shorts",
+      "title": "ลำโพงบลูทูธ ยี่ห้อไหนดี สำหรับห้องนอน | #Shorts",
       "published": "2026-11-08T09:51:48Z",
       "views": 4,
       "likes": 0,
@@ -80,7 +113,7 @@
       "public": true,
       "title": "ตะโกนก้องฟ้า — ซิมโฟนิกร็อก อลังการ ดุดัน ทรงพลัง",
       "published": "2026-11-08T14:59:40Z",
-      "views": 9,
+      "views": 11,
       "likes": 0,
       "comments": 0
     },
@@ -150,6 +183,28 @@
       "likes": 0,
       "comments": 0
     },
+    "0odhiX5ZS94": {
+      "video_id": "0odhiX5ZS94",
+      "slug": "24-yut-mai-yom",
+      "kind": "song",
+      "public": true,
+      "title": "ยืนหยัดไม่ยอม — เพลงปลุกใจ ออกกำลังกาย",
+      "published": "2026-11-12T04:03:38Z",
+      "views": 2,
+      "likes": 0,
+      "comments": 0
+    },
+    "mdnRFGciK9w": {
+      "video_id": "mdnRFGciK9w",
+      "slug": "07-huachai-si-thao",
+      "kind": "song",
+      "public": true,
+      "title": "หัวใจสีเทา — มิวสิควีดีโอ เพลงเศร้าอกหัก ฟังตอนดึก",
+      "published": "2026-11-22T05:30:03Z",
+      "views": 3,
+      "likes": 0,
+      "comments": 0
+    },
     "SlvZsEx7wsM": {
       "video_id": "SlvZsEx7wsM",
       "slug": "08-klap-ban-rao",
@@ -179,7 +234,7 @@
       "public": true,
       "title": "ดอกไม้ริมทาง — เพลงฟังสบาย ขับรถ ทำงาน",
       "published": "2026-11-15T07:50:41Z",
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comments": 0
     },
@@ -190,7 +245,7 @@
       "public": true,
       "title": "สัญญาจากใจ — เพลงให้กำลังใจ เริ่มวันใหม่",
       "published": "2026-11-15T16:47:06Z",
-      "views": 7,
+      "views": 8,
       "likes": 0,
       "comments": 0
     },
@@ -267,7 +322,7 @@
       "public": true,
       "title": "วันดีที่ได้เจอ — มิวสิควีดีโอ เพลงอบอุ่น ฟังอยู่บ้าน",
       "published": "2026-11-24T19:30:22Z",
-      "views": 1,
+      "views": 9,
       "likes": 0,
       "comments": 0
     },
@@ -278,7 +333,7 @@
       "public": true,
       "title": "ไม่มีวันยอม — มิวสิควีดีโอ เพลงปลุกใจ ออกกำลังกาย",
       "published": "2026-11-25T03:29:15Z",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 0
     },
@@ -289,7 +344,7 @@
       "public": true,
       "title": "แค่เธอยิ้ม — มิวสิควีดีโอ เพลงอบอุ่น ฟังอยู่บ้าน",
       "published": "2026-11-25T18:42:20Z",
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 0
     },
@@ -300,6 +355,182 @@
       "public": true,
       "title": "ถนนสายเก่า — มิวสิควีดีโอ เพลงฟังสบาย ขับรถ ทำงาน",
       "published": "2026-11-26T02:37:34Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    "VZcUyznt4wM": {
+      "video_id": "VZcUyznt4wM",
+      "slug": "75-huachai-ten-tam-jang-wa",
+      "kind": "song",
+      "public": true,
+      "title": "หัวใจเต้นตามจังหวะ — เพลงให้กำลังใจ เริ่มวันใหม่",
+      "published": "2026-12-08T14:12:58Z",
+      "views": 5,
+      "likes": 0,
+      "comments": 0
+    },
+    "8gwySbE0ei8": {
+      "video_id": "8gwySbE0ei8",
+      "slug": "47-luai-mai-yut",
+      "kind": "short",
+      "public": true,
+      "title": "สวยไม่หยุด | ร้องต่อไหม? #Shorts",
+      "published": "2026-12-11T01:42:17Z",
+      "views": 174,
+      "likes": 0,
+      "comments": 0
+    },
+    "l5eX91iC6EQ": {
+      "video_id": "l5eX91iC6EQ",
+      "slug": "76-mai-yom-phae-khrai-ik",
+      "kind": "short",
+      "public": true,
+      "title": "ไม่ยอมแพ้ใครอีกแล้ว | ร้องต่อไหม? #Shorts",
+      "published": "2026-12-12T16:39:38Z",
+      "views": 72,
+      "likes": 1,
+      "comments": 0
+    },
+    "DU1xoudDR-E": {
+      "video_id": "DU1xoudDR-E",
+      "slug": "65-aep-rak-thi-sa-taen",
+      "kind": "song",
+      "public": true,
+      "title": "แอบรักที่สแตนด์ 💔 | MV เต็มเพลง",
+      "published": "2026-11-29T07:56:35Z",
+      "views": 5,
+      "likes": 0,
+      "comments": 0
+    },
+    "Rq8nA1f_pXY": {
+      "video_id": "Rq8nA1f_pXY",
+      "slug": "77-mai-ploi-hai-khuen-ni-phan-pai",
+      "kind": "short",
+      "public": true,
+      "title": "ไม่ปล่อยให้คืนนี้ผ่านไป | ร้องต่อไหม? #Shorts",
+      "published": "2026-12-12T16:53:52Z",
+      "views": 15,
+      "likes": 1,
+      "comments": 0
+    },
+    "YNGZtNXhsQo": {
+      "video_id": "YNGZtNXhsQo",
+      "slug": "78-mai-yut-trong-ni",
+      "kind": "short",
+      "public": true,
+      "title": "ไม่หยุดตรงนี้ | ร้องต่อไหม? #Shorts",
+      "published": "2026-12-13T00:26:22Z",
+      "views": 25,
+      "likes": 0,
+      "comments": 0
+    },
+    "WHj4mibMV-o": {
+      "video_id": "WHj4mibMV-o",
+      "slug": "mic-usb-06",
+      "kind": "affiliate",
+      "public": true,
+      "title": "ไมโครโฟน USB อัดเสียงร้องที่บ้าน เลือกยังไง | #Shorts",
+      "published": "2026-12-13T10:54:57Z",
+      "views": 52,
+      "likes": 0,
+      "comments": 0
+    },
+    "NMRkvIrwHpg": {
+      "video_id": "NMRkvIrwHpg",
+      "slug": "ring-light-07",
+      "kind": "affiliate",
+      "public": false,
+      "title": "ไฟリングไลท์ ถ่ายคลิป เลือกขนาดไหนดี | #Shorts",
+      "published": "2026-12-13T16:54:35Z",
+      "views": 8,
+      "likes": 0,
+      "comments": 0
+    },
+    "Aw0ZGGE2sjg": {
+      "video_id": "Aw0ZGGE2sjg",
+      "slug": "tripod-08",
+      "kind": "affiliate",
+      "public": false,
+      "title": "ขาตั้งมือถือ ถ่าย TikTok ให้ไม่สั่น | #Shorts",
+      "published": "2026-12-14T04:54:34Z",
+      "views": 6,
+      "likes": 0,
+      "comments": 0
+    },
+    "ue3DG7Ryu-8": {
+      "video_id": "ue3DG7Ryu-8",
+      "slug": "sport-earbuds-09",
+      "kind": "affiliate",
+      "public": false,
+      "title": "หูฟัง Bluetooth วิ่ง ออกกำลังกาย ต้องดูอะไร | #Shorts",
+      "published": "2026-12-14T10:54:25Z",
+      "views": 6,
+      "likes": 0,
+      "comments": 0
+    },
+    "uDqceenJuzU": {
+      "video_id": "uDqceenJuzU",
+      "slug": "audio-interface-10",
+      "kind": "affiliate",
+      "public": false,
+      "title": "ซาวด์การ์ด อัดเสียงมือใหม่ จำเป็นไหม | #Shorts",
+      "published": "2026-12-14T16:54:39Z",
+      "views": 23,
+      "likes": 0,
+      "comments": 0
+    },
+    "clzAxVB5sSs": {
+      "video_id": "clzAxVB5sSs",
+      "slug": "powerbank-11",
+      "kind": "affiliate",
+      "public": true,
+      "title": "แบตสำรอง 20000mAh ชาร์จไว | Shopee | #Shorts",
+      "published": "2026-12-13T12:05:42Z",
+      "views": 8,
+      "likes": 0,
+      "comments": 0
+    },
+    "K-P5iQu4NfQ": {
+      "video_id": "K-P5iQu4NfQ",
+      "slug": "gimbal-12",
+      "kind": "affiliate",
+      "public": false,
+      "title": "ไม้กันสั่นมือถือ ถ่ายคลิปนิ่ง | Shopee | #Shorts",
+      "published": "2026-12-15T04:54:38Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    "gDqm4dgGJKY": {
+      "video_id": "gDqm4dgGJKY",
+      "slug": "led-strip-13",
+      "kind": "affiliate",
+      "public": false,
+      "title": "ไฟ LED ติดห้องนอน เปลี่ยนสีได้ | Shopee | #Shorts",
+      "published": "2026-12-13T12:06:05Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    "rD4PAuMtWEA": {
+      "video_id": "rD4PAuMtWEA",
+      "slug": "webcam-14",
+      "kind": "affiliate",
+      "public": false,
+      "title": "เว็บแคม 1080p สำหรับไลฟ์/ประชุม | Shopee | #Shorts",
+      "published": "2026-12-13T12:07:54Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    "GxX91pSjbYU": {
+      "video_id": "GxX91pSjbYU",
+      "slug": "projector-15",
+      "kind": "affiliate",
+      "public": false,
+      "title": "โปรเจคเตอร์พกพา ดูหนังในห้องนอน | Shopee | #Shorts",
+      "published": "2026-12-13T12:08:19Z",
       "views": 0,
       "likes": 0,
       "comments": 0
@@ -315,6 +546,17 @@
       "likes": 0,
       "comments": 0
     },
+    "gmsfqVjSsTo": {
+      "video_id": "gmsfqVjSsTo",
+      "slug": "ambient-sleep",
+      "kind": "compilation",
+      "public": true,
+      "title": "เพลงกล่อมนอน 8 ชั่วโมง | เพลงผ่อนคลายหลับสบาย AERIS Music",
+      "published": "2026-11-09T14:17:39Z",
+      "views": 14,
+      "likes": 0,
+      "comments": 0
+    },
     "1HBzZv9J-2g": {
       "video_id": "1HBzZv9J-2g",
       "slug": "compilation-chill",
@@ -322,7 +564,7 @@
       "public": true,
       "title": "ขับรถ ทำงาน อ่านหนังสือ คาเฟ่ | เพลงไทยฟังสบาย 9 เพลง (เลือกเพลงฟังได้)",
       "published": "2026-11-09T14:09:48Z",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0
     },
@@ -344,7 +586,7 @@
       "public": true,
       "title": "อกหัก คิดถึงคนเก่า ฟังตอนดึก | รวมเพลงเศร้าไทย 8 เพลง (เลือกเพลงฟังได้)",
       "published": "2026-11-09T06:13:21Z",
-      "views": 5,
+      "views": 6,
       "likes": 0,
       "comments": 0
     },
@@ -355,7 +597,7 @@
       "public": true,
       "title": "รวมเพลงไทยเพื่อชีวิต 15 เพลง (เลือกเพลงฟังได้)",
       "published": "2026-11-01T06:00:11Z",
-      "views": 270,
+      "views": 273,
       "likes": 2,
       "comments": 0
     },
@@ -388,7 +630,139 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.3 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-11-26T14:37:54Z",
-      "views": 1,
+      "views": 8,
+      "likes": 1,
+      "comments": 0
+    },
+    "pXXOuHVca80": {
+      "video_id": "pXXOuHVca80",
+      "slug": "volume-004",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.4 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-02T14:14:48Z",
+      "views": 381,
+      "likes": 1,
+      "comments": 0
+    },
+    "igumL_utEfU": {
+      "video_id": "igumL_utEfU",
+      "slug": "volume-005",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.5 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-03T23:25:41Z",
+      "views": 230,
+      "likes": 1,
+      "comments": 0
+    },
+    "Lsm6Uf8sC-g": {
+      "video_id": "Lsm6Uf8sC-g",
+      "slug": "volume-006",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.6 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-04T19:37:11Z",
+      "views": 243,
+      "likes": 0,
+      "comments": 0
+    },
+    "gjf4iRSKVpE": {
+      "video_id": "gjf4iRSKVpE",
+      "slug": "volume-007",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.7 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-05T19:31:47Z",
+      "views": 281,
+      "likes": 2,
+      "comments": 0
+    },
+    "Zdz_a7jx6-s": {
+      "video_id": "Zdz_a7jx6-s",
+      "slug": "volume-008",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.8 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-06T19:15:57Z",
+      "views": 272,
+      "likes": 2,
+      "comments": 0
+    },
+    "CoYDrdQ5_yk": {
+      "video_id": "CoYDrdQ5_yk",
+      "slug": "volume-009",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.9 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-08T00:27:23Z",
+      "views": 254,
+      "likes": 0,
+      "comments": 0
+    },
+    "Qe3gN3aNkEs": {
+      "video_id": "Qe3gN3aNkEs",
+      "slug": "volume-010",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.10 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-08T22:30:08Z",
+      "views": 407,
+      "likes": 1,
+      "comments": 0
+    },
+    "TAzX8AxxVZc": {
+      "video_id": "TAzX8AxxVZc",
+      "slug": "volume-011",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.11 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-10T01:37:09Z",
+      "views": 280,
+      "likes": 0,
+      "comments": 0
+    },
+    "ND68pqopY0w": {
+      "video_id": "ND68pqopY0w",
+      "slug": "volume-012",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.12 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-11T03:50:55Z",
+      "views": 194,
+      "likes": 1,
+      "comments": 0
+    },
+    "4frw5b1jqco": {
+      "video_id": "4frw5b1jqco",
+      "slug": "volume-013",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.13 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-12T03:41:58Z",
+      "views": 134,
+      "likes": 0,
+      "comments": 0
+    },
+    "5D_UPRcjX3k": {
+      "video_id": "5D_UPRcjX3k",
+      "slug": "volume-014",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.14 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-13T02:24:18Z",
+      "views": 200,
+      "likes": 1,
+      "comments": 0
+    },
+    "L4gVA4tStWg": {
+      "video_id": "L4gVA4tStWg",
+      "slug": "volume-015",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.15 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-14T02:12:07Z",
+      "views": 137,
       "likes": 0,
       "comments": 0
     }

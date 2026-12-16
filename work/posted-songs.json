@@ -1,116 +1,66 @@
 [
-  {
-    "slug": "59-khon-thi-yang-wai",
-    "video": "/workspace/ax-tools/media-library/finished/mv-59-khon-thi-yang-wai-full.mp4",
-    "youtube": "https://youtu.be/yYzoOhivmgA",
-    "facebook": "https://www.facebook.com/videos/1148371827697592"
-  },
-  {
-    "slug": "60-khon-thi-thoe-mai-lueak",
-    "video": "/workspace/ax-tools/media-library/finished/mv-60-khon-thi-thoe-mai-lueak-full.mp4",
-    "youtube": "https://youtu.be/GXaKWTq9Eas",
-    "facebook": "https://www.facebook.com/videos/1163272002815040"
-  },
-  {
-    "slug": "61-yang-kep-thoe-wai",
-    "video": "/workspace/ax-tools/media-library/finished/mv-61-yang-kep-thoe-wai-full.mp4",
-    "youtube": "https://youtu.be/nfN-bP7I1z0",
-    "facebook": "https://www.facebook.com/videos/1885217595830532"
-  },
-  {
-    "slug": "62-kep-thoe-wai-nai-phleng",
-    "video": "/workspace/ax-tools/media-library/finished/mv-62-kep-thoe-wai-nai-phleng-full.mp4",
-    "youtube": "https://youtu.be/I_og6QwfDOw",
-    "facebook": "https://www.facebook.com/videos/1398041318875882"
-  },
-  {
-    "slug": "63-mai-keng-rueang-ngo",
-    "video": "/workspace/ax-tools/media-library/finished/mv-63-mai-keng-rueang-ngo-full.mp4",
-    "youtube": "https://youtu.be/u9efaBkSu0M",
-    "facebook": "https://www.facebook.com/videos/1115807558080993"
-  },
-  {
-    "slug": "64-mum-thi-mai-mi-khrai-mong-hen",
-    "video": "/workspace/ax-tools/media-library/finished/mv-64-mum-thi-mai-mi-khrai-mong-hen-full.mp4",
-    "youtube": "https://youtu.be/xhvXYkPahN0",
-    "facebook": "https://www.facebook.com/videos/1891757515337211"
-  },
-  {
-    "slug": "65-aep-rak-thi-sa-taen",
-    "video": "/workspace/ax-tools/media-library/finished/mv-65-aep-rak-thi-sa-taen-full.mp4",
-    "youtube": "https://youtu.be/DU1xoudDR-E",
-    "facebook": "https://www.facebook.com/videos/2097418324254904"
-  },
-  {
-    "slug": "01-khon-di-thi-chak-pai",
-    "video": "/workspace/ax-tools/media-library/shorts/short-song-h3-01-khon-di-thi-chak-pai.mp4",
-    "youtube": "",
-    "facebook": "",
-    "hook": true
-  },
-  {
-    "slug": "03-khit-thueng-thoe-thuk-khuen",
-    "video": "/home/runner/work/aeris-drive-automation/aeris-drive-automation/music938-1/library/musicvideo/mv-03-khit-thueng-thoe-thuk-khuen-full.mp4",
-    "youtube": "https://youtu.be/_MntwwVwBhU"
-  },
-  {
-    "slug": "25-thai-5bcb50c5",
-    "video": "/home/runner/work/aeris-drive-automation/aeris-drive-automation/music938-1/library/musicvideo/mv-25-thai-5bcb50c5-full.mp4",
-    "youtube": "https://youtu.be/NsM2KYQnLJ8"
-  },
-  {
-    "slug": "63-mai-keng-rueang-ngo",
-    "video": "/workspace/project/eb26749ff5f6497c93918c074c24b543/aeris-drive-automation/music938-1/library/bank/bank-song-63-mai-keng-rueang-ngo-night-market.mp4",
-    "title": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) 💔 | MV เต็มเพลง · Night Market",
-    "youtube": "https://youtu.be/sWoA46nUe7c",
-    "facebook": "",
-    "at": "2026-12-05T14:22:57Z",
-    "note": "reupload alongside u9efaBkSu0M (K 2026-12-05)"
-  },
-  {
-    "slug": "63-mai-keng-rueang-ngo",
-    "video": "/workspace/ax-tools/media-library/finished/mv-63-mai-keng-rueang-ngo-full.mp4",
-    "facebook": "https://www.facebook.com/videos/1145449011431176"
-  },
-  {
-    "slug": "71-mai-tong-reep-rak-chan",
-    "video": "music938-1/library/bank/bank-song-71-mai-tong-reep-rak-chan-thai-bus.mp4",
-    "facebook": "https://www.facebook.com/videos/1683041903262688"
-  },
-  {
-    "slug": "47-luai-mai-yut",
-    "video": "music938-1/library/shorts/short-song-47-luai-mai-yut.mp4",
-    "title": "สวยไม่หยุด | ร้องต่อไหม? #Shorts",
-    "youtube": "https://youtu.be/8gwySbE0ei8",
-    "facebook": "https://www.facebook.com/reel/1190360476747750",
-    "at": "2026-12-11T01:43:14+00:00",
-    "note": "new song from Flow Music; first new-content Short"
-  },
-  {
-    "slug": "76-mai-yom-phae-khrai-ik",
-    "video": "music938-1/library/bank/bank-song-76-mai-yom-phae-khrai-ik-concert-stage.mp4",
-    "title": "ไม่ยอมแพ้ใครอีกแล้ว | ร้องต่อไหม? #Shorts",
-    "youtube": "https://youtu.be/l5eX91iC6EQ",
-    "facebook": "https://www.facebook.com/reel/1685532639929975",
-    "at": "2026-12-12T16:39:38+00:00",
-    "note": "concert-stage showcase; direct upload per K 2026-12-12"
-  },
-  {
-    "slug": "77-mai-ploi-hai-khuen-ni-phan-pai",
-    "video": "music938-1/library/bank/bank-song-77-mai-ploi-hai-khuen-ni-phan-pai-sunrise-city.mp4",
-    "title": "ไม่ปล่อยให้คืนนี้ผ่านไป | ร้องต่อไหม? #Shorts",
-    "youtube": "https://youtu.be/Rq8nA1f_pXY",
-    "facebook": "https://www.facebook.com/reel/2563548807488469",
-    "at": "2026-12-12T16:53:52+00:00",
-    "note": "new Flow Music master; sunrise-city showcase; direct upload"
-  },
-  {
-    "slug": "78-mai-yut-trong-ni",
-    "video": "music938-1/library/bank/bank-song-78-mai-yut-trong-ni-street-lights.mp4",
-    "title": "ไม่หยุดตรงนี้ | ร้องต่อไหม? #Shorts",
-    "youtube": "https://youtu.be/YNGZtNXhsQo",
-    "facebook": "https://www.facebook.com/reel/1171343439207006",
-    "at": "2026-12-13T00:25:52+00:00",
-    "note": "rap Flow Music master; street-lights showcase; direct upload"
-  }
+ {
+  "slug": "59-khon-thi-yang-wai",
+  "video": "/workspace/ax-tools/media-library/finished/mv-59-khon-thi-yang-wai-full.mp4",
+  "youtube": "https://youtu.be/yYzoOhivmgA",
+  "facebook": "https://www.facebook.com/videos/1148371827697592"
+ },
+ {
+  "slug": "60-khon-thi-thoe-mai-lueak",
+  "video": "/workspace/ax-tools/media-library/finished/mv-60-khon-thi-thoe-mai-lueak-full.mp4",
+  "youtube": "https://youtu.be/GXaKWTq9Eas",
+  "facebook": "https://www.facebook.com/videos/1163272002815040"
+ },
+ {
+  "slug": "61-yang-kep-thoe-wai",
+  "video": "/workspace/ax-tools/media-library/finished/mv-61-yang-kep-thoe-wai-full.mp4",
+  "youtube": "https://youtu.be/nfN-bP7I1z0",
+  "facebook": "https://www.facebook.com/videos/1885217595830532"
+ },
+ {
+  "slug": "62-kep-thoe-wai-nai-phleng",
+  "video": "/workspace/ax-tools/media-library/finished/mv-62-kep-thoe-wai-nai-phleng-full.mp4",
+  "youtube": "https://youtu.be/I_og6QwfDOw",
+  "facebook": "https://www.facebook.com/videos/1398041318875882"
+ },
+ {
+  "slug": "63-mai-keng-rueang-ngo",
+  "video": "/workspace/ax-tools/media-library/finished/mv-63-mai-keng-rueang-ngo-full.mp4",
+  "youtube": "https://youtu.be/u9efaBkSu0M",
+  "facebook": "https://www.facebook.com/videos/1115807558080993"
+ },
+ {
+  "slug": "64-mum-thi-mai-mi-khrai-mong-hen",
+  "video": "/workspace/ax-tools/media-library/finished/mv-64-mum-thi-mai-mi-khrai-mong-hen-full.mp4",
+  "youtube": "https://youtu.be/xhvXYkPahN0",
+  "facebook": "https://www.facebook.com/videos/1891757515337211"
+ },
+ {
+  "slug": "65-aep-rak-thi-sa-taen",
+  "video": "/workspace/ax-tools/media-library/finished/mv-65-aep-rak-thi-sa-taen-full.mp4",
+  "youtube": "https://youtu.be/DU1xoudDR-E",
+  "facebook": "https://www.facebook.com/videos/2097418324254904"
+ },
+ {
+  "slug": "01-khon-di-thi-chak-pai",
+  "video": "/workspace/ax-tools/media-library/shorts/short-song-h3-01-khon-di-thi-chak-pai.mp4",
+  "youtube": "",
+  "facebook": "",
+  "hook": true
+ },
+ {
+  "slug": "03-khit-thueng-thoe-thuk-khuen",
+  "video": "/home/runner/work/aeris-drive-automation/aeris-drive-automation/music938-1/library/musicvideo/mv-03-khit-thueng-thoe-thuk-khuen-full.mp4",
+  "youtube": "https://youtu.be/_MntwwVwBhU"
+ },
+ {
+  "slug": "25-thai-5bcb50c5",
+  "video": "/home/runner/work/aeris-drive-automation/aeris-drive-automation/music938-1/library/musicvideo/mv-25-thai-5bcb50c5-full.mp4",
+  "youtube": "https://youtu.be/NsM2KYQnLJ8"
+ },
+ {
+  "slug": "14-phleng-klom-khong-mae",
+  "video": "/home/runner/work/aeris-drive-automation/aeris-drive-automation/music938-1/library/musicvideo/mv-14-phleng-klom-khong-mae-full.mp4",
+  "youtube": "https://youtu.be/o3Uso1VJzQo"
+ }
 ]

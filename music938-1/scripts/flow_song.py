@@ -735,9 +735,56 @@ def generate(slug: str, *, timeout: float = 480.0, force: bool = False,
         finally:
             pg2.close()
     _karaoke(out, kar, stems=stems)
+    _require_voice(out, kar, slug, stems)
     return {"status": "CREATED", "file": str(out), "karaoke": str(kar),
             "seconds": round(dur, 1), "bytes": out.stat().st_size,
             "clip_id": base["id"], "extended": extended}
+
+
+def _stem_rms(path: Path) -> float:
+    """RMS of one stem, for asking whether the vocal stem actually sings."""
+    import numpy as np  # noqa: PLC0415
+
+    out = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "22050",
+         "-f", "f32le", "-"], capture_output=True, check=False)
+    if out.returncode != 0 or not out.stdout:
+        return 0.0
+    x = np.frombuffer(out.stdout, dtype=np.float32)
+    return float(np.sqrt((x.astype(np.float64) ** 2).mean())) if x.size else 0.0
+
+
+def _require_voice(song: Path, kara: Path, slug: str, stems: dict | None) -> None:
+    """Refuse a take that carries no voice, and leave nothing behind.
+
+    Flow returns an instrumental often enough to matter even with Instrumental
+    mode switched off, and the karaoke is built from the same stems — so a
+    vocal-less take has a karaoke identical to itself. Nine masters were written
+    that way and six reached a compilation album before anyone heard it (K,
+    2026-12-03: "เพลงที่มีแต่ดนตรีเอาไปใส่อัลบั้มรวมนี่หลุดอัพได้ยังไง").
+
+    Two questions, cheapest first: does the vocal stem carry energy, and does
+    the finished master differ from its karaoke at all.
+    """
+    import sys as _sys  # noqa: PLC0415
+    _sys.path.insert(0, str(ROOT.parent / "ops"))
+    import vocal_gate  # noqa: PLC0415
+
+    if stems and stems.get("vocals"):
+        rms = _stem_rms(stems["vocals"])
+        if rms < 1e-4:
+            for f in (song, kara):
+                f.unlink(missing_ok=True)
+            print(json.dumps({"status": "NO_VOCAL", "slug": slug,
+                              "why": f"vocal stem is silent (rms {rms:.2e})"}))
+            raise SystemExit(6)
+    r = vocal_gate.twin_correlation(song)
+    if r is not None and r > vocal_gate.LIMITS["twin_max"]:
+        for f in (song, kara):
+            f.unlink(missing_ok=True)
+        print(json.dumps({"status": "NO_VOCAL", "slug": slug,
+                          "why": f"master matches its karaoke (r={r:.3f})"}))
+        raise SystemExit(6)
 
 
 def _karaoke_only(slug: str) -> int:
