@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-12-16",
+  "prompt_runs": 2,
+  "models": [
+    "Auto",
+    "Gemini 4 Neon",
+    "Gemini 4 Hydrogen",
+    "Gemini 4 Carbon",
+    "Gemini 4 Argon",
+    "Gemini 3.8 Flash",
+    "Gemini 3.5 Flash",
+    "Gemini 3.1 Pro · Preview"
+  ],
+  "scores": {
+    "Auto": {
+      "trading": 3.5,
+      "social": 8.0,
+      "shopee": 7.5,
+      "system": 8.75,
+      "overall": 6.92
+    },
+    "Gemini 4 Neon": {
+      "trading": 4.0,
+      "social": 6.75,
+      "shopee": 4.75,
+      "system": 7.75,
+      "overall": 5.75
+    },
+    "Gemini 4 Hydrogen": {
+      "trading": 4.5,
+      "social": 7.0,
+      "shopee": 6.0,
+      "system": 8.0,
+      "overall": 6.25
+    },
+    "Gemini 4 Carbon": {
+      "trading": 4.5,
+      "social": 7.0,
+      "shopee": 4.5,
+      "system": 8.0,
+      "overall": 6.0
+    },
+    "Gemini 4 Argon": {
+      "trading": 5.0,
+      "social": 7.5,
+      "shopee": 6.0,
+      "system": 8.25,
+      "overall": 6.7
+    },
+    "Gemini 3.8 Flash": {
+      "trading": 4.0,
+      "social": 7.75,
+      "shopee": 6.5,
+      "system": 8.0,
+      "overall": 6.6
+    },
+    "Gemini 3.5 Flash": {
+      "trading": 3.5,
+      "social": 8.0,
+      "shopee": 7.0,
+      "system": 7.75,
+      "overall": 6.55
+    },
+    "Gemini 3.1 Pro · Preview": {
+      "trading": 3.5,
+      "social": 8.0,
+      "shopee": 7.0,
+      "system": 8.5,
+      "overall": 6.75
+    }
+  },
+  "latency_s": {
+    "Auto": 22.0,
+    "Gemini 4 Neon": 50.1,
+    "Gemini 4 Hydrogen": 38.1,
+    "Gemini 4 Carbon": 134.1,
+    "Gemini 4 Argon": 52.1,
+    "Gemini 3.8 Flash": 42.1,
+    "Gemini 3.5 Flash": 58.1,
+    "Gemini 3.1 Pro · Preview": 52.1
+  },
+  "spread": {
+    "trading": {
+      "min": 3.5,
+      "max": 5.0,
+      "spread": 1.5,
+      "within_model_mean_abs_diff": 0.62
+    },
+    "social": {
+      "min": 6.75,
+      "max": 8.0,
+      "spread": 1.25,
+      "within_model_mean_abs_diff": 0.12
+    },
+    "shopee": {
+      "min": 4.5,
+      "max": 7.5,
+      "spread": 3.0,
+      "within_model_mean_abs_diff": 0.44
+    },
+    "system": {
+      "min": 7.75,
+      "max": 8.75,
+      "spread": 1.0,
+      "within_model_mean_abs_diff": 0.38
+    },
+    "overall": {
+      "min": 5.75,
+      "max": 6.92,
+      "spread": 1.17,
+      "within_model_mean_abs_diff": 0.36
+    }
+  }
+}
