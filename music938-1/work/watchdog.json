@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T17:43:20+00:00",
+ "at": "2026-12-16T17:59:59+00:00",
  "findings": [
   {
    "key": "rails:failed:AX YouTube Audit (weekly)",
@@ -10,7 +10,7 @@
   {
    "key": "silence:stale-reading",
    "severity": 1,
-   "what": "the silence check is reading a 36h-old snapshot",
+   "what": "the silence check is reading a 37h-old snapshot",
    "detail": "a publish after 2026-12-15T05:28:25+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
   }
  ],
