@@ -27,8 +27,10 @@ publish.** `genres.publishable()` fails closed at **every** publish path;
 ## Roles and method
 **K 2026-11-30: ห้ามถาม K อีก** — decide, execute, report; ask only for a
 password/OTP or a brand name. **K = final authority; AR = me.**
-**Gemini preflight (K 12-16): before every task, ask Gemini Enterprise for
-analysis; it is input, never a gate.** Lyrics = AR's `lyrics/inbox/` (pinned).
+**Gemini preflight (K 12-16): every task, routed (`ops/gemini_models.py`); input,
+never a gate.** Routes: trading 3.1 Pro, shopee 4 Neon, social 3.8 Flash, system
+3.1 Pro, creative 3.5 Flash, routine 3.8 Flash. Ledger `ops/analysis/`.
+Lyrics = AR's `lyrics/inbox/` (pinned).
 **Time to K = Thai 24h. A diagnosis with no method = "exhausted" forever.**
 
 ## What this project is (K's goal)
@@ -54,10 +56,7 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 
 
 ## Environment + platform risks
-- **Vault 401 = the command did not name `OPENHANDS_API_KEY`** (secrets inject
-  only when named). Prefix `OPENHANDS_API_KEY="$OPENHANDS_API_KEY"` on any
-  vault/bootstrap/restore run. FB creds live in the vault: `axsecrets:fb-page-token`
-  (valid, Page ห้องเพลงของเรา 1349201551618019), `axsecrets:fb-password`.
+- **Vault 401:** name `OPENHANDS_API_KEY`; FB creds in vault (details in archive).
 - **Fresh pod: `scripts/bootstrap-pod.sh`**; MV links durable
   (`ops/mv_page.py --all`).
 - **FB = Graph API only**. **Vault = truth**; a secret injects only if the
@@ -74,12 +73,7 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 - **TikTok**: app unaudited → `init` 403, `post_video` None.
 - **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
   deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
-- **Flow 2026-12 UI = Producer chat**: compose via `textarea[aria-label="Chat
-  message"]` (placeholder “Message Producer”), send `button[aria-label="Send
-  message"]`; clips are `lyria__generate_song`; extend in `/song/<id>` →
-  More options → Open in editor → Extend (+15 s buttons). `clip_lane` renders
-  720p, so its thumb fails `thumb_standard` (min 1080); use `make_short` or
-  upscale before upload.
+- **Flow 2026-12 UI details:** archive (`MEMORY-ARCHIVE.md` → Flow UI).
 
 ## Art + NEW work
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the

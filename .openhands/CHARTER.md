@@ -167,9 +167,14 @@ a gate.
 
 **The step, in order, before writing any code or starting any non-trivial job:**
 
-0. Ask Gemini Enterprise to analyze the task (`ops/gemini_preflight.py`), and
-   write down what it said. If the session is down, fix the session first; if
-   only K can restore it, do the rest of the task and leave one precise ask.
+0. Ask Gemini Enterprise to analyze the task with the model routed for that
+   task type (`python3 ops/gemini_preflight.py --task-type <type> ...`), and write
+   down what it said. Routes live in `ops/gemini_models.py`; the evidence is
+   `docs/model-matrix/2026-12-16/REPORT.md`. Every run appends metadata only to
+   `ops/analysis/preflight-ledger.jsonl`. If the session is down, fix the session
+   first; if only K can restore it, do the rest of the task and leave one precise
+   ask. A scheduled rail does not call Gemini at runtime; it uses the preflight
+   recorded when the lane was built.
 1. State the problem in one paragraph, plainly.
 2. Write down what the repo already measures about it — the numbers, the file,
    the last run. A diagnosis with no data is a guess with a confident voice.

@@ -6721,3 +6721,20 @@ exempt from the 18–45 line brief and from `provenance.is_bed`.
 
 ### moved from MEMORY.md (2026-12-03): album cadence note, superseded by the Vol.5 rebuild
 **Vol.4: hold to 2026-12-15** or ≥5 new songs → `volume_series.deadline_decision()`;
+
+## Flow 2026-12 UI details (moved 2026-12-16)
+
+- **Flow 2026-12 UI = Producer chat**: compose via `textarea[aria-label="Chat
+  message"]` (placeholder “Message Producer”), send `button[aria-label="Send
+  message"]`; clips are `lyria__generate_song`; extend in `/song/<id>` →
+  More options → Open in editor → Extend (+15 s buttons). `clip_lane` renders
+  720p, so its thumb fails `thumb_standard` (min 1080); use `make_short` or
+  upscale before upload.
+
+
+## Vault 401 details (moved 2026-12-16)
+
+- **Vault 401 = the command did not name `OPENHANDS_API_KEY`** (secrets inject
+  only when named). Prefix `OPENHANDS_API_KEY="$OPENHANDS_API_KEY"` on any
+  vault/bootstrap/restore run. FB creds live in the vault: `axsecrets:fb-page-token`
+  (valid, Page ห้องเพลงของเรา 1349201551618019), `axsecrets:fb-password`.

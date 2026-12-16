@@ -15,20 +15,10 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gemini_models import MODELS, MODEL_INDEX  # noqa: E402
+
 CDP = "http://127.0.0.1:9222"
-MODELS = [
-    "Auto",
-    "Gemini 4 Neon",
-    "Gemini 4 Hydrogen",
-    "Gemini 4 Carbon",
-    "Gemini 4 Argon",
-    "Gemini 3.8 Flash",
-    "Gemini 3.5 Flash",
-    "Gemini 3.1 Pro · Preview",
-]
-# The menu items are shadow-DOM slots with no accessible name, so select by
-# their stable visual order rather than by text.
-MODEL_INDEX = {name: i for i, name in enumerate(MODELS)}
 KEYWORDS = {
     "trading_whole_share": r"whole.?share|เศษหุ้น|หุ้นเต็ม",
     "trading_2r": r"2\s*r|สองอาร์|target",

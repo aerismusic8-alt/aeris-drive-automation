@@ -39,9 +39,21 @@ loader scans that directory at conversation start (README.md is skipped).
 
 Every member is bound by: free only; the HOLD (no upload/render/enable); never ask K
 for a Google login; never decide on stale data. **Before every task, run the
-Gemini Enterprise preflight** (`python3 ops/gemini_preflight.py --task ...`) and
-record its analysis; Gemini is an input, not a gate (K, 2026-12-16). AR still
-decides, writes the reason down, and answers for it.
+Gemini Enterprise preflight** and record its analysis; Gemini is an input, not a
+gate (K, 2026-12-16). Use the task-type route so the model fits the job:
+
+```bash
+python3 ops/gemini_preflight.py --task-type system --task "..." --out work/preflight.md
+```
+
+Routes live in `ops/gemini_models.py` (trading → 3.1 Pro, shopee → 4 Neon,
+social → 3.8 Flash, system → 3.1 Pro, creative → 3.5 Flash, routine → 3.8 Flash).
+The matrix behind them is `docs/model-matrix/2026-12-16/REPORT.md`. Every run
+appends metadata only to `ops/analysis/preflight-ledger.jsonl`; never store the
+prompt, answer, or credentials there. AR still decides, writes the reason down,
+and answers for it. A scheduled rail does not call Gemini at runtime; it uses the
+preflight recorded when the lane was built, so a dead desktop never turns a rail
+red.
 `music938-1/tests/run.py::test_ax_team_is_well_formed` pins the format (name ==
 filename, >=2 `<example>` tags, tools present) and that each member's tools exist,
 so a broken file fails the suite instead of silently doing nothing.

@@ -4,11 +4,13 @@
 K's rule (2026-12-16): every task gets a Gemini analysis first. The answer is
 input for AR, never a pass/fail gate. This helper drives the signed-in AiPASS
 Gemini Enterprise tab on the cloud desktop, attaches optional review images, and
-prints the answer.
+prints the answer. It selects the model from the task-type route table unless
+`--model` overrides it.
 
     python3 ops/gemini_preflight.py --task "ตัดสินใจว่าจะทำ thumbnail ใหม่ไหม"
-    python3 ops/gemini_preflight.py --task-file work/task.txt \
+    python3 ops/gemini_preflight.py --task-type trading --task-file work/task.txt \
         --image out/song/cards/review-sheet.jpg --out work/gemini-preflight.md
+    python3 ops/gemini_preflight.py --task-type system --dry-run
 
 The desktop must be running on CDP 9222 (scripts/desk-up.sh). If AiPASS is
 signed out, run `ops/login_vault.py restore` first; if the cookie is dead, K has
@@ -17,6 +19,7 @@ to approve the Google 2FA once, then `login_vault.py save` immediately.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -25,7 +28,12 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from gemini_models import MODELS, model_index, route  # noqa: E402
+
 CDP = os.environ.get("AERIS_CDP", "http://127.0.0.1:9222")
+LEDGER = HERE / "analysis" / "preflight-ledger.jsonl"
 GE_URL = "https://de.aipass.net/ge/open"
 PREFIX = """ก่อนลงมือทำงานนี้ ช่วยวิเคราะห์ให้ก่อนแบบตรงไปตรงมา:
 - ความเสี่ยง/จุดที่อาจพลาด
@@ -77,12 +85,48 @@ def _wait_for_answer(pg, timeout: int) -> str:
     return last
 
 
+def _click_visible(locator) -> None:
+    for el in locator.all():
+        try:
+            if el.is_visible():
+                el.click()
+                return
+        except Exception:  # noqa: BLE001
+            continue
+    raise RuntimeError("no visible target")
+
+
+def _select_model(pg, model: str) -> None:
+    btn = pg.get_by_label("Choose model").first
+    btn.click()
+    pg.wait_for_timeout(700)
+    items = pg.get_by_role("menuitem")
+    idx = model_index(model)
+    if items.count() <= idx:
+        raise RuntimeError(f"model menu has {items.count()} items, need index {idx}")
+    items.nth(idx).click()
+    pg.wait_for_timeout(900)
+    pg.keyboard.press("Escape")
+    pg.wait_for_timeout(300)
+
+
+def _append_ledger(path: Path, record: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--task", help="task brief (or use --task-file)")
     ap.add_argument("--task-file", help="read the task brief from a file")
     ap.add_argument("--image", action="append", default=[], help="attach an image (repeatable)")
     ap.add_argument("--out", help="write the answer here")
+    ap.add_argument("--task-type", default="system",
+                    help="route key: trading, shopee, social, system, creative, routine")
+    ap.add_argument("--model", choices=MODELS, help="override the route's model")
+    ap.add_argument("--dry-run", action="store_true", help="print the route and exit")
+    ap.add_argument("--ledger", default=str(LEDGER), help="append-only preflight ledger")
     ap.add_argument("--timeout", type=int, default=180)
     args = ap.parse_args()
 
@@ -92,6 +136,24 @@ def main() -> int:
     for image in args.image:
         if not Path(image).is_file():
             ap.error(f"image not found: {image}")
+
+    try:
+        if args.model:
+            chosen = args.model
+            task_type = args.task_type if args.task_type else "manual"
+            route_info = {"task_type": task_type, "model": chosen,
+                          "why": "explicit --model override"}
+        else:
+            route_info = route(args.task_type)
+            chosen = route_info["model"]
+            task_type = route_info["task_type"]
+    except KeyError as exc:
+        ap.error(str(exc))
+
+    if args.dry_run:
+        print(json.dumps({**route_info, "task_chars": len(task.strip())},
+                         ensure_ascii=False, indent=2))
+        return 0
 
     from playwright.sync_api import sync_playwright  # noqa: PLC0415
 
@@ -115,10 +177,11 @@ def main() -> int:
             return 3
         # A fresh chat keeps each preflight separate.
         try:
-            pg.get_by_text("New chat", exact=True).first.click(timeout=5000)
+            _click_visible(pg.get_by_text("New chat", exact=True))
             pg.wait_for_timeout(2500)
         except Exception:  # noqa: BLE001
             pass
+        _select_model(pg, chosen)
         if args.image:
             try:
                 pg.locator("input[type=file]").first.set_input_files(args.image)
@@ -130,20 +193,36 @@ def main() -> int:
         ed.click()
         ed.fill(PREFIX + task.strip() + SUFFIX)
         pg.wait_for_timeout(800)
+        started = time.time()
         ed.press("Enter")
         answer = _wait_for_answer(pg, args.timeout)
+        elapsed = round(time.time() - started, 1)
         if not answer or "Generating response" in answer:
             print("Gemini did not answer in time; check the AiPASS tab.", file=sys.stderr)
             return 5
         answer = answer.replace("Gemini Enterprise replied: ", "", 1).strip()
         print(answer)
+        out_path = None
         if args.out:
             out = Path(args.out)
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(
                 f"# Gemini preflight — {datetime.now(timezone.utc).isoformat(timespec='seconds')}\n\n"
+                f"- task type: `{task_type}`\n- model: `{chosen}`\n\n"
                 f"## Task\n\n{task.strip()}\n\n## Gemini\n\n{answer}\n")
+            out_path = str(out)
             print(f"\n[saved {out}]", file=sys.stderr)
+        _append_ledger(Path(args.ledger), {
+            "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "task_type": task_type,
+            "model": chosen,
+            "task_sha256": hashlib.sha256(task.strip().encode()).hexdigest(),
+            "task_chars": len(task.strip()),
+            "answer_chars": len(answer),
+            "elapsed_s": elapsed,
+            "out": out_path,
+            "status": "answered",
+        })
         return 0
 
 
