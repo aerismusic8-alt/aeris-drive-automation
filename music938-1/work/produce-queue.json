@@ -724,6 +724,14 @@
       "offline_rc": 0,
       "remaster_rc": 0,
       "instrumental": true
+    },
+    {
+      "slug": "82-saeng-si-thi-yang-tam-ha",
+      "title": "แสงสีที่ยังตามหา",
+      "genre": "pop",
+      "mood": "hopeful",
+      "result": "no-lyric",
+      "needs": "lyrics/inbox/saeng-si-thi-yang-tam-ha.txt"
     }
   ],
   "total_made": 22
