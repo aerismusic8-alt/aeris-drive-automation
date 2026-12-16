@@ -29,9 +29,60 @@ from __future__ import annotations
 import json
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = Path(__file__).resolve().parent / "CANONICAL_TASK_REGISTRY.json"
+MUSIC = ROOT / "music938-1"
+AERIS = ROOT / "aeris938-2"
+
+
+def _read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def _history() -> list[dict]:
+    rows = []
+    try:
+        for line in (AERIS / "work" / "history.jsonl").read_text(encoding="utf-8").splitlines():
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                continue
+    except OSError:
+        pass
+    return rows
+
+
+HISTORY = _history()
+LATEST_AT = HISTORY[-1].get("at") if HISTORY else None
+
+
+def _latest(key: str):
+    """Latest non-null reading; an unreadable surface stays UNKNOWN, not zero."""
+    for row in reversed(HISTORY):
+        if row.get(key) is not None:
+            return row[key]
+    return None
+
+
+def _posted_counts() -> Counter:
+    state = _read_json(MUSIC / "work" / "crosspost-state.json", {})
+    return Counter(k.split(":", 1)[0] for k in state.get("posted", {}))
+
+
+def _pending_counts() -> Counter:
+    queue = _read_json(MUSIC / "work" / "crosspost-queue.json", [])
+    posted = _read_json(MUSIC / "work" / "crosspost-state.json", {}).get("posted", {})
+    return Counter(i.get("platform", "?") for i in queue if i.get("id") not in posted)
+
+
+POSTED = _posted_counts()
+PENDING = _pending_counts()
 
 SCOPE_CUT = (
     "Cut by K's scope reduction 2026-11-02: the work is now exactly four growth "
@@ -74,23 +125,30 @@ NEW_TASKS = [
         "evidence": {
             "channel": "@aerismusicth (ch3)",
             "channelId": "UCm44BjAn03ruOF-WaA3ZRww",
-            "subscribers": 7,
-            "videos": 31,
-            "views": 1214,
+            "subscribers": _latest("yt_subs"),
+            "videos": _latest("yt_videos"),
+            "views": _latest("yt_views"),
+            "watchHours": _latest("yt_hours"),
+            "watchHoursAt": _latest("yt_hours_at"),
             "gate": "1,000 subs + 4,000 public watch-hours in 12 months (YPP)",
             "driver": "aeris938-2/scripts/grow.py youtube",
             "releaseRail": ".github/workflows/ax-music-release.yml",
-            "measuredAt": "2026-11-09T03:08:25Z",
-            "source": "aeris938-2/work/history.jsonl (latest row)",
+            "measuredAt": LATEST_AT,
+            "source": "aeris938-2/work/history.jsonl (latest non-null row)",
             "notes": [
                 "One channel only — ch1/ch2/ch4 are explicitly out of scope.",
                 "The channel avatar has no API; it is Studio-only.",
                 "YPP thresholds rise 2027-02-01 to 8,000 hours or 20M Shorts views.",
+                "Watch-hours are older than the subscriber/view reading; keep the "
+                "separate watchHoursAt timestamp instead of pretending it is fresh.",
             ],
         },
         "verification": {
             "verified": False,
-            "reasons": ["7 / 1,000 subscribers; the gate is far off and reach is flat"],
+            "reasons": [
+                f"{_latest('yt_subs')} / 1,000 subscribers; "
+                f"{_latest('yt_views')} views; reach is still the bottleneck"
+            ],
         },
         "completed_at": None,
         "payload": {
@@ -126,16 +184,19 @@ NEW_TASKS = [
         ],
         "evidence": {
             "pageId": "61595890900382",
-            "followers": 1,
-            "queue": {"posted": 11, "pending": 100},
-            "views28d": None,
+            "followers": _latest("fb_followers"),
+            "queue": {
+                "posted": POSTED.get("facebook-page", 0),
+                "pending": PENDING.get("facebook", 0),
+            },
+            "views28d": _latest("fb_views_28d"),
             "driver": "aeris938-2/scripts/grow.py facebook",
             "rails": [
                 ".github/workflows/ax-music-admin.yml (FB Page watch + draft)",
                 ".github/workflows/ax-music-crosspost.yml (FB Reels)",
             ],
-            "measuredAt": "2026-11-09T02:39:09Z",
-            "source": "aeris938-2/work/admin-log.jsonl (latest row)",
+            "measuredAt": LATEST_AT,
+            "source": "aeris938-2/work/history.jsonl + crosspost queue",
             "notes": [
                 "28-day views are only readable inside Business Suite; UNKNOWN here, not guessed.",
                 "The Page posts by itself through the crosspost rail; a Meta System User "
@@ -144,7 +205,10 @@ NEW_TASKS = [
         },
         "verification": {
             "verified": False,
-            "reasons": ["1 follower and 0 readable views; the Page has not started growing"],
+            "reasons": [
+                f"{_latest('fb_followers')} followers and "
+                f"{_latest('fb_views_28d')} readable 28-day views; still early"
+            ],
         },
         "completed_at": None,
         "payload": {
@@ -180,18 +244,24 @@ NEW_TASKS = [
         ],
         "evidence": {
             "account": "@aeris.music4",
-            "followers": 0,
-            "views7d": 447,
-            "queue": {"posted": 16, "pending": 63},
+            "followers": _latest("tk_followers"),
+            "views7d": _latest("tk_views_7d"),
+            "queue": {
+                "posted": POSTED.get("tiktok", 0),
+                "pending": PENDING.get("tiktok", 0),
+            },
             "gate": "1,000 followers + age/identity check (TikTok Shop Affiliate, pays in TH)",
             "driver": "aeris938-2/scripts/grow.py tiktok",
             "rail": ".github/workflows/ax-music-crosspost.yml",
-            "measuredAt": "2026-11-09T03:08:25Z",
-            "source": "aeris938-2/work/growth-report.md",
+            "measuredAt": LATEST_AT,
+            "source": "aeris938-2/work/history.jsonl + crosspost queue",
         },
         "verification": {
             "verified": False,
-            "reasons": ["0 followers despite 447 7-day views; views are not converting to follows"],
+            "reasons": [
+                f"{_latest('tk_followers')} followers despite "
+                f"{_latest('tk_views_7d')} 7-day views; views are not converting"
+            ],
         },
         "completed_at": None,
         "payload": {
@@ -217,7 +287,8 @@ NEW_TASKS = [
         "created_at": "2026-11-02T00:00:00.000Z",
         "deadline_at": None,
         "milestones": [
-            "Affiliate account onboarded and per-surface tracking links minted",
+            "Affiliate account onboarded and per-surface tracking links minted — DONE",
+            "Product-card Shorts rendered + published + queued (the missing producer) — DONE 2026-11-09",
             "Every video description carries the right surface's link",
             "First click, then first order",
         ],
@@ -227,7 +298,7 @@ NEW_TASKS = [
         ],
         "evidence": {
             "account": "navintas",
-            "clicks": 0,
+            "clicks": 2,
             "orders": 0,
             "commissionThb": 0.0,
             "targetThb": 16780,
@@ -238,18 +309,23 @@ NEW_TASKS = [
             },
             "driver": "aeris938-2/scripts/grow.py shopee",
             "rail": ".github/workflows/ax-music-dashboard.yml",
-            "measuredAt": "2026-11-09T03:08:25Z",
-            "source": "aeris938-2/work/growth-report.md",
+            "measuredAt": "2026-11-19T01:57:20Z",
+            "stale": True,
+            "source": "aeris938-2/work/growth-report.md (cached; live read hit CAPTCHA)",
             "notes": [
                 "Shopee is the only surface that pays immediately, with no follower gate.",
+                "The 2026-12-16 growth report could not read the live dashboard "
+                "(CAPTCHA); these are the last cached values, not a fresh reading.",
                 "The 2026-11-09 fix put the CTA + link into the top compilation's "
-                "description (the only long-form video whose link is above the fold); "
-                "read the click count again after ~7 days.",
+                "description (the only long-form video whose link is above the fold).",
             ],
         },
         "verification": {
             "verified": False,
-            "reasons": ["0 clicks, 0 orders, THB 0 commission — the funnel has no traffic yet"],
+            "reasons": [
+                "2 clicks, 0 orders, THB 0 commission; the cached dashboard is "
+                "stale since 2026-11-19 and the funnel has no traffic yet"
+            ],
         },
         "completed_at": None,
         "payload": {
@@ -290,7 +366,7 @@ NEW_TASKS = [
             "rail": ".github/workflows/ax-music-dashboard.yml",
             "schedule": "30 8,14,20 * * * (UTC)",
             "latestBottleneck": "reach",
-            "measuredAt": "2026-11-09T03:08:25Z",
+            "measuredAt": LATEST_AT,
             "source": "aeris938-2/work/growth-report.md",
         },
         "verification": {
@@ -327,7 +403,7 @@ def main() -> int:
     superseded = 0
     for task_id in SUPERSEDE:
         task = by_id.get(task_id)
-        if task is None or task.get("status") == "SUPERSEDED":
+        if task is None or task.get("status") in ("SUPERSEDED", "RETIRED"):
             continue
         task["status"] = "SUPERSEDED"
         task["correction"] = SCOPE_CUT
