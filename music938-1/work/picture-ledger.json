@@ -2751,7 +2751,123 @@
      "sha1": "6e4ddd63f509c20b609536cc41276f76dd455f92"
     }
    ]
+  },
+  "mv-14-phleng-klom-khong-mae": {
+   "built": "2026-12-16T02:13:55Z",
+   "count": 22,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/city/s010.jpg",
+     "sha1": "0bec4f0ae1ca1a0f5c42f56fc5cd4e2082192e99"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/city/s011.jpg",
+     "sha1": "1f6f8060246484ba071392b0cf96f39dcc3e07cd"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/city/s012.jpg",
+     "sha1": "ff32d6dcc7e2a484d529132f231f63716e2beab8"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/city/s013.jpg",
+     "sha1": "38b710ad004cba0aaad81d8d54f8bf8599b340b3"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/city/s014.jpg",
+     "sha1": "e5fb5f9e66e97856725bcd856e3b43889d7be1ef"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/city/s015.jpg",
+     "sha1": "4297df60871c0c3e26b7537ba6ffdf12eade36c5"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/city/s016.jpg",
+     "sha1": "f9145267a863cfaf69f6f4a3502e801d76c8ef78"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/city/s017.jpg",
+     "sha1": "2e569fc27b926ad5fa08565c981959dea6dfab89"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/city/s018.jpg",
+     "sha1": "bd7ce615c300a7d50a8b2c0e30074788bdd489e2"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/city/s019.jpg",
+     "sha1": "9051ef00232ceda1d3f995ed9c571622076c8ca7"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/city/s020.jpg",
+     "sha1": "9674c74c34e9e13dd64de03feafe997baaca4605"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/pictures/city/s022.jpg",
+     "sha1": "74afdc1228bf5942e5de1f60ab055f207031a8a0"
+    },
+    {
+     "shot": 12,
+     "key": "music938-1/library/pictures/city/s023.jpg",
+     "sha1": "ddfeda5d747ccb3289ffcb250704eba6aef4f8ed"
+    },
+    {
+     "shot": 13,
+     "key": "music938-1/library/covers/cover-14-phleng-klom-khong-mae.jpg",
+     "sha1": "a95a60c93600a9c1fe7b5259d879979dafd4d4b3"
+    },
+    {
+     "shot": 14,
+     "key": "music938-1/library/stories/story-14-phleng-klom-khong-mae.jpg",
+     "sha1": "44e683fc1a3726539ce0b7f86c9ec11bb04f4f5a"
+    },
+    {
+     "shot": 15,
+     "key": "music938-1/library/pictures/city/s002.jpg",
+     "sha1": "5ff133172e50b69b98abdae8176aef471626b0b9"
+    },
+    {
+     "shot": 16,
+     "key": "music938-1/library/pictures/city/s007.jpg",
+     "sha1": "879b6a5647f023dd4a26f9926b92464321efbd16"
+    },
+    {
+     "shot": 17,
+     "key": "music938-1/library/pictures/city/s008.jpg",
+     "sha1": "d2448f11a2c1e2e9fb3aae06469ec09c4b6f16b4"
+    },
+    {
+     "shot": 18,
+     "key": "music938-1/library/pictures/city/s003.jpg",
+     "sha1": "7ca913519e31151544bd141936addea32570487d"
+    },
+    {
+     "shot": 19,
+     "key": "music938-1/library/pictures/city/s004.jpg",
+     "sha1": "370d0d0eef18d7a0bee47e10a1d96b529db2d05d"
+    },
+    {
+     "shot": 20,
+     "key": "music938-1/library/pictures/city/s006.jpg",
+     "sha1": "3bebe371019a1a0c5b6d28d5b1d4a2babbfca222"
+    },
+    {
+     "shot": 21,
+     "key": "music938-1/library/pictures/city/s009.jpg",
+     "sha1": "5fbf53f5a27f617a6ab6b9b2c0f7c82beaca7f13"
+    }
+   ]
   }
  },
- "updated": "2026-12-15T01:52:15Z"
+ "updated": "2026-12-16T02:13:55Z"
 }
