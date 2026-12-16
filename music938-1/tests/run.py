@@ -1759,6 +1759,13 @@ def test_the_weekly_audit_reads_a_fresh_quota_pool() -> None:
     # By mid-day the day's uploads (1600 units each) and thumbnail repairs (50
     # each) have taken the pool; the audit needs the morning.
     check("the audit does not read in the tail of the pool day", hour < 12, crons[0])
+    # A weekly cron is not fired on time on this repo: `0 7 * * 2` produced runs
+    # 12.2, 19.7 and 20.8 hours late while the hourly rails fired on time. One
+    # late tick used to cost a whole week, so the cron is daily and the script's
+    # week guard keeps it to one report per ISO week.
+    check("the audit retries every day, not once a week",
+          crons[0].split()[2] == "*", crons[0])
+    check("the rail runs the idempotent weekly guard", "--weekly" in src, "")
 
     import yt_auth  # noqa: PLC0415
 
@@ -1791,6 +1798,38 @@ def test_the_weekly_audit_reads_a_fresh_quota_pool() -> None:
               "Pacific" in msg and "pool" in msg, msg)
     finally:
         yt_auth.api_get, yt_auth.access_token = orig_get, orig_tok
+
+    # The week guard: a report already written for this ISO week means the tick
+    # does nothing at all — no token, no API call, no units.
+    import tempfile
+    from datetime import datetime, timezone
+    import yt_audit as audit
+
+    with tempfile.TemporaryDirectory() as td:
+        audits = Path(td)
+        now = datetime.now(timezone.utc)
+        this_week = audits / f"yt-audit-{now:%Y-%m-%d}.md"
+        this_week.write_text("# audit\n", encoding="utf-8")
+        check("this week's report is recognised",
+              audit.report_for_week(audits, now) == this_week, "")
+        calls = []
+        orig_ids2 = yt_auth.all_upload_ids
+        yt_auth.all_upload_ids = lambda tok: calls.append(tok) or []
+        try:
+            rc = audit.main(["--ch", "ch3", "--weekly", "--audits", str(audits),
+                             "--out", str(audits / "should-not-exist.md")])
+            check("a week already audited spends nothing", rc == 0 and not calls, str(calls))
+            check("a week already audited writes no second report",
+                  not (audits / "should-not-exist.md").exists(), "")
+            # Last week's report does not satisfy this week.
+            from datetime import timedelta
+            old = audits / f"yt-audit-{now - timedelta(days=8):%Y-%m-%d}.md"
+            old.write_text("# audit\n", encoding="utf-8")
+            this_week.unlink()
+            check("last week's report does not count",
+                  audit.report_for_week(audits, now) is None, str(old))
+        finally:
+            yt_auth.all_upload_ids = orig_ids2
 
 
 def test_clip_caption_points_at_the_long_form_volume() -> None:

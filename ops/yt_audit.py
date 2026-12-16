@@ -149,6 +149,27 @@ def summarise(group: list[dict]) -> dict:
     return out
 
 
+def iso_week(day: datetime) -> tuple[int, int]:
+    y, w, _ = day.isocalendar()
+    return y, w
+
+
+def report_for_week(audit_dir: Path, now: datetime) -> Path | None:
+    """The report already written for `now`'s ISO week, if there is one."""
+    want = iso_week(now)
+    for p in sorted(audit_dir.glob("yt-audit-*.md")):
+        m = re.search(r"yt-audit-(\d{4}-\d{2}-\d{2})\.md$", p.name)
+        if not m:
+            continue
+        try:
+            day = datetime.strptime(m.group(1), "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if iso_week(day) == want:
+            return p
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ch", default="ch3")
@@ -156,7 +177,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--min-age", type=float, default=14.0,
                     help="days a video must have existed to be ranked")
     ap.add_argument("--out", default="")
+    ap.add_argument("--weekly", action="store_true",
+                    help="do nothing if this ISO week's report already exists")
+    ap.add_argument("--audits", default=str(ROOT / "ops" / "audits"),
+                    help="directory holding yt-audit-<date>.md reports")
     a = ap.parse_args(argv)
+
+    now = datetime.now(timezone.utc)
+    if a.weekly:
+        done = report_for_week(Path(a.audits), now)
+        if done is not None:
+            print(f"already audited {iso_week(now)[0]}-W{iso_week(now)[1]:02d}: {done.name}")
+            return 0
 
     tok = yt_auth.access_token(a.ch)
     try:
@@ -168,8 +200,10 @@ def main(argv: list[str] | None = None) -> int:
             "This audit only reads, so it must run on a fresh pool: its cron sits "
             "just after the Pacific midnight reset (08:00 UTC in PST, 07:00 UTC in "
             "PDT), ahead of the day's uploads and thumbnail repairs. A run that "
-            "lands in the tail of the day reads a pool the publishing rails spent.")
-    today = datetime.now(timezone.utc)
+            "lands in the tail of the day reads a pool the publishing rails spent. "
+            "The cron is daily and the week guard is idempotent, so the next tick "
+            "retries this week's report.")
+    today = now
     rows = enrich(fetch(tok, ids), OUT_DIR / "thumbs", today)
     public = [r for r in rows if r["privacy"] == "public"]
 
