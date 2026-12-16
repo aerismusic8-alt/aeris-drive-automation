@@ -1344,6 +1344,27 @@
    "thumb_ok": true,
    "playlist_ok": true,
    "file": "short-aff-projector-15.mp4"
+  },
+  {
+   "slug": "hp-rain-16",
+   "kind": "affiliate",
+   "variant": "short-aff-hp-rain-16",
+   "video_id": "QPTA_re1VHQ",
+   "at": "2026-12-16T18:51:13+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "79-yang-mi-phrung-ni-hai-roem-mai",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-16T18:51:31+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
   }
  ],
  "playlists": {
