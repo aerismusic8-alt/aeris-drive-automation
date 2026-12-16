@@ -74,6 +74,12 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 - **TikTok**: app unaudited → `init` 403, `post_video` None.
 - **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
   deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
+- **Flow 2026-12 UI = Producer chat**: compose via `textarea[aria-label="Chat
+  message"]` (placeholder “Message Producer”), send `button[aria-label="Send
+  message"]`; clips are `lyria__generate_song`; extend in `/song/<id>` →
+  More options → Open in editor → Extend (+15 s buttons). `clip_lane` renders
+  720p, so its thumb fails `thumb_standard` (min 1080); use `make_short` or
+  upscale before upload.
 
 ## Art + NEW work
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the
