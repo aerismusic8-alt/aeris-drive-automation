@@ -8670,6 +8670,59 @@ def test_thumb_standard_is_a_floor() -> None:
           {n: ok for n, ok, _ in ts.check(square)}.get("16:9 or 9:16") is False)
 
 
+def test_bank_thumb_comes_from_a_frame_that_passes_the_floor() -> None:
+    """The bank thumbnail is a chosen frame, not a fixed timestamp.
+
+    Run 49674872684 (2026-12-15) went red because `make_thumb` grabbed the frame
+    at 1.5 s — inside the title card, on a dark night still — and measured 0.08 %
+    edges, under the floor's 0.20 %. The clip's own body held frames at 6-15 %.
+    A fixed timestamp cannot promise a frame the floor accepts, so the sampler
+    walks the body and keeps the best one. Proven on a clip built for it: a flat
+    card first, a detailed picture after.
+    """
+    section("bank thumbnail (the frame is chosen, not fixed)")
+    import importlib.util
+    import tempfile
+    ops = ROOT.parent / "ops"
+
+    def load(name: str, path: Path):
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    bp = load("bank_publish_thumb", ops / "bank_publish.py")
+    ts = load("thumb_standard_bank", ops / "thumb_standard.py")
+
+    check("the sampler skips the title and follow cards",
+          min(bp.THUMB_FRACTIONS) >= 0.05 and max(bp.THUMB_FRACTIONS) <= 0.90,
+          str(bp.THUMB_FRACTIONS))
+
+    d = Path(tempfile.mkdtemp())
+    clip = d / "bank-song-01-flat-open.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error",
+         "-f", "lavfi", "-i", "color=c=0x0d0d10:s=720x1280:r=30:d=3",
+         "-f", "lavfi", "-i", "testsrc2=s=720x1280:r=30:d=6",
+         "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]", "-map", "[v]",
+         "-pix_fmt", "yuv420p", str(clip)], check=True)
+
+    old = d / "old-1.5s.jpg"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-ss", "1.5", "-i", str(clip),
+         "-frames:v", "1",
+         "-vf", "scale=1280:720:force_original_aspect_ratio=increase,"
+                "crop=1280:720", str(old)], check=True)
+    rows = {n: ok for n, ok, _ in ts.check(str(old))}
+    check("the old fixed 1.5 s frame is the bug it was",
+          rows.get("has real detail") is False)
+
+    thumb = bp.make_thumb(clip, d / "thumb.jpg")
+    bad = [n for n, ok, _ in ts.check(str(thumb)) if not ok]
+    check("the chosen frame passes the thumbnail floor", not bad,
+          "; ".join(bad))
+
+
 def test_a_blank_picture_can_never_ship() -> None:
     """A cover whose picture failed must not be saved, and must not pass upload.
 
@@ -12166,6 +12219,7 @@ def main() -> int:
     test_song_analysis()
     test_thumb_contrast()
     test_thumb_standard_is_a_floor()
+    test_bank_thumb_comes_from_a_frame_that_passes_the_floor()
     test_a_blank_picture_can_never_ship()
     test_no_repeat_gate()
     test_mv_palettes_never_repeat()

@@ -268,9 +268,9 @@
    "status": "verified",
    "evidence": "(recorded by hand)",
    "first_seen": "2026-12-15T08:16:47+00:00",
-   "last_seen": "2026-12-15T08:16:47+00:00",
+   "last_seen": "2026-12-16T02:44:46+00:00",
    "seen": 1,
-   "reopened": 0,
+   "reopened": 1,
    "attempts": [
     {
      "at": "2026-12-15T08:16:51+00:00",
@@ -281,11 +281,22 @@
      "verify_tail": [
       "84 0"
      ]
+    },
+    {
+     "at": "2026-12-16T02:44:54+00:00",
+     "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes.",
+     "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
+     "verify": "python3 -c \"import importlib.util,sys;spec=importlib.util.spec_from_file_location('t','music938-1/tests/run.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.test_bank_thumb_comes_from_a_frame_that_passes_the_floor();print('checks',m.PASS,'fail',m.FAIL);sys.exit(1 if m.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "checks 3 fail 0"
+     ]
     }
    ],
-   "verified_at": "2026-12-15T08:16:51+00:00",
-   "metric": "before=bank rail red 4 days on one clip, 21 of 38 pending clips unpublishable after=0 clips with an unexplained failure, queue advanced past the blocked ones, bank-song-47 published to facebook 1717281719804278",
-   "change": "bank_publish treated a channel refusing a clip as a rail failure: youtube rc6/ALREADY_PUBLISHED and tiktok post_video None were recorded FAILED, so the same clip stayed pending and the rail went red on every tick for 4 days (runs 49011415917, 49144908289, 49376927065). It also asked the chorus ledger without a channel and counted a token-only TikTok as a channel that could post, so 21 of 38 pending clips could never clear. Now: rc6/ALREADY_PUBLISHED is ok+already, post_video None is a channel-level skip, tiktok_api.can_publish() answers whether this process can actually post, chorus blocking is per channel, and the planner records a clip no live channel can take and moves on."
+   "verified_at": "2026-12-16T02:44:54+00:00",
+   "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
+   "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes.",
+   "reopened_at": "2026-12-16T02:44:46+00:00"
   }
  },
  "closed": [
@@ -354,6 +365,12 @@
    "at": "2026-12-16T02:25:00+00:00",
    "metric": "before=run 49693297417 rendered 0 MV and died on FileNotFoundError lyrics/release.txt; has_mv() was disk-only on a fresh runner so the plan never advanced past the first songs after=dispatch 49694483477 green: plan 14-phleng-klom-khong-mae, mv-14-phleng-klom-khong-mae-full.mp4 2160x3840 211.1s 22 shots, clip floor ok, pushed to media-938 (518 MB), posted to ch3, picture ledger stamped",
    "change": "The MV rail's song plan was captured from stdout (`SLUGS=$(python3 ...)`) and release._release_asset_names() printed its 'release listing unavailable ... using disk only' fallback on **stdout**. The Render step carried no AX_GH_TOKEN, so the media listing went out unauthenticated and hit GitHub's 60 req/hour per-IP budget; the note became the first slug ('release'), make_music_video tried to load lyrics/release.txt and the day produced no MV. Fixed in three layers: the diagnostics in _release_asset_names() and merge_ledger() go to stderr; the rail writes its plan to $RUNNER_TEMP/mv-plan.txt and reads it with `SLUGS=$(cat \"$PLAN\")` so no stray print can become a slug; the Render step gets AX_GH_TOKEN (has_mv() and the live ledger are API reads) and a planned slug must have a lyric file. test_mv_plan_is_data_not_logs pins all of it. The watchdog entry clears on the next scheduled run (05:40Z), which is the only event check_rails counts."
+  },
+  {
+   "id": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
+   "at": "2026-12-16T02:44:54+00:00",
+   "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
+   "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes."
   }
  ]
 }

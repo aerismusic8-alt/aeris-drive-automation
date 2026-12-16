@@ -24,6 +24,7 @@ import argparse
 import re
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,6 +38,11 @@ sys.path.insert(0, str(ROOT / "music938-1" / "scripts"))
 BANK = ROOT / "music938-1" / "library" / "bank"
 STATE = ROOT / "music938-1" / "work" / "bank-publish-state.json"
 VOLUMES = ROOT / "music938-1" / "work" / "volume-series-state.json"
+
+# Where `make_thumb` samples a clip, as fractions of its length. The first and
+# last tenths hold the title and follow cards, so they are skipped.
+THUMB_FRACTIONS = (0.08, 0.18, 0.28, 0.38, 0.48, 0.58, 0.68, 0.78, 0.88)
+
 
 
 def _branding():
@@ -202,18 +208,62 @@ def build_caption(clip: Path, kind: str = "short", long_form: str = "") -> str:
     ])
 
 
+def _clip_seconds(clip: Path) -> float:
+    """The clip's length in seconds; 0.0 when ffprobe cannot say."""
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=nw=1:nk=1", str(clip)],
+        capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
 def make_thumb(clip: Path, out: Path) -> Path:
-    """A 1280x720 cover from a frame of the clip itself.
+    """A 1280x720 cover from the most detailed frame of the clip itself.
 
     Picking a frame from the clip guarantees the thumbnail matches the video,
     and it avoids a second image source that could drift from what was reviewed.
+
+    The frame is chosen, not fixed. The opening carries the title card, and on a
+    dark night still the 1.5 s frame measured 0.08 % edges, so the thumbnail
+    floor refused the poster while the clip itself was fine (run 49674872684,
+    2026-12-15: YouTube FAILED "has real detail" and the run went red). Sample
+    the body of the clip and keep the frame the floor likes best; a clip with no
+    passable frame still fails the gate, with that frame as the evidence.
     """
-    subprocess.run(
-        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-         "-ss", "1.5", "-i", str(clip), "-frames:v", "1",
-         "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
-         str(out)],
-        check=True)
+    import thumb_standard  # noqa: PLC0415
+
+    seconds = _clip_seconds(clip)
+    # Without a duration, walk a fixed ladder instead: a seek past the end
+    # simply yields no frame and is skipped.
+    stamps = ([seconds * f for f in THUMB_FRACTIONS] if seconds > 1
+              else [1.5, 5.0, 10.0, 15.0, 20.0, 30.0])
+
+    def grab(ts: float, path: Path) -> bool:
+        return subprocess.run(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+             "-ss", f"{ts:.3f}", "-i", str(clip), "-frames:v", "1",
+             "-vf", "scale=1280:720:force_original_aspect_ratio=increase,"
+                    "crop=1280:720",
+             str(path)],
+            check=False).returncode == 0
+
+    best_score: tuple[int, float] | None = None
+    best: Path | None = None
+    with tempfile.TemporaryDirectory() as td:
+        for i, ts in enumerate(stamps):
+            cand = Path(td) / f"thumb-{i}.jpg"
+            if not grab(ts, cand):
+                continue
+            fails = sum(1 for _, ok, _ in thumb_standard.check(str(cand)) if not ok)
+            score = (-fails, thumb_standard.measure(str(cand))["detail_pct"])
+            if best_score is None or score > best_score:
+                best_score, best = score, cand
+        if best is None:
+            raise SystemExit(f"no frame could be read from {clip.name}")
+        shutil.copyfile(best, out)
     return out
 
 
