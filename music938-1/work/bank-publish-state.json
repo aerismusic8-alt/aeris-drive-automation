@@ -543,9 +543,10 @@
   },
   "bank-song-59-khon-thi-yang-wai-bangkok-night.mp4": {
     "youtube": {
-      "ok": false,
+      "ok": true,
+      "id": "SeKJkt-MQsE",
       "detail": [
-        "thumbnail below the standard: has real detail"
+        "https://youtu.be/SeKJkt-MQsE"
       ]
     },
     "facebook": {
