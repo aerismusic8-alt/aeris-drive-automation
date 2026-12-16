@@ -201,6 +201,7 @@ def _revive_flow() -> bool:
         br = p.chromium.connect_over_cdp(CDP)
         ctx = br.contexts[0] if br.contexts else br.new_context()
         pg = ctx.new_page()
+        ok = False
         try:
             pg.goto("https://www.flowmusic.app/", wait_until="domcontentloaded",
                     timeout=60000)
@@ -209,18 +210,40 @@ def _revive_flow() -> bool:
             pg.wait_for_timeout(4000)
             _click_text(pg, "Continue with Google")
             pg.wait_for_timeout(7000)
-            pg.get_by_text(email).first.click(timeout=8000)
-            pg.wait_for_timeout(5000)
-            field = pg.locator("input[type=password]").first
-            field.click(timeout=8000)
-            field.fill(pw, timeout=8000)
-            pg.wait_for_timeout(800)
-            for lbl in ("Next", "ถัดไป"):
+            # The desktop may hold a different Google account (AiPASS uses
+            # farmmer.938), so the Flow tile is not always present. Use it when
+            # it is, otherwise choose "another account" and type the address.
+            try:
+                pg.get_by_text(email).first.click(timeout=6000)
+            except Exception:  # noqa: BLE001
+                for label in ("Use another account", "บัญชีอื่น", "เพิ่มบัญชี"):
+                    if _click_text(pg, label):
+                        break
+                pg.wait_for_timeout(3000)
                 try:
-                    pg.get_by_role("button", name=lbl).first.click(timeout=5000)
-                    break
+                    pg.locator("input[type=email]").first.fill(email, timeout=8000)
                 except Exception:  # noqa: BLE001
-                    continue
+                    pass
+                for lbl in ("Next", "ถัดไป"):
+                    try:
+                        pg.get_by_role("button", name=lbl).first.click(timeout=4000)
+                        break
+                    except Exception:  # noqa: BLE001
+                        continue
+            pg.wait_for_timeout(5000)
+            try:
+                field = pg.locator("input[type=password]").first
+                field.click(timeout=6000)
+                field.fill(pw, timeout=8000)
+                pg.wait_for_timeout(800)
+                for lbl in ("Next", "ถัดไป"):
+                    try:
+                        pg.get_by_role("button", name=lbl).first.click(timeout=5000)
+                        break
+                    except Exception:  # noqa: BLE001
+                        continue
+            except Exception:  # noqa: BLE001 - already signed in, no password step
+                pass
             pg.wait_for_timeout(12000)
             pg.goto("https://www.flowmusic.app/", wait_until="domcontentloaded",
                     timeout=60000)

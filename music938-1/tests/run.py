@@ -1056,6 +1056,10 @@ def test_daily_release_saves_ledger_on_early_stop() -> None:
     # above only by accident.
     check("rc==3 no longer returns before the ledger write",
           "if rc == 3:\n        print(\"quota already spent today" not in src)
+    check("zero new uploads fails the run instead of reporting green",
+          "release produced 0 uploads" in src and "return 5" in src)
+    check("the zero-upload failure is checked after the ledger write",
+          src.find("write_ledger(tok, after,") < src.find("release produced 0 uploads"))
 
 
 def test_batch_survives_a_missing_asset() -> None:

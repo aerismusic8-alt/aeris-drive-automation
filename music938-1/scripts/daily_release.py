@@ -231,6 +231,7 @@ def main() -> int:
         print("--- progress ---")
         print(prog.read_text(encoding="utf-8").strip())
 
+    added = 0
     if not args.dry_run and rc == 0:
         try:
             added = len(set(json.loads(ledger.read_text(encoding="utf-8"))) -
@@ -256,6 +257,15 @@ def main() -> int:
     if after != before:
         if not write_ledger(tok, after, "release: daily batch (automated)"):
             return 1
+    if rc == 0 and not added:
+        # A green run with zero new ledger rows is the failure K saw: the
+        # channel looked healthy while nothing reached it. The batch can be
+        # empty because the catalogue is exhausted, not because the day's slots
+        # were spent (that path returns above). Either way this rail must go red
+        # so the watchdog asks for a new master.
+        print("release produced 0 uploads — catalogue may be exhausted; "
+              "produce a new master or inspect the planner", file=sys.stderr)
+        return 5
     if rc == 3:
         print("batch stopped early (day's upload slots spent); ledger saved")
         return 0
