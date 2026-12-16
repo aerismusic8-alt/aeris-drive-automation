@@ -24,7 +24,29 @@ one paper account by one completed session.
 - `report.md` — latest public report
 - `scan.json` / `scan.md` — latest scan output
 - `strategy-study.md` — the five-trader backtest and its caveats
+- `gemini-review.md` — Gemini's preflight review of the paper system
 - `cache/` — downloaded bars (gitignored)
+
+## Execution realism
+
+- Worst-case first: if a daily bar hits both the stop and the target, the stop wins.
+- A gap above the stop-limit is a missed fill, never a chase.
+- A gap below the stop exits at the open, not at the stop.
+- Costs: 0.10% commission + 0.20% slippage per side.
+- If the individual-stock bar date does not match SPY's completed session, the
+  rail writes a stale-data warning and makes **no decision**.
+
+## Gemini verdict (2026-12-16)
+
+**Not ready for real money.** The rail and record-keeping pass; the strategy
+math does not yet.
+
+- Fixed after the review: 21:45 UTC cron, worst-case-first bars, gap handling,
+  0.20% slippage per side, stale stock/SPY bar guard.
+- Still open: whole-share math on a $150 account, the 2R hard target versus an
+  outlier-driven edge, and survivorship bias in the 897-name universe.
+- Go-live gate: 25–30 closed trades, expectancy > +0.20R after costs, skipped
+  A+ signals < 30%, and 8 stable weeks. Until then this stays paper-only.
 
 ## Run
 
@@ -34,5 +56,5 @@ python3 ops/trading/paper_trader.py --once
 ```
 
 The GitHub Actions rail is `.github/workflows/ax-paper-trader.yml`; it runs at
-21:10 UTC on weekdays (after the US close in both DST regimes) and commits the
+21:45 UTC on weekdays (after the US close in both DST regimes) and commits the
 new state and report.

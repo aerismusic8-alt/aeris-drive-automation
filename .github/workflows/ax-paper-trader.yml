@@ -6,9 +6,9 @@ name: AX Paper Trader (US stocks)
 # and commits the state/report so a pod recycle cannot erase the record.
 on:
   schedule:
-    # 21:10 UTC = after the 16:00 ET close in winter (21:00 UTC) and summer
+    # 21:45 UTC = after the 16:00 ET close in winter (21:00 UTC) and summer
     # (20:00 UTC). Weekdays only; a holiday simply leaves the same latest bar.
-    - cron: '10 21 * * 1-5'
+    - cron: '45 21 * * 1-5'
   workflow_dispatch:
 
 permissions:

@@ -25,6 +25,11 @@ import scan_growth  # noqa: E402
 STATE = HERE / "state.json"
 REPORT = HERE / "report.md"
 COMMISSION = 0.001
+# Breakout entries and stop exits pay the spread. 0.20% per side is the
+# conservative end of the range Gemini flagged, so the paper record is not
+# flattered by frictionless fills.
+SLIPPAGE = 0.002
+COST_RATE = COMMISSION + SLIPPAGE
 
 
 def now_utc() -> dt.datetime:
@@ -65,6 +70,14 @@ def load_bars() -> dict[str, list[list]]:
     return bars
 
 
+def spy_latest() -> str | None:
+    path = HERE / "cache" / "spy_5y.pkl"
+    if not path.exists():
+        return None
+    rows = pickle.loads(path.read_bytes())
+    return rows[-1][0] if rows else None
+
+
 def _cancel(state: dict, reason: str) -> None:
     order = state.get("pending_order")
     if not order:
@@ -80,9 +93,9 @@ def _cancel(state: dict, reason: str) -> None:
 def _close_position(state: dict, pos: dict, price: float, date: str, reason: str) -> None:
     shares = pos["shares"]
     gross = (price - pos["entry"]) * shares
-    fees = (pos["entry"] + price) * shares * COMMISSION
+    fees = (pos["entry"] + price) * shares * COST_RATE
     pnl = round(gross - fees, 2)
-    state["cash_usd"] = round(state["cash_usd"] + price * shares - price * shares * COMMISSION, 2)
+    state["cash_usd"] = round(state["cash_usd"] + price * shares * (1 - COST_RATE), 2)
     state["closed"].append({
         "symbol": pos["symbol"],
         "entry": pos["entry"],
@@ -118,7 +131,7 @@ def manage_pending(state: dict, bars: dict[str, list[list]], latest: str) -> Non
     if fill > order["limit_price"]:
         _cancel(state, "fill would be above the limit")
         return
-    cost = fill * order["shares"] * (1 + COMMISSION)
+    cost = fill * order["shares"] * (1 + COST_RATE)
     if cost > state["cash_usd"]:
         _cancel(state, "not enough cash for the fill")
         return
@@ -228,6 +241,16 @@ def render_report(state: dict, scan: dict, latest: str) -> str:
         f"- Positions: **{len(state['positions'])}**",
         f"- Pending order: **{state['pending_order']['symbol'] if state['pending_order'] else 'none'}**",
         "",
+    ]
+    if state.get("data_stale"):
+        stale = state["data_stale"]
+        lines += [
+            f"**DATA STALE — no decision.** Individual stocks end at "
+            f"{stale['stock_latest']}, SPY ends at {stale['spy_latest']}. "
+            "The rail waits for a matching completed session.",
+            "",
+        ]
+    lines += [
         "## Rule",
         "Max 1 position, max ~50% of cash, risk 2–3% per trade, whole shares, "
         "A+ breakout only. Cash is a position when no A+ setup exists.",
@@ -287,14 +310,23 @@ def run_once() -> int:
     latest = scan["latest_date"]
     state = load_state()
     bars = load_bars()
+    spy = spy_latest()
     previous = state.get("last_processed")
-    if previous and latest > previous:
-        manage_pending(state, bars, latest)
-        manage_positions(state, bars, latest)
-        queue_a_plus(state, scan, latest)
-        state["last_processed"] = latest
-    elif not previous:
-        state["last_processed"] = latest
+    if spy and latest != spy:
+        state["data_stale"] = {
+            "stock_latest": latest,
+            "spy_latest": spy,
+            "action": "no decision on a stale individual-stock bar",
+        }
+    else:
+        state.pop("data_stale", None)
+        if previous and latest > previous:
+            manage_pending(state, bars, latest)
+            manage_positions(state, bars, latest)
+            queue_a_plus(state, scan, latest)
+            state["last_processed"] = latest
+        elif not previous:
+            state["last_processed"] = latest
     mark_to_market(state, bars, latest)
     state["last_run"] = now_utc().isoformat(timespec="seconds")
     state.setdefault("history", []).append({
@@ -329,7 +361,7 @@ def self_test() -> int:
     manage_pending(state, bars, "2026-01-05")
     assert state["positions"][0]["entry"] == 10.1
     assert state["pending_order"] is None
-    assert state["cash_usd"] == 139.89
+    assert state["cash_usd"] == 139.87
 
     state["positions"] = [{"symbol": "TEST", "shares": 1, "entry": 10.0,
                            "entry_date": "2026-01-05", "stop": 9.3, "risk": 0.7,
@@ -337,7 +369,7 @@ def self_test() -> int:
     bars = {"TEST": [["2026-01-06", 9.0, 9.2, 8.9, 9.1, 1_000_000]]}
     manage_positions(state, bars, "2026-01-06")
     assert not state["positions"] and state["closed"][-1]["reason"] == "gap below stop"
-    assert state["cash_usd"] == 148.88
+    assert state["cash_usd"] == 148.84
 
     state["pending_order"] = dict(order)
     bars = {"TEST": [["2026-01-05", 9.8, 9.95, 9.7, 9.8, 1_000_000]]}
