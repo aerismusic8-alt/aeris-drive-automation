@@ -11,9 +11,18 @@ name: AX YouTube Audit (weekly)
 
 on:
   schedule:
-    # 07:00 UTC on Tuesdays: after Monday's compilation run, so the report
-    # describes what actually shipped that week.
-    - cron: '0 7 * * 2'
+    # 08:50 UTC Tuesday = 00:50 PST / 01:50 PDT, i.e. just after the Pacific
+    # midnight reset of the shared 10,000-unit pool.
+    #
+    # It used to run at 07:00 UTC (23:00 PST), the last hour of the pool day, and
+    # that is the hour the day's publishing has already spent it. The run on
+    # 2026-12-16 died on `KeyError: 'items'` because channels.list answered 403
+    # quotaExceeded; the release rail hit the same 403 an hour later. An audit
+    # only reads ~25 units, so it does not need a bigger share — it needs to read
+    # before the day's uploads and thumbnail repairs take the pool. The release
+    # rail (08:05 UTC) runs first and spends its share; the audit still has
+    # thousands of units left at 08:50.
+    - cron: '50 8 * * 2'
   workflow_dispatch:
 
 permissions:

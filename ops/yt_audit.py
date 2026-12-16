@@ -159,7 +159,16 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
 
     tok = yt_auth.access_token(a.ch)
-    ids = yt_auth.all_upload_ids(tok)
+    try:
+        ids = yt_auth.all_upload_ids(tok)
+    except yt_auth.QuotaError as exc:
+        raise SystemExit(
+            f"{exc}\n"
+            "The shared 10,000-unit YouTube pool for this Pacific day is spent. "
+            "This audit only reads, so it must run on a fresh pool: its cron sits "
+            "just after the Pacific midnight reset (08:00 UTC in PST, 07:00 UTC in "
+            "PDT), ahead of the day's uploads and thumbnail repairs. A run that "
+            "lands in the tail of the day reads a pool the publishing rails spent.")
     today = datetime.now(timezone.utc)
     rows = enrich(fetch(tok, ids), OUT_DIR / "thumbs", today)
     public = [r for r in rows if r["privacy"] == "public"]

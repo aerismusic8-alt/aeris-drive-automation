@@ -1733,6 +1733,66 @@ def test_yt_audit_reads_the_features_it_can_change() -> None:
           "vid or 'x'" in src)
 
 
+def test_the_weekly_audit_reads_a_fresh_quota_pool() -> None:
+    """A read-only weekly audit must not read the pool in its last hour.
+
+    2026-12-16: `AX YouTube Audit (weekly)` died on `KeyError: 'items'` at 07:00
+    UTC (23:00 PST). `channels.list` had answered 403 `quotaExceeded`, because the
+    shared 10,000-unit pool is spent by the day's uploads and thumbnail repairs
+    and 23:00 is the last hour of the Pacific quota day — the release rail hit
+    the same 403 an hour later. Two things were wrong, and both are pinned here:
+    the hour the audit reads, and the fact that a spent pool looked like a bug in
+    our own code instead of like a quota.
+    """
+    section("the weekly audit reads a fresh quota pool")
+    wf = ROOT.parent / ".github" / "workflows" / "ax-yt-audit-weekly.yml"
+    src = wf.read_text(encoding="utf-8")
+    crons = [ln.split(":", 1)[1].strip().strip("'\"")
+             for ln in src.splitlines() if ln.strip().startswith("- cron:")]
+    check("the audit still runs on a schedule", bool(crons), str(crons))
+    if not crons:
+        return
+    hour = int(crons[0].split()[1])
+    # The pool resets at Pacific midnight: 08:00 UTC in PST, 07:00 UTC in PDT. A
+    # reading before 08:00 UTC can land in the previous, spent day.
+    check("the audit reads after the Pacific reset", hour >= 8, crons[0])
+    # By mid-day the day's uploads (1600 units each) and thumbnail repairs (50
+    # each) have taken the pool; the audit needs the morning.
+    check("the audit does not read in the tail of the pool day", hour < 12, crons[0])
+
+    import yt_auth  # noqa: PLC0415
+
+    quota = {"error": {"code": 403, "message": "quota",
+                       "errors": [{"reason": "quotaExceeded", "message": "quota"}]}}
+    orig_get, orig_tok = yt_auth.api_get, yt_auth.access_token
+    try:
+        yt_auth.api_get = lambda *a, **k: (403, quota)
+        raised: BaseException | None = None
+        try:
+            yt_auth.uploads_playlist("tok")
+        except BaseException as exc:  # noqa: BLE001
+            raised = exc
+        check("a spent pool is a QuotaError, not a KeyError",
+              isinstance(raised, yt_auth.QuotaError), repr(raised))
+        check("the error names the API reason",
+              "quotaExceeded" in str(raised), str(raised))
+
+        yt_auth.access_token = lambda ch, timeout=60: "tok"
+        import yt_audit  # noqa: PLC0415
+
+        msg = ""
+        try:
+            yt_audit.main(["--ch", "ch3", "--out", ""])
+        except SystemExit as exc:
+            msg = str(exc)
+        check("the audit names the cause instead of crashing",
+              "quotaExceeded" in msg, msg)
+        check("the audit says which pool and which hour to fix",
+              "Pacific" in msg and "pool" in msg, msg)
+    finally:
+        yt_auth.api_get, yt_auth.access_token = orig_get, orig_tok
+
+
 def test_clip_caption_points_at_the_long_form_volume() -> None:
     """A clip and the hour of music behind it must not be separate worlds.
 
@@ -12380,6 +12440,7 @@ def main() -> int:
     test_a_volume_refuses_to_repeat_the_previous_one()
     test_crosslink_appends_once_and_keeps_the_snippet()
     test_yt_audit_reads_the_features_it_can_change()
+    test_the_weekly_audit_reads_a_fresh_quota_pool()
     test_clip_caption_points_at_the_long_form_volume()
     test_tiktok_auth_is_one_tap_and_offline_checkable()
     test_volume_ships_its_tracklist_to_the_gate()

@@ -291,21 +291,11 @@
      "verify_tail": [
       "checks 3 fail 0"
      ]
-    },
-    {
-     "at": "2026-12-16T04:18:20+00:00",
-     "change": "End-to-end proof on the real rail, after the frame-choice fix: dispatched the bank rail for the exact clip that failed (bank-song-59-khon-thi-yang-wai-bangkok-night.mp4) and it went green in 58 s — 'youtube posted SeKJkt-MQsE', 'facebook already done', tiktok still skipped as an unaudited app. The ledger (bank-publish-state.json) records youtube ok id SeKJkt-MQsE. The 03:25Z scheduled tick did not fire at all (checked to 04:20Z, other scheduled rails fired at 03:38/03:42/03:50), so the watchdog's newest-schedule record still points at the 23:33Z failure until the next scheduled tick runs green — a scheduler delay, not a code path.",
-     "metric": "before=run 49674872684 (schedule) youtube FAILED thumbnail; dispatch 49716478854 would have been the proof after=dispatch 49716478854 green, youtube posted SeKJkt-MQsE, ledger bank-song-59 youtube ok",
-     "verify": "python3 -c \"import json,sys;d=json.load(open('music938-1/work/bank-publish-state.json'));r=d['bank-song-59-khon-thi-yang-wai-bangkok-night.mp4']['youtube'];print(r);sys.exit(0 if r.get('ok') else 1)\"",
-     "verify_rc": 0,
-     "verify_tail": [
-      "{'ok': True, 'id': 'SeKJkt-MQsE', 'detail': ['https://youtu.be/SeKJkt-MQsE']}"
-     ]
     }
    ],
-   "verified_at": "2026-12-16T04:18:20+00:00",
-   "metric": "before=run 49674872684 (schedule) youtube FAILED thumbnail; dispatch 49716478854 would have been the proof after=dispatch 49716478854 green, youtube posted SeKJkt-MQsE, ledger bank-song-59 youtube ok",
-   "change": "End-to-end proof on the real rail, after the frame-choice fix: dispatched the bank rail for the exact clip that failed (bank-song-59-khon-thi-yang-wai-bangkok-night.mp4) and it went green in 58 s — 'youtube posted SeKJkt-MQsE', 'facebook already done', tiktok still skipped as an unaudited app. The ledger (bank-publish-state.json) records youtube ok id SeKJkt-MQsE. The 03:25Z scheduled tick did not fire at all (checked to 04:20Z, other scheduled rails fired at 03:38/03:42/03:50), so the watchdog's newest-schedule record still points at the 23:33Z failure until the next scheduled tick runs green — a scheduler delay, not a code path.",
+   "verified_at": "2026-12-16T02:44:54+00:00",
+   "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
+   "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes.",
    "reopened_at": "2026-12-16T02:44:46+00:00"
   }
  },
@@ -387,6 +377,12 @@
    "at": "2026-12-16T04:18:20+00:00",
    "metric": "before=run 49674872684 (schedule) youtube FAILED thumbnail; dispatch 49716478854 would have been the proof after=dispatch 49716478854 green, youtube posted SeKJkt-MQsE, ledger bank-song-59 youtube ok",
    "change": "End-to-end proof on the real rail, after the frame-choice fix: dispatched the bank rail for the exact clip that failed (bank-song-59-khon-thi-yang-wai-bangkok-night.mp4) and it went green in 58 s — 'youtube posted SeKJkt-MQsE', 'facebook already done', tiktok still skipped as an unaudited app. The ledger (bank-publish-state.json) records youtube ok id SeKJkt-MQsE. The 03:25Z scheduled tick did not fire at all (checked to 04:20Z, other scheduled rails fired at 03:38/03:42/03:50), so the watchdog's newest-schedule record still points at the 23:33Z failure until the next scheduled tick runs green — a scheduler delay, not a code path."
+  },
+  {
+   "id": "rails:failed:AX YouTube Audit (weekly)",
+   "at": "2026-12-16T04:25:02+00:00",
+   "metric": "before=run 49703821624 exit 1, KeyError: 'items' in yt_auth.uploads_playlist after=ops/yt_audit.py --ch ch3 prints 'channels HTTP 403 quotaExceeded' plus the pool/hour to fix; cron 0 7 * * 2 -> 50 8 * * 2 (00:50 PST / 01:50 PDT); 7 new checks + 102 targeted checks green",
+   "change": "The audit ran at 07:00 UTC = 23:00 PST, the last hour of the Pacific quota day. channels.list answered 403 quotaExceeded (reproduced live from the pod in the same Pacific day: STATUS 403 reason quotaExceeded; the 03:38Z release run hit the same 403 an hour later), and uploads_playlist indexed body['items'] with no status check, so a spent pool surfaced as KeyError: 'items' - a bug-shaped traceback for a known state. Fixed at both ends: ops/yt_auth.py grew ApiError/QuotaError plus _raise_for(), so uploads_playlist, all_upload_ids, cmd_whoami and apply_monetize.upload_ids name the API reason; ops/yt_audit.py turns a spent pool into a message that says which pool and which hour; the weekly cron moved to 08:50 UTC Tuesday, after the Pacific midnight reset and after the 08:05Z release takes its own share, so a ~25-unit read meets a fresh pool. aeris938-2/scripts/live_audit.py catches the new QuotaError. test_the_weekly_audit_reads_a_fresh_quota_pool pins the hour window, the exception type and the message; test_read_live_distinguishes_a_bug_from_a_quota covers the upload walk. The watchdog entry clears on the next scheduled tick (2026-12-22T08:50Z) because check_rails counts only event=schedule runs. Left for the next wake: yt_quota.py prices videos.insert at 0 (claims a separate bucket; Google's table says 1600 units from the same pool, and ax-music-release.yml says so too), so the ledger read 0 used while the API answered quotaExceeded and reserve() can never refuse."
   }
  ]
 }
