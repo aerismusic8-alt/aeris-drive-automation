@@ -148,7 +148,7 @@ QC ที่วัดได้ (ตัวเลขจริง ไม่ใช�
 # ตรวจสิทธิ์ก่อนเสมอ
 python3 ops/yt_auth.py whoami
 
-# อัปโหลด (ต้องมี K อนุมัติตอนนั้นจริง ๆ)
+# อัปโหลด (หลัง mechanical gates ผ่าน; ไม่ต้องรอ K pre-review)
 python3 ops/yt_publish.py --ch ch2 --video FILE.mp4 --thumb library/ch2/ready/thumb.jpg \
   --title "<ชื่อเรื่อง>" --desc-file library/ch2/ready/description.txt \
   --tags-file library/ch2/ready/tags.txt --schedule 2026-10-25T11:00:00Z
@@ -166,7 +166,7 @@ python3 ops/yt_publish.py --ch ch2 --video FILE.mp4 --thumb library/ch2/ready/th
 
 ### 6. กฎเหล็ก — ผิดข้อใดข้อหนึ่งถือว่างานล้ม
 
-1. **AX ไม่ใช่คนอัปโหลดเอง** — K ตรวจก่อน โพสต์เมื่อ K สั่งเท่านั้น
+1. **AX อัปโหลดได้หลัง mechanical gates ผ่าน** — ไม่ต้องรอ K pre-review (K 2026-12-16); แต่ `PUBLISH-HOLD` ยังหยุดการโพสต์เมื่อมีอยู่
 2. **ห้ามหมุนบัญชี (account rotation) เด็ดขาด** — ถ้าเจอ 403 quotaExceeded แปลว่าช่องนั้นเต็มโควตาวันนั้น รอ ไม่ใช่สลับบัญชี
 3. **ห้ามเปลี่ยนชื่อช่องหรือทิศทางช่องโดยไม่ได้รับอนุมัติจาก K** — ชื่อที่ผู้ติดตามเห็นแล้วย้อนยาก
 4. **ห้ามอ้างว่าได้ดูหรือได้ฟังอะไร** — รายงานเฉพาะตัวเลขที่วัดได้

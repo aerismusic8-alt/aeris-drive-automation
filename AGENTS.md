@@ -38,8 +38,10 @@ loader scans that directory at conversation start (README.md is skipped).
 | `ax-hygiene` | keeps the guards green (memory cap, tests, wiring, risk) | `memory_guard.py`, `memory_search.py` |
 
 Every member is bound by: free only; the HOLD (no upload/render/enable); never ask K
-for a Google login; never decide on stale data. There is no advisor to consult any
-more (K, 2026-11-27): AR decides, writes the reason down, and answers for it.
+for a Google login; never decide on stale data. **Before every task, run the
+Gemini Enterprise preflight** (`python3 ops/gemini_preflight.py --task ...`) and
+record its analysis; Gemini is an input, not a gate (K, 2026-12-16). AR still
+decides, writes the reason down, and answers for it.
 `music938-1/tests/run.py::test_ax_team_is_well_formed` pins the format (name ==
 filename, >=2 `<example>` tags, tools present) and that each member's tools exist,
 so a broken file fails the suite instead of silently doing nothing.

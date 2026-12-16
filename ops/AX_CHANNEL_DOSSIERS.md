@@ -196,7 +196,7 @@ the character sheet is fixed — an inconsistent character cannot become a serie
   0.9 the bed hits -14.8 LUFS against a -16.8 LUFS voice and every pause is louder than
   the speech. Target **-17 LUFS, true peak ≤ -1 dBFS**.
 - **Never claim to have watched or heard anything.** Report measured numbers only.
-- **AX does not upload.** K reviews first.
+- **AX uploads after the mechanical gates pass.** No K pre-review (K 2026-12-16); `PUBLISH-HOLD` still stops publishing when present.
 - **Never assume a duration.** Measure it, then add or cut.
 - **Never reuse another channel's video files.** Ideas and free tools only.
 - **Account rotation is forbidden.** A 403 quotaExceeded means that channel is capped.

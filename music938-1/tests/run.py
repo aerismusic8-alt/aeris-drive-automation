@@ -7218,6 +7218,18 @@ def test_login_vault() -> None:
           "_dump_storage" in src and "_restore_storage" in src)
     check("keeps the Google device-trust origins",
           "https://accounts.google.com" in login_vault.STORAGE_ORIGINS)
+    # AiPASS/Gemini Enterprise is the preflight analyst now. Its SSO cookie and
+    # the vertexaisearch shell must survive a pod recycle too, or every task
+    # starts by asking K to sign in again.
+    check("watches AiPASS", "de.aipass.net" in login_vault.WATCH)
+    check("AiPASS auth cookie is named",
+          login_vault.AUTH.get("de.aipass.net") ==
+          "__Secure-ai_passport_auth.session_token")
+    check("AiPASS probe names the product",
+          "Gemini Enterprise" in login_vault.PROBE["de.aipass.net"])
+    check("snapshots AiPASS storage",
+          "https://de.aipass.net/chat" in login_vault.STORAGE_ORIGINS and
+          "https://vertexaisearch.cloud.google" in login_vault.STORAGE_ORIGINS)
     # Inactivity is a re-auth cause a snapshot cannot fix, so a heartbeat loads
     # each surface to reset the timer.
     check("has a session heartbeat", "def heartbeat" in src and '"heartbeat"' in src)
@@ -7273,11 +7285,13 @@ def test_session_guard() -> None:
     # while the Google account behind it is dead (2026-11-18), which made Gemini
     # read as a guest. Facebook must stay out — a browser session posting on a
     # cron cadence is the automation signature Meta caught (K, 2026-11-15).
-    check("auto-revives Flow Music and Google, not Facebook",
-          'AUTO_REVIVE = {"flow", "google"}' in src
-          and '"facebook"' not in src.split("AUTO_REVIVE")[1][:40])
+    check("auto-revives Flow Music, Google and AiPASS, not Facebook",
+          'AUTO_REVIVE = {"flow", "google", "aipass"}' in src
+          and '"facebook"' not in src.split("AUTO_REVIVE")[1][:60])
     check("revives Google at the source", "def _revive_google" in src
           and "accounts.google.com" in src)
+    check("revives AiPASS through the live Google tile",
+          "def _revive_aipass" in src and "de.aipass.net" in src)
     check("never browser-revives Facebook",
           "import fb_relogin" not in src and "fb_relogin.relogin" not in src
           and "fb_relogin.revive_headless" not in src

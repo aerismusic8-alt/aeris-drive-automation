@@ -326,7 +326,7 @@ silence over 1.2 s.
 **Hard rules**
 
 1. Never claim to have watched or heard anything. Report measured numbers only.
-2. **AX does not upload.** K reviews first; publish only when K says so.
+2. **AX uploads after the mechanical gates pass.** No K pre-review (K 2026-12-16); `PUBLISH-HOLD` still stops publishing when present.
 3. Never assume a duration. Measure it, then add or cut a story.
 4. Never rename a channel or change its direction without K's explicit approval.
 5. Long episodes are >= 10 minutes.

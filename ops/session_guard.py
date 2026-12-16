@@ -15,11 +15,12 @@ depends on K signing in again. Two things were wrong:
      in the vault. Flow Music can be revived headlessly through Google SSO, and
      it was only revived by hand.
 
-This command closes both. It checks each surface, auto-revives Flow Music from the
-vaulted google-password, refreshes the vault session so CI reads it, and reports
-only the surfaces that genuinely still need K (a Google 2FA prompt, Shopee's slide
-puzzle). Facebook is deliberately NOT auto-revived: it is API-only (K, 2026-11-15)
-and is skipped entirely while `aeris938-2/channel.json` marks it paused.
+This command closes both. It checks each surface, auto-revives Flow Music and
+Google from the vaulted google-password, re-enters AiPASS through the live Google
+tile, refreshes the vault session so CI reads it, and reports only the surfaces
+that genuinely still need K (a Google 2FA prompt, Shopee's slide puzzle).
+Facebook is deliberately NOT auto-revived: it is API-only (K, 2026-11-15) and is
+skipped entirely while `aeris938-2/channel.json` marks it paused.
 
     python3 ops/session_guard.py            # check, revive what it can, refresh CI
     python3 ops/session_guard.py --check    # report only, change nothing
@@ -53,8 +54,10 @@ CDP = os.environ.get("AERIS_CDP", "http://127.0.0.1:9222")
 #   alive` + `.google.com DEAD`), which left Gemini reading as a guest and the
 #   revive skipped because only a dead Flow triggered it. Signing in at
 #   accounts.google.com with the vaulted password fixes every Google surface.
+# aipass: yes — re-enter through the live Google account tile; only a Google 2FA
+#   prompt needs K. It shares the entry point with Gemini Enterprise.
 # the rest: no — a device prompt or a slide puzzle, so a dead session is a K task.
-AUTO_REVIVE = {"flow", "google"}
+AUTO_REVIVE = {"flow", "google", "aipass"}
 
 # domain -> the surface key in channel.json, so a surface a browser must not
 # drive (paused or api-only) is skipped here too. Keeping this in one place is
@@ -62,7 +65,9 @@ AUTO_REVIVE = {"flow", "google"}
 # the healer.
 DOMAIN_SURFACE = {".facebook.com": "facebook", ".tiktok.com": "tiktok",
                   ".flowmusic.app": "flow", ".google.com": "google",
-                  "accounts.google.com": "google"}
+                  "accounts.google.com": "google",
+                  "de.aipass.net": "aipass",
+                  "vertexaisearch.cloud.google": "aipass"}
 
 
 def _no_browser_domains() -> set[str]:
@@ -106,9 +111,12 @@ def paused() -> set[str]:
 def need_k(dead: list[str]) -> list[str]:
     """Dead surfaces that genuinely need a human: not auto-revivable, not paused."""
     off = paused()
-    return [d for d in dead
-            if d.lstrip(".").split(".")[0] not in AUTO_REVIVE
-            and d.lstrip(".").split(".")[0] not in off]
+    out = []
+    for d in dead:
+        surface = DOMAIN_SURFACE.get(d, d.lstrip(".").split(".")[0])
+        if surface not in AUTO_REVIVE and surface not in off:
+            out.append(d)
+    return out
 
 
 def run(check_only: bool = False, push: bool = True) -> int:
@@ -140,6 +148,11 @@ def run(check_only: bool = False, push: bool = True) -> int:
         if _revive_google():
             revived = True
             state[".google.com"] = True
+    if "de.aipass.net" in dead or "vertexaisearch.cloud.google" in dead:
+        if _revive_aipass():
+            revived = True
+            state["de.aipass.net"] = True
+            state["vertexaisearch.cloud.google"] = True
 
     # Always refresh the vault session (that is what CI reads). Push the CI secret
     # only after a revive, so the fallback is refreshed exactly when it changed.
@@ -271,6 +284,47 @@ def _revive_google() -> bool:
         finally:
             pg.close()
     print("google " + ("revived" if ok else "still signed out"))
+    return ok
+
+
+def _revive_aipass() -> bool:
+    """Re-enter AiPASS through Google SSO, with no password and no K.
+
+    AiPASS keeps its own SSO cookie even when Google is alive. If that cookie
+    expires, the Google account tile still completes the flow; only a Google
+    2FA/device prompt needs K. The Gemini Enterprise shell is then checked at
+    the same time, because it shares the AiPASS entry point.
+    """
+    from playwright.sync_api import sync_playwright  # noqa: PLC0415
+
+    with sync_playwright() as p:
+        br = p.chromium.connect_over_cdp(CDP)
+        ctx = br.contexts[0] if br.contexts else br.new_context()
+        pg = ctx.new_page()
+        ok = False
+        try:
+            pg.goto("https://de.aipass.net/chat", wait_until="domcontentloaded",
+                    timeout=60000)
+            pg.wait_for_timeout(5000)
+            import login_vault  # noqa: PLC0415
+            if not login_vault._signed_in(ctx, "de.aipass.net"):
+                clicked = pg.evaluate("""() => {
+                  const els=[...document.querySelectorAll('a,button,[role=button]')];
+                  const e=els.find(x=>/google/i.test((x.innerText||'').trim()));
+                  if(e){e.click();return true} return false;}""")
+                if clicked:
+                    pg.wait_for_timeout(7000)
+                    for label in ("Farmmer", "farmmer.938@gmail.com"):
+                        try:
+                            pg.get_by_text(label).first.click(timeout=5000)
+                            break
+                        except Exception:  # noqa: BLE001
+                            continue
+                    pg.wait_for_timeout(10000)
+            ok = login_vault._signed_in(ctx, "de.aipass.net")
+        finally:
+            pg.close()
+    print("AiPASS/Gemini " + ("revived" if ok else "still signed out"))
     return ok
 
 

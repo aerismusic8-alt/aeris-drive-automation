@@ -26,7 +26,7 @@ python3 scripts/ai_lyrics.py --slug 04-saeng-chao-wan-mai --write  # เขี�
 
 ต้องมี cloud desktop (CDP 9222) ขึ้นอยู่ — Gemini ไม่ต้องล็อกอิน แต่ต้องมีเบราว์เซอร์
 
-## ตัวอย่างที่สร้างไว้ (ให้ K ตรวจก่อนใช้)
+## ตัวอย่างที่สร้างไว้ (ให้ Gemini preflight วิเคราะห์ก่อนใช้)
 
 อยู่ใน `work/lyric-candidates/`:
 

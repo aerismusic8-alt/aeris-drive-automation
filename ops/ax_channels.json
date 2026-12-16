@@ -5,10 +5,9 @@
     "audio_first": "Build and measure the audio bed before any picture. The music bed must never be louder than the voice, even in pauses.",
     "loudness_target": "-17 LUFS integrated, true peak <= -1 dBFS, pauses 5-6 dB down",
     "never_claim": "Never claim to have watched or heard anything. Report measured numbers only.",
-    "upload": "AX does not upload. K reviews first. Publish only when K says so.",
+    "upload": "AX uploads after the mechanical gates pass. No K pre-review (K 2026-12-16); PUBLISH-HOLD still stops publishing when present.",
     "rename": "A display-name change needs K's explicit approval. Direction changes are already confirmed.",
-    "rotation": "Account rotation is forbidden.",
-    "first_work_review": "K reviews the FIRST work of each channel. Upload only after K approves. Once approved, the episode shape becomes that channel's template and an automation is created for it."
+    "rotation": "Account rotation is forbidden."
   },
   "channels": {
     "ch1": {
@@ -83,27 +82,6 @@
         "angle": "ช่องธรรมะก่อนนอน — หลับก่อนจบ กลับมาทุกคืน",
         "quota_short": "— (rail ต้นแบบ)",
         "_videos_seen_note": "public video count, channels.list part=statistics, measured 2026-10-24"
-      },
-      "first_work": {
-        "episode": "ch2_ep_heart_rest_th",
-        "title": "เหนื่อยทั้งวัน แค่อยากให้ใจได้พัก — ธรรมะก่อนนอน",
-        "script": "scripts_th/ch2_ep_heart_rest_th.md",
-        "work_dir": "work/ep_ch2",
-        "review_page": "https://work-1-jfkelnziqxowxccg.prod-runtime.all-hands.dev/",
-        "measured": {
-          "seconds": 755.5,
-          "runtime": "12:35",
-          "resolution": "1920x1080",
-          "fps": 25,
-          "audio": "aac 48000 Hz stereo",
-          "integrated_lufs": -17.0,
-          "true_peak_dbfs": -3.7,
-          "silences_gt_1_2s": 0,
-          "voice_vs_bed_offset_db": 0.3,
-          "static_motion_steps": 0,
-          "size_mb": 233
-        },
-        "status": "RENDERED — NOT UPLOADED. Waiting for K's review (first-work rule)."
       }
     },
     "ch3": {

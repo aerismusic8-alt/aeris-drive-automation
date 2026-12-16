@@ -8,9 +8,9 @@ Two hard limits decide the shape of this:
    bucket of **100 calls/day** (verified against Google's quota docs,
    2026-11-05). So the 6/day cadence below is a choice for the creative test,
    not a ceiling. `--plan` shows the schedule before anything is sent.
-2. **K reviews a channel's first work.** The first upload of the pack is a
-   private draft for K to approve. Nothing is made public by this script unless
-   `--public` is passed explicitly.
+2. **Publishing is autonomous after the gates.** There is no K pre-review
+   (K, 2026-12-16). The default is still private for safety; pass `--public`
+   when the mechanical gates pass and `ops/PUBLISH-HOLD` is absent.
 
 Each song is released as two videos, which doubles the catalogue for one set of
 songs:
@@ -860,10 +860,9 @@ def plan(days: int, shorts: bool = False, spread: float = 0,
                 items.append(group[i])
     todo = [i for i in items if (i["slug"], i["kind"], i.get("variant", "")) not in done]
     if kind:
-        # A song release is what K reviews; the queue interleaves the affiliate
-        # cards and the Shorts first, so without this the long-form clip is
-        # several uploads deep. Filtering keeps the cadence intact and just
-        # chooses which pending item goes next.
+        # The queue interleaves affiliate cards and Shorts, so without this the
+        # long-form clip is several uploads deep. Filtering keeps the cadence
+        # intact and just chooses which pending item goes next.
         todo = [i for i in todo if i["kind"] == kind]
     if slug:
         todo = [i for i in todo if i["slug"] == slug]

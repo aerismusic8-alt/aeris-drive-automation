@@ -44,7 +44,7 @@ The deliverable is the **agent**, not a hand-built channel. K: "เราไม�
 
 K: "ตอนนี้ระงับงานทั้งหมดไว้ก่อน หยุดงานออโต้ด้วย". What that means in practice:
 
-- **No uploads.** ch2's first work is rendered and waiting; it stays private on disk.
+- **Publishing is gated, not K-reviewed.** ch2's first work is rendered; publish after the mechanical gates pass (K 2026-12-16).
 - **No renders** started for ch1/ch3/ch4.
 - **No automation enabled.** The 6 that exist are all off:
 
@@ -71,13 +71,13 @@ Build and measure the **audio bed first**, then lay stills on top.
 Target **-17 LUFS integrated, true peak ≤ -1 dBFS**, mix tracks the voice within ~+0.3 dB,
 pauses 5–6 dB down.
 
-## K's review rule for first work (stated 2026-10-26)
+## Publishing rule (updated 2026-12-16)
 
-Every channel's **first** episode goes to K before it is uploaded. Nothing is published
-until K approves. Once a channel's first work passes, that episode becomes the channel's
-template and an automation is created for it. Per-channel state lives in
-`ops/ax_channels.json` under `channels.<ch>.first_work`.
-
+There is **no K pre-review** of a channel's first work. AX uploads after the
+mechanical gates pass (`clip_standard`, `thumb_standard`, no-repeat, genre gate)
+and after the live `ops/PUBLISH-HOLD` check. The first approved episode can still
+become the channel's template, but the approval is the gate result, not a
+separate K review.
 
 ---
 
@@ -196,7 +196,7 @@ temporary and conditional. Plan the month around it.
 - **Never reuse another channel's video files.** Ideas and free tools only.
 - **Account rotation is forbidden.** Upload cap is per channel; a 403 quotaExceeded means
   that channel is capped for the day.
-- **AX does not upload.** K reviews first; publish only when K says so.
+- **AX uploads after the mechanical gates pass.** No K pre-review; `PUBLISH-HOLD` still stops publishing when present.
 - **Never assume a duration.** Measure it, then add or cut a story.
 - **A 30 s shell cap kills long ffmpeg** — run detached and poll the log.
 - **Pollinations Thai text is unusable** for narration. **AX writes the Thai scripts itself.**

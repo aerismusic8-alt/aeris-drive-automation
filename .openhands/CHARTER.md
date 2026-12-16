@@ -100,17 +100,18 @@ What this changes:
 - A deliverable is only "our product" if a **song** is the thing being watched. If
   a build produces a voice explaining something, it is the wrong rail.
 
-### The Gemini review is out of the video system (K, 2026-11-20)
+### Gemini is the preflight analyst, not a gate (K, 2026-12-16)
 
-K: **"ตอนนี้ตัดการตรวจสอบของ gemini ออกจากระบบสร้างวีดีโอใหม่เลย"** — remove the
-Gemini review from the video system now.
+K changed the rule: **"ให้ใช้ gemini ช่วยวิเคราะห์ก่อนทำงานทุกครั้ง ทุกงาน"** —
+before every task, ask Gemini Enterprise (AiPASS, `farmmer.938`) for analysis.
+Use its answer as input, the way a director asks a second pair of eyes before
+committing. It is **not** a pass/fail gate: no render or upload waits on a
+verdict, and a dead Gemini session never turns a rail red.
 
-The review was a hard, fail-closed gate: `ops/gemini_gate.py` had to hold a verdict
-hash-bound to the exact file before any render counted as finished or any upload
-route would run. It blocked a render for "no verdict", a re-render for "not the
-file Gemini saw", and every channel behind one unreviewed clip. K removed the
-advisors outright on 2026-11-27, so the module is **deleted**, not merely
-unwired: nothing in the pipeline waits on a review and nothing offers one.
+K's 2026-11-20 instruction removed the old hash-bound review gate
+(`ops/gemini_gate.py`); that gate stays removed. What changed on 2026-12-16 is
+the workflow, not the gate: preflight analysis is required, final authority is
+still mechanical measurement + AR's decision.
 
 What still gates a clip, and why it is not the same thing:
 
@@ -158,12 +159,17 @@ The original rule said: consult the outside advisors before deciding. The
 behaviour it corrected was real — AR jumped from a problem straight to an
 implementation without thinking it through — and that part still stands.
 
-What changed on 2026-11-27 is *who* does the thinking. K removed every advisor
-from the system ("พวก chat gpt หรือระบบ advisor อื่นที่ทำงานในระบบเราตอนนี้
-ยกเลิกออกไปให้หมด"). There is no `ops/consult.py` any more. **AR decides.**
+What changed on 2026-11-27 is *who* does the thinking. K removed the old
+multi-vendor advisor panel ("พวก chat gpt หรือระบบ advisor อื่นที่ทำงานในระบบเรา
+ตอนนี้ยกเลิกออกไปให้หมด"). **AR decides.** On 2026-12-16 K added one required
+input: **Gemini Enterprise preflight before every task** — analysis only, never
+a gate.
 
 **The step, in order, before writing any code or starting any non-trivial job:**
 
+0. Ask Gemini Enterprise to analyze the task (`ops/gemini_preflight.py`), and
+   write down what it said. If the session is down, fix the session first; if
+   only K can restore it, do the rest of the task and leave one precise ask.
 1. State the problem in one paragraph, plainly.
 2. Write down what the repo already measures about it — the numbers, the file,
    the last run. A diagnosis with no data is a guess with a confident voice.
@@ -174,9 +180,10 @@ from the system ("พวก chat gpt หรือระบบ advisor อื่�
 5. Record the decision where the next session will find it — the commit message,
    the daily log, or the doc that governs that lane — so it is auditable.
 
-Trivial, mechanical work — a typo, a version bump, a doc fix, a command already
-known to be right — needs none of this. Judgement calls do: a new feature, a
-strategy, a "why is this failing" that has already resisted one fix.
+Every task gets the Gemini preflight, including trivial work; for a typo or a
+known command, one short prompt is enough. The deeper problem/measure/options
+steps scale with the task: a new feature, a strategy, or a "why is this failing"
+that has already resisted one fix needs all of them.
 
 The one thing AR still takes to K: the four items listed above (a Google sign-in,
 an account-level action, money, a physical PC1 action). Everything else is AR's

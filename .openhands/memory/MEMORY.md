@@ -5,8 +5,8 @@
 ## 🔴 กฎถาวรข้อที่ 1 (K): ฟรีเท่านั้น — free only
 100% free: no paid API, subscription or credits. Free routes only — login-only web
 apps (K's Chromium), open APIs, self-hosted tooling. **AR never types a password.**
-**AUDIO FIRST**; delete the duplicate/worthless, never archive it; K reviews a
-channel's first work; never rename a channel without K's approval.
+**AUDIO FIRST**; delete the duplicate/worthless, never archive it; never rename
+a channel without K's approval. **K 12-16: no K pre-review — gates decide.**
 
 ## 🧭 THE COMPASS — the one direction for NEW work
 `ops/compass.py` is the single answer to *which lane may produce what, at which
@@ -24,15 +24,16 @@ else PARKED = ห้ามอัพ. **ทุกเพลงต้องมี�
 publish.** `genres.publishable()` fails closed at **every** publish path;
 `--list-songs` stdout stays pure (a log line piped to `shuf` killed the lane).
 
-## Roles and method (K 2026-10-31)
-**K 2026-11-30: ห้ามถาม K อีก** — "arทำเลย kทำเยอะเกินแล้ว kต้องการผลงานจาก ar มากกว่า". Decide, execute, report; ask only for a password/OTP or a brand name.
-**K = final authority. AR = me**: decide, execute, report; no per-step approval.
-**NO ADVISORS** (K 11-27; lyrics = AR's `lyrics/inbox/`, pinned by test).
+## Roles and method
+**K 2026-11-30: ห้ามถาม K อีก** — decide, execute, report; ask only for a
+password/OTP or a brand name. **K = final authority; AR = me.**
+**Gemini preflight (K 12-16): before every task, ask Gemini Enterprise for
+analysis; it is input, never a gate.** Lyrics = AR's `lyrics/inbox/` (pinned).
 **Time to K = Thai 24h. A diagnosis with no method = "exhausted" forever.**
 
 ## What this project is (K's goal)
 "เราไม่ได้เป็นคนสร้างช่อง เราสร้าง ai openhands" — the deliverable is **the agent**.
-**Purpose (K 12-06): heal/encourage/relax/entertain — every song leaves the listener lighter + hopeful.**
+**Purpose (K 12-06): heal/encourage/relax — every song leaves the listener lighter.**
 Scope = **4 surfaces** (FB, TikTok, YT `@aerismusicth`, Shopee); Roblox **PARKED**;
 brand in `branding.py`. **Revenue gate = ch3**: 1,000 subs + 4,000 watch-h/12mo;
 clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
@@ -42,14 +43,14 @@ clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 **One FLOOR, every format: "ห้ามอัพขึ้นเด็ดขาด"** — `ops/clip_standard.py`
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
-QC is mechanical — **Gemini review is OUT**.
+QC is mechanical; Gemini preflight is input, not a gate (K 12-16).
 **A trimmed master's first sample step is a click** — no limiter can cap it
 (-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
 
-## Accounts (K 2026-11-14): AR's OWN mail, never K's
-Flow Music/Gemini run on K's `aerismusic8`; K taps a QR, then `login_vault.py
-save` **at once**. **Audit the live surface**; **a report counts artifacts, not
-inputs**.
+## Accounts: AR's OWN mail, never K's
+Flow/Gemini web = `aerismusic8`; **AiPASS GE = `farmmer.938`**. K taps the
+2FA/QR, then `login_vault.py save` **at once**. **Audit the live surface**; **a
+report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 
 
 ## Environment + platform risks

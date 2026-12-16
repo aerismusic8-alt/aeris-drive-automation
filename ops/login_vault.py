@@ -64,7 +64,8 @@ LS_CHUNK_KEY = "axlogin:ls:d:{i}"
 STORAGE_ORIGINS = ("https://accounts.google.com", "https://myaccount.google.com",
                    "https://gemini.google.com", "https://www.google.com",
                    "https://www.facebook.com", "https://www.tiktok.com",
-                   "https://www.flowmusic.app")
+                   "https://www.flowmusic.app", "https://de.aipass.net/chat",
+                   "https://vertexaisearch.cloud.google")
 PROFILE = Path(os.environ.get(
     "AERIS_CHROME_PROFILE",
     "/workspace/ax-tools/aeris938-state/chrome-profile/Default"))
@@ -74,7 +75,7 @@ CHUNK_CHARS = ax_vault.CHUNK_CHARS
 # the song engine: if its login is lost, no new song can be generated, so it is
 # watched and restored like the rest.
 WATCH = (".google.com", "accounts.google.com", ".facebook.com", ".tiktok.com",
-         ".flowmusic.app")
+         ".flowmusic.app", "de.aipass.net", "vertexaisearch.cloud.google")
 # The cookie that actually proves a session on each surface. A restored cookie is
 # not a restored session: the site can still reject it, and reporting "ok" on
 # mere presence is how a dead session looked healthy for a whole session.
@@ -83,6 +84,8 @@ AUTH = {
     ".facebook.com": "c_user",
     ".tiktok.com": "sessionid",
     ".flowmusic.app": "sb-sb-auth-token.0",
+    "de.aipass.net": "__Secure-ai_passport_auth.session_token",
+    "vertexaisearch.cloud.google": "__Host-C_OSES",
 }
 # Where to look, and what a signed-in page shows instead of a login form. A
 # marker prefixed with "!" must be *absent* — Flow Music's landing page keeps a
@@ -100,6 +103,14 @@ PROBE = {
     ".facebook.com": ("https://www.facebook.com/", "ค้นหาเพื่อน", "เพื่อน"),
     ".tiktok.com": ("https://www.tiktok.com/foryou", "ค้นหา", "Search"),
     ".flowmusic.app": ("https://www.flowmusic.app/", "!Log in", "!Sign up"),
+    # AiPASS keeps the Gemini Enterprise shell and its own SSO cookie. The chat
+    # page names both the product and the signed-in operator; a logged-out
+    # landing page has neither.
+    "de.aipass.net": ("https://de.aipass.net/chat", "Gemini Enterprise", "Farmmer"),
+    # The Gemini Enterprise shell renders its title even before the app paints;
+    # _signed_in has a title probe for this domain. Enter through AiPASS so the
+    # redirect carries the required cid; the bare /us/home path returns 404.
+    "vertexaisearch.cloud.google": ("https://de.aipass.net/ge/open",),
 }
 
 
@@ -459,6 +470,9 @@ def _signed_in(ctx, domain: str) -> bool:
     try:
         pg.goto(url, wait_until="domcontentloaded", timeout=60000)
         pg.wait_for_timeout(9000)
+        if domain == "vertexaisearch.cloud.google":
+            return ("Gemini Enterprise" in (pg.title() or "")
+                    and "signin" not in pg.url and "accounts.google.com" not in pg.url)
         body = pg.inner_text("body")
         if "เข้าสู่ระบบ" in body[:200] and "รหัสผ่าน" in body:
             return False

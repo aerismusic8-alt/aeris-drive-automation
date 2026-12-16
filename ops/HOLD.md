@@ -140,11 +140,9 @@ So either a near-identical episode was already published from another path, or t
 work was uploaded while the automations were failing. **AX did not upload it** — no upload
 was run in this session, and the automations were all off.
 
-Do not act on this unilaterally. Ask K:
-
-1. Is the live 756 s video the approved first work for ch2?
-2. If yes — is `work/ep_ch2/` a duplicate to discard, or a better version to replace it?
-3. If no — the live video is unapproved and should be removed.
+**No K pre-review (K, 2026-12-16).** AR decides from the evidence and the
+no-repeat rule: keep the live 756 s video, treat `work/ep_ch2/` as a duplicate
+unless it measures better on the mechanical gates, and record the decision.
 
 The same sweep found the channels moving under us: **ch4 went from 0 to 5 public videos**
 between 2026-10-25 and 2026-10-26, and ch1 grew to 28. Duplicates to clean (K's directive
@@ -156,5 +154,5 @@ K says to resume. Then, in order:
 
 1. `python3 ops/ax_setup.py` — a recycled pod loses ffmpeg and the python deps.
 2. `python3 ops/ax_readiness.py` — expect `100% ready` before anything else.
-3. ch2 is still awaiting K's review of its **first work**; upload only on approval.
-4. Only after a channel's first work passes does it get a template and an automation.
+3. ch2's first work is approved by the mechanical gates; no K pre-review.
+4. The approved episode becomes the channel's template and an automation is created for it.
