@@ -261,6 +261,17 @@ def _privacy(info: dict) -> str:
     return opts[0] if opts else "SELF_ONLY"
 
 
+def public_ok() -> bool:
+    """True only when the token may publish a public post.
+
+    `available()` proves the app keys exist; it does not prove the account can
+    post publicly. An unaudited client returns `SELF_ONLY`, and the caller must
+    fall back to the browser instead of spending a request that cannot publish.
+    """
+    info = creator_info()
+    return bool(info.get("ok")) and _privacy(info) != "SELF_ONLY"
+
+
 def post_video(video: Path, caption: str, *, allow_private: bool = False) -> str | None:
     """Upload and publish one video. Returns the publish_id, or None.
 

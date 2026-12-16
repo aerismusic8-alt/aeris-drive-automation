@@ -261,8 +261,13 @@ def render(product: dict, out_dir: Path | None = None) -> Path:
         f"y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
         f"gblur=sigma=30,eq=brightness=-0.10:saturation=1.05[bg];"
         f"[0:v]scale={cw}:-1[fg];"
-        f"[bg][fg]overlay=(W-w)/2:{cy}[base];"
-        f"[base]drawbox=x=0:y={int(H*0.60)}:w={W}:h={int(H*0.40)}:"
+        f"[bg][fg]overlay=(W-w)/2:{cy},"
+        # The foreground is a still; zooming only the blurred bed leaves the
+        # centre static and the clip floor reads it as frozen (median 0.006).
+        # Zoom the whole card instead, then draw the text over the moving frame.
+        f"zoompan=z='1+0.28*on/({FPS}*{length:.3f})':"
+        f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}[zoomed];"
+        f"[zoomed]drawbox=x=0:y={int(H*0.60)}:w={W}:h={int(H*0.40)}:"
         f"color=black@0.42:t=fill[scrimd];"
         f"[scrimd]{ass_filter(ass_path)}[v]"
     )
@@ -278,6 +283,16 @@ def render(product: dict, out_dir: Path | None = None) -> Path:
          "-c:a", "aac", "-b:a", "192k", "-shortest",
          "-movflags", "+faststart", str(out)],
         check=True)
+    # A card bedded on a master can inherit its true peak; the channel floor
+    # caps that before any upload, so repair here instead of failing the post.
+    import shutil  # noqa: PLC0415
+
+    import clip_standard  # noqa: PLC0415
+    fixed = Path(clip_standard.repair_audio(str(out)))
+    if fixed != out:
+        # The repair writes to /tmp; a rename across mounts fails with EXDEV.
+        shutil.copyfile(fixed, out)
+        fixed.unlink()
     thumb_for(out, image)
     return out
 

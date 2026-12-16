@@ -723,7 +723,7 @@ def order_for(platform: str, todo: list[dict]) -> list[dict]:
 # one format Facebook still shows to people who do not. So the Page spends its
 # daily slots on video first and keeps the photos as the filler that stops a dark
 # day, rather than the other way round.
-VIDEO_KINDS = {"song", "mood", "karaoke", "surreal"}
+VIDEO_KINDS = {"song", "mood", "karaoke", "surreal", "affiliate"}
 
 
 def video_first(items: list[dict], platform: str | None) -> list[dict]:
@@ -1347,10 +1347,12 @@ def api_poster(platform: str):
         # route has no access token to spend — it returned None on every post and
         # said nothing, which is why TikTok went 14 days without one (measured
         # 2026-12-05) while the browser session was signed in the whole time.
-        # Only take the API route when a token is actually in hand.
-        if tiktok_api.access_token():
+        # Only take the API route when a token is in hand *and* the account may
+        # publish publicly; an unaudited client is SELF_ONLY, so returning the API
+        # poster there silently skipped the signed-in browser fallback.
+        if tiktok_api.access_token() and tiktok_api.public_ok():
             return tiktok_api.post_video
-        print("  tiktok: app keys present but no access token here — using the browser route")
+        print("  tiktok: token cannot publish public (unaudited/SELF_ONLY) — using the browser route")
     return None
 
 
