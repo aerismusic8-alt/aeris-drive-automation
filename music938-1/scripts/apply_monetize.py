@@ -38,7 +38,7 @@ def upload_ids(token: str) -> list[str]:
         f"https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id={CHANNEL_ID}",
         headers={"Authorization": f"Bearer {token}"})
     if st != 200:
-        yt_auth._raise_for("channels", st, ch)
+        yt_auth.raise_for("channels", st, ch)
     items = ch.get("items") or []
     if not items:
         raise yt_auth.ApiError("channels", st, {"error": {
@@ -52,7 +52,7 @@ def upload_ids(token: str) -> list[str]:
             url += f"&pageToken={page}"
         st, pl = yt_auth._request(url, headers={"Authorization": f"Bearer {token}"})
         if st != 200:
-            yt_auth._raise_for("playlistItems", st, pl)
+            yt_auth.raise_for("playlistItems", st, pl)
         ids += [i["snippet"]["resourceId"]["videoId"] for i in pl.get("items", [])]
         page = pl.get("nextPageToken")
         if not page:

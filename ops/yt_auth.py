@@ -102,7 +102,7 @@ class QuotaError(ApiError):
     """
 
 
-def _raise_for(path: str, status: int, body: dict) -> None:
+def raise_for(path: str, status: int, body: dict) -> None:
     if status == 403 and isinstance(body, dict):
         error = body.get("error") or {}
         errors = error.get("errors") or []
@@ -173,7 +173,7 @@ def api_request(path, token, payload, method="PUT", **params):
 def uploads_playlist(token):
     st, body = api_get("channels", token, part="contentDetails", mine="true")
     if st != 200:
-        _raise_for("channels", st, body)
+        raise_for("channels", st, body)
     items = body.get("items") or []
     if not items:
         raise ApiError("channels", st, {"error": {
@@ -188,7 +188,7 @@ def all_upload_ids(token, cap=500):
         st, body = api_get("playlistItems", token, part="contentDetails",
                            playlistId=pl, maxResults=50, **({"pageToken": page} if page else {}))
         if st != 200:
-            _raise_for("playlistItems", st, body)
+            raise_for("playlistItems", st, body)
         ids += [i["contentDetails"]["videoId"] for i in body.get("items", [])]
         page = body.get("nextPageToken")
         if not page:
@@ -205,7 +205,7 @@ def cmd_whoami(args):
             tok = access_token(ch)
             st, body = api_get("channels", tok, part="snippet,statistics", mine="true")
             if st != 200:
-                _raise_for("channels", st, body)
+                raise_for("channels", st, body)
             items = body.get("items") or []
             if not items:
                 raise ApiError("channels", st, {"error": {

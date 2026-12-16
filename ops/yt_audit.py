@@ -34,6 +34,15 @@ ROOT = Path(__file__).resolve().parent.parent
 THAI = re.compile(r"[\u0e00-\u0e7f]")
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 
+# A spent quota pool is "not yet", not "broken": this audit only reads, is
+# idempotent, and every later tick retries it. So a deferral exits 0 with a
+# `::warning::` annotation instead of failing the rail — the step that runs this
+# is a single `python3` line the workflow cannot be edited to map an exit code,
+# and a read-only report has no business turning the board red for a pool the
+# publishing rails spent. What must never go quiet is the report itself: a week
+# that keeps deferring is caught by `ops/watchdog.py::check_audit_age`, which
+# alarms on the age of the newest `ops/audits/yt-audit-<date>.md`.
+
 
 def iso_duration(s: str) -> int:
     m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", s or "")
@@ -50,7 +59,7 @@ def fetch(tok: str, ids: list[str]) -> list[dict]:
             "videos", tok, part="snippet,status,statistics,contentDetails",
             id=",".join(ids[i:i + 50]))
         if st != 200:
-            raise SystemExit(f"videos.list {st}: {body}")
+            yt_auth.raise_for("videos", st, body)
         for v in body.get("items", []):
             sn = v["snippet"]
             rows.append({
@@ -193,18 +202,20 @@ def main(argv: list[str] | None = None) -> int:
     tok = yt_auth.access_token(a.ch)
     try:
         ids = yt_auth.all_upload_ids(tok)
+        rows = enrich(fetch(tok, ids), OUT_DIR / "thumbs", now)
     except yt_auth.QuotaError as exc:
-        raise SystemExit(
-            f"{exc}\n"
+        print(f"DEFERRED: {exc}", file=sys.stderr)
+        print("::warning::audit deferred - the shared YouTube quota pool is "
+              "spent; the next tick retries this week's report")
+        print(
             "The shared 10,000-unit YouTube pool for this Pacific day is spent. "
-            "This audit only reads, so it must run on a fresh pool: its cron sits "
-            "just after the Pacific midnight reset (08:00 UTC in PST, 07:00 UTC in "
-            "PDT), ahead of the day's uploads and thumbnail repairs. A run that "
-            "lands in the tail of the day reads a pool the publishing rails spent. "
-            "The cron is daily and the week guard is idempotent, so the next tick "
-            "retries this week's report.")
+            "This audit only reads and is idempotent, so a spent pool is a "
+            "deferral, not a failure: the next tick retries this week's report "
+            "on a fresh pool (08:00 UTC in PST, 07:00 UTC in PDT). A week that "
+            "keeps deferring is caught by ops/watchdog.py check_audit_age, which "
+            "alarms on the age of the newest report.", file=sys.stderr)
+        return 0
     today = now
-    rows = enrich(fetch(tok, ids), OUT_DIR / "thumbs", today)
     public = [r for r in rows if r["privacy"] == "public"]
 
     ranked = sorted([r for r in public if r["age_days"] >= a.min_age],

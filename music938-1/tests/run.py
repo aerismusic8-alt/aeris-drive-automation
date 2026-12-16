@@ -1872,11 +1872,19 @@ def test_the_weekly_audit_reads_a_fresh_quota_pool() -> None:
     UTC (23:00 PST). `channels.list` had answered 403 `quotaExceeded`, because the
     shared 10,000-unit pool is spent by the day's uploads and thumbnail repairs
     and 23:00 is the last hour of the Pacific quota day — the release rail hit
-    the same 403 an hour later. Two things were wrong, and both are pinned here:
-    the hour the audit reads, and the fact that a spent pool looked like a bug in
-    our own code instead of like a quota.
+    the same 403 an hour later. Three things were wrong, and all are pinned here:
+    the hour the audit reads, the fact that a spent pool looked like a bug in our
+    own code instead of like a quota, and that a spent pool then turned a
+    read-only, idempotent, retried read into a red rail. The rail now defers (a
+    green run with a `::warning::`), and what alarms instead is the outcome: a
+    report that does not land within a week plus a late tick
+    (`watchdog.check_audit_age`).
     """
     section("the weekly audit reads a fresh quota pool")
+    import contextlib
+    import io
+    import tempfile
+    from datetime import datetime, timedelta, timezone
     wf = ROOT.parent / ".github" / "workflows" / "ax-yt-audit-weekly.yml"
     src = wf.read_text(encoding="utf-8")
     crons = [ln.split(":", 1)[1].strip().strip("'\"")
@@ -1884,19 +1892,13 @@ def test_the_weekly_audit_reads_a_fresh_quota_pool() -> None:
     check("the audit still runs on a schedule", bool(crons), str(crons))
     if not crons:
         return
-    hour = int(crons[0].split()[1])
+    hour = int(re.split(r"[,-]", crons[0].split()[1])[0])
     # The pool resets at Pacific midnight: 08:00 UTC in PST, 07:00 UTC in PDT. A
     # reading before 08:00 UTC can land in the previous, spent day.
     check("the audit reads after the Pacific reset", hour >= 8, crons[0])
     # By mid-day the day's uploads (1600 units each) and thumbnail repairs (50
     # each) have taken the pool; the audit needs the morning.
     check("the audit does not read in the tail of the pool day", hour < 12, crons[0])
-    # A weekly cron is not fired on time on this repo: `0 7 * * 2` produced runs
-    # 12.2, 19.7 and 20.8 hours late while the hourly rails fired on time. One
-    # late tick used to cost a whole week, so the cron is daily and the script's
-    # week guard keeps it to one report per ISO week.
-    check("the audit retries every day, not once a week",
-          crons[0].split()[2] == "*", crons[0])
     check("the rail runs the idempotent weekly guard", "--weekly" in src, "")
 
     import yt_auth  # noqa: PLC0415
@@ -1919,22 +1921,58 @@ def test_the_weekly_audit_reads_a_fresh_quota_pool() -> None:
         yt_auth.access_token = lambda ch, timeout=60: "tok"
         import yt_audit  # noqa: PLC0415
 
-        msg = ""
+        # A spent pool is a deferral, not a failure: the read is idempotent and
+        # retried, so the rail must not go red on it. The alarm that matters is
+        # the outcome (a report that never lands), pinned below.
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+            rc = yt_audit.main(["--ch", "ch3", "--out", ""])
+        check("a spent pool defers instead of failing the rail", rc == 0, repr(rc))
+        check("the deferral is visible as a warning annotation",
+              "::warning::" in buf.getvalue(), buf.getvalue()[:80])
+
+        # A deferral must not swallow a real fault: only a 403 quotaExceeded is
+        # "not yet". Anything else still has to raise.
+        yt_auth.api_get = lambda *a, **k: (
+            401, {"error": {"code": 401, "errors": [{"reason": "authError"}]}})
+        raised = None
         try:
-            yt_audit.main(["--ch", "ch3", "--out", ""])
-        except SystemExit as exc:
-            msg = str(exc)
-        check("the audit names the cause instead of crashing",
-              "quotaExceeded" in msg, msg)
-        check("the audit says which pool and which hour to fix",
-              "Pacific" in msg and "pool" in msg, msg)
+            yt_auth.uploads_playlist("tok")
+        except BaseException as exc:  # noqa: BLE001
+            raised = exc
+        check("a real auth error is not treated as a deferral",
+              isinstance(raised, yt_auth.ApiError)
+              and not isinstance(raised, yt_auth.QuotaError), repr(raised))
     finally:
         yt_auth.api_get, yt_auth.access_token = orig_get, orig_tok
 
+    # The outcome alarm: a rail that is green every tick and writes nothing is
+    # the failure the old exit-code alarm could no longer see.
+    import watchdog  # noqa: PLC0415
+    from datetime import timedelta
+
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        today = datetime.now(timezone.utc)
+        # A normal week plus a tick that fired a day late is not an alarm.
+        fresh = d / f"yt-audit-{today - timedelta(days=5):%Y-%m-%d}.md"
+        fresh.write_text("{}\n", encoding="utf-8")
+        check("a report from this week raises nothing",
+              watchdog.check_audit_age(d) == [], "")
+        fresh.unlink()
+        # Older than a week plus a late tick means a whole week was missed.
+        stale = d / f"yt-audit-{today - timedelta(days=13):%Y-%m-%d}.md"
+        stale.write_text("{}\n", encoding="utf-8")
+        found = watchdog.check_audit_age(d)
+        check("a report older than the bound is HIGH",
+              found and found[0]["severity"] == watchdog.HIGH, str(found))
+        stale.unlink()
+        found = watchdog.check_audit_age(d)
+        check("no report at all is HIGH",
+              found and found[0]["severity"] == watchdog.HIGH, str(found))
+
     # The week guard: a report already written for this ISO week means the tick
     # does nothing at all — no token, no API call, no units.
-    import tempfile
-    from datetime import datetime, timezone
     import yt_audit as audit
 
     with tempfile.TemporaryDirectory() as td:
@@ -1954,7 +1992,6 @@ def test_the_weekly_audit_reads_a_fresh_quota_pool() -> None:
             check("a week already audited writes no second report",
                   not (audits / "should-not-exist.md").exists(), "")
             # Last week's report does not satisfy this week.
-            from datetime import timedelta
             old = audits / f"yt-audit-{now - timedelta(days=8):%Y-%m-%d}.md"
             old.write_text("# audit\n", encoding="utf-8")
             this_week.unlink()

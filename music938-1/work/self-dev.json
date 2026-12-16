@@ -297,6 +297,27 @@
    "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
    "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes.",
    "reopened_at": "2026-12-16T02:44:46+00:00"
+  },
+  "rails:failed:AX YouTube Audit (weekly)": {
+   "id": "rails:failed:AX YouTube Audit (weekly)",
+   "status": "verified",
+   "evidence": "the audit writes this week's report from the repo, defers instead of failing on a spent pool, and check_audit_age alarms if reports stop for 12 days",
+   "first_seen": "2026-12-16T02:42:31+00:00",
+   "last_seen": "2026-12-16T17:20:00+00:00",
+   "seen": 2,
+   "reopened": 1,
+   "attempts": [
+    {
+     "at": "2026-12-16T04:25:02+00:00",
+     "change": "yt_auth raises QuotaError instead of KeyError; cron 07:00 -> 08:50 UTC daily"
+    },
+    {
+     "at": "2026-12-16T17:20:00+00:00",
+     "change": "committed the week-51 report; a spent pool exits 0 with a ::warning:: (a 401 still raises); watchdog.check_audit_age at 12 days"
+    }
+   ],
+   "closed_at": "2026-12-16T17:20:00+00:00",
+   "note": "clears on the next scheduled run, which is now unconditionally green; a dispatch does not count (check_rails reads event == schedule)"
   }
  },
  "closed": [
@@ -383,6 +404,12 @@
    "at": "2026-12-16T04:25:02+00:00",
    "metric": "before=run 49703821624 exit 1, KeyError: 'items' from yt_auth.uploads_playlist (channels.list answered 403 quotaExceeded); weekly cron fired 12.2/19.7/20.8 h late after=the same command prints 'channels HTTP 403 quotaExceeded' plus which pool and which hour; cron is daily 08:50Z with an idempotent ISO-week guard, so a missed or late tick retries the next day; 13 checks in test_the_weekly_audit_reads_a_fresh_quota_pool, 122 targeted checks green VERIFIED 2026-12-16 08:11Z: channels.list 200 after the Pacific reset (403 quotaExceeded at 04:00Z); the audit ran end-to-end on the fresh pool (public 102, ranked 61, report written); dispatch 49720696079 shows the named-quota failure path on the runner. The 08:50Z tick did not fire today (GitHub had not registered the changed cron; other scheduled rails did), so the record clears on the 2026-12-17T08:50Z tick, which is still ISO week 51.",
    "change": "Cause read from the artifact: the job died on KeyError: 'items' because channels.list answered 403 quotaExceeded - the shared 10,000-unit pool for the Pacific day was already spent (the 03:38Z release run hit the same 403 and fell back to the RSS feed). Three fixes, each pinned by a test: (1) ops/yt_auth.py grew ApiError/QuotaError plus _raise_for(), so uploads_playlist, all_upload_ids, cmd_whoami and apply_monetize.upload_ids name the API reason instead of indexing a missing key; (2) ops/yt_audit.py turns a spent pool into a message naming the pool and the hour, and gained --weekly, which exits before any API call when ops/audits already holds a report for the current ISO week; (3) the rail's cron moved off the pool-day tail AND off a weekly tick: `0 7 * * 2` produced runs at 12-02T03:46Z (20.8 h late), 12-08T19:11Z (12.2 h late) and 12-16T02:42Z (19.7 h late) while the hourly rails fired on time, so one late tick cost a whole week. It is now `50 8 * * *`: every day at 08:50Z (00:50 PST / 01:50 PDT, just after the Pacific reset), and the week guard keeps it to one report per ISO week - six ticks in seven spend zero units. A tick that still meets a spent pool is red with the cause named and the next day retries. aeris938-2/scripts/live_audit.py catches the new QuotaError; test_read_live_distinguishes_a_bug_from_a_quota covers the upload walk. Next scheduled tick (2026-12-17T08:50Z) writes this week's report and turns the record green. Left for the next wake, with evidence: yt_quota.py prices videos.insert at 0 on the claim that uploads have a separate bucket, while ax-music-release.yml says the opposite and Google's cost table puts videos.insert at 1600 units from the same pool - the ledger read 0 used for the very day the API answered quotaExceeded, so reserve() can never refuse and no read-only rail is safe late in the day. Pricing it correctly is a publishing-path change and needs its own wake."
+  },
+  {
+   "id": "rails:failed:AX YouTube Audit (weekly)",
+   "at": "2026-12-16T17:20:00+00:00",
+   "metric": "before=the 04:25Z fix left the alarm red: no report was ever committed (ops/audits stopped at 2026-12-08) and the 08:50Z tick it relied on was dropped by GitHub (absent at 17:14Z while three other scheduled rails fired), so a spent quota pool still turned a read-only audit into a red rail (dispatch 49720696079 exit 1, channels HTTP 403 quotaExceeded) after=ops/audits/yt-audit-2026-12-16.md committed for ISO week 51 (ch3 102 public, 62 ranked) so the ISO-week guard makes every later tick a green no-op before it touches the token; a spent pool now exits 0 with a ::warning:: annotation instead of failing the rail, while a 401 still raises; watchdog.check_audit_age raises HIGH when the newest yt-audit-<date>.md is absent or older than 12 days, so a rail that defers forever is caught by its outcome VERIFIED 2026-12-16 17:17Z: the audit ran live end-to-end and wrote the report (generated 2026-12-16T17:17:34Z); test_the_weekly_audit_reads_a_fresh_quota_pool 16/16 green",
+   "blocked": "the 5-tick cron (50 8,11,14,17,20 * * *) could not be pushed: no workflow-scoped credential on this pod (AX_GH_TOKEN = repo only; KV axsecrets:gh-workflow-token = 401 Bad credentials; OH git credential = git-only; no App key; PC1 MCP host does not resolve). Unblock by restoring that KV token or bringing PC1 up, then land the cron."
   }
  ]
 }

@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -41,6 +42,12 @@ SILENCE_HOURS = 26
 # up to 12 h old by design. Past that, the fallback cannot see a newer publish
 # and says so instead of guessing.
 STALE_READING_HOURS = 16
+# The weekly audit writes one report per ISO week and defers a tick when the
+# shared YouTube quota pool is spent. A report older than a week plus a late
+# tick means a whole week was missed, which is the failure a green-on-every-tick
+# rail hides.
+AUDITS = ROOT / "ops" / "audits"
+AUDIT_MAX_AGE_DAYS = 12
 
 
 def now() -> datetime:
@@ -337,6 +344,45 @@ def check_stale() -> list[dict]:
     return out
 
 
+def check_audit_age(audits: Path | None = None) -> list[dict]:
+    """Did the weekly channel audit actually produce a report?
+
+    The rail defers when the shared quota pool is spent, because a read-only,
+    idempotent audit that retries is not a broken rail. What must not go quiet is
+    the outcome: a rail that is green every tick and writes nothing is exactly
+    the failure the "did the run exit 0" alarm cannot see. The report's own date
+    is used, not the file's mtime — a fresh pod checks every file out at the same
+    instant.
+    """
+    d = audits or AUDITS
+    if not d.is_dir():
+        return [{"key": "audit:no-dir", "severity": MED,
+                 "what": "the audit report directory is missing",
+                 "detail": str(d)}]
+    newest: tuple[datetime, Path] | None = None
+    for p in d.glob("yt-audit-*.md"):
+        m = re.search(r"yt-audit-(\d{4}-\d{2}-\d{2})\.md$", p.name)
+        if not m:
+            continue
+        try:
+            day = datetime.strptime(m.group(1), "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if newest is None or day > newest[0]:
+            newest = (day, p)
+    if newest is None:
+        return [{"key": "audit:never", "severity": HIGH,
+                 "what": "the weekly channel audit has never written a report",
+                 "detail": f"no yt-audit-<date>.md in {d}"}]
+    age_days = (now() - newest[0]).total_seconds() / 86400
+    if age_days > AUDIT_MAX_AGE_DAYS:
+        return [{"key": "audit:stale", "severity": HIGH,
+                 "what": f"the weekly channel audit is {age_days:.0f} days behind",
+                 "detail": f"newest report {newest[1].name}; the rail may be "
+                           f"deferring every tick on a spent quota pool"}]
+    return []
+
+
 def check_stuck() -> list[dict]:
     if not SELF_DEV.exists():
         return []
@@ -358,7 +404,8 @@ def check_stuck() -> list[dict]:
 
 def check() -> dict:
     findings: list[dict] = []
-    for fn in (check_rails, check_silence, check_stale, check_stuck):
+    for fn in (check_rails, check_silence, check_audit_age, check_stale,
+               check_stuck):
         try:
             findings.extend(fn())
         except Exception as exc:                     # noqa: BLE001
