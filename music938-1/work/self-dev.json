@@ -348,6 +348,12 @@
    "at": "2026-12-15T11:22:21+00:00",
    "metric": "before=board-dark ordered 66 of 205 wakes, again at 03:23Z after its 00:09Z verification after=board_gap_h=10.81 with no dark-board alert, board-dark not a candidate, 0 candidates from an all-verified ledger",
    "change": "ops/brain.py candidates() ranked verified gaps by their lifetime seen count, so board-dark (seen 26) sat at the front of every wake forever and was ordered 66 of 205 wakes, including at 03:23Z after its 00:09Z verification. A verified gap now needs evidence newer than its own verification, or a proof older than RECHECK_DAYS (14d), to be ordered again, and verified gaps rank oldest-proof-first so a passing recheck moves to the back. The wake workflow folds self_dev.py --scan into the ledger before choosing, so the queue cannot go blind."
+  },
+  {
+   "id": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
+   "at": "2026-12-16T02:25:00+00:00",
+   "metric": "before=run 49693297417 rendered 0 MV and died on FileNotFoundError lyrics/release.txt; has_mv() was disk-only on a fresh runner so the plan never advanced past the first songs after=dispatch 49694483477 green: plan 14-phleng-klom-khong-mae, mv-14-phleng-klom-khong-mae-full.mp4 2160x3840 211.1s 22 shots, clip floor ok, pushed to media-938 (518 MB), posted to ch3, picture ledger stamped",
+   "change": "The MV rail's song plan was captured from stdout (`SLUGS=$(python3 ...)`) and release._release_asset_names() printed its 'release listing unavailable ... using disk only' fallback on **stdout**. The Render step carried no AX_GH_TOKEN, so the media listing went out unauthenticated and hit GitHub's 60 req/hour per-IP budget; the note became the first slug ('release'), make_music_video tried to load lyrics/release.txt and the day produced no MV. Fixed in three layers: the diagnostics in _release_asset_names() and merge_ledger() go to stderr; the rail writes its plan to $RUNNER_TEMP/mv-plan.txt and reads it with `SLUGS=$(cat \"$PLAN\")` so no stray print can become a slug; the Render step gets AX_GH_TOKEN (has_mv() and the live ledger are API reads) and a planned slug must have a lyric file. test_mv_plan_is_data_not_logs pins all of it. The watchdog entry clears on the next scheduled run (05:40Z), which is the only event check_rails counts."
   }
  ]
 }

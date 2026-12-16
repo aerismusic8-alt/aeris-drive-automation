@@ -11,9 +11,9 @@ channel's first work; never rename a channel without K's approval.
 ## 🧭 THE COMPASS — the one direction for NEW work
 `ops/compass.py` is the single answer to *which lane may produce what, at which
 standard, into which folder*. **Read it before touching a clip lane; add a row
-before adding a rail.** Row shape in archive; it **fails closed**.
+before adding a rail.** It **fails closed**.
 - **`compass.songs(lane)` is the only way a lane lists songs**; `is_publishable`
-  is the single form; `--check` stays clean. A bed is not a song (both filtered);
+  is the single form. A bed is not a song (both filtered);
   argv slugs call `require_publishable`. **Product = SONG clip** (`narration` only
   for `trivia`; `story` = tool). `mv` has a rail (4K → media-938, publish in
   `release.py`); `film` none.
@@ -22,11 +22,12 @@ before adding a rail.** Row shape in archive; it **fails closed**.
 **Active: pop / rock / rap / hiphop / alternative** (`main_genres`). Everything
 else PARKED = ห้ามอัพ. **ทุกเพลงต้องมีท่อนฮุกติดหู. `lyrics-original/` — never
 publish.** `genres.publishable()` fails closed at **every** publish path;
-`--list-songs` stdout stays pure (a log line piped to `shuf` killed the lane).
+**A helper feeding `$(...)` prints on stderr only** — a stdout log line became a
+song twice (`--list-songs`+`shuf`, the MV plan 12-16); rails read a plan from a **file**.
 
 ## Roles and method (K 2026-10-31)
 **K 2026-11-30: ห้ามถาม K อีก** — "arทำเลย kทำเยอะเกินแล้ว kต้องการผลงานจาก ar มากกว่า". Decide, execute, report; ask only for a password/OTP or a brand name.
-**K = final authority. AR = me**: decide, execute, report; no per-step approval.
+**K = final authority. AR = me.** No per-step approval.
 **NO ADVISORS** (K 11-27; lyrics = AR's `lyrics/inbox/`, pinned by test).
 **Time to K = Thai 24h. A diagnosis with no method = "exhausted" forever.**
 
@@ -80,8 +81,7 @@ inputs**.
 **Album:** `ops/album_gate.py` reads `music938-1/work/release-state.json`; #1 live.
 **NO REPEATS, EVER (K 2026-11-21) — content, not names.** `ops/no_repeat.py` gates
 every MV: audio SHA-256, lyric shingle ≥90%, picture SHA-1 vs `picture-ledger.json`;
-<8 unused → refuse (fill the library). One palette per MV from 8. Keep
-`music938-1/tests/run.py` green.
+<8 unused → refuse (fill the library). One palette per MV from 8.
 
 ## Standing orders (K, 2026-11-26) — never re-ask
 **Clip length is FREE (K 2026-11-29): "กฏเรื่องคลิปลบทิ้งไปเลย"** — the 90–600 s
