@@ -1,0 +1,29 @@
+# Paper trading — daily-bar growth account
+
+**Paper only. No broker order was placed. No paid data or API is used.**
+
+- Latest completed session: **2026-12-14**
+- Equity: **$148.28** (-1.15%)
+- Cash: **$148.28**
+- Positions: **0**
+- Pending order: **none**
+
+## Rule
+Max 1 position, max ~50% of cash, risk 2–3% per trade, whole shares, A+ breakout only. Cash is a position when no A+ setup exists.
+
+## Scan — 2026-12-14
+- Universe: 897 names (S&P 500 + S&P 400)
+- A+ setups: **0**
+- Watchlist: 8
+- None. Cash is the position.
+
+## Closed
+| Symbol | Entry | Exit | P&L | Reason |
+|---|---:|---:|---:|---|
+| CMG | 38.83 | 36.97 | -1.94 | stop hit intraday (low 36.75) |
+| PFE | 27.69 | 27.96 | +0.21 | exit legacy position to free capital for growth mode |
+
+## Next
+- The next scheduled run processes the next completed session.
+- A pending order is cancelled if its trigger is not reached on the entry session.
+- Real-money trading stays off until 20+ paper trades and explicit owner approval.

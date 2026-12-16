@@ -1,0 +1,51 @@
+{
+  "mode": "daily_bar_paper",
+  "capital_usd": 150.0,
+  "cash_usd": 148.28,
+  "equity_usd": 148.28,
+  "return_pct": -1.15,
+  "positions": [],
+  "pending_order": null,
+  "closed": [
+    {
+      "symbol": "CMG",
+      "entry": 38.83,
+      "stop": 36.97,
+      "exit": 36.97,
+      "exit_date": "2026-12-14",
+      "reason": "stop hit intraday (low 36.75)",
+      "pnl_usd": -1.94
+    },
+    {
+      "symbol": "PFE",
+      "entry": 27.69,
+      "stop": 26.32,
+      "exit": 27.96,
+      "exit_date": "2026-12-14",
+      "reason": "exit legacy position to free capital for growth mode",
+      "pnl_usd": 0.21
+    }
+  ],
+  "last_processed": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-16T08:11:51+00:00",
+      "latest": "2026-12-14",
+      "equity": 148.28,
+      "positions": 0,
+      "pending": false
+    }
+  ],
+  "notes": [
+    "Paper only; no broker order was placed.",
+    "Max 1 position, max ~50% of cash, risk 2-3% per trade, whole shares.",
+    "A+ breakout only; cash is a position when no A+ setup exists.",
+    "WTRG conditional order cancelled after the 2026-12-15 session because it never triggered."
+  ],
+  "cancelled_order": {
+    "symbol": "WTRG",
+    "reason": "trigger not reached on 2026-12-15",
+    "time": "2026-12-16T08:09:15+00:00"
+  },
+  "last_run": "2026-12-16T08:11:51+00:00"
+}

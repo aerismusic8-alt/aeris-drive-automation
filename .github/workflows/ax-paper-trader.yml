@@ -1,0 +1,56 @@
+name: AX Paper Trader (US stocks)
+
+# Paper only. Free Yahoo daily bars, free Actions minutes on a public repo, no
+# broker credentials and no paid API. The rail runs after the US close so the
+# latest completed session is available, advances the paper account by one bar,
+# and commits the state/report so a pod recycle cannot erase the record.
+on:
+  schedule:
+    # 21:10 UTC = after the 16:00 ET close in winter (21:00 UTC) and summer
+    # (20:00 UTC). Weekdays only; a holiday simply leaves the same latest bar.
+    - cron: '10 21 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ax-paper-trader
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Offline logic checks
+        run: python3 ops/trading/paper_trader.py --self-test
+
+      - name: Run one paper session
+        run: python3 ops/trading/paper_trader.py --once
+
+      - name: Commit the paper record
+        run: |
+          set -euo pipefail
+          git config user.name "openhands"
+          git config user.email "openhands@all-hands.dev"
+          git add ops/trading/state.json ops/trading/report.md \
+                  ops/trading/scan.json ops/trading/scan.md
+          if git diff --cached --quiet; then
+            echo "no paper-state change"
+            exit 0
+          fi
+          git commit -m "data(trading): paper cycle $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase
+          done
+          exit 1
