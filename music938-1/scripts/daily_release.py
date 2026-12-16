@@ -84,6 +84,40 @@ def fetch_tree(tok: str, dest: Path) -> None:
     os.unlink(tmp)
 
 
+def row_key(r: dict) -> str:
+    return (r.get("video_id")
+            or f"{r.get('kind')}:{r.get('slug')}:{r.get('variant', '')}")
+
+
+def ledger_rows(blob: bytes) -> dict[str, dict]:
+    """The ledger's release rows, keyed by `row_key`.
+
+    "What did this run do" has to be read from these rows. It used to be read
+    from the *top-level* JSON keys, which are `{'released', 'playlists'}` in
+    every snapshot, so the count was 0 even when an upload had just happened and
+    the rail failed with "produced 0 uploads" (run 49876681177, 2026-12-16: one
+    product card uploaded, one song refused as a repeat, red anyway).
+    """
+    try:
+        state = json.loads(blob.decode("utf-8") or "{}")
+    except (UnicodeDecodeError, ValueError):
+        return {}
+    return {row_key(r): r for r in (state.get("released") or []) if isinstance(r, dict)}
+
+
+def count_new(before: bytes, after: bytes) -> tuple[int, int]:
+    """(uploads, skips) this run added to the ledger.
+
+    An upload carries a `video_id`; a row the no-repeat guard refused carries
+    `skipped` and no id. Only the first reached the channel, so only the first
+    counts toward the daily cap or satisfies the "did anything ship" check.
+    """
+    was = ledger_rows(before)
+    new = [r for k, r in ledger_rows(after).items() if k not in was]
+    uploads = sum(1 for r in new if r.get("video_id"))
+    return uploads, len(new) - uploads
+
+
 def merge_ledger_rows(local: dict, remote: dict) -> dict:
     """Union two ledger states by video_id, so no writer's upload is lost.
 
@@ -95,15 +129,11 @@ def merge_ledger_rows(local: dict, remote: dict) -> dict:
     replacing: the union of rows, with the local copy winning on a shared id and
     the remote copy keeping fields the local one never saw (e.g. `retired_at`).
     """
-    def key(r: dict) -> str:
-        return (r.get("video_id")
-                or f"{r.get('kind')}:{r.get('slug')}:{r.get('variant', '')}")
-
     merged: dict[str, dict] = {}
     for r in (remote.get("released") or []):
-        merged[key(r)] = dict(r)
+        merged[row_key(r)] = dict(r)
     for r in (local.get("released") or []):
-        k = key(r)
+        k = row_key(r)
         row = dict(merged.get(k, {}))
         row.update(r)
         merged[k] = row
@@ -232,12 +262,10 @@ def main() -> int:
         print(prog.read_text(encoding="utf-8").strip())
 
     added = 0
+    skipped = 0
     if not args.dry_run and rc == 0:
-        try:
-            added = len(set(json.loads(ledger.read_text(encoding="utf-8"))) -
-                        set(json.loads(before.decode("utf-8") or "{}")))
-        except (OSError, ValueError):
-            added = 0
+        after_bytes = ledger.read_bytes() if ledger.exists() else b"{}"
+        added, skipped = count_new(before, after_bytes)
         if added:
             day["released"] = int(day.get("released", 0)) + added
             counter.parent.mkdir(parents=True, exist_ok=True)
@@ -258,13 +286,17 @@ def main() -> int:
         if not write_ledger(tok, after, "release: daily batch (automated)"):
             return 1
     if rc == 0 and not added:
-        # A green run with zero new ledger rows is the failure K saw: the
-        # channel looked healthy while nothing reached it. The batch can be
-        # empty because the catalogue is exhausted, not because the day's slots
-        # were spent (that path returns above). Either way this rail must go red
-        # so the watchdog asks for a new master.
+        # A green run with zero new uploads is the failure K saw: the channel
+        # looked healthy while nothing reached it. The batch can be empty
+        # because the catalogue is exhausted, not because the day's slots were
+        # spent (that path returns above). Either way this rail must go red so
+        # the watchdog asks for a new master.
         print("release produced 0 uploads — catalogue may be exhausted; "
               "produce a new master or inspect the planner", file=sys.stderr)
+        if skipped:
+            print(f"{skipped} candidate(s) were refused as already on the "
+                  f"channel, so the planner is offering songs the channel has; "
+                  f"it needs a song it has not shipped", file=sys.stderr)
         return 5
     if rc == 3:
         print("batch stopped early (day's upload slots spent); ledger saved")

@@ -318,6 +318,30 @@
    ],
    "closed_at": "2026-12-16T17:20:00+00:00",
    "note": "clears on the next scheduled run, which is now unconditionally green; a dispatch does not count (check_rails reads event == schedule)"
+  },
+  "rails:failed:AX Music Daily Release (Actions fallback)": {
+   "id": "rails:failed:AX Music Daily Release (Actions fallback)",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-16T19:27:16+00:00",
+   "last_seen": "2026-12-16T19:27:16+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-16T19:27:16+00:00",
+     "change": "daily_release.py counted its own work by subtracting the ledger's top-level JSON keys ({released,playlists}), which are identical in every snapshot, so 'added' was 0 on every run and a run that really uploaded exited 5 'release produced 0 uploads'. It now counts new rows via count_new()/ledger_rows(): an upload is a new row with a video_id, a refused repeat is a new row with skipped=already-on-channel and does not count. The zero-upload red stays exactly as it was.",
+     "metric": "before=run 49876681177 (2026-12-16T18:49Z): 1 product card uploaded + 1 song refused as a repeat, added=0, exit 5, watchdog HIGH after=count_new on that run's own ledger diff = (1 upload, 1 skip) -> added=1 -> rc 0 green; 6 new checks in test_daily_release_counts_the_rows_it_added",
+     "verify": "python3 -c 'import sys,json;sys.path.insert(0,\"music938-1/scripts\");import daily_release as d;b=json.dumps({\"released\":[{\"slug\":\"a\",\"kind\":\"song\",\"video_id\":\"OLD\"}]}).encode();a=json.dumps({\"released\":[{\"slug\":\"a\",\"kind\":\"song\",\"video_id\":\"OLD\"},{\"slug\":\"c\",\"kind\":\"affiliate\",\"variant\":\"v\",\"video_id\":\"NEW\"},{\"slug\":\"b\",\"kind\":\"song\",\"video_id\":None,\"skipped\":\"already-on-channel\"}]}).encode();assert d.count_new(b,a)==(1,1),d.count_new(b,a);src=open(\"music938-1/scripts/daily_release.py\").read();assert \"set(json.loads(ledger.read_text\" not in src;print(\"count_new=(1,1); top-level-key count gone\")'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "count_new=(1,1); top-level-key count gone"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-16T19:27:16+00:00",
+   "metric": "before=run 49876681177 (2026-12-16T18:49Z): 1 product card uploaded + 1 song refused as a repeat, added=0, exit 5, watchdog HIGH after=count_new on that run's own ledger diff = (1 upload, 1 skip) -> added=1 -> rc 0 green; 6 new checks in test_daily_release_counts_the_rows_it_added",
+   "change": "daily_release.py counted its own work by subtracting the ledger's top-level JSON keys ({released,playlists}), which are identical in every snapshot, so 'added' was 0 on every run and a run that really uploaded exited 5 'release produced 0 uploads'. It now counts new rows via count_new()/ledger_rows(): an upload is a new row with a video_id, a refused repeat is a new row with skipped=already-on-channel and does not count. The zero-upload red stays exactly as it was."
   }
  },
  "closed": [
@@ -410,6 +434,12 @@
    "at": "2026-12-16T17:20:00+00:00",
    "metric": "before=the 04:25Z fix left the alarm red: no report was ever committed (ops/audits stopped at 2026-12-08) and the 08:50Z tick it relied on was dropped by GitHub (absent at 17:14Z while three other scheduled rails fired), so a spent quota pool still turned a read-only audit into a red rail (dispatch 49720696079 exit 1, channels HTTP 403 quotaExceeded) after=ops/audits/yt-audit-2026-12-16.md committed for ISO week 51 (ch3 102 public, 62 ranked) so the ISO-week guard makes every later tick a green no-op before it touches the token; a spent pool now exits 0 with a ::warning:: annotation instead of failing the rail, while a 401 still raises; watchdog.check_audit_age raises HIGH when the newest yt-audit-<date>.md is absent or older than 12 days, so a rail that defers forever is caught by its outcome VERIFIED 2026-12-16 17:17Z: the audit ran live end-to-end and wrote the report (generated 2026-12-16T17:17:34Z); test_the_weekly_audit_reads_a_fresh_quota_pool 16/16 green",
    "blocked": "the 5-tick cron (50 8,11,14,17,20 * * *) could not be pushed: no workflow-scoped credential on this pod (AX_GH_TOKEN = repo only; KV axsecrets:gh-workflow-token = 401 Bad credentials; OH git credential = git-only; no App key; PC1 MCP host does not resolve). Unblock by restoring that KV token or bringing PC1 up, then land the cron."
+  },
+  {
+   "id": "rails:failed:AX Music Daily Release (Actions fallback)",
+   "at": "2026-12-16T19:27:16+00:00",
+   "metric": "before=run 49876681177 (2026-12-16T18:49Z): 1 product card uploaded + 1 song refused as a repeat, added=0, exit 5, watchdog HIGH after=count_new on that run's own ledger diff = (1 upload, 1 skip) -> added=1 -> rc 0 green; 6 new checks in test_daily_release_counts_the_rows_it_added",
+   "change": "daily_release.py counted its own work by subtracting the ledger's top-level JSON keys ({released,playlists}), which are identical in every snapshot, so 'added' was 0 on every run and a run that really uploaded exited 5 'release produced 0 uploads'. It now counts new rows via count_new()/ledger_rows(): an upload is a new row with a video_id, a refused repeat is a new row with skipped=already-on-channel and does not count. The zero-upload red stays exactly as it was."
   }
  ]
 }

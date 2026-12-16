@@ -1062,6 +1062,44 @@ def test_daily_release_saves_ledger_on_early_stop() -> None:
           src.find("write_ledger(tok, after,") < src.find("release produced 0 uploads"))
 
 
+def test_daily_release_counts_the_rows_it_added() -> None:
+    """A run that uploaded must not report "0 uploads".
+
+    `added` subtracted the ledger's *top-level* JSON keys — `{'released',
+    'playlists'}` — which are the same in every snapshot, so it was 0 for every
+    run. On 2026-12-16 run 49876681177 uploaded one product card, had one song
+    refused by the no-repeat guard, and the rail failed with "release produced 0
+    uploads" (exit 5). The count has to come from the rows.
+    """
+    section("daily release counts the rows it added")
+    import daily_release
+    before = json.dumps({"released": [
+        {"slug": "a", "kind": "song", "variant": "", "video_id": "OLD"},
+    ]}).encode()
+    after = json.dumps({"released": [
+        {"slug": "a", "kind": "song", "variant": "", "video_id": "OLD"},
+        {"slug": "hp-rain-16", "kind": "affiliate",
+         "variant": "short-aff-hp-rain-16", "video_id": "QPTA_re1VHQ"},
+        {"slug": "b", "kind": "song", "variant": "", "video_id": None,
+         "skipped": "already-on-channel"},
+    ]}).encode()
+    uploads, skips = daily_release.count_new(before, after)
+    check("a new upload row counts as an upload", uploads == 1, f"uploads={uploads}")
+    check("a refused row is a skip, not an upload", skips == 1, f"skips={skips}")
+    check("an unchanged ledger adds nothing",
+          daily_release.count_new(after, after) == (0, 0))
+    check("a row updated in place is not a new upload",
+          daily_release.count_new(
+              before,
+              json.dumps({"released": [{"slug": "a", "kind": "song", "variant": "",
+                                        "video_id": "OLD", "thumb_ok": True}]}).encode(),
+          ) == (0, 0))
+    src = (ROOT / "scripts" / "daily_release.py").read_text(encoding="utf-8")
+    check("the count no longer subtracts the top-level JSON keys",
+          "set(json.loads(ledger.read_text" not in src)
+    check("the count reads the ledger rows", "count_new(before" in src)
+
+
 def test_batch_survives_a_missing_asset() -> None:
     """A transient CDN error on one item must not end the whole batch.
 
@@ -12709,6 +12747,7 @@ def main() -> int:
     test_priority_pin()
     test_affiliate_reserve()
     test_daily_release_saves_ledger_on_early_stop()
+    test_daily_release_counts_the_rows_it_added()
     test_batch_survives_a_missing_asset()
     test_release_tolerates_transient_errors()
     test_ledger_write_merges_instead_of_clobbering()
