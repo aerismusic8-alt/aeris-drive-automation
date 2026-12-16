@@ -1,0 +1,114 @@
+{
+ "song": "song-81-yang-rak-thoe-muean-doem",
+ "query": "night city lights",
+ "items": [
+  {
+   "file": "st-000496.webp",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Dietmar Rabich",
+   "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Torminbr%C3%BCcke_--_2019_--_2826.jpg"
+  },
+  {
+   "file": "edm-005.png",
+   "origin": "ai",
+   "model": "seedream_4.0",
+   "prompt": "EDM, laser beams and haze, crowd silhouettes, saturated magenta and cyan, cinematic still, no text, no letters. an empty room after"
+  },
+  {
+   "file": "st-000490.webp",
+   "licence": "CC BY 2.0",
+   "credit": "abbilder",
+   "source": "https://commons.wikimedia.org/wiki/File:Frohe_Weihnachten._Merry_Christmas._Joyeux_no%C3%ABl_-_Flickr_-_abbilder.jpg"
+  },
+  {
+   "file": "alternative-001.png",
+   "origin": "ai",
+   "model": "seedream_4.0",
+   "prompt": "Thai alternative, washed-out film, empty roadside, soft haze, cinematic still, no text, no letters. a wide establishing shot"
+  },
+  {
+   "file": "st-000491.webp",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Dietmar Rabich",
+   "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Lambertikirchplatz,_Stadtmodell_--_2021_--_9344.jpg"
+  },
+  {
+   "file": "alternative-006.png",
+   "origin": "ai",
+   "model": "seedream_4.0",
+   "prompt": "Thai alternative, washed-out film, empty roadside, soft haze, cinematic still, no text, no letters. the horizon at distance"
+  },
+  {
+   "file": "st-000495.webp",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Dietmar Rabich",
+   "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Spiekerhof,_Kiepenkerldenkmal_--_2021_--_9085.jpg"
+  },
+  {
+   "file": "pop-003.png",
+   "origin": "ai",
+   "model": "seedream_4.0",
+   "prompt": "Thai pop, bright daylight colour, clean pastel streets, glossy and cheerful, cinematic still, no text, no letters. a figure turning away"
+  },
+  {
+   "file": "st-000489.webp",
+   "licence": "CC BY-SA 2.0",
+   "credit": "i see world in lines",
+   "source": "https://commons.wikimedia.org/wiki/File:EOS_RF_50_F12._bokeh_distant_lights_(31351925867).jpg"
+  },
+  {
+   "file": "pop-004.png",
+   "origin": "ai",
+   "model": "seedream_4.0",
+   "prompt": "Thai pop, bright daylight colour, clean pastel streets, glossy and cheerful, cinematic still, no text, no letters. light breaking across the frame"
+  },
+  {
+   "file": "st-000497.webp",
+   "licence": "CC BY-SA 2.0",
+   "credit": "Paulo Valdivieso from Lisboa, Portugal",
+   "source": "https://commons.wikimedia.org/wiki/File:Old_wood,_wild_flower_and_city_lights_(10637491744).jpg"
+  },
+  {
+   "file": "pop-005.png",
+   "origin": "ai",
+   "model": "seedream_4.0",
+   "prompt": "Thai pop, bright daylight colour, clean pastel streets, glossy and cheerful, cinematic still, no text, no letters. an empty room after"
+  },
+  {
+   "file": "st-000498.webp",
+   "licence": "CC BY-SA 2.0",
+   "credit": "Tony Webster from Minneapolis, Minnesota tony@tonywebster.com",
+   "source": "https://commons.wikimedia.org/wiki/File:Red_and_Blue_Lights_-_BLM_4th_Precinct_Minneapolis_Police_(23493416345).jpg"
+  },
+  {
+   "file": "pop-006.png",
+   "origin": "ai",
+   "model": "seedream_4.0",
+   "prompt": "Thai pop, bright daylight colour, clean pastel streets, glossy and cheerful, cinematic still, no text, no letters. the horizon at distance"
+  },
+  {
+   "file": "st-000492.webp",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Dietmar Rabich",
+   "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Prinzipalmarkt_13,_Nasenschild_--_2024_--_6583-7.jpg"
+  },
+  {
+   "file": "edm-001.png",
+   "origin": "ai",
+   "model": "seedream_4.0",
+   "prompt": "EDM, laser beams and haze, crowd silhouettes, saturated magenta and cyan, cinematic still, no text, no letters. a wide establishing shot"
+  },
+  {
+   "file": "st-000021.webp",
+   "licence": "CC BY-SA 4.0",
+   "credit": "PattayaPatrol",
+   "source": "https://commons.wikimedia.org/wiki/File:DFC_0508_Late-night_street_food_vendor_grilling_skewers_at_a_busy_city_curbside_stall_neon_lights_and_motorcycles_lining_the_bustling_street.jpg"
+  },
+  {
+   "file": "edm-002.png",
+   "origin": "ai",
+   "model": "seedream_4.0",
+   "prompt": "EDM, laser beams and haze, crowd silhouettes, saturated magenta and cyan, cinematic still, no text, no letters. a low close detail of texture"
+  }
+ ]
+}

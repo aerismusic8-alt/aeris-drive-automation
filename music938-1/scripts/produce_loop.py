@@ -73,10 +73,19 @@ THEMES = [
     ("alternative", "ฝันใหญ่ในเมืองใหญ่", "จากศูนย์สู่ร้อย", "mystic", "fan-yai-nai-mueang-yai"),
     ("alternative", "หนีเมืองไปทะเล", "ลมทะเลกับใจเรา", "calm", "ni-mueang-pai-thale"),
     ("rap", "แดนซ์ทั้งคืน", "ยกมือขึ้น", "hopeful", "dance-thang-khuen"),
+    # 2026-12-16: the first pool (14 x 5) is exhausted. Extend it with the same
+    # five active genres, not a parked one, so the produce lane keeps making
+    # material without repeating a title.
+    ("pop", "ยังรักเธอเหมือนเดิม", "ใจยังจำ", "warm", "yang-rak-thoe-muean-doem"),
+    ("rock", "ตะโกนใส่ฟ้า", "เสียงที่ไม่มีใครได้ยิน", "epic", "takon-sai-fa"),
+    ("rap", "เมืองไม่เคยหลับ", "ชีวิตเลือกเอง", "epic", "mueang-mai-khoei-lap"),
+    ("hiphop", "เงินเดือนหมดแต่ฝันยังอยู่", "ลุยจนเช้า", "hopeful", "ngoen-duean-mot-tae-fan-yang-yu"),
+    ("alternative", "แสงไฟในห้องเช่า", "ความเหงาในเมืองใหญ่", "mystic", "saeng-fai-nai-hong-chao"),
+    ("pop", "กลับบ้านในคืนฝน", "ทางเดิมที่คุ้นเคย", "calm", "klap-ban-nai-khuen-fon"),
 ]
 
 # Each theme yields several songs before the pool runs dry. The variant is a
-# distinct angle on the same theme, not a repeat: 14 themes x 5 variants = 70
+# distinct angle on the same theme, not a repeat: 20 themes x 5 variants = 100
 # songs, which is months at one per 4h, and the slug stays readable because the
 # variant only touches the title.
 VARIANTS = [
@@ -199,7 +208,8 @@ def taken_titles(q: dict) -> set[str]:
     return attempted_titles(q) | lyric_titles()
 
 
-def pick_theme(used: set[str], counts: dict[str, int] | None = None) -> tuple[str, str, str, str, str, str] | None:
+def pick_theme(used: set[str], counts: dict[str, int] | None = None,
+               only: str | None = None) -> tuple[str, str, str, str, str, str] | None:
     """The first (theme, variant) not yet attempted, inside a genre's plan.
 
     `used` holds the titles already in the log. A theme with no variant left is
@@ -216,6 +226,8 @@ def pick_theme(used: set[str], counts: dict[str, int] | None = None) -> tuple[st
     counts = counts if counts is not None else G.counts()
     used_keys = {_song_key(t) for t in used}
     for genre, angle, title, mood, slug_word in THEMES:
+        if only and slug_word != only:
+            continue
         cap = G.by_id().get(genre, {}).get("planned")
         if cap is not None and counts.get(genre, 0) >= cap:
             continue
@@ -351,6 +363,7 @@ def main() -> int:
     ap.add_argument("--pack-only", action="store_true",
                     help="refresh the share pack but do not upload media")
     ap.add_argument("--plan", action="store_true", help="show the next themes, make nothing")
+    ap.add_argument("--theme", help="only this theme slug_word (one specific song)")
     args = ap.parse_args()
 
     q = load_queue()
@@ -362,7 +375,7 @@ def main() -> int:
         seen = set(used)
         sim = dict(G.counts())
         for _ in range(args.count):
-            t = pick_theme(seen, counts=sim)
+            t = pick_theme(seen, counts=sim, only=args.theme)
             if not t:
                 print("  (pool exhausted)")
                 break
@@ -376,7 +389,7 @@ def main() -> int:
     no_audio = []
     for _ in range(max(1, args.count)):
         used = taken_titles(q)
-        theme = pick_theme(used)
+        theme = pick_theme(used, only=args.theme)
         if not theme:
             print("theme pool exhausted — extend THEMES in produce_loop.py")
             break

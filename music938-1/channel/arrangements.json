@@ -777,6 +777,34 @@
    "instruments": "crunchy rhythm guitar, melodic lead guitar, driving bass, live rock kit",
    "groove": "straight-ahead rock backbeat with an open hi-hat chorus",
    "mix": "radio-ready wall of guitars, vocal sitting on top"
+  },
+  {
+   "id": "pop-neon-piano",
+   "genre": "pop",
+   "instruments": "glassy piano, sidechain synth pad, finger snaps, round electric bass",
+   "groove": "mid-tempo four-on-the-floor with a lifted pre-chorus",
+   "mix": "neon and spacious, vocal bright and centered"
+  },
+  {
+   "id": "pop-rain-guitar",
+   "genre": "pop",
+   "instruments": "rain-soaked electric guitar, soft piano, muted kick, warm bass",
+   "groove": "slow pop sway with a gentle backbeat",
+   "mix": "intimate rainy-night mix, vocal close and dry"
+  },
+  {
+   "id": "rock-anthem-drive",
+   "genre": "rock",
+   "instruments": "double-tracked rhythm guitar, soaring lead, driving bass, hard rock kit",
+   "groove": "fast driving rock beat with a shouted gang-vocal chorus",
+   "mix": "wide and loud, guitars panned hard, vocal forward"
+  },
+  {
+   "id": "rap-city-night",
+   "genre": "rap",
+   "instruments": "dark 808 bass, sparse trap hats, minor-key synth stab, vinyl texture",
+   "groove": "half-time trap groove with a rolling hat pattern",
+   "mix": "night-city low end, vocal dry and upfront"
   }
  ]
 }

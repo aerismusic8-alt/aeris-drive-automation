@@ -310,13 +310,79 @@ def _wait_composer(page, timeout=90_000):
         if _out_of_credits(page):
             raise B.RateLimited("Flow Music credits exhausted")
         if page.locator('textarea[aria-label="Lyrics"]').count():
-            return True
+            return "lyrics"
+        # Flow's 2026-12 redesign replaced the form with a Producer chat. The
+        # composer is the chat box; the old Lyrics field no longer exists.
+        if page.locator('textarea[aria-label="Chat message"]').count():
+            return "chat"
         # A fresh session opens on the producer chat; a login wall must be
         # reported rather than waited out.
         if "Free to start with a Google Account" in page.inner_text("body"):
             raise B.LoginRequired(B.login_instructions("Google Flow Music"))
         page.wait_for_timeout(1500)
-    return False
+    return None
+
+
+def _chat_create(page, clips, since: str, prompt: str, timeout: float, flags: dict):
+    """Generate one song through Flow's Producer chat (the 2026-12 UI)."""
+    ta = page.locator('textarea[aria-label="Chat message"]').first
+    ta.fill(prompt, timeout=15_000)
+    page.wait_for_timeout(500)
+    page.locator('button[aria-label="Send message"]').first.click(timeout=15_000)
+    clip = _wait_new_clip(page, clips, since, exclude=set(), timeout=timeout,
+                          kinds=("lyria__generate_song",), flags=flags)
+    if not clip:
+        if flags.get("rate_limited"):
+            raise B.RateLimited("Flow Music credits exhausted")
+        raise TimeoutError("Flow chat produced no completed song")
+    return clip
+
+
+def _chat_extend(page, base: dict, clips, timeout: float, flags: dict):
+    """Open the song editor and extend a short Lyria take to the pack floor.
+
+    The editor's Extend control adds 30 s by default and exposes +15 s buttons.
+    Flow's generated take is often ~2:50, so one extend is enough; the target is
+    deliberately overshot because the rendered tail can land short of the UI's
+    displayed end time.
+    """
+    page.goto(f"https://www.flowmusic.app/song/{base['id']}",
+              wait_until="domcontentloaded", timeout=60_000)
+    page.wait_for_timeout(4000)
+    page.locator('button[aria-label="More options"]').first.click(timeout=10_000)
+    page.wait_for_timeout(800)
+    page.get_by_text("Open in editor", exact=True).first.click(timeout=10_000)
+    page.wait_for_timeout(5000)
+    print(f"[info] Flow editor opened for {base['id']}: {page.url}", file=sys.stderr)
+    try:
+        got = page.get_by_text("Got it", exact=True).first
+        if got.count() and got.is_visible():
+            got.click(timeout=3000)
+    except Exception:
+        pass
+    page.get_by_text("Extend", exact=True).first.click(timeout=10_000)
+    page.wait_for_timeout(1500)
+    current = float(((base.get("duration") or {}).get("value") or 0))
+    clicks = max(2, min(8, int((MIN_SECONDS + 25 - current) // 15) + 1))
+    for _ in range(clicks):
+        plus = page.locator('button[aria-label="Extend 15 seconds more"]').first
+        if not plus.count():
+            break
+        plus.click(timeout=5000)
+        page.wait_for_timeout(500)
+    since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    print(f"[info] Flow extend {clicks} steps from {current:.0f}s; sending",
+          file=sys.stderr)
+    page.locator('button[aria-label="Send message"]').first.click(timeout=10_000)
+    ext = _wait_new_clip(page, clips, since, exclude={base["id"]},
+                         timeout=timeout, kinds=("lyria__generate_song",),
+                         flags=flags)
+    if not ext:
+        page.screenshot(path=str(ROOT / "work" / "flow-extend-fail.png"))
+        if flags.get("rate_limited"):
+            raise B.RateLimited("Flow Music credits exhausted")
+        raise TimeoutError("Flow editor produced no completed extension")
+    return ext
 
 
 def _attach_clips(page, clips: dict, flags: dict):
@@ -618,26 +684,41 @@ def generate(slug: str, *, timeout: float = 480.0, force: bool = False,
 
             page.goto(SESSION_URL, wait_until="domcontentloaded", timeout=60_000)
             page.wait_for_timeout(4000)
-            if not _wait_composer(page):
+            ui = _wait_composer(page)
+            if not ui:
                 raise B.LoginRequired(B.login_instructions("Google Flow Music"))
 
-            # Instrumental must be off: this pack needs a sung vocal.
-            sw = page.locator('button[aria-label="Toggle instrumental mode"]').first
-            if sw.count() and sw.get_attribute("aria-checked") == "true":
-                sw.click()
-                page.wait_for_timeout(500)
+            has_lyrics = ui == "lyrics"
+            if has_lyrics:
+                # Instrumental must be off: this pack needs a sung vocal.
+                sw = page.locator('button[aria-label="Toggle instrumental mode"]').first
+                if sw.count() and sw.get_attribute("aria-checked") == "true":
+                    sw.click()
+                    page.wait_for_timeout(500)
 
-            _open_compose(page)
-            _expand(page, "Lyrics")
-            _expand(page, "Sound")
-            page.fill('textarea[aria-label="Sound description"]', style_for(song["meta"], slug))
-            page.fill('textarea[aria-label="Lyrics"]', song["lyrics"])
-            _set_advanced(page, length=CREATE_LENGTH, bpm=meta_bpm(song["meta"]))
-            page.wait_for_timeout(800)
+                _open_compose(page)
+                _expand(page, "Lyrics")
+                _expand(page, "Sound")
+                page.fill('textarea[aria-label="Sound description"]', style_for(song["meta"], slug))
+                page.fill('textarea[aria-label="Lyrics"]', song["lyrics"])
+                _set_advanced(page, length=CREATE_LENGTH, bpm=meta_bpm(song["meta"]))
+                page.wait_for_timeout(800)
 
-            page.get_by_role("button", name="Generate", exact=True).click()
-            base = _wait_new_clip(page, clips, before, exclude=set(), timeout=timeout,
-                                  flags=flags)
+                page.get_by_role("button", name="Generate", exact=True).click()
+                base = _wait_new_clip(page, clips, before, exclude=set(), timeout=timeout,
+                                      flags=flags)
+            else:
+                prompt = (
+                    f"Create a complete Thai song titled "
+                    f"'{song['meta'].get('TITLE', slug)}'. "
+                    f"Style: {style_for(song['meta'], slug)}. "
+                    "Use these lyrics exactly, keep every section tag, and make "
+                    f"the chorus a strong hook:\n\n{song['lyrics']}"
+                )
+                base = _chat_create(page, clips, before, prompt, timeout, flags)
+                if float(((base.get("duration") or {}).get("value") or 0)) < MIN_SECONDS:
+                    base = _chat_extend(page, base, clips, timeout, flags)
+
             if not base:
                 page.screenshot(path=str(ROOT / "work" / f"fail-{slug}.png"))
                 if flags.get("rate_limited"):
@@ -646,53 +727,55 @@ def generate(slug: str, *, timeout: float = 480.0, force: bool = False,
             _download(page, base, raw)
             _cover(page, base, COVER_DIR / f"cover-{slug}.jpg")
 
-            # Create is clamped near 3:00 and one Extend adds a fixed ~60s step,
-            # so a single extend lands under the floor. Extend again, each time
-            # on the newest clip, until the running take clears the brief.
             source = raw
             current = _seconds(raw)
             junk = []
             master = base
             extended = False
-            for attempt in range(MAX_EXTENDS):
-                if current >= MIN_SECONDS:
-                    break
-                if attempt == 0:
-                    # Step out of the create's own rate bucket before asking for
-                    # an extend; see EXTEND_REST_S.
-                    print(f"[info] {slug}: resting {EXTEND_REST_S}s before extend",
-                          file=sys.stderr)
-                    time.sleep(EXTEND_REST_S)
-                since2 = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-                flags["rate_limited"] = False
-                try:
-                    ext = _extend(page, master["id"], clips, since2,
-                                  {master["id"]}, flags=flags)
-                except Exception as exc:  # the panel is flaky; keep what we have
-                    print(f"[warn] {slug}: extend {attempt + 1} failed: {exc}",
-                          file=sys.stderr)
-                    ext = None
-                if not ext:
-                    if flags.get("rate_limited"):
-                        raise B.RateLimited(slug)
-                    page.screenshot(path=str(ROOT / "work" / f"extfail-{slug}.png"))
-                    break
-                part = raw.with_name(f"{slug}-ext{attempt + 1}.m4a")
-                _download(page, ext, part)
-                _cover(page, ext, COVER_DIR / f"cover-{slug}.jpg")
-                junk.append(part)
-                pd = _seconds(part)
-                if pd > current + 5:
-                    # A full re-render, already longer: use it whole.
-                    source, current = part, pd
-                else:
-                    # Only the appended tail came back: splice it on.
-                    merged = part.with_name(part.stem + "-merged.m4a")
-                    _join(source, part, merged)
-                    junk.append(merged)
-                    source, current = merged, _seconds(merged)
-                master = ext
-                extended = True
+            if has_lyrics:
+                # Create is clamped near 3:00 and one Extend adds a fixed ~60s
+                # step, so a single extend lands under the floor. Extend again,
+                # each time on the newest clip, until the running take clears
+                # the brief.
+                for attempt in range(MAX_EXTENDS):
+                    if current >= MIN_SECONDS:
+                        break
+                    if attempt == 0:
+                        # Step out of the create's own rate bucket before asking
+                        # for an extend; see EXTEND_REST_S.
+                        print(f"[info] {slug}: resting {EXTEND_REST_S}s before extend",
+                              file=sys.stderr)
+                        time.sleep(EXTEND_REST_S)
+                    since2 = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                    flags["rate_limited"] = False
+                    try:
+                        ext = _extend(page, master["id"], clips, since2,
+                                      {master["id"]}, flags=flags)
+                    except Exception as exc:  # the panel is flaky; keep what we have
+                        print(f"[warn] {slug}: extend {attempt + 1} failed: {exc}",
+                              file=sys.stderr)
+                        ext = None
+                    if not ext:
+                        if flags.get("rate_limited"):
+                            raise B.RateLimited(slug)
+                        page.screenshot(path=str(ROOT / "work" / f"extfail-{slug}.png"))
+                        break
+                    part = raw.with_name(f"{slug}-ext{attempt + 1}.m4a")
+                    _download(page, ext, part)
+                    _cover(page, ext, COVER_DIR / f"cover-{slug}.jpg")
+                    junk.append(part)
+                    pd = _seconds(part)
+                    if pd > current + 5:
+                        # A full re-render, already longer: use it whole.
+                        source, current = part, pd
+                    else:
+                        # Only the appended tail came back: splice it on.
+                        merged = part.with_name(part.stem + "-merged.m4a")
+                        _join(source, part, merged)
+                        junk.append(merged)
+                        source, current = merged, _seconds(merged)
+                    master = ext
+                    extended = True
         finally:
             # A failed run must not leave its tab behind: a dozen orphaned tabs
             # makes the next run's CDP calls time out.

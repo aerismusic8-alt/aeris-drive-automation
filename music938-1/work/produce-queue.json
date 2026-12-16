@@ -1,5 +1,5 @@
 {
-  "made": 31,
+  "made": 32,
   "log": [
     {
       "slug": "25-thai-5bcb50c5",
@@ -711,6 +711,19 @@
       "mood": "hopeful",
       "result": "no-lyric",
       "needs": "lyrics/inbox/dance-thang-khuen.txt"
+    },
+    {
+      "slug": "81-yang-rak-thoe-muean-doem",
+      "title": "ใจยังจำ",
+      "genre": "pop",
+      "mood": "warm",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "flow_rc": 3,
+      "offline_rc": 0,
+      "remaster_rc": 0,
+      "instrumental": true
     }
   ],
   "total_made": 22
