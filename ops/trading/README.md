@@ -19,13 +19,52 @@ one paper account by one completed session.
 
 - `paper_trader.py` — daily cycle, state, report, `--self-test`
 - `fetch_market_data.py` — free Yahoo daily bars for S&P 500 + S&P 400 + SPY
-- `scan_growth.py` — Minervini-style A+ filter
+- `scan_growth.py` — Minervini-style A+ filter + WaveTrend candidates
+- `wavetrend.py` — WaveTrend Oscillator [LazyBear], causal daily-bar signal
 - `state.json` — paper cash, positions, closed trades, pending order
 - `report.md` — latest public report
 - `scan.json` / `scan.md` — latest scan output
 - `strategy-study.md` — the five-trader backtest and its caveats
 - `gemini-review.md` — Gemini's preflight review of the paper system
 - `cache/` — downloaded bars (gitignored)
+
+## WaveTrend [LazyBear] scanner
+
+TradingView settings: `n1=10`, `n2=21`, `sma=4`. The scanner uses the same
+formula:
+
+```
+ap  = (high + low + close) / 3
+esa = EMA(ap, 10)
+d   = EMA(abs(ap - esa), 10)
+ci  = (ap - esa) / (0.015 * d)
+wt1 = EMA(ci, 21)
+wt2 = SMA(wt1, 4)
+```
+
+- **Green dot:** `wt1` crosses above `wt2` while `wt1 < -60`.
+- **Red dot:** `wt1` crosses below `wt2` while `wt1 > 60`.
+- A signal is read from the **last completed bar**; the entry is the **next
+  session's open**. No future bar is used.
+- `scan.md` has two lists: **raw green dots** (watch-only) and **tradeable**
+  green dots (green + uptrend + liquidity + price <= $75).
+- WaveTrend is a **research filter**, not an order. The paper trader still
+  queues A+ breakouts only; a WaveTrend signal never creates an order by itself.
+
+Current cached scan (2026-12-14): 1 raw green dot (ROST, below its trend
+filter), 0 tradeable. No candidate is forced when the filter says no.
+
+The first event study is in `wavetrend-study.md`: raw green dots beat the
+filtered baseline in this cache, but the trend filter sample is only 34 and
+negative, and survivorship/costs are not solved. That is not an edge yet; it is
+why WaveTrend stays a scanner, not an order.
+
+Run:
+
+```bash
+python3 ops/trading/wavetrend.py
+python3 ops/trading/scan_growth.py
+```
 
 ## Execution realism
 

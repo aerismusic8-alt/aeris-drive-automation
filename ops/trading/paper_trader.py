@@ -253,11 +253,15 @@ def render_report(state: dict, scan: dict, latest: str) -> str:
     lines += [
         "## Rule",
         "Max 1 position, max ~50% of cash, risk 2–3% per trade, whole shares, "
-        "A+ breakout only. Cash is a position when no A+ setup exists.",
+        "A+ breakout only. WaveTrend green dots are research candidates, not "
+        "orders. Cash is a position when no A+ setup exists.",
         "",
         f"## Scan — {scan['latest_date']}",
         f"- Universe: {scan['universe']} names (S&P 500 + S&P 400)",
         f"- A+ setups: **{scan['a_plus_count']}**",
+        f"- WaveTrend green dots: **{scan.get('wavetrend_count', 0)}** tradeable / "
+        f"**{scan.get('wavetrend_raw_count', 0)}** raw (research; no order)",
+        f"- WaveTrend red dots: **{scan.get('wavetrend_red_count', 0)}** (research; exit watch)",
         f"- Watchlist: {scan['watch_count']}",
     ]
     if scan["a_plus"]:
@@ -267,6 +271,13 @@ def render_report(state: dict, scan: dict, latest: str) -> str:
                          f"stop {f['stop_pct'] * 100:.1f}%")
     else:
         lines.append("- None. Cash is the position.")
+    if scan.get("wavetrend"):
+        lines.append("")
+        lines.append("### WaveTrend candidates")
+        for f in scan["wavetrend"][:5]:
+            lines.append(f"- **{f['symbol']}** ({f['sector']}): px {f['close']}, "
+                         f"wt1 {f['wt1']}, wt2 {f['wt2']}, "
+                         f"1M {f['mom1'] * 100:.1f}%, relvol {f['relvol']}")
     if state.get("pending_order"):
         o = state["pending_order"]
         lines += [
