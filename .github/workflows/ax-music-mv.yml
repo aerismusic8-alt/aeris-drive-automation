@@ -71,6 +71,12 @@ jobs:
 
       - name: Render
         env:
+          # `has_mv` and the live release ledger are read from the API. Without a
+          # token that read is unauthenticated, and GitHub's 60 req/hour per IP
+          # budget on shared runner IPs made it fail intermittently — on
+          # 2026-12-16 it fell back to "disk only", so every song looked like it
+          # had no MV and the plan was wrong as well as noisy.
+          AX_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SLUG: ${{ github.event.inputs.slug }}
           # K (2026-12-01) wants two new songs a day. The release rail cannot
           # publish a song that has no video, so the videos are the cadence: two
@@ -87,7 +93,15 @@ jobs:
           if [ -z "$SLUG" ]; then
             # The compass decides which songs an MV may use; `has_mv` skips the
             # songs that already have one, so a re-run never re-renders a slug.
-            SLUGS=$(python3 - <<'PY'
+            #
+            # The plan is written to a FILE, not captured from stdout. A helper
+            # that prints a note ("release listing unavailable...") on stdout
+            # becomes a "song" through `SLUGS=$(...)`: on 2026-12-16 the first
+            # slug was literally `release`, the render died on a missing
+            # `lyrics/release.txt`, and no MV was produced that day. Data goes to
+            # the file; anything else lands in the log where it belongs.
+            PLAN="$RUNNER_TEMP/mv-plan.txt"
+            python3 - "$PLAN" <<'PY'
           import os
           import sys
           sys.path.insert(0, "ops")
@@ -103,9 +117,11 @@ jobs:
           published = {r["slug"] for r in
                        release.merge_ledger(release.load_state())["released"]}
           todo.sort(key=lambda name: (name in published, name))
-          print("\n".join(todo[: int(os.environ.get("COUNT", "2"))]))
+          with open(sys.argv[1], "w", encoding="utf-8") as fh:
+              fh.write("\n".join(todo[: int(os.environ.get("COUNT", "2"))]) + "\n")
           PY
-            )
+            SLUGS=$(cat "$PLAN")
+            echo "plan: ${SLUGS:-<empty>}"
           else
             SLUGS="$SLUG"
           fi
@@ -115,6 +131,11 @@ jobs:
           fi
           failed=""
           for slug in $SLUGS; do
+            if [ ! -f "music938-1/lyrics/$slug.txt" ]; then
+              echo "::error::$slug is not a song (no music938-1/lyrics/$slug.txt)"
+              failed="$failed $slug"
+              continue
+            fi
             echo "::group::render $slug at ${HEIGHT}px"
             # The 4K picture shelf first: an AI scene answers at 1024 px and
             # softens the moment the camera moves. Filling the song's own theme

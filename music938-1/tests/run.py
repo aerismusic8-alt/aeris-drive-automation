@@ -4021,6 +4021,78 @@ def test_mv_rail_renders_the_product() -> None:
                   for r in cp.LANES.values()))
 
 
+def test_mv_plan_is_data_not_logs() -> None:
+    """The MV rail's song plan must be data; a log line on stdout became a "song".
+
+    2026-12-16, run 49693297417: the Render step built its plan with
+    `SLUGS=$(python3 ...)`. `release._release_asset_names()` falls back to
+    "using disk only" when the release listing cannot be read, and it printed
+    that note on **stdout**. The Render step carried no `AX_GH_TOKEN`, so the
+    unauthenticated listing hit GitHub's 60 req/hour per-IP limit, the note
+    became the first slug, and the rail tried to render `lyrics/release.txt`:
+
+        ##[group]render release at 3840px
+        FileNotFoundError: .../music938-1/lyrics/release.txt
+
+    So the day produced no MV at all and the run went red. Two things must hold:
+    the diagnostics stay off stdout, and the rail reads its plan from a file
+    instead of trusting whatever a helper prints.
+    """
+    section("the MV plan is data, not a log line")
+    import contextlib
+    import io
+    sys.path.insert(0, str(ROOT.parent / "ops"))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import release
+
+    # Fault injection: the listing is unreachable (offline, bad token, rate
+    # limit). The function must still answer, and its note must go to stderr.
+    real_assets, real_live = release._media_assets, release._live_ledger
+    out, err = io.StringIO(), io.StringIO()
+    try:
+        release._media_assets = lambda: (_ for _ in ()).throw(
+            RuntimeError("HTTP 403 rate limit"))
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            names = release._release_asset_names()
+        check("an unreadable release listing still answers", names == set(),
+              str(names))
+        check("its note does not land on stdout", out.getvalue() == "",
+              repr(out.getvalue()[:120]))
+        check("its note is on stderr instead", "unavailable" in err.getvalue(),
+              repr(err.getvalue()[:120]))
+
+        # The live-ledger merge is the same shape: it runs inside the plan's
+        # `$(...)` too, so an "[i] merged ..." line would become the first slug.
+        release._live_ledger = lambda: {"released": [
+            {"slug": "51-wan-di-thi-dai-choe", "kind": "mv"}]}
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            merged = release.merge_ledger({"released": []})
+        check("the ledger merge still merges", len(merged["released"]) == 1,
+              str(merged))
+        check("the merge note does not land on stdout", out.getvalue() == "",
+              repr(out.getvalue()[:120]))
+        check("the merge note is on stderr instead",
+              "merged" in err.getvalue(), repr(err.getvalue()[:120]))
+    finally:
+        release._media_assets, release._live_ledger = real_assets, real_live
+
+    # And the rail itself must not capture a helper's stdout as its plan.
+    src = (ROOT.parent / ".github" / "workflows" / "ax-music-mv.yml").read_text(
+        encoding="utf-8")
+    check("the MV rail reads its plan from a file",
+          'SLUGS=$(cat "$PLAN")' in src and "mv-plan.txt" in src)
+    check("the MV rail no longer captures the plan from stdout",
+          "SLUGS=$(python3" not in src)
+    # `has_mv` and the live ledger are API reads; unauthenticated they are a
+    # 60 req/hour blind spot on a shared runner IP, which is what made the
+    # listing fail in the first place.
+    render = src.split("- name: Render", 1)[1].split("- name: Push", 1)[0]
+    check("the render step reads the API with a token", "AX_GH_TOKEN" in render)
+    check("a planned slug must be a real song",
+          'music938-1/lyrics/$slug.txt' in src)
+
+
 def test_genres() -> None:
     section("genres (WIRING: catalogue is open, any genre)")
     import genres
@@ -12088,6 +12160,7 @@ def main() -> int:
     test_brief_reads_artifacts()
     test_mv_renders_4k()
     test_mv_rail_renders_the_product()
+    test_mv_plan_is_data_not_logs()
     test_genre_gate_blocks_parked_lanes()
     test_arrangement_no_repeat()
     test_song_analysis()
