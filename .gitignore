@@ -255,3 +255,6 @@ music938-1/library/aiart/*.jpg
 !music938-1/work/watchdog-state.json
 !music938-1/work/brain-lease.json
 !music938-1/work/instrumental-masters.json
+
+# Webull SDK writes request logs beside the current working directory.
+webull_*_sdk.log

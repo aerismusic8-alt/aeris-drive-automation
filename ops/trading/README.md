@@ -21,6 +21,8 @@ one paper account by one completed session.
 - `fetch_market_data.py` — free Yahoo daily bars for S&P 500 + S&P 400 + SPY
 - `scan_growth.py` — Minervini-style A+ filter + WaveTrend candidates
 - `wavetrend.py` — WaveTrend Oscillator [LazyBear], causal daily-bar signal
+- `webull_client.py` — read-only Webull OpenAPI probe (test environment verified)
+- `webull-setup.md` — Webull endpoint, credentials and limits
 - `state.json` — paper cash, positions, closed trades, pending order
 - `report.md` — latest public report
 - `scan.json` / `scan.md` — latest scan output
@@ -65,6 +67,24 @@ Run:
 python3 ops/trading/wavetrend.py
 python3 ops/trading/scan_growth.py
 ```
+
+## Webull OpenAPI (test environment)
+
+Webull TH's free OpenAPI is connected read-only in the test environment:
+
+```bash
+export WEBULL_ENV=test
+export WEBULL_APP_KEY='...'
+export WEBULL_APP_SECRET='...'
+python3 ops/trading/webull_client.py --probe
+python3 ops/trading/webull_client.py --quote AAPL
+```
+
+Verified on 2026-12-16: account list, balance, positions, `AAPL` snapshot and
+daily bars all return HTTP 200. The test account is shared and funded with a
+test balance, so it is a connectivity check, not a model of this $150 account.
+Production needs a real account plus an approved API application (1–2 business
+days); see `webull-setup.md`. No order method is exposed.
 
 ## Execution realism
 
