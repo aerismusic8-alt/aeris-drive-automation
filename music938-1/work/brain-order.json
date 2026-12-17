@@ -1,11 +1,11 @@
 {
- "wake": "2026-12-17T06:50:15+00:00",
- "gap": "rails:failed:AX YouTube Audit (weekly)",
+ "wake": "2026-12-17T14:05:00+00:00",
+ "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa",
  "status": "verified",
- "evidence": "the audit writes this week's report from the repo, defers instead of failing on a spent pool, and check_audit_age alarms if reports stop for 12 days",
- "seen": 2,
- "attempts": 2,
- "acceptance": "re-run whatever produced the evidence and show the new output; a gap does not close on an opinion",
+ "evidence": "facebook-page:short-song-h2-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
+ "seen": 6,
+ "attempts": 1,
+ "acceptance": "render the refused clip again with the current code and run `python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
  "rules": [
   "free only — no paid API, no credits",
   "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",

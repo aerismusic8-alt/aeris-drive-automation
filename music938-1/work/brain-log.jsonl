@@ -232,3 +232,6 @@
 {"at": "2026-12-17T06:50:15+00:00", "event": "ordered", "gap": "rails:failed:AX YouTube Audit (weekly)"}
 {"at": "2026-12-17T06:50:15+00:00", "event": "ordered", "gap": "rails:failed:AX YouTube Audit (weekly)"}
 {"at": "2026-12-17T06:50:47+00:00", "event": "started", "gap": "rails:failed:AX YouTube Audit (weekly)", "start_task": "f344a69a37fe470e8ad9a119b9734c13", "conversation": "c61199ae089840bd958ca98f8fc47307"}
+{"at": "2026-12-17T14:05:00+00:00", "event": "ordered", "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa"}
+{"at": "2026-12-17T14:05:00+00:00", "event": "ordered", "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa"}
+{"at": "2026-12-17T14:05:33+00:00", "event": "started", "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa", "start_task": "9f682298ce6c455fb0db69590efd1180", "conversation": "5d96756dacf5408eb531e85cb355fec1"}
