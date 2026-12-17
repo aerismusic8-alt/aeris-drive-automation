@@ -1,10 +1,10 @@
 {
-  "id": "1aa9de3a965a",
+  "id": "935054449d5c",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-17T03:04:29Z",
+  "at": "2026-12-17T03:04:57Z",
   "rc": 0,
-  "out": "COM1\r\n",
+  "out": "At line:1 char:61 + 'C:\\arduino-cli\\arduino-cli.exe','C:\\tools\\arduino-cli.exe',\\ :LOCALA ... +                                                             ~ Missing expression after ','. At line:1 char:61 + 'C:\\arduino-cli\\arduino-cli.exe','C:\\tools\\arduino-cli.exe',\\ :LOCALA ... +                                                             ~ Unexpected token '\\' in expression or statement.     + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException     + FullyQualifiedErrorId : MissingExpressionAfterToken   ",
   "err": "",
-  "seconds": 12.64,
-  "cmd": "powershell -NoProfile -Command \"[System.IO.Ports.SerialPort]::getportnames(); (Get-Command arduino-cli -ErrorAction SilentlyContinue).Source\""
+  "seconds": 1.28,
+  "cmd": "powershell -NoProfile -Command \"'C:\\arduino-cli\\arduino-cli.exe','C:\\tools\\arduino-cli.exe',\\\":LOCALAPPDATA\\Arduino15\\arduino-cli.exe\\\",'C:\\Program Files\\Arduino CLI\\arduino-cli.exe' | ForEach-Object { if (Test-Path /workspace/project/aeris-drive-automation) { /workspace/project/aeris-drive-automation } }\""
 }
