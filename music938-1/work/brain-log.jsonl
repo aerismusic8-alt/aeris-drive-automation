@@ -235,3 +235,6 @@
 {"at": "2026-12-17T14:05:00+00:00", "event": "ordered", "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa"}
 {"at": "2026-12-17T14:05:00+00:00", "event": "ordered", "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa"}
 {"at": "2026-12-17T14:05:33+00:00", "event": "started", "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa", "start_task": "9f682298ce6c455fb0db69590efd1180", "conversation": "5d96756dacf5408eb531e85cb355fec1"}
+{"at": "2026-12-17T18:54:21+00:00", "event": "ordered", "gap": "refused:facebook-page-short-song-h3-29-takorn-kong-fa"}
+{"at": "2026-12-17T18:54:21+00:00", "event": "ordered", "gap": "refused:facebook-page-short-song-h3-29-takorn-kong-fa"}
+{"at": "2026-12-17T18:54:49+00:00", "event": "started", "gap": "refused:facebook-page-short-song-h3-29-takorn-kong-fa", "start_task": "59497132cc734d9a89f42492eda92938", "conversation": "d5507af667384a90b4e7ea3a3bc72861"}

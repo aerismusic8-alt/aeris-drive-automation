@@ -369,8 +369,8 @@
    "status": "cleared",
    "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-17T14:59:41Z)",
    "first_seen": "2026-12-17T00:10:03+00:00",
-   "last_seen": "2026-12-17T18:29:56+00:00",
-   "seen": 2,
+   "last_seen": "2026-12-17T18:54:20+00:00",
+   "seen": 3,
    "reopened": 0,
    "attempts": [],
    "cleared_at": "2026-12-17T05:57:29+00:00"

@@ -1,8 +1,8 @@
 {
- "wake": "2026-12-17T14:05:00+00:00",
- "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa",
+ "wake": "2026-12-17T18:54:21+00:00",
+ "gap": "refused:facebook-page-short-song-h3-29-takorn-kong-fa",
  "status": "verified",
- "evidence": "facebook-page:short-song-h2-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
+ "evidence": "facebook-page:short-song-h3-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
  "seen": 6,
  "attempts": 1,
  "acceptance": "render the refused clip again with the current code and run `python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
