@@ -135,11 +135,21 @@
      "verify": "python3 -c \"import json;q=json.load(open('music938-1/work/crosspost-queue.json'));ids={i['id'] for i in q};assert not [x for x in ids if 'takorn-kong-fa' in x and 'short' in x]\"",
      "verify_rc": 0,
      "verify_tail": []
+    },
+    {
+     "at": "2026-12-17T19:03:48+00:00",
+     "change": "re-rendered short-song-h3-29-takorn-kong-fa with current make_short: 12 procedural clip_art stills (MIN_SHOTS>=4 guard), loudnorm -14/TP-2 + limiter, air shelf — the one-still frozen render that failed is no longer produced",
+     "metric": "before=frozen 1-still render, +1.5 dBTP, picture below floor after=PASS 16/16 (-14.2 LUFS, -2.5 dBTP, motion median 1.6, 12 stills)",
+     "verify": "python3 ops/clip_standard.py music938-1/library/shorts/short-song-h3-29-takorn-kong-fa.mp4",
+     "verify_rc": 0,
+     "verify_tail": [
+      "PASS — 16/16 rules"
+     ]
     }
    ],
-   "verified_at": "2026-12-03T04:41:14+00:00",
-   "metric": "before=2 clips queued that can never pass after=0 queued, renderer guarded",
-   "change": "re-checked against the current gate: picture is not frozen median 0.0 and +1.5 dBTP, i.e. a one-still frozen render; dropped from the page queue, and make_short now refuses <4 stills"
+   "verified_at": "2026-12-17T19:03:48+00:00",
+   "metric": "before=frozen 1-still render, +1.5 dBTP, picture below floor after=PASS 16/16 (-14.2 LUFS, -2.5 dBTP, motion median 1.6, 12 stills)",
+   "change": "re-rendered short-song-h3-29-takorn-kong-fa with current make_short: 12 procedural clip_art stills (MIN_SHOTS>=4 guard), loudnorm -14/TP-2 + limiter, air shelf — the one-still frozen render that failed is no longer produced"
   },
   "refused:tiktok-short-song-h2-01-khon-di-thi-chak-pai": {
    "id": "refused:tiktok-short-song-h2-01-khon-di-thi-chak-pai",
@@ -496,6 +506,12 @@
    "at": "2026-12-17T14:19:34+00:00",
    "metric": "before=refused: one-still frozen render, +1.5 dBTP, motion median 0.0 after=PASS 17/17 on the short profile (motion median 1.26, -2.5 dBTP, -12.9 LUFS, 433 caption px, 0.0% black bars)",
    "change": "re-rendered the refused clip with the current make_short (12 vertical stills via clip_art, MIN_SHOTS=4 guard, loudnorm+alimiter at the mux) and replaced the stale asset on the media-938 release; no code change was needed — the 2026-12-03 renderer fix already covers this clip, only the artifact was stale"
+  },
+  {
+   "id": "refused:facebook-page-short-song-h3-29-takorn-kong-fa",
+   "at": "2026-12-17T19:03:48+00:00",
+   "metric": "before=frozen 1-still render, +1.5 dBTP, picture below floor after=PASS 16/16 (-14.2 LUFS, -2.5 dBTP, motion median 1.6, 12 stills)",
+   "change": "re-rendered short-song-h3-29-takorn-kong-fa with current make_short: 12 procedural clip_art stills (MIN_SHOTS>=4 guard), loudnorm -14/TP-2 + limiter, air shelf — the one-still frozen render that failed is no longer produced"
   }
  ]
 }
