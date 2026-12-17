@@ -367,10 +367,10 @@
   "red:ax-music-daily-release-actions-fallback": {
    "id": "red:ax-music-daily-release-actions-fallback",
    "status": "cleared",
-   "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-16T18:49:59Z)",
+   "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-17T14:59:41Z)",
    "first_seen": "2026-12-17T00:10:03+00:00",
-   "last_seen": "2026-12-17T00:10:03+00:00",
-   "seen": 1,
+   "last_seen": "2026-12-17T18:29:56+00:00",
+   "seen": 2,
    "reopened": 0,
    "attempts": [],
    "cleared_at": "2026-12-17T05:57:29+00:00"
@@ -381,10 +381,11 @@
    "seen": 0,
    "reopened": 0,
    "attempts": [],
-   "status": "open",
+   "status": "cleared",
    "evidence": "thumb_standard FAIL 11/12 on thumb-short-song-h2-29-takorn-kong-fa.png: 2096 KB over the 2 MB upload limit. The full-bleed render's film grain (GRAIN=9) defeats PNG compression, so make_short.thumb_for writes a poster that cannot be uploaded. release.py's >2 MB fallback only fires when a thumb-<stem>.jpg sibling exists, and nothing writes one for a Short.",
    "method": "in make_short.thumb_for, after `best` is chosen, re-save it with PIL `Image.open(best).convert('RGB').save(best, 'PNG', optimize=True)` — measured 2026-12-17 on this poster: 2.15 MB -> 1.55 MB lossless, which clears the floor. Then pin it with a music938-1/tests/run.py check that thumb_for's output is under 2 MB, and register the test name in main().",
-   "last_seen": "2026-12-17T14:19:41+00:00"
+   "last_seen": "2026-12-17T14:19:41+00:00",
+   "cleared_at": "2026-12-17T18:29:56+00:00"
   }
  },
  "closed": [

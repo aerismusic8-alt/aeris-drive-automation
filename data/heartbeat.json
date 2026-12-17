@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-17T13:13:36.684346+00:00",
-  "board_gap_h": 7.27,
+  "checked_at": "2026-12-17T18:29:53.041937+00:00",
+  "board_gap_h": 5.27,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-17T13:13:28Z",
+      "last_at": "2026-12-17T18:29:44Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-17T13:13:28Z"
+      "last_scheduled_at": "2026-12-17T18:29:44Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-17T10:40:38Z",
+      "last_at": "2026-12-17T16:59:30Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-17T10:40:38Z"
+      "last_scheduled_at": "2026-12-17T16:59:30Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,20 +26,20 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-17T01:22:31Z",
-      "last_conclusion": "success",
+      "last_at": "2026-12-17T14:59:41Z",
+      "last_conclusion": "failure",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-17T01:22:31Z"
+      "last_scheduled_at": "2026-12-17T14:59:41Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-17T01:30:06Z",
+      "last_at": "2026-12-17T15:15:52Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-17T01:30:06Z"
+      "last_scheduled_at": "2026-12-17T15:15:52Z"
     },
     "AX Music Repairs": {
       "pending": 0,
@@ -47,8 +47,11 @@
     }
   },
   "red_last_24h": [
+    "AX Music Daily Release (Actions fallback) @ 2026-12-17T14:59:41Z",
     "AX Music Daily Release (Actions fallback) @ 2026-12-16T18:49:59Z"
   ],
-  "alerts": [],
-  "ok": true
+  "alerts": [
+    "AX Music Daily Release (Actions fallback): latest run failed (2026-12-17T14:59:41Z)"
+  ],
+  "ok": false
 }
