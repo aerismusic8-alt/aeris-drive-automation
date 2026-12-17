@@ -6738,3 +6738,12 @@ exempt from the 18–45 line brief and from `provenance.is_bed`.
   only when named). Prefix `OPENHANDS_API_KEY="$OPENHANDS_API_KEY"` on any
   vault/bootstrap/restore run. FB creds live in the vault: `axsecrets:fb-page-token`
   (valid, Page ห้องเพลงของเรา 1349201551618019), `axsecrets:fb-password`.
+
+
+## Moved from the index 2026-12-17 (compass detail)
+- `compass --check` stays clean; both a bed and a non-song are filtered out of
+  `compass.songs(lane)`; argv slugs call `require_publishable`.
+- `mv` has a rail (4K → media-938, publish in `release.py`); `film` has none.
+- Recycle detail: deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
+- Click detail: a trimmed master's first sample step cannot be capped by a limiter
+  (-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.

@@ -13,10 +13,8 @@ a channel without K's approval. **K 12-16: no K pre-review — gates decide.**
 standard, into which folder*. **Read it before touching a clip lane; add a row
 before adding a rail.** Row shape in archive; it **fails closed**.
 - **`compass.songs(lane)` is the only way a lane lists songs**; `is_publishable`
-  is the single form; `--check` stays clean. A bed is not a song (both filtered);
-  argv slugs call `require_publishable`. **Product = SONG clip** (`narration` only
-  for `trivia`; `story` = tool). `mv` has a rail (4K → media-938, publish in
-  `release.py`); `film` none.
+  is the single form; a bed is not a song. **Product = SONG clip** (`narration`
+  only for `trivia`; `story` = tool). `mv` has a rail; `film` none.
 
 ## Genre = FUN ONLY — **five main lanes** (K 2026-11-21)
 **Active: pop / rock / rap / hiphop / alternative** (`main_genres`). Everything
@@ -46,8 +44,7 @@ clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
 QC is mechanical; Gemini preflight is input, not a gate (K 12-16).
-**A trimmed master's first sample step is a click** — no limiter can cap it
-(-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
+**A trimmed master's first sample is a click** — fade 20 ms at the render.
 
 ## Accounts: AR's OWN mail, never K's
 Flow/Gemini web = `aerismusic8`; **AiPASS GE = `farmmer.938`**. K taps the
@@ -72,9 +69,13 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 - **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
   = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
 - **TikTok**: app unaudited → `init` 403, `post_video` None.
-- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
-  deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
-- **Flow 2026-12 UI details:** archive (`MEMORY-ARCHIVE.md` → Flow UI).
+- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`.
+- **No Xvfb/no root?** headless Chromium CDP 9222 + `login_vault.py restore` runs
+  the Gemini preflight; AiPASS restores SIGNED IN.
+
+## Trading (paper only, 5th lane)
+**20 indicators tested 12-17: none beats SPY** (`ops/trading/indicator-study.md`);
+MFI/Keltner/Supertrend/Donchian +0.3–0.5%/trade, p 0.15–0.99 by month → watchlist only.
 
 ## Art + NEW work
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the

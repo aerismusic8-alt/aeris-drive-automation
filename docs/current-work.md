@@ -39,7 +39,8 @@ Latest reading: **2026-12-17 01:57 UTC** (`aeris938-2/work/history.jsonl`, `ops/
 
 1. **YouTube + retention** — ตัดสิน `playlist-handoff` ด้วย watch-hours ที่สด (ต้อง scrape Studio ใหม่) และปล่อยเพลงที่ยังไม่ขึ้นช่อง (~1 ใน 3 ของที่ publish ได้)
 2. **เคลียร์คิว FB/TikTok** — crosspost rail เดินเอง; ต้องอ่านเลขสดผ่าน desktop เพื่อเติมช่อง UNKNOWN
-3. **Trading** — คง paper-only, เก็บสถิติให้ถึง 20 เทรดก่อน; WaveTrend ยังเป็น scanner ไม่ใช่คำสั่ง
+3. **Trading** — คง paper-only, เก็บสถิติให้ถึง 20 เทรดก่อน; ทดสอบ indicator 20 ตัวแล้ว
+   ไม่มีตัวไหนชนะ SPY อย่างมีนัย (`ops/trading/indicator-study.md`) — scanner ไม่ใช่คำสั่ง
 4. **Shopee** — รอ traffic ที่แข็งแรงก่อน แล้วค่อยอ่าน dashboard ใหม่
 
 ## สิ่งที่ห้ามทำ
