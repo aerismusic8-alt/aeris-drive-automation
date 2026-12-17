@@ -13,8 +13,10 @@ a channel without K's approval. **K 12-16: no K pre-review — gates decide.**
 standard, into which folder*. **Read it before touching a clip lane; add a row
 before adding a rail.** Row shape in archive; it **fails closed**.
 - **`compass.songs(lane)` is the only way a lane lists songs**; `is_publishable`
-  is the single form; a bed is not a song. **Product = SONG clip** (`narration`
-  only for `trivia`; `story` = tool). `mv` has a rail; `film` none.
+  is the single form; `--check` stays clean. A bed is not a song (both filtered);
+  argv slugs call `require_publishable`. **Product = SONG clip** (`narration` only
+  for `trivia`; `story` = tool). `mv` has a rail (4K → media-938, publish in
+  `release.py`); `film` none.
 
 ## Genre = FUN ONLY — **five main lanes** (K 2026-11-21)
 **Active: pop / rock / rap / hiphop / alternative** (`main_genres`). Everything
@@ -29,7 +31,7 @@ password/OTP or a brand name. **K = final authority; AR = me.**
 never a gate.** Routes: trading 3.1 Pro, shopee 4 Neon, social 3.8 Flash, system
 3.1 Pro, creative 3.5 Flash, routine 3.8 Flash. Ledger `ops/analysis/`.
 Lyrics = AR's `lyrics/inbox/` (pinned).
-**Time to K = Thai 24h; a diagnosis with no method = "exhausted".**
+**Time to K = Thai 24h. A diagnosis with no method = "exhausted" forever.**
 
 ## What this project is (K's goal)
 "เราไม่ได้เป็นคนสร้างช่อง เราสร้าง ai openhands" — the deliverable is **the agent**.
@@ -44,6 +46,8 @@ clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
 QC is mechanical; Gemini preflight is input, not a gate (K 12-16).
+**A trimmed master's first sample step is a click** — no limiter can cap it
+(-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
 
 ## Accounts: AR's OWN mail, never K's
 Flow/Gemini web = `aerismusic8`; **AiPASS GE = `farmmer.938`**. K taps the
@@ -68,14 +72,9 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 - **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
   = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
 - **TikTok**: app unaudited → `init` 403, `post_video` None.
-- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`.
-- **No Xvfb/no root?** headless Chromium CDP 9222 + `login_vault.py restore` runs
-  the Gemini preflight; AiPASS restores SIGNED IN.
-
-## Trading (paper only, 5th lane)
-**20 indicators tested: none beats SPY** (`indicator-study.md`); best four
-+0.3–0.5%/trade, p 0.15–0.99 → watchlist. Dashboard `ops/trading/webui.py`
-(`desk-up.sh` :12000) = AR's window + run button (paper).
+- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
+  deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
+- **Flow 2026-12 UI details:** archive (`MEMORY-ARCHIVE.md` → Flow UI).
 
 ## Art + NEW work
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the
