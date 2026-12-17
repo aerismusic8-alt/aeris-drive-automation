@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-16T17:59:36.687671+00:00",
-  "board_gap_h": 11.39,
+  "checked_at": "2026-12-17T00:09:59.716985+00:00",
+  "board_gap_h": 6.17,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-16T17:59:22Z",
+      "last_at": "2026-12-17T00:09:51Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-16T17:59:22Z"
+      "last_scheduled_at": "2026-12-17T00:09:51Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-16T17:39:36Z",
+      "last_at": "2026-12-16T23:37:48Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-16T17:39:36Z"
+      "last_scheduled_at": "2026-12-16T23:37:48Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,20 +26,20 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-16T03:38:26Z",
-      "last_conclusion": "success",
+      "last_at": "2026-12-16T18:49:59Z",
+      "last_conclusion": "failure",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-16T03:38:26Z"
+      "last_scheduled_at": "2026-12-16T18:49:59Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-16T03:50:55Z",
+      "last_at": "2026-12-16T19:03:06Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-16T03:50:55Z"
+      "last_scheduled_at": "2026-12-16T19:03:06Z"
     },
     "AX Music Repairs": {
       "pending": 0,
@@ -47,15 +47,17 @@
     }
   },
   "red_last_24h": [
+    "AX Music Daily Release (Actions fallback) @ 2026-12-16T18:49:59Z",
     "AX Memory Guard @ 2026-12-16T08:31:09Z",
     "AX Memory Guard @ 2026-12-16T08:14:34Z",
     "AX Memory Guard @ 2026-12-16T07:29:02Z",
     "AX Memory Guard @ 2026-12-16T05:37:40Z",
     "AX YouTube Audit (weekly) @ 2026-12-16T04:44:46Z",
     "AX YouTube Audit (weekly) @ 2026-12-16T02:42:22Z",
-    "AX Music MV (มิวสิควีดีโอ 4K) @ 2026-12-16T01:30:15Z",
-    "AX Bank Publish (คลิปคลังภาพ → ทุกช่อง) @ 2026-12-15T23:33:13Z"
+    "AX Music MV (มิวสิควีดีโอ 4K) @ 2026-12-16T01:30:15Z"
   ],
-  "alerts": [],
-  "ok": true
+  "alerts": [
+    "AX Music Daily Release (Actions fallback): latest run failed (2026-12-16T18:49:59Z)"
+  ],
+  "ok": false
 }

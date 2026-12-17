@@ -342,6 +342,16 @@
    "verified_at": "2026-12-16T19:27:16+00:00",
    "metric": "before=run 49876681177 (2026-12-16T18:49Z): 1 product card uploaded + 1 song refused as a repeat, added=0, exit 5, watchdog HIGH after=count_new on that run's own ledger diff = (1 upload, 1 skip) -> added=1 -> rc 0 green; 6 new checks in test_daily_release_counts_the_rows_it_added",
    "change": "daily_release.py counted its own work by subtracting the ledger's top-level JSON keys ({released,playlists}), which are identical in every snapshot, so 'added' was 0 on every run and a run that really uploaded exited 5 'release produced 0 uploads'. It now counts new rows via count_new()/ledger_rows(): an upload is a new row with a video_id, a refused repeat is a new row with skipped=already-on-channel and does not count. The zero-upload red stays exactly as it was."
+  },
+  "red:ax-music-daily-release-actions-fallback": {
+   "id": "red:ax-music-daily-release-actions-fallback",
+   "status": "open",
+   "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-16T18:49:59Z)",
+   "first_seen": "2026-12-17T00:10:03+00:00",
+   "last_seen": "2026-12-17T00:10:03+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": []
   }
  },
  "closed": [
