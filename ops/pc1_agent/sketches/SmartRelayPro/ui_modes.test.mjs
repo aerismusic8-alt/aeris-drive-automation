@@ -26,8 +26,19 @@ function makeDom() {
       set(v) {
         el._html = v;
         if (v === "") { el.children = []; return; }
-        // register the ids the markup declares so the code can reach them
-        for (const m of v.matchAll(/id="([^"]+)"/g)) if (!nodes[m[1]]) nodes[m[1]] = element(m[1]);
+        // Register the ids the markup declares so the code can reach them, and
+        // honour a value="..." attribute: a real browser paints it, so a test
+        // that ignored it would pass a page that only works on reload.
+        for (const m of v.matchAll(/id="([^"]+)"([^>]*)>/g)) {
+          if (nodes[m[1]]) continue;
+          const el = element(m[1]);
+          const val = /value="([^"]*)"/.exec(m[2]);
+          if (val) {
+            el.value = val[1].replace(/&quot;/g, '"').replace(/&lt;/g, "<")
+              .replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+          }
+          nodes[m[1]] = el;
+        }
       },
     });
     return el;
@@ -39,12 +50,26 @@ function makeDom() {
   return { document, nodes };
 }
 
-async function run(uiState) {
+async function run(uiState, opts = {}) {
   const { document, nodes } = makeDom();
   const urls = [];
+  const store = opts.store || new Map();
+  let calls = 0;
   const context = {
     document,
-    fetch: (u) => { urls.push(String(u)); return Promise.resolve({ json: () => Promise.resolve(uiState) }); },
+    fetch: (u) => {
+      urls.push(String(u));
+      calls++;
+      if (opts.failFetch || (opts.failAfter && calls > opts.failAfter)) {
+        return Promise.reject(new Error("offline"));
+      }
+      return Promise.resolve({ json: () => Promise.resolve(uiState) });
+    },
+    localStorage: {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+    },
+    navigator: {},
     setInterval: () => 0,
     setTimeout: () => 0,
     clearTimeout: () => {},
@@ -54,7 +79,7 @@ async function run(uiState) {
   vm.createContext(context);
   vm.runInContext(js, context);
   await context.refresh();   // `render()` returns early until a state has arrived
-  return { context, nodes, urls };
+  return { context, nodes, urls, store };
 }
 
 const tabClasses = (nodes) => Object.fromEntries(nodes.tabs.children.map((b) => [b.dataset.k, b.className]));
@@ -113,6 +138,63 @@ const base = {
   check("start sends period = on + rest", /period=6\b/.test(q));
   check("start sends the run minutes", /run=1\b/.test(q));
   check("start asks for a fresh round", /cycle_start=1/.test(q));
+}
+
+// 5. A preset is one tap: it sets the minutes and starts in the same request.
+{
+  const { context, nodes, urls } = await run({
+    ...base, mode: "TIMER", relays: [1, 0, 0, 0, 0, 0],
+    timer: { set: 300, left: 150, run: 1 },
+  });
+  check("timer bar follows the countdown", nodes.tBar.style.width === "50%");
+  context.startTimer(15);
+  const q = urls.find((u) => u.includes("timer_set")) || "";
+  check("preset sends the minutes", /timer_set=15\b/.test(q));
+  check("preset starts without a second tap", /timer_start=1/.test(q));
+}
+
+// 6. Cycle presets speak in ON:REST, like the form.
+{
+  const { context, urls } = await run({ ...base, mode: "CYCLE" });
+  context.setCycle(1, 5);
+  const q = urls.find((u) => u.includes("cycle_set")) || "";
+  check("cycle preset sends period = on + rest", /period=6\b/.test(q));
+  check("cycle preset sends the run minutes", /run=1\b/.test(q));
+  check("cycle preset starts a fresh round", /cycle_start=1/.test(q));
+}
+
+// 7. Channel names are the phone's, survive a reload, and cannot break markup.
+{
+  const store = new Map();
+  const first = await run({ ...base, mode: "MANUAL" }, { store });
+  first.nodes.n1.value = 'ปั๊ม "ใหญ่"';
+  first.context.saveNames();
+  check("a name is stored on the phone",
+        JSON.parse(store.get("relaypro.names"))[0] === 'ปั๊ม "ใหญ่"');
+  check("a quote in a name is escaped",
+        /&quot;/.test(first.nodes.relays.children[0].innerHTML));
+  check("the relay shows the name", /ปั๊ม/.test(first.nodes.relays.children[0].innerHTML));
+  const second = await run({ ...base, mode: "MANUAL" }, { store });
+  check("the name survives a reload", second.nodes.n1.value === 'ปั๊ม "ใหญ่"');
+}
+
+// 8. "All off" is two taps: a mistap must not cut the house.
+{
+  const { context, nodes, urls } = await run({ ...base, mode: "MANUAL" });
+  context.allOff();
+  check("one tap only arms the button", !urls.some((u) => u.includes("alloff")));
+  check("the button says what the second tap does", /กดอีกครั้ง/.test(nodes.allOff.textContent));
+  context.allOff();
+  check("the second tap turns everything off", urls.some((u) => u.includes("alloff=1")));
+}
+
+// 9. A dropped link keeps the last picture and says how old it is.
+{
+  const { context, nodes } = await run({ ...base, mode: "MANUAL" }, { failAfter: 1 });
+  await context.refresh();
+  check("a dropped link shows a banner", nodes.banner.className === "show");
+  check("the banner says the data is old", /ข้อมูลล่าสุด/.test(nodes.banner.textContent));
+  check("the last state stays on screen", nodes.clock.textContent === "08:45:00");
 }
 
 let bad = 0;

@@ -44,16 +44,28 @@ button.wide{width:100%;padding:15px;border-radius:12px;border:none;background:va
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;background:#21262d;color:var(--dim);margin:0 6px 6px 0}
 .pill.ok{background:rgba(35,134,54,.25);color:#3fb950}
 .pill.bad{background:rgba(218,54,51,.2);color:#f85149}
+#banner{display:none;background:rgba(218,54,51,.9);color:#fff;font-size:12px;text-align:center;padding:7px 10px;letter-spacing:.3px}
+#banner.show{display:block}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 10px}
+.presets button{padding:12px 2px;font-size:12px;white-space:nowrap}
+.bar{height:8px;border-radius:999px;background:#21262d;overflow:hidden;margin:2px 0 10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f6feb,#3fb950);transition:width .4s}
+.names{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.names .row{margin:0;gap:6px}
+.names label{flex:0 0 34px;font-size:11px}
+.names input{padding:9px;font-size:13px}
+.relay small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;background:#238636;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;transition:.2s;pointer-events:none;z-index:20}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body>
 <header><h1>RELAY PRO</h1><div id="clock">--:--:--</div></header>
+<div id="banner"></div>
 <main>
 <section class="card">
   <h2>รีเลย์ 1-6</h2>
   <div class="grid" id="relays"></div>
-  <button class="wide" onclick="cmd('alloff=1')">ปิดทั้งหมด</button>
+  <button class="wide" id="allOff" onclick="allOff()">ปิดทั้งหมด</button>
 </section>
 <section class="card">
   <h2>โหมดทำงาน</h2>
@@ -69,6 +81,9 @@ button.wide{width:100%;padding:15px;border-radius:12px;border:none;background:va
   <div class="row"><button class="act" onclick="saveWifi()">เชื่อมต่อ + NTP</button><button class="act ghost" onclick="cmd('ntp_now=1')">ซิงค์เวลา NTP</button></div>
   <div class="dim" id="wifiInfo">—</div>
   <div class="dim" id="netInfo" style="margin-top:6px"></div>
+  <h2 style="margin-top:16px">ชื่อช่อง (เก็บในมือถือ)</h2>
+  <div class="names" id="names"></div>
+  <div class="row"><button class="act ghost" onclick="saveNames()">บันทึกชื่อช่อง</button></div>
   <div class="dim" style="margin-top:6px">เปิดจากคอมพิวเตอร์: ให้คอมต่อ WiFi <b>RelayPro</b> แล้วเปิด http://192.168.4.1 หรือให้บอร์ดเข้าบ้าน WiFi ด้านบน แล้วเปิด http://relaypro.local</div>
 </section>
 <section class="card">
@@ -80,17 +95,67 @@ button.wide{width:100%;padding:15px;border-radius:12px;border:none;background:va
 <script>
 const MODES=[["manual","แมนนวล"],["timer","นับถอยหลัง"],["cycle","ทำเป็นรอบ"],["clock","ตั้งเวลา"],["thermo","อุณหภูมิ"]];
 const RUN={timer:s=>s.timer.run,cycle:s=>s.cycle.run,clock:s=>s.clockCfg.en,thermo:s=>s.thermo.auto,manual:()=>false};
-let st=null,built=null,toastT=0;
+let st=null,built=null,toastT=0,offArmed=0,offArmedT=0,lastOk=null;
+// Channel names live on the phone, not on the board: the firmware has no NVS
+// slot for them, and a name is a preference of the person holding the phone.
+const LS="relaypro.names";
+let NAMES=[];try{NAMES=JSON.parse(localStorage.getItem(LS)||"[]")||[]}catch(e){NAMES=[]}
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 const $=id=>document.getElementById(id);
 const norm=m=>String(m||"").toLowerCase();
 const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 const hhmm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 const mss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 function toast(msg){const t=$("toast");t.textContent=msg;t.className="show";clearTimeout(toastT);toastT=setTimeout(()=>t.className="",1400)}
-async function cmd(q){toast("ส่งคำสั่งแล้ว");try{await fetch("/api/cmd?"+q)}catch(e){toast("ขาดการเชื่อมต่อ")};setTimeout(refresh,150)}
+async function cmd(q){buzz();toast("ส่งคำสั่งแล้ว");try{await fetch("/api/cmd?"+q)}catch(e){toast("ขาดการเชื่อมต่อ")};setTimeout(refresh,150)}
 async function refresh(){
-  try{const r=await fetch("/api/state",{cache:"no-store"});st=await r.json()}catch(e){$("status").textContent="ขาดการเชื่อมต่อ";return}
+  try{const r=await fetch("/api/state",{cache:"no-store"});st=await r.json();lastOk=new Date();
+    $("banner").className="";$("banner").textContent="";
+  }catch(e){
+    // A dropped link must not blank the screen: the last known state stays up
+    // with the time it was true, so nobody reads a stale relay as live.
+    $("banner").className="show";
+    $("banner").textContent=lastOk?"ขาดการเชื่อมต่อ · ข้อมูลล่าสุด "+lastOk.toTimeString().slice(0,8):"ขาดการเชื่อมต่อ · กำลังลองใหม่";
+    $("status").textContent="ขาดการเชื่อมต่อ";
+    return;
+  }
   render();
+}
+function allOff(){
+  const b=$("allOff");
+  if(!offArmed){
+    offArmed=1;b.textContent="กดอีกครั้งเพื่อปิดทั้งหมด";b.className="wide armed";
+    offArmedT=setTimeout(()=>{offArmed=0;b.textContent="ปิดทั้งหมด";b.className="wide"},4000);
+    return;
+  }
+  offArmed=0;clearTimeout(offArmedT);b.textContent="ปิดทั้งหมด";b.className="wide";
+  cmd("alloff=1");
+}
+function startTimer(min){cmd("timer_set="+min+"&timer_start=1")}
+function setCycle(run,rest){cmd("cycle_set=1&period="+(run+rest)+"&run="+run+"&cycle_start=1")}
+const esc=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function buildNames(){
+  let h="";
+  for(let i=0;i<6;i++)
+    h+=`<div class="row"><label>CH${i+1}</label><input id="n${i+1}" value="${esc(NAMES[i])}" placeholder="เช่น ปั๊มน้ำ" autocomplete="off" spellcheck="false"></div>`;
+  $("names").innerHTML=h;
+}
+function saveNames(){
+  const v=[];
+  for(let i=0;i<6;i++){const el=$("n"+(i+1));v.push(el?String(el.value||"").trim():"")}
+  NAMES=v;
+  try{localStorage.setItem(LS,JSON.stringify(v))}catch(e){}
+  toast("บันทึกชื่อช่องแล้ว");render();
+}
+async function keepAwake(){
+  // Best effort: a controller page that sleeps mid-tap is a nuisance.
+  try{
+    if(!navigator.wakeLock)return;
+    await navigator.wakeLock.request("screen");
+    document.addEventListener("visibilitychange",async()=>{
+      if(document.visibilityState==="visible"){try{await navigator.wakeLock.request("screen")}catch(e){}}
+    });
+  }catch(e){}
 }
 function buildRelays(){
   const g=$("relays");
@@ -121,10 +186,14 @@ function buildTabs(){
 function panelFor(m){
   if(m==="manual")return `<div class="dim">กดที่รีเลย์ด้านบนเพื่อเปิด/ปิดแต่ละช่อง</div>`;
   if(m==="timer")return `<div class="big" id="tLeft">--:--</div>
+    <div class="bar"><i id="tBar"></i></div>
+    <div class="presets">${[5,15,30,60].map(n=>`<button class="act ghost" onclick="startTimer(${n})">${n} นาที</button>`).join("")}</div>
     <div class="row"><label>ตั้งเวลา (นาที)</label><input type="number" min="1" max="600" inputmode="numeric" id="tSet"></div>
     <div class="row"><button class="act" onclick="cmd('timer_set='+$('tSet').value+'&timer_start=1')">เริ่ม</button><button class="act stop" onclick="cmd('timer_stop=1')">หยุด</button></div>`;
   if(m==="cycle")return `<div class="big" id="cLeft">--:--</div>
+    <div class="bar"><i id="cBar"></i></div>
     <div class="dim" id="cPhase" style="text-align:center;margin:-4px 0 10px">—</div>
+    <div class="presets">${[[1,5],[2,10],[5,30],[10,50]].map(([r,p])=>`<button class="act ghost" onclick="setCycle(${r},${p})">${r}:${p}</button>`).join("")}</div>
     <div class="row"><label>เปิด (นาที)</label><input type="number" min="1" max="1440" inputmode="numeric" id="cRun"></div>
     <div class="row"><label>พัก (นาที)</label><input type="number" min="1" max="1440" inputmode="numeric" id="cPer"></div>
     <div class="row"><button class="act" onclick="saveCycle(1)">เริ่มรอบ</button><button class="act stop" onclick="cmd('cycle_stop=1')">หยุดรอบ</button></div>
@@ -150,16 +219,22 @@ function render(){
   if(!st)return;
   $("clock").textContent=st.clock;
   const g=$("relays");
-  st.relays.forEach((v,i)=>{const b=g.children[i];b.className="relay"+(v?" on":"");b.innerHTML="CH"+(i+1)+"<small>"+(v?"ON":"OFF")+"</small>"});
+  st.relays.forEach((v,i)=>{const b=g.children[i];b.className="relay"+(v?" on":"");
+    b.innerHTML="CH"+(i+1)+"<small>"+esc(NAMES[i]||(v?"ON":"OFF"))+"</small>"});
   paintTabs(st.mode);
   const cur=norm(st.mode);
   if(built!==cur){$("panel").innerHTML=panelFor(cur);built=cur;setInputs()}
-  if(cur==="timer"&&$("tLeft"))$("tLeft").textContent=mmss(st.timer.left)+(st.timer.run?"":" ⏸");
+  if(cur==="timer"&&$("tLeft")){
+    $("tLeft").textContent=mmss(st.timer.left)+(st.timer.run?"":" ⏸");
+    if($("tBar"))$("tBar").style.width=(st.timer.set?Math.min(100,100*st.timer.left/st.timer.set):0)+"%";
+  }
   if(cur==="cycle"&&$("cLeft")){
     const on=!!st.relays[0];
     $("cLeft").textContent=st.cycle.run?mmss(st.cycle.left):"--:--";
     $("cPhase").textContent=st.cycle.run?(on?"กำลังเปิด · จะปิดใน "+mmss(st.cycle.left):"พักอยู่ · จะเปิดใน "+mmss(st.cycle.left)):"หยุดอยู่";
     $("cSum").textContent="รอบละ "+mss(st.cycle.p)+" · เปิด "+mss(st.cycle.r)+" · พัก "+mss(Math.max(0,st.cycle.p-st.cycle.r));
+    const span=on?st.cycle.r:Math.max(1,st.cycle.p-st.cycle.r);
+    if($("cBar"))$("cBar").style.width=(st.cycle.run?Math.min(100,100*(1-st.cycle.left/span)):0)+"%";
   }
   if(cur==="thermo"&&$("thNow"))$("thNow").textContent=st.thermo.t>-100?st.thermo.t.toFixed(1)+"°C":"-- °C";
   $("wifiInfo").textContent=st.wifi.ssid?(st.wifi.ip?"ต่อ WiFi "+st.wifi.ssid+" แล้ว · IP "+st.wifi.ip:"ตั้ง WiFi "+st.wifi.ssid+" แล้ว แต่ยังไม่เชื่อมต่อ"):"ยังไม่ได้ตั้ง WiFi (NTP ใช้ไม่ได้)";
@@ -179,7 +254,7 @@ function setInputs(){
   if($("thSet"))$("thSet").value=st.thermo.thr;
   if($("wSsid")&&!$("wSsid").value)$("wSsid").value=st.wifi.ssid||"";
 }
-buildRelays();buildTabs();refresh();setInterval(refresh,1200);
+buildRelays();buildTabs();buildNames();keepAwake();refresh();setInterval(refresh,1200);
 </script></body></html>)HTML";
 
 #endif

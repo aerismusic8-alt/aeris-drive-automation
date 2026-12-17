@@ -23,7 +23,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SKETCHES = HERE / "sketches"
 CHUNK = 12000  # base64 chars per job; keeps every command well under the cap
-SOURCES = {".ino", ".h", ".hpp", ".cpp", ".c"}  # the Arduino IDE compiles these
+# The Arduino IDE compiles the first five; `.ps1` is the flash helper that has
+# to travel with the sketch, or the board is flashed with a stale route.
+SOURCES = {".ino", ".h", ".hpp", ".cpp", ".c", ".ps1"}
 
 
 def run(ps: str, timeout: float = 180) -> tuple[int, str]:
