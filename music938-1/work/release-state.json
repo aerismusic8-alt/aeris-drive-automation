@@ -1365,6 +1365,28 @@
    "thumb_ok": null,
    "playlist_ok": null,
    "skipped": "already-on-channel"
+  },
+  {
+   "slug": "80-fai-nai-chai-mai-khoei-dap",
+   "kind": "song",
+   "variant": "",
+   "video_id": null,
+   "at": "2026-12-17T15:01:08+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
+  },
+  {
+   "slug": "81-yang-rak-thoe-muean-doem",
+   "kind": "short",
+   "variant": "short-song-81-yang-rak-thoe-muean-doem",
+   "video_id": null,
+   "at": "2026-12-17T15:01:10+00:00",
+   "public": false,
+   "thumb_ok": null,
+   "playlist_ok": null,
+   "skipped": "already-on-channel"
   }
  ],
  "playlists": {
