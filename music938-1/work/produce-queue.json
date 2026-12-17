@@ -748,6 +748,14 @@
       "mood": "hopeful",
       "result": "no-lyric",
       "needs": "lyrics/inbox/saeng-si-thi-yang-tam-ha.txt"
+    },
+    {
+      "slug": "82-takon-sai-fa",
+      "title": "เสียงที่ไม่มีใครได้ยิน",
+      "genre": "rock",
+      "mood": "epic",
+      "result": "no-lyric",
+      "needs": "lyrics/inbox/takon-sai-fa.txt"
     }
   ],
   "total_made": 22
