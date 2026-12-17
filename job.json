@@ -1,6 +1,7 @@
 {
   "id": "935054449d5c",
   "cmd": "powershell -NoProfile -Command \"'C:\\arduino-cli\\arduino-cli.exe','C:\\tools\\arduino-cli.exe',\\\":LOCALAPPDATA\\Arduino15\\arduino-cli.exe\\\",'C:\\Program Files\\Arduino CLI\\arduino-cli.exe' | ForEach-Object { if (Test-Path /workspace/project/aeris-drive-automation) { /workspace/project/aeris-drive-automation } }\"",
-  "state": "pending",
-  "created": "2026-12-17T03:04:53Z"
+  "state": "done",
+  "created": "2026-12-17T03:04:53Z",
+  "doneAt": "2026-12-17T03:04:57Z"
 }
