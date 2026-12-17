@@ -154,7 +154,7 @@ def build_payload(base: Path = HERE) -> dict:
 # rendering
 # --------------------------------------------------------------------------
 
-def sparkline(points: list[list], width: int = 640, height: int = 88) -> str:
+def sparkline(points: list[list], width: int = 640, height: int = 56) -> str:
     if len(points) < 2:
         return ""
     values = [p[1] for p in points]
@@ -172,7 +172,7 @@ def sparkline(points: list[list], width: int = 640, height: int = 88) -> str:
     colour = "#3fb950" if up else "#f85149"
     return (
         f'<svg viewBox="0 0 {width} {height}" preserveAspectRatio="none" '
-        f'style="width:100%;height:88px;display:block" aria-hidden="true">'
+        f'style="width:100%;height:56px;display:block" aria-hidden="true">'
         f'<polyline points="{" ".join(coords)}" fill="none" stroke="{colour}" '
         f'stroke-width="2.5" stroke-linejoin="round"/></svg>'
     )

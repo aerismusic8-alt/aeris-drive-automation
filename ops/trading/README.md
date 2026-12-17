@@ -37,6 +37,8 @@ one paper account by one completed session.
 python3 ops/trading/webui.py --port 12000 --self-test
 ```
 
+The launcher skips a port that is already taken (noVNC holds 12000 and the live
+view 12001 when the cloud desktop is up), so it never steals the desktop's link.
 `webui.py` is the window on the paper account and AR's hand on it. It is
 server-rendered with no external asset, so it works on the sandbox link with no
 network of its own: equity and the sparkline, open positions, the pending order,
