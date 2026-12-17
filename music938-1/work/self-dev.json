@@ -314,10 +314,23 @@
     {
      "at": "2026-12-16T17:20:00+00:00",
      "change": "committed the week-51 report; a spent pool exits 0 with a ::warning:: (a 401 still raises); watchdog.check_audit_age at 12 days"
+    },
+    {
+     "at": "2026-12-17T06:52:47+00:00",
+     "change": "re-ran the detector against live run history: the newest SCHEDULED run of AX YouTube Audit (weekly) is 49880991412 (2026-12-16T19:10Z) with both the 'Audit the channel' and 'Commit the report' steps green; the week-51 report ops/audits/yt-audit-2026-12-16.md exists (103 uploads, 422 lines); check_audit_age is clean and a synthetic 16-day-old report trips audit:stale",
+     "metric": "before=newest scheduled run 49703821624 FAILURE (quotaExceeded -> KeyError), check_rails emitted rails:failed:AX YouTube Audit (weekly); after=newest scheduled run 49880991412 SUCCESS, check_rails emits 0 findings for the key",
+     "verify": "python3 -c 'import sys;sys.path.insert(0,\"ops\");import watchdog;bad=[x for x in watchdog.check_rails() if x.get(\"key\")==\"rails:failed:AX YouTube Audit (weekly)\"];assert not bad,bad;print(\"check_rails: 0 findings for AX YouTube Audit (weekly) -> gap closed on artifact\")'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "check_rails: 0 findings for AX YouTube Audit (weekly) -> gap closed on artifact"
+     ]
     }
    ],
    "closed_at": "2026-12-16T17:20:00+00:00",
-   "note": "clears on the next scheduled run, which is now unconditionally green; a dispatch does not count (check_rails reads event == schedule)"
+   "note": "clears on the next scheduled run, which is now unconditionally green; a dispatch does not count (check_rails reads event == schedule)",
+   "verified_at": "2026-12-17T06:52:47+00:00",
+   "metric": "before=newest scheduled run 49703821624 FAILURE (quotaExceeded -> KeyError), check_rails emitted rails:failed:AX YouTube Audit (weekly); after=newest scheduled run 49880991412 SUCCESS, check_rails emits 0 findings for the key",
+   "change": "re-ran the detector against live run history: the newest SCHEDULED run of AX YouTube Audit (weekly) is 49880991412 (2026-12-16T19:10Z) with both the 'Audit the channel' and 'Commit the report' steps green; the week-51 report ops/audits/yt-audit-2026-12-16.md exists (103 uploads, 422 lines); check_audit_age is clean and a synthetic 16-day-old report trips audit:stale"
   },
   "rails:failed:AX Music Daily Release (Actions fallback)": {
    "id": "rails:failed:AX Music Daily Release (Actions fallback)",
@@ -451,6 +464,12 @@
    "at": "2026-12-16T19:27:16+00:00",
    "metric": "before=run 49876681177 (2026-12-16T18:49Z): 1 product card uploaded + 1 song refused as a repeat, added=0, exit 5, watchdog HIGH after=count_new on that run's own ledger diff = (1 upload, 1 skip) -> added=1 -> rc 0 green; 6 new checks in test_daily_release_counts_the_rows_it_added",
    "change": "daily_release.py counted its own work by subtracting the ledger's top-level JSON keys ({released,playlists}), which are identical in every snapshot, so 'added' was 0 on every run and a run that really uploaded exited 5 'release produced 0 uploads'. It now counts new rows via count_new()/ledger_rows(): an upload is a new row with a video_id, a refused repeat is a new row with skipped=already-on-channel and does not count. The zero-upload red stays exactly as it was."
+  },
+  {
+   "id": "rails:failed:AX YouTube Audit (weekly)",
+   "at": "2026-12-17T06:52:47+00:00",
+   "metric": "before=newest scheduled run 49703821624 FAILURE (quotaExceeded -> KeyError), check_rails emitted rails:failed:AX YouTube Audit (weekly); after=newest scheduled run 49880991412 SUCCESS, check_rails emits 0 findings for the key",
+   "change": "re-ran the detector against live run history: the newest SCHEDULED run of AX YouTube Audit (weekly) is 49880991412 (2026-12-16T19:10Z) with both the 'Audit the channel' and 'Commit the report' steps green; the week-51 report ops/audits/yt-audit-2026-12-16.md exists (103 uploads, 422 lines); check_audit_age is clean and a synthetic 16-day-old report trips audit:stale"
   }
  ]
 }
