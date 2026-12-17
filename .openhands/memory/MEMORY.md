@@ -61,8 +61,9 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
   (`ops/mv_page.py --all`).
 - **FB = Graph API only**. **Vault = truth**; a secret injects only if the
   command *names* it.
-- **Writes:** `GITHUB_TOKEN` is 403; push via KV `axsecrets:gh-workflow-token`
-  (workflow files need its `workflow` scope). Reads work with `$AX_GH_TOKEN`.
+- **Writes:** `$AX_GH_TOKEN` pushes (scopes `gist, read:org, repo` — verified
+  12-17, `6019fda..14234e0`). KV `gh-workflow-token` is **dead 401**. No
+  `workflow` scope → a `.github/workflows/` push is rejected; fix the script.
 - **A `work/*` ledger must be un-ignored (`!…`) or a rail re-posts each tick.**
 - rc 4 + `UPLOAD_LIMIT_EXCEEDED` = daily cap = **retry**, not failure.
 - **Never decide on missing/stale data**; **`videos.list` ≤50 ids**.

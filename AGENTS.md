@@ -120,17 +120,22 @@ git push "https://x-access-token:${TOKEN}@github.com/aerismusic8-alt/aeris-drive
 via the REST API with an app token instead.
 
 **A fresh pod has no App key.** `~/.config/aeris/` was on the ephemeral overlay,
-so the recipe above only works while that directory survives. The route that works
-from a clean pod is the durable vault: read the KV key
-`axsecrets:gh-workflow-token` (value is a **dict** — `.token`, `.login`,
-`.scopes`) and put the token in the push URL.
+so the recipe above only works while that directory survives.
+
+**2026-12-17, measured:** the KV key `axsecrets:gh-workflow-token` is **dead** — its
+record still says `scopes=repo,workflow` but the token answers `401 Bad credentials`.
+What actually pushes from a clean pod is the session OAuth token **`$AX_GH_TOKEN`**
+(`gho_…`, scopes `gist, read:org, repo`, `push: true`); verified `6019fda..14234e0`.
 
 ```bash
-TOK=$(python3 -c "import sys;sys.path.insert(0,'ops');import ax_vault;\
-aid=ax_vault.ensure_anchor();print(ax_vault.kv_get(aid,'axsecrets:gh-workflow-token')['token'])")
 GIT_TERMINAL_PROMPT=0 git push \
-  "https://x-access-token:${TOK}@github.com/aerismusic8-alt/aeris-drive-automation.git" main
+  "https://x-access-token:${AX_GH_TOKEN}@github.com/aerismusic8-alt/aeris-drive-automation.git" main
 ```
+
+`$AX_GH_TOKEN` has **no `workflow` scope**, so a push that touches
+`.github/workflows/` is still rejected — change the script, not the workflow.
+`/workspace/ax-tools/ar-identity/gh-workflow-token` (the classic `repo, workflow`
+token below) did not exist on 2026-12-17 either.
 
 The `git -c http.extraheader="AUTHORIZATION: bearer <tok>"` form fails with
 "invalid credentials" even though the same token answers the REST API with 200.
