@@ -1,6 +1,7 @@
 {
   "id": "1aa9de3a965a",
   "cmd": "powershell -NoProfile -Command \"[System.IO.Ports.SerialPort]::getportnames(); (Get-Command arduino-cli -ErrorAction SilentlyContinue).Source\"",
-  "state": "pending",
-  "created": "2026-12-17T03:04:20Z"
+  "state": "done",
+  "created": "2026-12-17T03:04:20Z",
+  "doneAt": "2026-12-17T03:04:29Z"
 }
