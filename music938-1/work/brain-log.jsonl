@@ -229,3 +229,6 @@
 {"at": "2026-12-16T19:05:59+00:00", "event": "started", "gap": "rails:failed:AX Music Daily Release (Actions fallback)", "start_task": "ad2173784e5e41bbb06b8645b05a8541", "conversation": "cf29c5e7b9074fa2830ca56bd9ea91cf"}
 {"at": "2026-12-16T22:07:59+00:00", "event": "ordered", "gap": "rails:failed:AX YouTube Audit (weekly)"}
 {"at": "2026-12-16T22:07:59+00:00", "event": "ordered", "gap": "rails:failed:AX YouTube Audit (weekly)"}
+{"at": "2026-12-17T06:50:15+00:00", "event": "ordered", "gap": "rails:failed:AX YouTube Audit (weekly)"}
+{"at": "2026-12-17T06:50:15+00:00", "event": "ordered", "gap": "rails:failed:AX YouTube Audit (weekly)"}
+{"at": "2026-12-17T06:50:47+00:00", "event": "started", "gap": "rails:failed:AX YouTube Audit (weekly)", "start_task": "f344a69a37fe470e8ad9a119b9734c13", "conversation": "c61199ae089840bd958ca98f8fc47307"}

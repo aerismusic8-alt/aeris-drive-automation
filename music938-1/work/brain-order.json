@@ -1,5 +1,5 @@
 {
- "wake": "2026-12-16T22:07:59+00:00",
+ "wake": "2026-12-17T06:50:15+00:00",
  "gap": "rails:failed:AX YouTube Audit (weekly)",
  "status": "verified",
  "evidence": "the audit writes this week's report from the repo, defers instead of failing on a spent pool, and check_audit_age alarms if reports stop for 12 days",
