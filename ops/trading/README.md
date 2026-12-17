@@ -30,6 +30,26 @@ one paper account by one completed session.
 - `gemini-review.md` — Gemini's preflight review of the paper system
 - `cache/` — downloaded bars (gitignored)
 
+## The dashboard (Thai, phone-first)
+
+```bash
+./ops/trading/desk-up.sh                     # idempotent, serves :12000
+python3 ops/trading/webui.py --port 12000 --self-test
+```
+
+`webui.py` is the window on the paper account and AR's hand on it. It is
+server-rendered with no external asset, so it works on the sandbox link with no
+network of its own: equity and the sparkline, open positions, the pending order,
+closed trades, the last scan, AR's written note, and the indicator study result.
+The one button that acts is **"ให้ AR รันรอบใหม่"**, which runs
+`paper_trader.py --once` — paper only, one cycle at a time (a second click is
+refused by a lock and a 120 s cooldown), and it appends AR's note for the run.
+Nothing here can place a real order; the lane holds no broker credential.
+
+The page is pinned by `test_trading_webui_is_the_window_and_the_hands`: every
+number must come from `state.json` (a template literal would fail), a position
+must appear, the page must be Thai, and it must reference no `http(s)://` asset.
+
 ## Indicator lab — what the twenty rules say
 
 `indicator_lab.py --report` tests RSI(2), Bollinger %B, StochRSI, MFI, CCI,

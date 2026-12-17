@@ -12401,6 +12401,50 @@ def test_indicator_lab_is_causal() -> None:
     check("twenty rules raise the bar", indicator_lab.BONFERRONI <= 0.05 / 20)
 
 
+def test_trading_webui_is_the_window_and_the_hands() -> None:
+    """K (2026-12-17): "ทำเทรดในแอพ webul th ให้ ar คุมพอร์ตเทรดให้นะ".
+
+    The page is the window on the paper account and the only button that acts is
+    "run one cycle". Two things must hold: every number on it comes from the
+    state file (never from a literal in the template), and a second click while
+    a cycle runs is refused instead of spawning a parallel run.
+    """
+    section("trading web UI (paper only)")
+    sys.path.insert(0, str(ROOT.parent / "ops" / "trading"))
+    import tempfile  # noqa: E402
+
+    import webui  # noqa: E402
+
+    check("the dashboard self-test passes", webui.self_test() == 0)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        (base / "state.json").write_text(json.dumps({
+            "capital_usd": 150.0, "cash_usd": 123.45, "equity_usd": 123.45,
+            "return_pct": -17.7, "last_processed": "2026-12-15",
+            "positions": [{"symbol": "ZZZ", "shares": 3, "entry": 10.0,
+                           "stop": 9.0, "target_2r": 12.0}],
+            "pending_order": None, "closed": [],
+            "history": [{"at": "a", "equity": 150.0}, {"at": "b", "equity": 123.45}],
+        }), encoding="utf-8")
+        page = webui.render_page(webui.build_payload(base))
+        check("equity is read from the state file", "$123.45" in page)
+        check("an open position is listed", "ZZZ" in page)
+        check("the page is Thai", "พอร์ตเทรด" in page)
+        check("the page fetches nothing from the network",
+              "http://" not in page and "https://" not in page)
+
+    # One cycle at a time, and the lock is the guard.
+    webui.RUN_LOCK.acquire()
+    try:
+        busy = webui.run_cycle(timeout=1)
+        check("a second click is refused, not run in parallel",
+              bool(busy.get("busy")) and busy["rc"] == -1)
+    finally:
+        webui.RUN_LOCK.release()
+        webui.LAST_RUN.update({"at": None, "rc": None, "tail": "", "by": None})
+
+
 def test_song_rail_refuses_an_instrumental_take() -> None:
     """Flow can hand back an instrumental, and the rail must not call it a song.
 
@@ -12630,6 +12674,7 @@ def main() -> int:
     test_catalogue_report_counts_masters()
     test_brief_reads_artifacts()
     test_indicator_lab_is_causal()
+    test_trading_webui_is_the_window_and_the_hands()
     test_mv_renders_4k()
     test_mv_rail_renders_the_product()
     test_mv_plan_is_data_not_logs()

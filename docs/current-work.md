@@ -21,7 +21,7 @@ Latest reading: **2026-12-17 01:57 UTC** (`aeris938-2/work/history.jsonl`, `ops/
 | Shopee Affiliate | clicks | 2 | cached, not live (2026-11-19) |
 | | orders | 0 | dashboard read hit CAPTCHA |
 | | commission | ฿0 | |
-| Trading (paper) | equity | $148.28 | -1.15% of $150, 0 positions |
+| Trading (paper) | equity | $148.28 | -1.15% of $150, 0 positions · dashboard `desk-up.sh` :12000 |
 | | last session | 2026-12-15 | rail green 2026-12-17 01:55Z |
 | | closed trades | 2 / 20 | CMG -$1.94, PFE +$0.21; real money locked |
 | | scan 2026-12-15 | 0 A+ / 0 tradeable | 896 names, 4 watchlist |
