@@ -1,7 +1,6 @@
 {
-  "id": "2404684b0a80",
-  "cmd": "$p='C:/Users/User/Documents/Arduino/SmartRelayPro/webui.h'; $d=Split-Path $p; if(!(Test-Path $d)){New-Item -ItemType Directory -Force -Path $d | Out-Null}; $b=[Convert]::FromBase64String('YXRoLm1heCgxLE1hdGgucm91bmQoKHN0LmN5Y2xlLnAtc3QuY3ljbGUucikvNjApKTsKICBpZigkKCJrT24iKSkkKCJrT24iKS52YWx1ZT1oaG1tKHN0LmNsb2NrQ2ZnLm9uKTsKICBpZigkKCJrT2ZmIikpJCgia09mZiIpLnZhbHVlPWhobW0oc3QuY2xvY2tDZmcub2ZmKTsKICBpZigkKCJ0aFNldCIpKSQoInRoU2V0IikudmFsdWU9c3QudGhlcm1vLnRocjsKICBpZigkKCJ3U3NpZCIpJiYhJCgid1NzaWQiKS52YWx1ZSkkKCJ3U3NpZCIpLnZhbHVlPXN0LndpZmkuc3NpZHx8IiI7Cn0KYnVpbGRSZWxheXMoKTtidWlsZFRhYnMoKTtidWlsZE5hbWVzKCk7a2VlcEF3YWtlKCk7cmVmcmVzaCgpO3NldEludGVydmFsKHJlZnJlc2gsMTIwMCk7Cjwvc2NyaXB0PjwvYm9keT48L2h0bWw+KUhUTUwiOwoKI2VuZGlmCg=='); $fs=[IO.File]::Open($p,[IO.FileMode]::Append); $fs.Write($b,0,$b.Length); $fs.Close(); (Get-Item $p).Length",
-  "state": "done",
-  "created": "2026-12-17T03:13:10Z",
-  "doneAt": "2026-12-17T03:13:21Z"
+  "id": "79b5ba30e329",
+  "cmd": "(Get-FileHash -Algorithm SHA256 -Path 'C:/Users/User/Documents/Arduino/SmartRelayPro/webui.h').Hash",
+  "state": "pending",
+  "created": "2026-12-17T03:13:27Z"
 }
