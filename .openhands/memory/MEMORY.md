@@ -29,7 +29,7 @@ password/OTP or a brand name. **K = final authority; AR = me.**
 never a gate.** Routes: trading 3.1 Pro, shopee 4 Neon, social 3.8 Flash, system
 3.1 Pro, creative 3.5 Flash, routine 3.8 Flash. Ledger `ops/analysis/`.
 Lyrics = AR's `lyrics/inbox/` (pinned).
-**Time to K = Thai 24h. A diagnosis with no method = "exhausted" forever.**
+**Time to K = Thai 24h; a diagnosis with no method = "exhausted".**
 
 ## What this project is (K's goal)
 "เราไม่ได้เป็นคนสร้างช่อง เราสร้าง ai openhands" — the deliverable is **the agent**.
@@ -44,7 +44,6 @@ clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
 QC is mechanical; Gemini preflight is input, not a gate (K 12-16).
-**A trimmed master's first sample is a click** — fade 20 ms at the render.
 
 ## Accounts: AR's OWN mail, never K's
 Flow/Gemini web = `aerismusic8`; **AiPASS GE = `farmmer.938`**. K taps the
@@ -74,8 +73,9 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
   the Gemini preflight; AiPASS restores SIGNED IN.
 
 ## Trading (paper only, 5th lane)
-**20 indicators tested 12-17: none beats SPY** (`ops/trading/indicator-study.md`);
-MFI/Keltner/Supertrend/Donchian +0.3–0.5%/trade, p 0.15–0.99 by month → watchlist only.
+**20 indicators tested: none beats SPY** (`indicator-study.md`); best four
++0.3–0.5%/trade, p 0.15–0.99 → watchlist. Dashboard `ops/trading/webui.py`
+(`desk-up.sh` :12000) = AR's window + run button (paper).
 
 ## Art + NEW work
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the

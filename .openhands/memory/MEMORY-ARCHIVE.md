@@ -6747,3 +6747,5 @@ exempt from the 18–45 line brief and from `provenance.is_bed`.
 - Recycle detail: deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
 - Click detail: a trimmed master's first sample step cannot be capped by a limiter
   (-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
+- Click: a trimmed master's first sample step cannot be capped by a limiter
+  (-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
