@@ -394,6 +394,12 @@ def self_test() -> int:
     manage_pending(state, bars, "2026-01-05")
     assert state["cancelled_order"]["reason"].startswith("opened above the limit")
 
+    # The indicator study is only quotable while its lab can prove its own
+    # causality, so the rail's offline check runs that proof too.
+    import indicator_lab  # noqa: PLC0415
+
+    indicator_lab.self_test()
+
     print("self-test: PASS")
     return 0
 

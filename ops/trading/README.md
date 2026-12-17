@@ -24,9 +24,33 @@ one paper account by one completed session.
 - `state.json` — paper cash, positions, closed trades, pending order
 - `report.md` — latest public report
 - `scan.json` / `scan.md` — latest scan output
+- `indicator_lab.py` — 20 community-indicator rules, causal, SPY-relative, `--self-test` / `--report`
+- `indicator-study.md` — the indicator study: what survives, what does not, and why
 - `strategy-study.md` — the five-trader backtest and its caveats
 - `gemini-review.md` — Gemini's preflight review of the paper system
 - `cache/` — downloaded bars (gitignored)
+
+## Indicator lab — what the twenty rules say
+
+`indicator_lab.py --report` tests RSI(2), Bollinger %B, StochRSI, MFI, CCI,
+Donchian, Keltner, Supertrend, MACD, ADX/DMI, Ichimoku, Aroon, Fisher, Hull MA,
+Chandelier Exit, Ultimate Oscillator, TSI, Vortex, OBV and WaveTrend on five
+years of free daily bars, with 0.30% round trip, a 2.5 ATR stop and a 20-session
+hold. Signal on the close, fill on the next open.
+
+Two rules keep the result honest, and both are pinned by tests:
+
+- **Beats SPY over the same dates**, not just "made money". In a window where
+  SPY rose 61%, every long rule has a positive mean; only the excess is signal.
+- **Clustered by entry month.** Hundreds of trades on the same market days are
+  not hundreds of observations, so the t-test runs on monthly means.
+
+Measured 2026-12-17 (498 symbols, 2021-12-17 → 2026-12-16): **no rule cleared
+the bar.** MFI, Keltner, Supertrend and Donchian stay positive vs SPY at every
+neighbouring parameter setting (+0.14 to +0.59% per trade) but the monthly test
+cannot separate that from zero (p 0.15–0.99). They are watchlist material, not
+orders. RSI(2) and Bollinger %B — the classic mean-reversion pair — lose to SPY
+by 0.15% per trade after costs, which is the whole round trip.
 
 ## WaveTrend [LazyBear] scanner
 

@@ -12376,6 +12376,31 @@ def test_nothing_uploads_before_the_thumbnail_is_measured() -> None:
           "pillow" in wf.lower())
 
 
+def test_indicator_lab_is_causal() -> None:
+    """A backtest that can see the next bar can invent any edge it likes."""
+    sys.path.insert(0, str(ROOT.parent / "ops" / "trading"))
+    import indicator_lab  # noqa: E402
+
+    check("the lab's causality self-test passes", indicator_lab.self_test() == 0)
+
+    # The pass bar is "beats SPY", not "made money": a rule with a positive raw
+    # mean and a negative excess must be refused.
+    def row(excess, p=1e-9):
+        return {"all": {"n": 500, "excess_mean": excess, "excess_ex_top2": excess},
+                "is": {"excess_mean": excess}, "oos": {"excess_mean": excess},
+                "monthly_p": p, "verdict": None}
+
+    payload = {"results": {"flatters itself": row(-0.10),
+                           "beats the benchmark": row(0.40)}}
+    indicator_lab.verdicts(payload)
+    check("a rule that only beats zero fails",
+          payload["results"]["flatters itself"]["verdict"].startswith("FAIL"))
+    check("a rule that beats SPY in both halves passes",
+          payload["results"]["beats the benchmark"]["verdict"] == "PASS")
+    check("costs are charged on both sides", indicator_lab.COST_RATE > 0)
+    check("twenty rules raise the bar", indicator_lab.BONFERRONI <= 0.05 / 20)
+
+
 def test_song_rail_refuses_an_instrumental_take() -> None:
     """Flow can hand back an instrumental, and the rail must not call it a song.
 
@@ -12604,6 +12629,7 @@ def main() -> int:
     test_genres()
     test_catalogue_report_counts_masters()
     test_brief_reads_artifacts()
+    test_indicator_lab_is_causal()
     test_mv_renders_4k()
     test_mv_rail_renders_the_product()
     test_mv_plan_is_data_not_logs()
