@@ -1,7 +1,6 @@
 name: AX PC1 Show BlueStacks (temporary)
 
-on:
-  workflow_dispatch:
+on: [workflow_dispatch]
 
 permissions:
   contents: read
