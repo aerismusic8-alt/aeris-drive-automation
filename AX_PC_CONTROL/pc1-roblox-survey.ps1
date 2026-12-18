@@ -107,8 +107,10 @@ $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeri
 $axPresent = @($axRoots | Where-Object { Test-PathSafe $_ })
 
 # --- PC1: try local winremote with runner env token (temporary) ------------
-$live = [ordered]@{ ok=$false; error=''; envToken=0; envKey=0; health=''; systemInfo=''; screenshotBytes=0; screenshotB64='' }
+$live = [ordered]@{ ok=$false; error=''; envToken=0; envKey=0; keyFileLen=0; keyFileError=''; health=''; systemInfo=''; screenshotBytes=0; screenshotB64='' }
 try {
+  $kf = 'C:\AX-Runtime\winremote\winremote-auth.key'
+  if (Test-PathSafe $kf) { try { $kk=(Get-Content -LiteralPath $kf -Raw).Trim(); if ($kk) { $env:PC1_MCP_TOKEN_2=$kk; $live.keyFileLen=$kk.Length } } catch { $live.keyFileError=$_.Exception.Message } }
   if ($env:PC1_MCP_TOKEN_2) { $live.envToken = $env:PC1_MCP_TOKEN_2.Length }
   if ($env:WINREMOTE_AUTH_KEY) { $live.envKey = $env:WINREMOTE_AUTH_KEY.Length }
   try { $h = Invoke-RestMethod -Uri 'http://127.0.0.1:8090/health' -TimeoutSec 3; $live.health = ($h | ConvertTo-Json -Compress) } catch { $live.health = 'DOWN: ' + $_.Exception.Message }
