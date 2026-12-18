@@ -1,10 +1,10 @@
 {
-  "id": "72da6df424fe",
+  "id": "live-20261218-094242",
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-17T03:21:56Z",
+  "at": "2026-12-18T09:42:46Z",
   "rc": 0,
-  "out": "272\r\n",
+  "out": "LIVE_OK host=DESKTOP-RGK6JKB screen=1600x900 png=C:\\AX-Runtime\\evidence\\pc1-live.png\r\n",
   "err": "",
-  "seconds": 0.65,
-  "cmd": "$p='C:/Users/User/Documents/Arduino/SmartRelayPro/ds18.h'; $d=Split-Path $p; if(!(Test-Path $d)){New-Item -ItemType Directory -Force -Path $d | Out-Null}; $b=[Convert]::FromBase64String('I2lmbmRlZiBEUzE4X0gKI2RlZmluZSBEUzE4X0gKCiNpbmNsdWRlIDxBcmR1aW5vLmg+CgovLyBEUzE4QjIwIG9uIHRoZSBib2FyZCdzIDEtV2lyZSBwb3J0IChKMTcgLyBKMTgpLiBUaGUgYm9hcmQgY2FycmllcyB0aGUgNC43awovLyBwdWxsLXVwIGFscmVhZHksIHNvIHRoZSBzZW5zb3IgcGx1Z3MgaW4gd2l0aCBubyBleHRyYSBwYXJ0cy4KI2RlZmluZSBEUzE4X1BJTiA0Cgpib29sIGRzMThCZWdpbigpOwpib29sIGRzMThSZWFkKGZsb2F0ICZjZWxzaXVzKTsKCiNlbmRpZgo='); $fs=[IO.File]::Open($p,[IO.FileMode]::Create); $fs.Write($b,0,$b.Length); $fs.Close(); (Get-Item $p).Length"
+  "seconds": 10.67,
+  "cmd": "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; $b=[System.Windows.Forms.SystemInformation]::VirtualScreen; $bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height; $g=[System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Left,$b.Top,0,0,$bmp.Size); $dir='C:\\AX-Runtime\\evidence'; New-Item -ItemType Directory -Force -Path $dir | Out-Null; $png=Join-Path $dir 'pc1-live.png'; $bmp.Save($png,[System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $bmp.Dispose(); $os=Get-CimInstance Win32_OperatingSystem; $cs=Get-CimInstance Win32_ComputerSystem; $cpu=Get-CimInstance Win32_Processor | Select-Object -First 1; $gpu=Get-CimInstance Win32_VideoController | Select-Object -First 1; $procs=Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name,CPU,WorkingSet; $summary=[ordered]@{ok=$true; host=$env:COMPUTERNAME; user=$cs.UserName; os=$os.Caption; version=$os.Version; uptime=((Get-Date)-$os.LastBootUpTime).ToString(); cpu=$cpu.Name; cores=$cpu.NumberOfCores; ramGB=[math]::Round($cs.TotalPhysicalMemory/1GB,1); gpu=$gpu.Name; screen=($b.Width.ToString()+'x'+$b.Height.ToString()); processes=$procs}; $summary | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $dir 'pc1-live.json') -Encoding UTF8; Write-Output ('LIVE_OK host='+$env:COMPUTERNAME+' screen='+$b.Width+'x'+$b.Height+' png='+$png)"
 }
