@@ -102,17 +102,22 @@ try { $gitVersion = (& git --version 2>$null) } catch { }
 # --- Interactive session --------------------------------------------------
 $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 
-# --- PC1 worker diagnostics (temporary) ------------------------------------
-$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); python=@(); workerLog=@(); hd=@(); winremote=@() }
+# --- PC1 worker diagnostics / unstick (temporary) --------------------------
+$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); hd=@(); adb=@(); ps=@(); workerLog=''; killed=@() }
 try {
-  $diag.python = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
-    Select-Object ProcessId, CommandLine)
-  $diag.winremote = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
-    Where-Object { $_.CommandLine -match 'winremote' } | Select-Object ProcessId, Name, CommandLine)
   $diag.hd = @(Get-Process -Name 'HD-Player' -ErrorAction SilentlyContinue |
-    Select-Object Id, Responding, CPU, WorkingSet, MainWindowHandle, MainWindowTitle, StartTime)
+    Select-Object Id, Responding, WorkingSet, MainWindowHandle, MainWindowTitle, StartTime)
+  $diag.adb = @(Get-Process -Name 'adb','HD-Adb' -ErrorAction SilentlyContinue |
+    Select-Object Id, Name, Path, StartTime)
+  $diag.ps = @(Get-Process -Name 'powershell' -ErrorAction SilentlyContinue |
+    Select-Object Id, CPU, StartTime, MainWindowTitle)
   $log = 'C:\AX-Runtime\pc1-agent\worker.log'
-  if (Test-PathSafe $log) { $diag.workerLog = @(Get-Content -LiteralPath $log -Tail 30) }
+  if (Test-PathSafe $log) { $diag.workerLog = ((Get-Content -LiteralPath $log -Tail 12) -join "`n") }
+  $adb = @(Get-Process -Name 'adb','HD-Adb' -ErrorAction SilentlyContinue)
+  if ($adb.Count -gt 0) {
+    $diag.killed = @($adb | Select-Object -ExpandProperty Id)
+    $adb | Stop-Process -Force -ErrorAction SilentlyContinue
+  }
 } catch { $diag.error = $_.Exception.Message }
 
 # --- Existing AX workspace on this machine --------------------------------
