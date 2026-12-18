@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-18T09:42:10.197727+00:00",
-  "board_gap_h": 3.55,
+  "checked_at": "2026-12-18T16:17:10.487811+00:00",
+  "board_gap_h": 6.58,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-18T09:41:47Z",
+      "last_at": "2026-12-18T16:16:56Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-18T09:41:47Z"
+      "last_scheduled_at": "2026-12-18T16:16:56Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-18T05:59:51Z",
+      "last_at": "2026-12-18T12:10:52Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-18T05:59:51Z"
+      "last_scheduled_at": "2026-12-18T12:10:52Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,20 +26,20 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-17T23:30:18Z",
-      "last_conclusion": "success",
+      "last_at": "2026-12-18T14:52:42Z",
+      "last_conclusion": "failure",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-17T23:30:18Z"
+      "last_scheduled_at": "2026-12-18T14:52:42Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-17T23:44:58Z",
+      "last_at": "2026-12-18T15:11:16Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-17T23:44:58Z"
+      "last_scheduled_at": "2026-12-18T15:11:16Z"
     },
     "AX Music Repairs": {
       "pending": 0,
@@ -47,9 +47,21 @@
     }
   },
   "red_last_24h": [
-    "AX PC1 Desktop Control @ 2026-12-18T09:23:18Z",
-    "AX Music Daily Release (Actions fallback) @ 2026-12-17T14:59:41Z"
+    "AX Music Daily Release (Actions fallback) @ 2026-12-18T14:52:42Z",
+    ".github/workflows/ax-pc1-show-bluestacks.yml @ 2026-12-18T13:11:10Z",
+    ".github/workflows/ax-pc1-show-bluestacks.yml @ 2026-12-18T13:09:15Z",
+    ".github/workflows/ax-pc1-show-bluestacks.yml @ 2026-12-18T13:06:46Z",
+    ".github/workflows/ax-pc1-show-bluestacks.yml @ 2026-12-18T13:04:36Z",
+    ".github/workflows/ax-pc1-show-bluestacks.yml @ 2026-12-18T13:02:27Z",
+    ".github/workflows/ax-pc1-show-bluestacks.yml @ 2026-12-18T12:59:37Z",
+    ".github/workflows/ax-pc1-show-bluestacks.yml @ 2026-12-18T12:56:08Z",
+    ".github/workflows/ax-pc1-show-bluestacks.yml @ 2026-12-18T12:52:57Z",
+    ".github/workflows/ax-pc1-show-bluestacks.yml @ 2026-12-18T12:52:39Z",
+    ".github/workflows/ax-pc1-show-bluestacks.yml @ 2026-12-18T12:52:09Z",
+    "AX PC1 Desktop Control @ 2026-12-18T09:23:18Z"
   ],
-  "alerts": [],
-  "ok": true
+  "alerts": [
+    "AX Music Daily Release (Actions fallback): latest run failed (2026-12-18T14:52:42Z)"
+  ],
+  "ok": false
 }
