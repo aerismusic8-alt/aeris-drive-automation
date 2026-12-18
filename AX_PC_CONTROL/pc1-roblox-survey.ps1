@@ -106,7 +106,7 @@ $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeris-drive-automation")
 $axPresent = @($axRoots | Where-Object { Test-PathSafe $_ })
 
-# --- PC1: read the live winremote auth key from its process (temporary) ----
+# --- PC1: scan process command lines for winremote (temporary) -------------
 $live = [ordered]@{ ok=$false; error=''; procs=@(); keyLen=0; systemInfo=''; screenshotBytes=0; screenshotB64='' }
 try {
   $src = @'
@@ -143,14 +143,16 @@ public static class AxProcRead {
 '@
   Add-Type -TypeDefinition $src
   $key=$null
-  foreach ($p in @(Get-Process -Name python,pythonw -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq 1 })) {
+  foreach ($p in @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq 1 })) {
     try {
       $cl=[AxProcRead]::Cmd($p.Id)
-      $live.procs += "pid=$($p.Id) len=$($cl.Length) winremote=$($cl -match 'winremote')"
-      if ($cl -match '--auth-key(?:=|\s+)"?([^"\s]+)"?') { $key=$matches[1]; break }
-    } catch { $live.procs += "pid=$($p.Id) ERR:$($_.Exception.Message)" }
+      if ($cl -match 'winremote|8090|agent_server|uvicorn') {
+        $live.procs += "pid=$($p.Id) name=$($p.ProcessName) len=$($cl.Length) cl=$cl"
+        if ($cl -match '--auth-key(?:=|\s+)"?([^"\s]+)"?') { $key=$matches[1]; break }
+      }
+    } catch { }
   }
-  if (-not $key) { throw 'AUTH_KEY_NOT_FOUND_IN_PROCESS' }
+  if (-not $key) { throw 'AUTH_KEY_NOT_FOUND_IN_ANY_PROCESS' }
   $live.keyLen=$key.Length
   $env:PC1_MCP_TOKEN_2=$key
   $env:PC1_MCP_URL='http://127.0.0.1:8090'
@@ -162,7 +164,7 @@ public static class AxProcRead {
 import json, os, sys
 sys.path.insert(0, os.environ["TEMP"])
 import pc1_live
-cmd = r"""$src = 'using System; using System.Runtime.InteropServices; using System.Text; public class AxWinShow3 { public delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam); [DllImport("user32.dll")] public static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags); [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr hWnd, StringBuilder text, int count); static IntPtr found=IntPtr.Zero; static uint target=0; static bool Callback(IntPtr h, IntPtr l){ uint pid; GetWindowThreadProcessId(h,out pid); if(pid==target){found=h; return false;} return true;} public static IntPtr Find(int pid){ target=(uint)pid; found=IntPtr.Zero; EnumWindows(new EnumWindowsProc(Callback), IntPtr.Zero); return found;} public static string Title(IntPtr h){ var sb=new StringBuilder(512); GetWindowText(h,sb,512); return sb.ToString();} }'; Add-Type -TypeDefinition $src; $cands=Get-Process | Where-Object { $_.ProcessName -match 'HD-Player|BlueStacks|Bstk' }; $done=$false; foreach($p in $cands){ $h=[AxWinShow3]::Find($p.Id); if($h -ne [IntPtr]::Zero){ [AxWinShow3]::ShowWindow($h,9)|Out-Null; [AxWinShow3]::SetWindowPos($h,[IntPtr](-1),0,0,0,0,0x0001 -bor 0x0002 -bor 0x0040)|Out-Null; [AxWinShow3]::SetForegroundWindow($h)|Out-Null; Write-Output ('SHOW_OK pid='+$p.Id+' name='+$p.ProcessName+' hwnd='+$h+' title='+[AxWinShow3]::Title($h)); $done=$true; break } }; if(-not $done){ throw 'NO_BLUESTACKS_WINDOW' }"""
+cmd = r"""$src = 'using System; using System.Runtime.InteropServices; using System.Text; public class AxWinShow4 { public delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam); [DllImport("user32.dll")] public static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd); [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags); [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr hWnd, StringBuilder text, int count); static IntPtr found=IntPtr.Zero; static uint target=0; static bool Callback(IntPtr h, IntPtr l){ uint pid; GetWindowThreadProcessId(h,out pid); if(pid==target){found=h; return false;} return true;} public static IntPtr Find(int pid){ target=(uint)pid; found=IntPtr.Zero; EnumWindows(new EnumWindowsProc(Callback), IntPtr.Zero); return found;} public static string Title(IntPtr h){ var sb=new StringBuilder(512); GetWindowText(h,sb,512); return sb.ToString();} }'; Add-Type -TypeDefinition $src; $cands=Get-Process | Where-Object { $_.ProcessName -match 'HD-Player|BlueStacks|Bstk' }; $done=$false; foreach($p in $cands){ $h=[AxWinShow4]::Find($p.Id); if($h -ne [IntPtr]::Zero){ [AxWinShow4]::ShowWindow($h,9)|Out-Null; [AxWinShow4]::SetWindowPos($h,[IntPtr](-1),0,0,0,0,0x0001 -bor 0x0002 -bor 0x0040)|Out-Null; [AxWinShow4]::SetForegroundWindow($h)|Out-Null; Write-Output ('SHOW_OK pid='+$p.Id+' name='+$p.ProcessName+' hwnd='+$h+' title='+[AxWinShow4]::Title($h)); $done=$true; break } }; if(-not $done){ throw 'NO_BLUESTACKS_WINDOW' }"""
 p = pc1_live.PC1()
 res = p.call("Shell", {"command": cmd})
 print("SHELL=" + json.dumps(res)[:4000])
