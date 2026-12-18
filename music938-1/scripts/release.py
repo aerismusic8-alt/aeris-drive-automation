@@ -389,7 +389,19 @@ def mv_files(slug: str) -> list[Path]:
 
 
 def has_mv(slug: str) -> bool:
-    return bool(mv_files(slug))
+    """Does this song already have its long-form video — or is it already out?
+
+    An MV on the release counts, and so does a song with a long-form release
+    row: `yt_no_repeat` refuses a second upload of a song the channel already
+    has, so an MV rendered for it can never be published. On 2026-12-18 the MV
+    lane rendered 17 and 18, both on ch3 since 11-11, and both posts were
+    refused; 29 of the 42 MVs on the release are for songs that were already
+    live, so the lane spent its daily 4K render on output no gate would let out.
+    """
+    if mv_files(slug):
+        return True
+    return any(r.get("slug") == slug and r.get("kind") == "song"
+               for r in (load_state().get("released") or []))
 
 
 def load_state() -> dict:
@@ -614,8 +626,9 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
         # A song with a real music video is labelled as one: the whole reason the
         # MV rail exists is that a viewer scrolls past a still cover, so the title
         # has to say there is something to watch. Everything else keeps the
-        # search-shaped song title.
-        if has_mv(slug):
+        # search-shaped song title. The test is the MV file itself: `has_mv` also
+        # answers "already out", which is not a claim about the picture.
+        if mv_files(slug):
             title = mv_title(title_th, tagline, mood)
             mv_line = "🎬 มิวสิควีดีโอเต็มเพลง — ภาพเคลื่อนไหวตัดตามจังหวะเพลง\n"
         else:
@@ -794,13 +807,18 @@ def _pin_front(todo: list[dict], pins: list[str]) -> list[dict]:
 
 
 def plan(days: int, shorts: bool = False, spread: float = 0,
-         kind: str | None = None, slug: str | None = None) -> list[dict]:
+         kind: str | None = None, slug: str | None = None,
+         ch: str | None = None) -> list[dict]:
     """Pair each built song with its karaoke into a dated release list.
 
     Shorts are discovery, not catalogue: a zero-subscriber channel gets no
     long-form impressions (ห้องเพลงของเรา's own numbers: 382 of 449 lifetime views
     came from Shorts, ~33 from long-form). They are planned first, so the
     audience exists before the watch-hour videos need one.
+
+    `ch` names the channel to plan against: with it, an item whose song the
+    channel already carries is not offered. Without it the plan is the pure
+    ledger view, which is what the tests pin.
     """
     state = merge_ledger(load_state())
     done = {(r["slug"], r["kind"], r.get("variant", "")) for r in state["released"]}
@@ -867,6 +885,31 @@ def plan(days: int, shorts: bool = False, spread: float = 0,
             if i < len(group):
                 items.append(group[i])
     todo = [i for i in items if (i["slug"], i["kind"], i.get("variant", "")) not in done]
+    if ch:
+        # The ledger is not the only record of what the channel has. The MV rail
+        # posts its own renders, and the bank/clip lanes publish song clips, so a
+        # song can be live with no row here. Planning it anyway spends the run on
+        # a download the upload gate then refuses — on 2026-12-18 the batch pulled
+        # the 579 MB MV for song 81, which the MV rail had already posted on 12-17,
+        # and the whole run ended red with nothing shipped. Ask the channel
+        # itself, through the same cached read `yt_no_repeat` uses.
+        try:
+            sys.path.insert(0, str(OPS))
+            import yt_no_repeat  # noqa: PLC0415
+            live = {yt_no_repeat.song_key(r["title"])
+                    for r in yt_no_repeat.uploads(ch)}
+        except Exception as exc:  # noqa: BLE001 — an unreadable channel is not fatal
+            print(f"channel list unavailable ({type(exc).__name__}); planning "
+                  f"from the ledger only", file=sys.stderr)
+            live = set()
+        if live:
+            before = len(todo)
+            todo = [i for i in todo if i["kind"] == "affiliate"
+                    or yt_no_repeat.song_key(
+                        parse_lyrics(i["slug"]).get("TITLE", i["slug"])) not in live]
+            if len(todo) < before:
+                print(f"plan: {before - len(todo)} item(s) are already on {ch} "
+                      f"— not offered", file=sys.stderr)
     if kind:
         # The queue interleaves affiliate cards and Shorts, so without this the
         # long-form clip is several uploads deep. Filtering keeps the cadence
@@ -1163,7 +1206,7 @@ def main() -> int:
     args = ap.parse_args()
 
     todo = plan(args.days, shorts=args.shorts, spread=args.spread, kind=args.kind,
-                slug=args.slug)
+                slug=args.slug, ch=args.ch)
     progress(args.progress_file, f"plan: {len(todo)} pending")
     if args.plan or not args.next:
         if not todo:
