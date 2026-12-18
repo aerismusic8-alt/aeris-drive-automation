@@ -106,12 +106,15 @@ $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeris-drive-automation")
 $axPresent = @($axRoots | Where-Object { Test-PathSafe $_ })
 
-# --- PC1: probe agent-server /api/init (temporary) -------------------------
-$live = [ordered]@{ ok=$false; error=''; get=''; post=''; server='' }
+# --- PC1: test known tokens on agent-server (temporary) --------------------
+$live = [ordered]@{ ok=$false; error=''; pc1=''; win='' }
 try {
-  try { $live.get = (Invoke-WebRequest -Uri 'http://127.0.0.1:8001/api/init' -UseBasicParsing -TimeoutSec 5).Content } catch { $live.get = 'ERR: ' + $_.Exception.Message }
-  try { $live.post = (Invoke-WebRequest -Uri 'http://127.0.0.1:8001/api/init' -Method Post -ContentType 'application/json' -Body '{}' -UseBasicParsing -TimeoutSec 5).Content } catch { $live.post = 'ERR: ' + $_.Exception.Message }
-  try { $live.server = (Invoke-WebRequest -Uri 'http://127.0.0.1:8001/server_info' -UseBasicParsing -TimeoutSec 5).Content } catch { $live.server = 'ERR: ' + $_.Exception.Message }
+  if ($env:PC1_MCP_TOKEN_2) {
+    try { $live.pc1 = (Invoke-WebRequest -Uri 'http://127.0.0.1:8001/api/init' -Method Post -Headers @{'X-Session-API-Key'=$env:PC1_MCP_TOKEN_2} -ContentType 'application/json' -Body '{}' -UseBasicParsing -TimeoutSec 5).Content } catch { $live.pc1='ERR: '+$_.Exception.Message }
+  }
+  if ($env:WINREMOTE_AUTH_KEY) {
+    try { $live.win = (Invoke-WebRequest -Uri 'http://127.0.0.1:8001/api/init' -Method Post -Headers @{'X-Session-API-Key'=$env:WINREMOTE_AUTH_KEY} -ContentType 'application/json' -Body '{}' -UseBasicParsing -TimeoutSec 5).Content } catch { $live.win='ERR: '+$_.Exception.Message }
+  }
 } catch { $live.error=$_.Exception.Message }
 
 $result = [ordered]@{
