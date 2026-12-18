@@ -1,11 +1,11 @@
 {
- "wake": "2026-12-18T06:07:51+00:00",
- "gap": "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con",
+ "wake": "2026-12-18T13:43:16+00:00",
+ "gap": "silence:no-publish",
  "status": "verified",
- "evidence": "music: 44 ledger row(s) with no video_id — a publish/replacement never confirmed (e.g. short-song-h1-01-khon-di-thi-chak-pai)",
+ "evidence": "(recorded by hand)",
  "seen": 1,
  "attempts": 1,
- "acceptance": "re-run the board command that produced the evidence line and show the count changed, or say plainly that it cannot change and why",
+ "acceptance": "re-run whatever produced the evidence and show the new output; a gap does not close on an opinion",
  "rules": [
   "free only — no paid API, no credits",
   "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",

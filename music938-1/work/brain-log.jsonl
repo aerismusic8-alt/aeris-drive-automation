@@ -241,3 +241,6 @@
 {"at": "2026-12-18T06:07:50+00:00", "event": "ordered", "gap": "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con"}
 {"at": "2026-12-18T06:07:51+00:00", "event": "ordered", "gap": "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con"}
 {"at": "2026-12-18T06:08:17+00:00", "event": "started", "gap": "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con", "start_task": "bb0ecfe7ce6849908b0610cf40b95007", "conversation": "5d4c71d92da14f41bc4093652aae0794"}
+{"at": "2026-12-18T13:43:16+00:00", "event": "ordered", "gap": "silence:no-publish"}
+{"at": "2026-12-18T13:43:16+00:00", "event": "ordered", "gap": "silence:no-publish"}
+{"at": "2026-12-18T13:43:49+00:00", "event": "started", "gap": "silence:no-publish", "start_task": "452a94c607774ed5b1b68c27eaae3325", "conversation": "a8685d7d53404a41807449d9f834b5bb"}
