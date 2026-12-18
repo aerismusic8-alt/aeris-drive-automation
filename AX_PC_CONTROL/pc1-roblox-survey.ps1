@@ -106,24 +106,12 @@ $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeris-drive-automation")
 $axPresent = @($axRoots | Where-Object { Test-PathSafe $_ })
 
-# --- PC1: probe agent-server auth and conversations (temporary) ------------
-$live = [ordered]@{ ok=$false; error=''; keyLen=0; keyErr=''; schemes=''; conv='' }
+# --- PC1: probe agent-server /api/init (temporary) -------------------------
+$live = [ordered]@{ ok=$false; error=''; get=''; post=''; server='' }
 try {
-  $kf = 'C:\AX-Runtime\oph\session.key'
-  try { $k=(Get-Content -LiteralPath $kf -Raw).Trim(); $live.keyLen=$k.Length } catch { $live.keyErr=$_.Exception.Message }
-  $o = Invoke-RestMethod -Uri 'http://127.0.0.1:8001/openapi.json' -TimeoutSec 5
-  $live.schemes = ($o.components.securitySchemes | ConvertTo-Json -Depth 4 -Compress)
-  if ($live.keyLen -gt 0) {
-    foreach ($h in @('X-API-Key','Authorization')) {
-      try {
-        $headers = @{}
-        if ($h -eq 'Authorization') { $headers[$h] = 'Bearer ' + $k } else { $headers[$h] = $k }
-        $c = Invoke-RestMethod -Uri 'http://127.0.0.1:8001/api/conversations?limit=5' -Headers $headers -TimeoutSec 5
-        $live.conv = $h + '=' + ($c | ConvertTo-Json -Depth 4 -Compress)
-        break
-      } catch { $live.conv += $h + ':ERR:' + $_.Exception.Message + ';' }
-    }
-  }
+  try { $live.get = (Invoke-WebRequest -Uri 'http://127.0.0.1:8001/api/init' -UseBasicParsing -TimeoutSec 5).Content } catch { $live.get = 'ERR: ' + $_.Exception.Message }
+  try { $live.post = (Invoke-WebRequest -Uri 'http://127.0.0.1:8001/api/init' -Method Post -ContentType 'application/json' -Body '{}' -UseBasicParsing -TimeoutSec 5).Content } catch { $live.post = 'ERR: ' + $_.Exception.Message }
+  try { $live.server = (Invoke-WebRequest -Uri 'http://127.0.0.1:8001/server_info' -UseBasicParsing -TimeoutSec 5).Content } catch { $live.server = 'ERR: ' + $_.Exception.Message }
 } catch { $live.error=$_.Exception.Message }
 
 $result = [ordered]@{
