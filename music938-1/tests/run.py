@@ -11521,6 +11521,31 @@ def test_heartbeat_separates_unrepairable_rows() -> None:
     assert heartbeat._unconfirmed_rows(rows) == ["d", "e"]
 
 
+def test_every_no_id_ledger_row_says_why() -> None:
+    """An empty video id must mean "explicitly resolved", never "we lost track".
+
+    The board raised `44 ledger row(s) with no video_id` on 2026-12-03. Clearing
+    that alert by classifying rows in the reader is only honest while every such
+    row carries its own reason, so this pins the writer's side of the contract
+    against the committed ledger: `release.py` writes an empty id in exactly one
+    place — the ALREADY_PUBLISHED path — and sets `skipped` there. A future
+    writer that appends a row before it has an id would otherwise re-open the
+    same red, or hide a publish that never happened.
+    """
+    import heartbeat  # noqa: PLC0415
+
+    rows = json.loads((ROOT / "work" / "release-state.json").read_text(
+        encoding="utf-8"))["released"]
+    silent = [r.get("variant") or r.get("slug") for r in rows
+              if not r.get("video_id") and not r.get("skipped")
+              and not r.get("retired_at")]
+    check("every row with no video id is marked skipped or retired",
+          not silent, str(silent[:3]))
+    check("so the board counts zero unconfirmed publishes",
+          heartbeat._unconfirmed_rows(rows) == [],
+          str(heartbeat._unconfirmed_rows(rows)[:3]))
+
+
 def test_brief_refuses_a_dark_board() -> None:
     """A board that stopped writing must not read as healthy.
 
@@ -12794,6 +12819,7 @@ def main() -> int:
     test_clip_gate_unavailable_is_not_a_verdict()
     test_self_dev_ledger_needs_evidence_to_reopen()
     test_heartbeat_separates_unrepairable_rows()
+    test_every_no_id_ledger_row_says_why()
     test_brief_refuses_a_dark_board()
     test_fb_page_spends_its_slots_on_video()
     test_paused_lanes_never_ask_k()

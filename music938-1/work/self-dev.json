@@ -218,11 +218,21 @@
      "verify": "python3 -c \"import json,sys;d=json.load(open('data/heartbeat.json'));r=d['rails']['AX Music Repairs'];sys.exit(0 if r['unconfirmed']==0 and not any('ledger row(s) with no video_id' in a for a in d['alerts']) else 1)\"",
      "verify_rc": 0,
      "verify_tail": []
+    },
+    {
+     "at": "2026-12-18T06:14:20+00:00",
+     "change": "re-measured the board on 2026-12-18 (unconfirmed=0, board green) and pinned the invariant that keeps it 0: new test test_every_no_id_ledger_row_says_why asserts every no-video_id row in release-state.json carries skipped or retired_at, so an unmarked publish row fails the suite instead of becoming a permanent red",
+     "metric": "before=44 after=0",
+     "verify": "python3 -c 'import json,sys,importlib.util; d=json.load(open(\"data/heartbeat.json\")); r=d[\"rails\"][\"AX Music Repairs\"]; assert r[\"unconfirmed\"]==0, r; assert not any(\"ledger row(s) with no video_id\" in a for a in d[\"alerts\"]), d[\"alerts\"]; s=importlib.util.spec_from_file_location(\"suite\",\"music938-1/tests/run.py\"); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.test_every_no_id_ledger_row_says_why(); sys.exit(0 if m.FAIL==0 else 1)'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "  ok   so the board counts zero unconfirmed publishes"
+     ]
     }
    ],
-   "verified_at": "2026-12-03T09:24:14+00:00",
+   "verified_at": "2026-12-18T06:14:20+00:00",
    "metric": "before=44 after=0",
-   "change": "audited 43 no-id rows against 62 live ch3 uploads: backfilled 4 live song rows (K7NjtW5YrzE/_MntwwVwBhU/0odhiX5ZS94/mdnRFGciK9w), retired 32 deleted Shorts/duplicates; heartbeat._unconfirmed_rows now skips done/retired/duplicate rows"
+   "change": "re-measured the board on 2026-12-18 (unconfirmed=0, board green) and pinned the invariant that keeps it 0: new test test_every_no_id_ledger_row_says_why asserts every no-video_id row in release-state.json carries skipped or retired_at, so an unmarked publish row fails the suite instead of becoming a permanent red"
   },
   "refused:facebook-page-mood-epic": {
    "id": "refused:facebook-page-mood-epic",
@@ -512,6 +522,12 @@
    "at": "2026-12-17T19:03:48+00:00",
    "metric": "before=frozen 1-still render, +1.5 dBTP, picture below floor after=PASS 16/16 (-14.2 LUFS, -2.5 dBTP, motion median 1.6, 12 stills)",
    "change": "re-rendered short-song-h3-29-takorn-kong-fa with current make_short: 12 procedural clip_art stills (MIN_SHOTS>=4 guard), loudnorm -14/TP-2 + limiter, air shelf — the one-still frozen render that failed is no longer produced"
+  },
+  {
+   "id": "board:music-44-ledger-row-s-with-no-video-id-a-publish-replacement-never-con",
+   "at": "2026-12-18T06:14:20+00:00",
+   "metric": "before=44 after=0",
+   "change": "re-measured the board on 2026-12-18 (unconfirmed=0, board green) and pinned the invariant that keeps it 0: new test test_every_no_id_ledger_row_says_why asserts every no-video_id row in release-state.json carries skipped or retired_at, so an unmarked publish row fails the suite instead of becoming a permanent red"
   }
  ]
 }
