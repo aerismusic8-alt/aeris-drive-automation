@@ -102,44 +102,18 @@ try { $gitVersion = (& git --version 2>$null) } catch { }
 # --- Interactive session --------------------------------------------------
 $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 
-# --- Bring the BlueStacks window forward (one-off, read-only) --------------
-$live = [ordered]@{ ok = $false; error = ''; systemInfo = ''; screenshotBytes = 0; screenshotB64 = '' }
+# --- PC1 worker diagnostics (temporary) ------------------------------------
+$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); python=@(); workerLog=@(); hd=@(); winremote=@() }
 try {
-  $wp = Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
-    Where-Object { $_.CommandLine -match 'winremote' } | Select-Object -First 1
-  if (-not $wp) { throw 'WINREMOTE_PROCESS_NOT_FOUND' }
-  $key = $null
-  if ($wp.CommandLine -match '--auth-key(?:=|\s+)"?([^"\s]+)"?') { $key = $matches[1] }
-  if (-not $key) { throw 'WINREMOTE_KEY_NOT_FOUND' }
-  $env:PC1_MCP_TOKEN_2 = $key
-  $env:PC1_MCP_URL = 'http://127.0.0.1:8090'
-  $sha = if ($env:GITHUB_SHA) { $env:GITHUB_SHA } else { 'main' }
-  $client = Join-Path $env:TEMP 'pc1_live.py'
-  $raw = "https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/$sha/ops/pc1_live.py"
-  Invoke-WebRequest -Uri $raw -OutFile $client -UseBasicParsing -TimeoutSec 60
-  $helper = Join-Path $env:TEMP 'show_blue.py'
-  $code = @'
-import json, os, sys
-sys.path.insert(0, os.environ["TEMP"])
-import pc1_live
-cmd = r"""$src = 'using System; using System.Runtime.InteropServices; public class AxWinShow { [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd); }'; Add-Type -TypeDefinition $src; $p = Get-Process HD-Player -ErrorAction Stop | Select-Object -First 1; $h = $p.MainWindowHandle; [AxWinShow]::ShowWindow($h, 9) | Out-Null; [AxWinShow]::SetForegroundWindow($h) | Out-Null; Write-Output ('SHOW_OK pid=' + $p.Id + ' hwnd=' + $h + ' title=' + $p.MainWindowTitle)"""
-p = pc1_live.PC1()
-res = p.call("Shell", {"command": cmd})
-print("SHELL=" + json.dumps(res)[:3000])
-img = p.call("Snapshot", {"max_width": 1600})
-pc1_live.save_images(img, r"C:\AX-Runtime\evidence\pc1-shown.png")
-print("SHOWN_OK")
-'@
-  Set-Content -LiteralPath $helper -Value $code -Encoding UTF8
-  $live.systemInfo = (& python $helper 2>&1 | Out-String).Trim()
-  $png = 'C:\AX-Runtime\evidence\pc1-shown.png'
-  if (Test-PathSafe $png) {
-    $bytes = [IO.File]::ReadAllBytes($png)
-    $live.screenshotBytes = $bytes.Length
-    $live.screenshotB64 = [Convert]::ToBase64String($bytes)
-    $live.ok = $true
-  } else { throw 'SHOWN_PNG_MISSING' }
-} catch { $live.error = $_.Exception.Message }
+  $diag.python = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
+    Select-Object ProcessId, CommandLine)
+  $diag.winremote = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -match 'winremote' } | Select-Object ProcessId, Name, CommandLine)
+  $diag.hd = @(Get-Process -Name 'HD-Player' -ErrorAction SilentlyContinue |
+    Select-Object Id, Responding, CPU, WorkingSet, MainWindowHandle, MainWindowTitle, StartTime)
+  $log = 'C:\AX-Runtime\pc1-agent\worker.log'
+  if (Test-PathSafe $log) { $diag.workerLog = @(Get-Content -LiteralPath $log -Tail 30) }
+} catch { $diag.error = $_.Exception.Message }
 
 # --- Existing AX workspace on this machine --------------------------------
 $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeris-drive-automation")
@@ -179,7 +153,7 @@ $result = [ordered]@{
   tools = $tools
   gitVersion = $gitVersion
   axRootsPresent = $axPresent
-  live = $live
+  diag = $diag
 }
 
 $json = $result | ConvertTo-Json -Depth 6
