@@ -261,11 +261,21 @@
      "verify": "python3 ops/watchdog.py >/dev/null 2>&1; python3 -c \"import json,sys;d=json.load(open(\\\"music938-1/work/watchdog.json\\\"));sys.exit(0 if not any(f[\\\"key\\\"]==\\\"silence:no-publish\\\" for f in d[\\\"findings\\\"]) else 1)\"",
      "verify_rc": 0,
      "verify_tail": []
+    },
+    {
+     "at": "2026-12-18T13:46:00+00:00",
+     "change": "re-ran the gap's proof on 2026-12-18 and it held (live ch3 newest 2026-12-17T17:08:07Z, 20.6h < 26h, watchdog green), then found the fallback could still raise a false HIGH: with the live read unavailable, a reading older than STALE_READING_HOURS whose newest publish was already >26h before that reading produced silence:no-publish as well as silence:stale-reading, so a publish after the reading was invisible and the alert claimed current silence. _silence_from_snapshot now treats a stale reading as a blind spot only; the fresh-reading path still raises the HIGH. The regression test gained the fixture that exercises the guard (its old fixture was silent-free by arithmetic and proved nothing); 8/8 checks, and the new check fails on the pre-fix code",
+     "metric": "before=1-false-HIGH-from-a-30h-old-reading after=0-silence-claims-from-stale-readings, real-silence-HIGH-still-raised, live-read-20.6h",
+     "verify": "python3 -c 'import importlib.util,json,tempfile;from pathlib import Path;from datetime import datetime,timedelta,timezone;s=importlib.util.spec_from_file_location(\"w\",\"ops/watchdog.py\");w=importlib.util.module_from_spec(s);s.loader.exec_module(w);t=Path(tempfile.mkdtemp());w.HOLD=t/\"H\";w.SNAPSHOT=t/\"s.json\";f=lambda h:(datetime.now(timezone.utc)-timedelta(hours=h)).isoformat();w.newest_live_upload=lambda:(None,\"no creds\");w.SNAPSHOT.write_text(json.dumps({\"at\":f(30),\"videos\":{\"v\":{\"published\":f(58)}}}));g=w.check_silence();assert not any(x[\"key\"]==\"silence:no-publish\" for x in g),g;w.SNAPSHOT.write_text(json.dumps({\"at\":f(2),\"videos\":{\"v\":{\"published\":f(30)}}}));g=w.check_silence();assert any(x[\"key\"]==\"silence:no-publish\" for x in g),g;print(\"stale reading: no claim; fresh reading: real silence still pages\")'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "stale reading: no claim; fresh reading: real silence still pages"
+     ]
     }
    ],
-   "verified_at": "2026-12-03T18:56:19+00:00",
-   "metric": "before=29h-silent-false-alarm after=0-silence-findings newest=2026-12-03T12:59:46Z",
-   "change": "the hourly silence check now reads the live ch3 uploads (3 quota units) instead of judging a 3x/day market snapshot against now(); the snapshot fallback measures from its own capture time and reports an old reading as a MED blind spot"
+   "verified_at": "2026-12-18T13:46:00+00:00",
+   "metric": "before=1-false-HIGH-from-a-30h-old-reading after=0-silence-claims-from-stale-readings, real-silence-HIGH-still-raised, live-read-20.6h",
+   "change": "re-ran the gap's proof on 2026-12-18 and it held (live ch3 newest 2026-12-17T17:08:07Z, 20.6h < 26h, watchdog green), then found the fallback could still raise a false HIGH: with the live read unavailable, a reading older than STALE_READING_HOURS whose newest publish was already >26h before that reading produced silence:no-publish as well as silence:stale-reading, so a publish after the reading was invisible and the alert claimed current silence. _silence_from_snapshot now treats a stale reading as a blind spot only; the fresh-reading path still raises the HIGH. The regression test gained the fixture that exercises the guard (its old fixture was silent-free by arithmetic and proved nothing); 8/8 checks, and the new check fails on the pre-fix code"
   },
   "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)": {
    "id": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
@@ -528,6 +538,12 @@
    "at": "2026-12-18T06:14:20+00:00",
    "metric": "before=44 after=0",
    "change": "re-measured the board on 2026-12-18 (unconfirmed=0, board green) and pinned the invariant that keeps it 0: new test test_every_no_id_ledger_row_says_why asserts every no-video_id row in release-state.json carries skipped or retired_at, so an unmarked publish row fails the suite instead of becoming a permanent red"
+  },
+  {
+   "id": "silence:no-publish",
+   "at": "2026-12-18T13:46:00+00:00",
+   "metric": "before=1-false-HIGH-from-a-30h-old-reading after=0-silence-claims-from-stale-readings, real-silence-HIGH-still-raised, live-read-20.6h",
+   "change": "re-ran the gap's proof on 2026-12-18 and it held (live ch3 newest 2026-12-17T17:08:07Z, 20.6h < 26h, watchdog green), then found the fallback could still raise a false HIGH: with the live read unavailable, a reading older than STALE_READING_HOURS whose newest publish was already >26h before that reading produced silence:no-publish as well as silence:stale-reading, so a publish after the reading was invisible and the alert claimed current silence. _silence_from_snapshot now treats a stale reading as a blind spot only; the fresh-reading path still raises the HIGH. The regression test gained the fixture that exercises the guard (its old fixture was silent-free by arithmetic and proved nothing); 8/8 checks, and the new check fails on the pre-fix code"
   }
  ]
 }

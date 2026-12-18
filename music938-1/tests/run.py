@@ -11787,6 +11787,17 @@ def test_watchdog_silence_reads_a_current_reading() -> None:
     check("an old reading is not turned into a silence claim",
           not any(f["key"] == "silence:no-publish" for f in got))
 
+    # The fixture above is silent-free by arithmetic (age 1h), so it cannot
+    # exercise the guard. This one is silent at reading time AND stale: a
+    # publish after the reading would be invisible, so the HIGH would be a
+    # false claim about now.
+    snap(taken_hours_ago=30, newest_hours_before_taken=28)
+    got = wd.check_silence()
+    check("a stale reading is still a blind spot",
+          any(f["key"] == "silence:stale-reading" for f in got))
+    check("a stale reading cannot claim silence",
+          not any(f["key"] == "silence:no-publish" for f in got))
+
 
 def test_fill_playlists() -> None:
     """Playlists must cover every video and stay idempotent.
