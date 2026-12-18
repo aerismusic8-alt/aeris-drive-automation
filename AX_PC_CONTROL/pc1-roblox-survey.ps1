@@ -106,11 +106,16 @@ $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeris-drive-automation")
 $axPresent = @($axRoots | Where-Object { Test-PathSafe $_ })
 
-# --- PC1: probe local OpenHands agent-server (temporary) -------------------
-$live = [ordered]@{ ok=$false; error=''; health=''; routes=@(); openapi='' }
+# --- PC1: probe agent-server conversations API (temporary) -----------------
+$live = [ordered]@{ ok=$false; error=''; health=''; conv=''; convSchema=''; bashSchema='' }
 try {
   $live.health = (Invoke-RestMethod -Uri 'http://127.0.0.1:8001/health' -TimeoutSec 3 | ConvertTo-Json -Compress)
-  try { $o = Invoke-RestMethod -Uri 'http://127.0.0.1:8001/openapi.json' -TimeoutSec 5; $live.openapi='ok'; $live.routes=@($o.paths.PSObject.Properties.Name | Select-Object -First 60) } catch { $live.openapi='ERR: '+$_.Exception.Message }
+  try { $c = Invoke-RestMethod -Uri 'http://127.0.0.1:8001/api/conversations?limit=5' -TimeoutSec 5; $live.conv = ($c | ConvertTo-Json -Depth 4 -Compress) } catch { $live.conv = 'ERR: ' + $_.Exception.Message }
+  $o = Invoke-RestMethod -Uri 'http://127.0.0.1:8001/openapi.json' -TimeoutSec 5
+  $p1 = $o.paths.PSObject.Properties['/api/conversations'].Value
+  $p2 = $o.paths.PSObject.Properties['/api/conversations/{runtime_conversation_id}/bash/execute_bash_command'].Value
+  $live.convSchema = ($p1.post | ConvertTo-Json -Depth 8 -Compress)
+  $live.bashSchema = ($p2.post | ConvertTo-Json -Depth 8 -Compress)
 } catch { $live.error=$_.Exception.Message }
 
 $result = [ordered]@{
