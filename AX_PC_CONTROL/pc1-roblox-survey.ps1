@@ -102,15 +102,15 @@ try { $gitVersion = (& git --version 2>$null) } catch { }
 # --- Interactive session --------------------------------------------------
 $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 
-# --- PC1 unstick: kill the stuck session-1 PowerShell child (temporary) ----
-$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); ps=@(); killed=@() }
+# --- PC1 try to restart the user worker (temporary) ------------------------
+$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); runs=@(); tasks=@() }
 try {
-  $ps = @(Get-Process -Name 'powershell' -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq 1 })
-  $diag.ps = @($ps | Select-Object Id, SessionId, StartTime, MainWindowTitle)
-  if ($ps.Count -gt 0) {
-    $diag.killed = @($ps | Select-Object -ExpandProperty Id)
-    $ps | Stop-Process -Force -ErrorAction SilentlyContinue
+  foreach ($t in @('AX-PC1-Agent','AX-PC1-Watchdog','AX-PC1-Worker-SYS')) {
+    $o = (& schtasks.exe /Run /TN $t 2>&1 | Out-String).Trim()
+    $diag.runs += [ordered]@{ task=$t; output=$o }
   }
+  Start-Sleep -Seconds 5
+  $diag.tasks = @(schtasks.exe /Query /FO CSV /NH 2>&1 | Select-String 'AX-PC1' | ForEach-Object { $_.Line })
 } catch { $diag.error = $_.Exception.Message }
 
 # --- Existing AX workspace on this machine --------------------------------
