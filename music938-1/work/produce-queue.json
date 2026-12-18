@@ -780,6 +780,14 @@
       "mood": "epic",
       "result": "no-lyric",
       "needs": "lyrics/inbox/mueang-mai-khoei-lap.txt"
+    },
+    {
+      "slug": "82-mueang-mai-khoei-lap",
+      "title": "ชีวิตเลือกเอง",
+      "genre": "rap",
+      "mood": "epic",
+      "result": "no-lyric",
+      "needs": "lyrics/inbox/mueang-mai-khoei-lap.txt"
     }
   ],
   "total_made": 22
