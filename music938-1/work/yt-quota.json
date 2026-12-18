@@ -658,16 +658,21 @@
    "updated": "2026-12-16T05:26:03+00:00"
   },
   "2026-12-18": {
-   "units": 50,
+   "units": 100,
    "calls": {
-    "channels.update": 1
+    "channels.update": 2
    },
-   "updated": "2026-12-18T14:13:53+00:00",
+   "updated": "2026-12-18T14:53:49+00:00",
    "reserves": [
     {
      "purpose": "release 1 item(s)",
      "units": 100,
      "at": "2026-12-18T14:13:53+00:00"
+    },
+    {
+     "purpose": "release 1 item(s)",
+     "units": 100,
+     "at": "2026-12-18T14:53:49+00:00"
     }
    ]
   }
