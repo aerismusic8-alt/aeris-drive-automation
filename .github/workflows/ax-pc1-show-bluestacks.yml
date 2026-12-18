@@ -1,0 +1,59 @@
+name: AX PC1 Show BlueStacks (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ax-pc1-show-bluestacks
+  cancel-in-progress: true
+
+jobs:
+  show:
+    runs-on: self-hosted
+    timeout-minutes: 10
+    steps:
+      - name: Verify PC1
+        shell: powershell
+        run: |
+          if ($env:COMPUTERNAME -ne 'DESKTOP-RGK6JKB') { throw "EXPECTED_PC1:$env:COMPUTERNAME" }
+          Write-Host "PC1=VERIFIED"
+
+      - name: Show BlueStacks and capture
+        shell: powershell
+        env:
+          PC1_MCP_TOKEN_2: ${{ secrets.PC1_MCP_TOKEN_2 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PC1_MCP_URL = 'http://127.0.0.1:8090'
+          $client = Join-Path $env:TEMP 'pc1_live.py'
+          $url = "https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/$env:GITHUB_SHA/ops/pc1_live.py"
+          Invoke-WebRequest -Uri $url -OutFile $client -UseBasicParsing -TimeoutSec 60
+          $helper = Join-Path $env:TEMP 'show_blue.py'
+          $code = @'
+import json, os, sys
+sys.path.insert(0, os.environ["TEMP"])
+import pc1_live
+cmd = r"""$src = 'using System; using System.Runtime.InteropServices; using System.Text; public class AxWinShow { public delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam); [DllImport("user32.dll")] public static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd); [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr hWnd, StringBuilder text, int count); static IntPtr found = IntPtr.Zero; static uint target = 0; static bool Callback(IntPtr h, IntPtr l) { uint pid; GetWindowThreadProcessId(h, out pid); if (pid == target) { found = h; return false; } return true; } public static IntPtr Find(int pid) { target = (uint)pid; found = IntPtr.Zero; EnumWindows(new EnumWindowsProc(Callback), IntPtr.Zero); return found; } public static string Title(IntPtr h) { var sb = new StringBuilder(512); GetWindowText(h, sb, 512); return sb.ToString(); } }'; Add-Type -TypeDefinition $src; $cands = Get-Process | Where-Object { $_.ProcessName -match 'HD-Player|BlueStacks|Bstk' }; $done = $false; foreach ($p in $cands) { $h = [AxWinShow]::Find($p.Id); if ($h -ne [IntPtr]::Zero) { [AxWinShow]::ShowWindow($h, 9) | Out-Null; [AxWinShow]::SetForegroundWindow($h) | Out-Null; Write-Output ('SHOW_OK pid=' + $p.Id + ' name=' + $p.ProcessName + ' hwnd=' + $h + ' title=' + [AxWinShow]::Title($h)); $done = $true; break } }; if (-not $done) { throw 'NO_BLUESTACKS_WINDOW' }"""
+p = pc1_live.PC1()
+res = p.call("Shell", {"command": cmd})
+print("SHELL=" + json.dumps(res)[:4000])
+img = p.call("Snapshot", {"max_width": 1600})
+pc1_live.save_images(img, r"C:\AX-Runtime\evidence\pc1-shown.png")
+print("SHOWN_OK")
+'@
+          Set-Content -LiteralPath $helper -Value $code -Encoding UTF8
+          & python $helper
+          if ($LASTEXITCODE -ne 0) { throw "SHOW_EXIT:$LASTEXITCODE" }
+          $png = 'C:\AX-Runtime\evidence\pc1-shown.png'
+          if (!(Test-Path -LiteralPath $png)) { throw "PNG_MISSING:$png" }
+          Write-Host "PNG=$png size=$((Get-Item $png).Length)"
+
+      - name: Upload screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: pc1-shown
+          path: C:\AX-Runtime\evidence\pc1-shown.png
+          if-no-files-found: error
