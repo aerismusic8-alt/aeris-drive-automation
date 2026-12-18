@@ -113,9 +113,9 @@ $live = [ordered]@{
   screenshotB64 = ''
 }
 try {
-  $keyFile = 'C:\AX-Runtime\winremote\winremote-auth.key'
-  if (-not (Test-PathSafe $keyFile)) { throw "MCP_KEY_MISSING:$keyFile" }
-  $env:PC1_MCP_TOKEN_2 = (Get-Content -LiteralPath $keyFile -Raw).Trim()
+  # Loopback calls do not need the server's remote auth key. Use a dummy value
+  # because pc1_live.py only requires the env var to be present.
+  $env:PC1_MCP_TOKEN_2 = 'loopback'
   $env:PC1_MCP_URL = 'http://127.0.0.1:8090'
   try {
     $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8090/health' -TimeoutSec 3
