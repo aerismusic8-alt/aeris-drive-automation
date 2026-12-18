@@ -113,30 +113,20 @@ $live = [ordered]@{
   screenshotB64 = ''
 }
 try {
-  # Use the worker's own rendezvous config. The worker runs as the interactive
-  # user and can reach winremote; this runner only needs to enqueue the job.
-  $cfgPath = 'C:\AX-Runtime\pc1-agent\config.json'
-  if (-not (Test-PathSafe $cfgPath)) { throw "WORKER_CONFIG_MISSING:$cfgPath" }
-  $cfg = Get-Content -LiteralPath $cfgPath -Raw | ConvertFrom-Json
-  if (-not $cfg.rendezvous -or -not $cfg.token) { throw 'WORKER_CONFIG_INCOMPLETE' }
-  $env:AX_RENDEZVOUS = [string]$cfg.rendezvous
-  $env:AX_TOKEN = [string]$cfg.token
-  $sha = if ($env:GITHUB_SHA) { $env:GITHUB_SHA } else { 'main' }
-  $client = Join-Path $env:TEMP 'ax-ctl.py'
-  $raw = "https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/$sha/ops/pc1/ax-ctl.py"
-  Invoke-WebRequest -Uri $raw -OutFile $client -UseBasicParsing -TimeoutSec 60
-  $outDir = Join-Path $env:TEMP 'pc1-live'
-  New-Item -ItemType Directory -Path $outDir -Force | Out-Null
-  $live.systemInfo = (& python $client call GetSystemInfo --save-images (Join-Path $outDir 'system') 2>&1 | Out-String).Trim()
-  $shotDir = Join-Path $outDir 'shot'
-  & python $client call Snapshot --args '{"max_width":1280}' --save-images $shotDir 2>&1 | Out-String | Write-Host
-  $shotPath = Get-ChildItem -LiteralPath $shotDir -Filter '*.png' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
-  if ($shotPath -and (Test-PathSafe $shotPath)) {
-    $bytes = [IO.File]::ReadAllBytes($shotPath)
+  # The PC1 worker writes these into the shared evidence directory; this
+  # runner only reads them, so it never needs the worker's protected config.
+  $dir = 'C:\AX-Runtime\evidence'
+  $metaPath = Join-Path $dir 'pc1-live.json'
+  $pngPath = Join-Path $dir 'pc1-live.png'
+  if (-not (Test-PathSafe $metaPath)) { throw "PC1_LIVE_META_MISSING:$metaPath" }
+  $meta = Get-Content -LiteralPath $metaPath -Raw | ConvertFrom-Json
+  $live.ok = [bool]$meta.ok
+  $live.systemInfo = ($meta | ConvertTo-Json -Depth 5 -Compress)
+  if (Test-PathSafe $pngPath) {
+    $bytes = [IO.File]::ReadAllBytes($pngPath)
     $live.screenshotBytes = $bytes.Length
     $live.screenshotB64 = [Convert]::ToBase64String($bytes)
-    $live.ok = $true
-  } else { throw 'SCREENSHOT_MISSING' }
+  } else { throw "PC1_LIVE_PNG_MISSING:$pngPath" }
 
 } catch {
   $live.error = $_.Exception.Message
