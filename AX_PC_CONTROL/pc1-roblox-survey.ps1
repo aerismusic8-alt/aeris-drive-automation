@@ -102,21 +102,14 @@ try { $gitVersion = (& git --version 2>$null) } catch { }
 # --- Interactive session --------------------------------------------------
 $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 
-# --- PC1 session diagnostics / unstick adb (temporary) ---------------------
-$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); hd=@(); py=@(); ps=@(); adb=@(); killed=@() }
+# --- PC1 unstick: kill the stuck session-1 PowerShell child (temporary) ----
+$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); ps=@(); killed=@() }
 try {
-  $diag.hd = @(Get-Process -Name 'HD-Player' -ErrorAction SilentlyContinue |
-    Select-Object Id, SessionId, Responding, WorkingSet, MainWindowHandle, MainWindowTitle)
-  $diag.py = @(Get-Process -Name 'python' -ErrorAction SilentlyContinue |
-    Select-Object Id, SessionId, CPU, StartTime, MainWindowTitle)
-  $diag.ps = @(Get-Process -Name 'powershell' -ErrorAction SilentlyContinue |
-    Select-Object Id, SessionId, CPU, StartTime, MainWindowTitle)
-  $diag.adb = @(Get-Process -Name 'adb','HD-Adb' -ErrorAction SilentlyContinue |
-    Select-Object Id, SessionId, Name, StartTime)
-  $adb = @(Get-Process -Name 'adb','HD-Adb' -ErrorAction SilentlyContinue)
-  if ($adb.Count -gt 0) {
-    $diag.killed = @($adb | Select-Object -ExpandProperty Id)
-    $adb | Stop-Process -Force -ErrorAction SilentlyContinue
+  $ps = @(Get-Process -Name 'powershell' -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -eq 1 })
+  $diag.ps = @($ps | Select-Object Id, SessionId, StartTime, MainWindowTitle)
+  if ($ps.Count -gt 0) {
+    $diag.killed = @($ps | Select-Object -ExpandProperty Id)
+    $ps | Stop-Process -Force -ErrorAction SilentlyContinue
   }
 } catch { $diag.error = $_.Exception.Message }
 
