@@ -113,31 +113,31 @@ $live = [ordered]@{
   screenshotB64 = ''
 }
 try {
-  # Loopback calls do not need the server's remote auth key. Use a dummy value
-  # because pc1_live.py only requires the env var to be present.
-  $env:PC1_MCP_TOKEN_2 = 'loopback'
-  $env:PC1_MCP_URL = 'http://127.0.0.1:8090'
-  try {
-    $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8090/health' -TimeoutSec 3
-  } catch {
-    $task = Get-ScheduledTask -TaskName 'AERIS-PC1-WINREMOTE-MCP' -ErrorAction SilentlyContinue
-    if ($task) { Start-ScheduledTask -TaskName 'AERIS-PC1-WINREMOTE-MCP'; Start-Sleep -Seconds 5 }
-  }
-  $client = Join-Path $env:TEMP 'pc1_live.py'
+  # Use the worker's own rendezvous config. The worker runs as the interactive
+  # user and can reach winremote; this runner only needs to enqueue the job.
+  $cfgPath = 'C:\AX-Runtime\pc1-agent\config.json'
+  if (-not (Test-PathSafe $cfgPath)) { throw "WORKER_CONFIG_MISSING:$cfgPath" }
+  $cfg = Get-Content -LiteralPath $cfgPath -Raw | ConvertFrom-Json
+  if (-not $cfg.rendezvous -or -not $cfg.token) { throw 'WORKER_CONFIG_INCOMPLETE' }
+  $env:AX_RENDEZVOUS = [string]$cfg.rendezvous
+  $env:AX_TOKEN = [string]$cfg.token
   $sha = if ($env:GITHUB_SHA) { $env:GITHUB_SHA } else { 'main' }
-  $raw = "https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/$sha/ops/pc1_live.py"
+  $client = Join-Path $env:TEMP 'ax-ctl.py'
+  $raw = "https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/$sha/ops/pc1/ax-ctl.py"
   Invoke-WebRequest -Uri $raw -OutFile $client -UseBasicParsing -TimeoutSec 60
   $outDir = Join-Path $env:TEMP 'pc1-live'
   New-Item -ItemType Directory -Path $outDir -Force | Out-Null
-  $live.systemInfo = (& python $client call GetSystemInfo '{}' --save (Join-Path $outDir 'system.png') 2>&1 | Out-String).Trim()
-  $shotPath = Join-Path $outDir 'screen.png'
-  & python $client shot $shotPath 2>&1 | Out-String | Write-Host
-  if (Test-PathSafe $shotPath) {
+  $live.systemInfo = (& python $client call GetSystemInfo --save-images (Join-Path $outDir 'system') 2>&1 | Out-String).Trim()
+  $shotDir = Join-Path $outDir 'shot'
+  & python $client call Snapshot --args '{"max_width":1280}' --save-images $shotDir 2>&1 | Out-String | Write-Host
+  $shotPath = Get-ChildItem -LiteralPath $shotDir -Filter '*.png' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+  if ($shotPath -and (Test-PathSafe $shotPath)) {
     $bytes = [IO.File]::ReadAllBytes($shotPath)
     $live.screenshotBytes = $bytes.Length
     $live.screenshotB64 = [Convert]::ToBase64String($bytes)
     $live.ok = $true
   } else { throw 'SCREENSHOT_MISSING' }
+
 } catch {
   $live.error = $_.Exception.Message
 }
