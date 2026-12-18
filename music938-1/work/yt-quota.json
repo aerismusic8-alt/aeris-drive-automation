@@ -657,43 +657,17 @@
    ],
    "updated": "2026-12-16T05:26:03+00:00"
   },
-  "2026-12-16": {
-   "units": 300,
+  "2026-12-18": {
+   "units": 50,
    "calls": {
-    "channels.update": 2,
-    "videos.update": 4
+    "channels.update": 1
    },
-   "updated": "2026-12-17T01:23:09+00:00",
+   "updated": "2026-12-18T14:13:53+00:00",
    "reserves": [
-    {
-     "purpose": "release 2 item(s)",
-     "units": 200,
-     "at": "2026-12-16T18:50:41+00:00"
-    },
-    {
-     "purpose": "release 2 item(s)",
-     "units": 200,
-     "at": "2026-12-17T01:23:09+00:00"
-    }
-   ]
-  },
-  "2026-12-17": {
-   "units": 150,
-   "calls": {
-    "channels.update": 2,
-    "videos.update": 1
-   },
-   "updated": "2026-12-17T23:31:26+00:00",
-   "reserves": [
-    {
-     "purpose": "release 2 item(s)",
-     "units": 200,
-     "at": "2026-12-17T15:00:41+00:00"
-    },
     {
      "purpose": "release 1 item(s)",
      "units": 100,
-     "at": "2026-12-17T23:31:26+00:00"
+     "at": "2026-12-18T14:13:53+00:00"
     }
    ]
   }
