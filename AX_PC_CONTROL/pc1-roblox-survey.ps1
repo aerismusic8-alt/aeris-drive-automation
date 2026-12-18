@@ -140,6 +140,7 @@ $result = [ordered]@{
   tools = $tools
   gitVersion = $gitVersion
   axRootsPresent = $axPresent
+  live = $live
 }
 
 $json = $result | ConvertTo-Json -Depth 6
@@ -164,4 +165,35 @@ foreach ($k in $tools.Keys) {
   Write-Host ("TOOL_{0}={1}" -f $k.ToUpper(), $(if ($tools[$k]) { 'PRESENT' } else { 'MISSING' }))
 }
 Write-Host "AX_ROOTS=$($axPresent -join ',')"
-Write-Host "SURVEY=COMPLETE"
+Write-Host "SURVEY=COMPLETE"# --- PC1: try local winremote with runner env token (temporary) ------------
+$live = [ordered]@{ ok=$false; error=''; envToken=0; envKey=0; health=''; systemInfo=''; screenshotBytes=0; screenshotB64='' }
+try {
+  if ($env:PC1_MCP_TOKEN_2) { $live.envToken = $env:PC1_MCP_TOKEN_2.Length }
+  if ($env:WINREMOTE_AUTH_KEY) { $live.envKey = $env:WINREMOTE_AUTH_KEY.Length }
+  try { $h = Invoke-RestMethod -Uri 'http://127.0.0.1:8090/health' -TimeoutSec 3; $live.health = ($h | ConvertTo-Json -Compress) } catch { $live.health = 'DOWN: ' + $_.Exception.Message }
+  if (-not $env:PC1_MCP_TOKEN_2 -and $env:WINREMOTE_AUTH_KEY) { $env:PC1_MCP_TOKEN_2 = $env:WINREMOTE_AUTH_KEY }
+  if (-not $env:PC1_MCP_TOKEN_2) { throw 'NO_PC1_TOKEN_IN_RUNNER_ENV' }
+  $env:PC1_MCP_URL = 'http://127.0.0.1:8090'
+  $sha = if ($env:GITHUB_SHA) { $env:GITHUB_SHA } else { 'main' }
+  $client = Join-Path $env:TEMP 'pc1_live.py'
+  Invoke-WebRequest -Uri "https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/$sha/ops/pc1_live.py" -OutFile $client -UseBasicParsing -TimeoutSec 60
+  $helper = Join-Path $env:TEMP 'show_blue.py'
+  $code = @'
+import json, os, sys
+sys.path.insert(0, os.environ["TEMP"])
+import pc1_live
+cmd = r"""$src = 'using System; using System.Runtime.InteropServices; public class AxWinShow { [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd); }'; Add-Type -TypeDefinition $src; $p = Get-Process HD-Player -ErrorAction Stop | Select-Object -First 1; $h = $p.MainWindowHandle; [AxWinShow]::ShowWindow($h, 9) | Out-Null; [AxWinShow]::SetForegroundWindow($h) | Out-Null; Write-Output ('SHOW_OK pid=' + $p.Id + ' hwnd=' + $h + ' title=' + $p.MainWindowTitle)"""
+p = pc1_live.PC1()
+res = p.call("Shell", {"command": cmd})
+print("SHELL=" + json.dumps(res)[:3000])
+img = p.call("Snapshot", {"max_width": 1600})
+pc1_live.save_images(img, r"C:\AX-Runtime\evidence\pc1-shown.png")
+print("SHOWN_OK")
+'@
+  Set-Content -LiteralPath $helper -Value $code -Encoding UTF8
+  $live.systemInfo = (& python $helper 2>&1 | Out-String).Trim()
+  $png = 'C:\AX-Runtime\evidence\pc1-shown.png'
+  if (Test-PathSafe $png) { $bytes=[IO.File]::ReadAllBytes($png); $live.screenshotBytes=$bytes.Length; $live.screenshotB64=[Convert]::ToBase64String($bytes); $live.ok=$true } else { throw 'SHOWN_PNG_MISSING' }
+} catch { $live.error = $_.Exception.Message }
+
+
