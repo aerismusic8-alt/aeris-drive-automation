@@ -757,5 +757,30 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-06-doen-khon-diao-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "06-doen-khon-diao#h1 is already on youtube, facebook, tiktok (เดินคนเดียว | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "06-doen-khon-diao#h1 is already on youtube, facebook, tiktok (เดินคนเดียว | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-61-yang-kep-thoe-wai-bangkok-night.mp4": {
+    "youtube": {
+      "ok": true,
+      "already": true,
+      "detail": "already on the channel"
+    },
+    "facebook": {
+      "ok": true,
+      "id": "2493492257847294"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
   }
 }
