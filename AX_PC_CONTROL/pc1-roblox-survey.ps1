@@ -102,36 +102,6 @@ try { $gitVersion = (& git --version 2>$null) } catch { }
 # --- Interactive session --------------------------------------------------
 $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 
-# --- Live desktop evidence (read-only) ------------------------------------
-# The self-hosted runner can reach winremote on loopback. Use the stdlib client
-# so this does not depend on pydantic/mcp, which Application Control blocks.
-$live = [ordered]@{
-  ok = $false
-  error = ''
-  systemInfo = ''
-  screenshotBytes = 0
-  screenshotB64 = ''
-}
-try {
-  # The PC1 worker writes these into the shared evidence directory; this
-  # runner only reads them, so it never needs the worker's protected config.
-  $dir = 'C:\AX-Runtime\evidence'
-  $metaPath = Join-Path $dir 'pc1-live.json'
-  $pngPath = Join-Path $dir 'pc1-live.png'
-  if (-not (Test-PathSafe $metaPath)) { throw "PC1_LIVE_META_MISSING:$metaPath" }
-  $meta = Get-Content -LiteralPath $metaPath -Raw | ConvertFrom-Json
-  $live.ok = [bool]$meta.ok
-  $live.systemInfo = ($meta | ConvertTo-Json -Depth 5 -Compress)
-  if (Test-PathSafe $pngPath) {
-    $bytes = [IO.File]::ReadAllBytes($pngPath)
-    $live.screenshotBytes = $bytes.Length
-    $live.screenshotB64 = [Convert]::ToBase64String($bytes)
-  } else { throw "PC1_LIVE_PNG_MISSING:$pngPath" }
-
-} catch {
-  $live.error = $_.Exception.Message
-}
-
 # --- Existing AX workspace on this machine --------------------------------
 $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeris-drive-automation")
 $axPresent = @($axRoots | Where-Object { Test-PathSafe $_ })
@@ -170,7 +140,6 @@ $result = [ordered]@{
   tools = $tools
   gitVersion = $gitVersion
   axRootsPresent = $axPresent
-  live = $live
 }
 
 $json = $result | ConvertTo-Json -Depth 6
