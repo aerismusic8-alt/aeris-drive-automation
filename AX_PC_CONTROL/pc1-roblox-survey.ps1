@@ -107,7 +107,7 @@ $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeri
 $axPresent = @($axRoots | Where-Object { Test-PathSafe $_ })
 
 # --- PC1: read keys from the listening processes' environments (temporary) -
-$live = [ordered]@{ ok=$false; error=''; ports=@(); keys=@(); systemInfo=''; screenshotBytes=0; screenshotB64='' }
+$live = [ordered]@{ ok=$false; error=''; ports=@(); keys=@(); cmd=''; envLen=0; envNames=@(); systemInfo=''; screenshotBytes=0; screenshotB64='' }
 try {
   $src = @'
 using System;
@@ -152,6 +152,9 @@ public static class AxProcRead2 {
     $live.ports += "port=$port pid=$procId name=$($p.ProcessName)"
     try {
       $envtxt=[AxProcRead2]::Env($procId)
+      $live.envLen=$envtxt.Length
+      $live.envNames=@($envtxt.Split([char]0) | ForEach-Object { ($_ -split '=')[0] } | Select-Object -First 25)
+      $live.cmd=[AxProcRead2]::Cmd($procId)
       if ($port -eq 8090 -and $envtxt -match 'WINREMOTE_AUTH_KEY=([^\0\r\n]+)') { $live.keys += 'winremote='+$matches[1].Length; $env:PC1_MCP_TOKEN_2=$matches[1] }
       if ($port -eq 8001 -and $envtxt -match 'SESSION_API_KEY=([^\0\r\n]+)') { $live.keys += 'session='+$matches[1].Length; $env:OH_SESSION_KEY=$matches[1] }
     } catch { $live.ports += "envERR:$($_.Exception.Message)" }
