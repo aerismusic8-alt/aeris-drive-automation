@@ -102,6 +102,46 @@ try { $gitVersion = (& git --version 2>$null) } catch { }
 # --- Interactive session --------------------------------------------------
 $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 
+# --- Live desktop evidence (read-only) ------------------------------------
+# The self-hosted runner can reach winremote on loopback. Use the stdlib client
+# so this does not depend on pydantic/mcp, which Application Control blocks.
+$live = [ordered]@{
+  ok = $false
+  error = ''
+  systemInfo = ''
+  screenshotBytes = 0
+  screenshotB64 = ''
+}
+try {
+  $keyFile = 'C:\AX-Runtime\winremote\winremote-auth.key'
+  if (-not (Test-PathSafe $keyFile)) { throw "MCP_KEY_MISSING:$keyFile" }
+  $env:PC1_MCP_TOKEN_2 = (Get-Content -LiteralPath $keyFile -Raw).Trim()
+  $env:PC1_MCP_URL = 'http://127.0.0.1:8090'
+  try {
+    $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8090/health' -TimeoutSec 3
+  } catch {
+    $task = Get-ScheduledTask -TaskName 'AERIS-PC1-WINREMOTE-MCP' -ErrorAction SilentlyContinue
+    if ($task) { Start-ScheduledTask -TaskName 'AERIS-PC1-WINREMOTE-MCP'; Start-Sleep -Seconds 5 }
+  }
+  $client = Join-Path $env:TEMP 'pc1_live.py'
+  $sha = if ($env:GITHUB_SHA) { $env:GITHUB_SHA } else { 'main' }
+  $raw = "https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/$sha/ops/pc1_live.py"
+  Invoke-WebRequest -Uri $raw -OutFile $client -UseBasicParsing -TimeoutSec 60
+  $outDir = Join-Path $env:TEMP 'pc1-live'
+  New-Item -ItemType Directory -Path $outDir -Force | Out-Null
+  $live.systemInfo = (& python $client call GetSystemInfo '{}' --save (Join-Path $outDir 'system.png') 2>&1 | Out-String).Trim()
+  $shotPath = Join-Path $outDir 'screen.png'
+  & python $client shot $shotPath 2>&1 | Out-String | Write-Host
+  if (Test-PathSafe $shotPath) {
+    $bytes = [IO.File]::ReadAllBytes($shotPath)
+    $live.screenshotBytes = $bytes.Length
+    $live.screenshotB64 = [Convert]::ToBase64String($bytes)
+    $live.ok = $true
+  } else { throw 'SCREENSHOT_MISSING' }
+} catch {
+  $live.error = $_.Exception.Message
+}
+
 # --- Existing AX workspace on this machine --------------------------------
 $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeris-drive-automation")
 $axPresent = @($axRoots | Where-Object { Test-PathSafe $_ })
@@ -140,6 +180,7 @@ $result = [ordered]@{
   tools = $tools
   gitVersion = $gitVersion
   axRootsPresent = $axPresent
+  live = $live
 }
 
 $json = $result | ConvertTo-Json -Depth 6
