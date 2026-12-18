@@ -106,17 +106,6 @@ $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeris-drive-automation")
 $axPresent = @($axRoots | Where-Object { Test-PathSafe $_ })
 
-# --- PC1: test known tokens on agent-server (temporary) --------------------
-$live = [ordered]@{ ok=$false; error=''; pc1=''; win='' }
-try {
-  if ($env:PC1_MCP_TOKEN_2) {
-    try { $live.pc1 = (Invoke-WebRequest -Uri 'http://127.0.0.1:8001/api/init' -Method Post -Headers @{'X-Session-API-Key'=$env:PC1_MCP_TOKEN_2} -ContentType 'application/json' -Body '{}' -UseBasicParsing -TimeoutSec 5).Content } catch { $live.pc1='ERR: '+$_.Exception.Message }
-  }
-  if ($env:WINREMOTE_AUTH_KEY) {
-    try { $live.win = (Invoke-WebRequest -Uri 'http://127.0.0.1:8001/api/init' -Method Post -Headers @{'X-Session-API-Key'=$env:WINREMOTE_AUTH_KEY} -ContentType 'application/json' -Body '{}' -UseBasicParsing -TimeoutSec 5).Content } catch { $live.win='ERR: '+$_.Exception.Message }
-  }
-} catch { $live.error=$_.Exception.Message }
-
 $result = [ordered]@{
   schemaVersion = 1
   capturedAt    = (Get-Date).ToUniversalTime().ToString('o')
@@ -151,7 +140,6 @@ $result = [ordered]@{
   tools = $tools
   gitVersion = $gitVersion
   axRootsPresent = $axPresent
-  live = $live
 }
 
 $json = $result | ConvertTo-Json -Depth 6
@@ -177,4 +165,3 @@ foreach ($k in $tools.Keys) {
 }
 Write-Host "AX_ROOTS=$($axPresent -join ',')"
 Write-Host "SURVEY=COMPLETE"
-
