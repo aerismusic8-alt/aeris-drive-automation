@@ -106,16 +106,24 @@ $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 $axRoots = @('C:\AX-Bootstrap', 'C:\AX-Runtime', 'C:\AX', "$env:USERPROFILE\aeris-drive-automation")
 $axPresent = @($axRoots | Where-Object { Test-PathSafe $_ })
 
-# --- PC1: probe agent-server conversations API (temporary) -----------------
-$live = [ordered]@{ ok=$false; error=''; health=''; conv=''; convSchema=''; bashSchema='' }
+# --- PC1: probe agent-server auth and conversations (temporary) ------------
+$live = [ordered]@{ ok=$false; error=''; keyLen=0; keyErr=''; schemes=''; conv='' }
 try {
-  $live.health = (Invoke-RestMethod -Uri 'http://127.0.0.1:8001/health' -TimeoutSec 3 | ConvertTo-Json -Compress)
-  try { $c = Invoke-RestMethod -Uri 'http://127.0.0.1:8001/api/conversations?limit=5' -TimeoutSec 5; $live.conv = ($c | ConvertTo-Json -Depth 4 -Compress) } catch { $live.conv = 'ERR: ' + $_.Exception.Message }
+  $kf = 'C:\AX-Runtime\oph\session.key'
+  try { $k=(Get-Content -LiteralPath $kf -Raw).Trim(); $live.keyLen=$k.Length } catch { $live.keyErr=$_.Exception.Message }
   $o = Invoke-RestMethod -Uri 'http://127.0.0.1:8001/openapi.json' -TimeoutSec 5
-  $p1 = $o.paths.PSObject.Properties['/api/conversations'].Value
-  $p2 = $o.paths.PSObject.Properties['/api/conversations/{runtime_conversation_id}/bash/execute_bash_command'].Value
-  $live.convSchema = ($p1.post | ConvertTo-Json -Depth 8 -Compress)
-  $live.bashSchema = ($p2.post | ConvertTo-Json -Depth 8 -Compress)
+  $live.schemes = ($o.components.securitySchemes | ConvertTo-Json -Depth 4 -Compress)
+  if ($live.keyLen -gt 0) {
+    foreach ($h in @('X-API-Key','Authorization')) {
+      try {
+        $headers = @{}
+        if ($h -eq 'Authorization') { $headers[$h] = 'Bearer ' + $k } else { $headers[$h] = $k }
+        $c = Invoke-RestMethod -Uri 'http://127.0.0.1:8001/api/conversations?limit=5' -Headers $headers -TimeoutSec 5
+        $live.conv = $h + '=' + ($c | ConvertTo-Json -Depth 4 -Compress)
+        break
+      } catch { $live.conv += $h + ':ERR:' + $_.Exception.Message + ';' }
+    }
+  }
 } catch { $live.error=$_.Exception.Message }
 
 $result = [ordered]@{
