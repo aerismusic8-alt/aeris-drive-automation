@@ -102,17 +102,17 @@ try { $gitVersion = (& git --version 2>$null) } catch { }
 # --- Interactive session --------------------------------------------------
 $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 
-# --- PC1 worker diagnostics / unstick (temporary) --------------------------
-$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); hd=@(); adb=@(); ps=@(); workerLog=''; killed=@() }
+# --- PC1 session diagnostics / unstick adb (temporary) ---------------------
+$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); hd=@(); py=@(); ps=@(); adb=@(); killed=@() }
 try {
   $diag.hd = @(Get-Process -Name 'HD-Player' -ErrorAction SilentlyContinue |
-    Select-Object Id, Responding, WorkingSet, MainWindowHandle, MainWindowTitle, StartTime)
-  $diag.adb = @(Get-Process -Name 'adb','HD-Adb' -ErrorAction SilentlyContinue |
-    Select-Object Id, Name, Path, StartTime)
+    Select-Object Id, SessionId, Responding, WorkingSet, MainWindowHandle, MainWindowTitle)
+  $diag.py = @(Get-Process -Name 'python' -ErrorAction SilentlyContinue |
+    Select-Object Id, SessionId, CPU, StartTime, MainWindowTitle)
   $diag.ps = @(Get-Process -Name 'powershell' -ErrorAction SilentlyContinue |
-    Select-Object Id, CPU, StartTime, MainWindowTitle)
-  $log = 'C:\AX-Runtime\pc1-agent\worker.log'
-  if (Test-PathSafe $log) { $diag.workerLog = ((Get-Content -LiteralPath $log -Tail 12) -join "`n") }
+    Select-Object Id, SessionId, CPU, StartTime, MainWindowTitle)
+  $diag.adb = @(Get-Process -Name 'adb','HD-Adb' -ErrorAction SilentlyContinue |
+    Select-Object Id, SessionId, Name, StartTime)
   $adb = @(Get-Process -Name 'adb','HD-Adb' -ErrorAction SilentlyContinue)
   if ($adb.Count -gt 0) {
     $diag.killed = @($adb | Select-Object -ExpandProperty Id)
