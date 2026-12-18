@@ -23,8 +23,6 @@ jobs:
 
       - name: Run Roblox survey
         shell: powershell
-        env:
-          PC1_MCP_TOKEN_2: ${{ secrets.PC1_MCP_TOKEN_2 }}
         run: |
           $url = "https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/$env:GITHUB_SHA/AX_PC_CONTROL/pc1-roblox-survey.ps1"
           $p = Join-Path $env:TEMP "pc1-roblox-survey.ps1"
