@@ -102,15 +102,16 @@ try { $gitVersion = (& git --version 2>$null) } catch { }
 # --- Interactive session --------------------------------------------------
 $interactiveUser = (Get-CimInstance Win32_ComputerSystem).UserName
 
-# --- PC1 try to restart the user worker (temporary) ------------------------
-$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); runs=@(); tasks=@() }
+# --- PC1 test interactive scheduled task (temporary) ----------------------
+$diag = [ordered]@{ at=(Get-Date).ToUniversalTime().ToString('o'); create=''; run=''; exists=$false }
 try {
-  foreach ($t in @('AX-PC1-Agent','AX-PC1-Watchdog','AX-PC1-Worker-SYS')) {
-    $o = (& schtasks.exe /Run /TN $t 2>&1 | Out-String).Trim()
-    $diag.runs += [ordered]@{ task=$t; output=$o }
-  }
+  $args = @('/Create','/TN','AX-ShowTest','/TR','cmd /c echo ok > C:\AX-Runtime\evidence\showtest.txt',
+            '/SC','ONCE','/ST','23:59','/RU','DESKTOP-RGK6JKB\User','/RP','','/IT','/RL','LIMITED','/F')
+  $diag.create = (& schtasks.exe @args 2>&1 | Out-String).Trim()
+  $diag.run = (& schtasks.exe /Run /TN 'AX-ShowTest' 2>&1 | Out-String).Trim()
   Start-Sleep -Seconds 5
-  $diag.tasks = @(schtasks.exe /Query /FO CSV /NH 2>&1 | Select-String 'AX-PC1' | ForEach-Object { $_.Line })
+  $diag.exists = Test-PathSafe 'C:\AX-Runtime\evidence\showtest.txt'
+  if ($diag.exists) { $diag.content = (Get-Content 'C:\AX-Runtime\evidence\showtest.txt' -Raw).Trim() }
 } catch { $diag.error = $_.Exception.Message }
 
 # --- Existing AX workspace on this machine --------------------------------
