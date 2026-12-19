@@ -101,7 +101,12 @@ def caption(product: dict, platform: str = "tiktok") -> str:
     title = product["title"]
     price = product.get("price", "")
     bullets = " · ".join(product.get("bullets", [])[:2])
-    url = link_for(platform)
+    # The card's own search query, not the generic headphone Custom Link: a
+    # microphone card must not send the buyer to a headphone search. The
+    # tracking parameters keep the surface in utm_content.
+    import monetize  # noqa: PLC0415
+
+    url = monetize.product_link(product.get("search", ""), platform)
     head = f"{title} {price}".strip()
     # The hashtag is the card's real search query, not the old `#ของน่าซื้อ` —
     # a Google Suggest pull (2026-11-09) showed that term is a souvenir/gift
@@ -131,6 +136,25 @@ def _esc(text: str) -> str:
             .replace("\n", r"\N"))
 
 
+def _wrap(text: str, width: int = 26) -> str:
+    """Wrap a Thai/English hook at word boundaries, or by character if needed."""
+    words = text.split()
+    if len(words) <= 1:
+        return "\n".join(text[i:i + width] for i in range(0, len(text), width))
+    lines: list[str] = []
+    cur = ""
+    for word in words:
+        candidate = f"{cur} {word}".strip()
+        if cur and len(candidate) > width:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = candidate
+    if cur:
+        lines.append(cur)
+    return "\n".join(lines)
+
+
 def build_ass(product: dict, seconds: float) -> str:
     """The card's text layer: hook, bullets, price, disclosure, CTA.
 
@@ -143,7 +167,11 @@ def build_ass(product: dict, seconds: float) -> str:
     """
     # The opening line is the scroll-stopper, not the topic: Shorts are decided
     # in the first 3 seconds, so lead with the benefit or the question.
-    hookline = _esc(product.get("hookline") or product["title"])
+    style = product.get("style")
+    raw_hook = product.get("hookline") or product["title"]
+    if style == "shopee-ad":
+        raw_hook = _wrap(raw_hook)
+    hookline = _esc(raw_hook)
     bullets = [_esc(b) for b in product.get("bullets", [])[:3]]
     price = _esc(product.get("price", ""))
 
@@ -165,6 +193,7 @@ Style: Bullet,{FONT},46,&H00F0FFFF,&H00F0FFFF,{OUTLINE},&H80000000,1,0,0,0,100,1
 Style: Price,{FONT},88,&H0000E0FF,&H0000E0FF,{OUTLINE},&H80000000,1,0,0,0,100,100,0.5,0,1,6,3,2,60,60,60,1
 Style: Note,{FONT},36,&H00CCCCCC,&H00CCCCCC,{OUTLINE},&H80000000,0,0,0,0,100,100,0.3,0,1,3,1,2,60,60,60,1
 Style: Cta,{FONT},56,&H0000FF88,&H0000FF88,{OUTLINE},&H80000000,1,0,0,0,100,100,0.4,0,1,5,2,2,60,60,60,1
+Style: Banner,{FONT},64,&H0000A5FF,&H0000A5FF,{OUTLINE},&H80000000,1,0,0,0,100,100,0.8,0,1,5,2,2,60,60,60,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -180,6 +209,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     y_cta, y_note = 1640, 1790
 
     ev: list[str] = []
+    if style == "shopee-ad":
+        ev.append(f"Dialogue: 0,{ts(0)},{ts(seconds)},Banner,,0,0,0,,"
+                  f"{pos(540, 930)}{{\\fad(150,150)}}SHOPEE")
     ev.append(f"Dialogue: 0,{ts(0)},{ts(seconds)},Hook,,0,0,0,,"
               f"{pos(540, y_hook)}{{\\fad(150,150)}}{hookline}")
     if price:
@@ -188,8 +220,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for b, y in zip(bullets, y_bullets):
         ev.append(f"Dialogue: 0,{ts(2.6)},{ts(seconds)},Bullet,,0,0,0,,"
                   f"{pos(540, y)}{{\\fad(140,140)}}• {b}")
+    cta_text = "» กดลิงก์ Shopee" if style == "shopee-ad" else "» กดลิงก์ด้านล่าง"
     ev.append(f"Dialogue: 0,{ts(1.6)},{ts(seconds)},Cta,,0,0,0,,"
-              f"{pos(540, y_cta)}{{\\fad(150,150)}}» กดลิงก์ด้านล่าง")
+              f"{pos(540, y_cta)}{{\\fad(150,150)}}{cta_text}")
     ev.append(f"Dialogue: 0,{ts(1.0)},{ts(seconds)},Note,,0,0,0,,"
               f"{pos(540, y_note)}{_esc(DISCLOSURE)}")
     return head + "\n".join(ev) + "\n"

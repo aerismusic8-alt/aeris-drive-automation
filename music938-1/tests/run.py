@@ -5645,10 +5645,12 @@ def test_crosspost_engine() -> None:
     # so it is checked against a card built directly rather than from the queue.
     if aff:
         card = crosspost.affiliate_items()[0]
+        cap = card["caption"]
         check("affiliate caption carries the surface link",
-              "s.shopee.co.th" in card["caption"])
+              ("s.shopee.co.th" in cap
+               or ("shopee.co.th/search?" in cap and "utm_content=" in cap)))
         check("affiliate caption discloses the link",
-              "ลิงก์พันธมิตร" in card["caption"])
+              "ลิงก์พันธมิตร" in cap)
 
     # A posted item must never come back as pending.
     state = {"posted": {t["id"]: {"at": "x", "url": "y"}}}
@@ -6378,10 +6380,14 @@ def test_tiktok_api_route_needs_a_token_in_hand() -> None:
 
     real = crosspost.tiktok_api
     crosspost.tiktok_api = FakeApi
+    old_policy = os.environ.pop("TT_POLICY_EMAIL", None)
     try:
         check("no access token falls back to the browser route",
               crosspost.api_poster("tiktok") is None)
         FakeApi.token = "tok"
+        check("a token without TT_POLICY_EMAIL stays on the browser route",
+              crosspost.api_poster("tiktok") is None)
+        os.environ["TT_POLICY_EMAIL"] = "compliance@example.com"
         check("a live access token selects the API route",
               crosspost.api_poster("tiktok") is not None)
         FakeApi.public = False
@@ -6389,6 +6395,10 @@ def test_tiktok_api_route_needs_a_token_in_hand() -> None:
               crosspost.api_poster("tiktok") is None)
     finally:
         crosspost.tiktok_api = real
+        if old_policy is None:
+            os.environ.pop("TT_POLICY_EMAIL", None)
+        else:
+            os.environ["TT_POLICY_EMAIL"] = old_policy
 
     src = (ROOT / "scripts" / "crosspost.py").read_text()
     check("a silent poster is not explained by a line that does not exist",
@@ -12402,7 +12412,11 @@ def test_vocal_gate_listens() -> None:
     import compass  # noqa: PLC0415  (ops/)
     ledger = vg.QUARANTINE
     original = ledger.read_text(encoding="utf-8") if ledger.exists() else None
-    slug = "51-wan-di-thi-dai-choe"
+    # Pick a song that is actually on this pod. A hard-coded slug made the
+    # offline suite fail on a fresh checkout whose media had not been pulled.
+    available = compass.songs("compilation")
+    assert available, "no publishable song on disk (run scripts/pull_media.py)"
+    slug = available[0]
     try:
         import json as _json
         ledger.write_text(_json.dumps({"slugs": [slug], "unproven": []}), encoding="utf-8")

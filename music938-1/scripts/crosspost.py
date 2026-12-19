@@ -1350,9 +1350,10 @@ def api_poster(platform: str):
         # Only take the API route when a token is in hand *and* the account may
         # publish publicly; an unaudited client is SELF_ONLY, so returning the API
         # poster there silently skipped the signed-in browser fallback.
-        if tiktok_api.access_token() and tiktok_api.public_ok():
+        if (tiktok_api.access_token() and tiktok_api.public_ok()
+                and os.environ.get("TT_POLICY_EMAIL")):
             return tiktok_api.post_video
-        print("  tiktok: token cannot publish public (unaudited/SELF_ONLY) — using the browser route")
+        print("  tiktok: API route needs a public token and TT_POLICY_EMAIL — using the browser route")
     return None
 
 

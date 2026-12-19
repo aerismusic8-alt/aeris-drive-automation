@@ -452,10 +452,12 @@ def main() -> int:
         if ch == "tiktok":
             import tiktok_api  # noqa: PLC0415
             # `available()` only says a token exists. CI cannot rotate the
-            # refresh token, so it can never post; asking `can_publish` keeps a
-            # channel that is unreachable here from being counted as a channel
-            # that refused the clip.
-            probe = getattr(tiktok_api, "can_publish", None) \
+            # refresh token, so it can never post; an unaudited app or a missing
+            # policy contact also cannot publish publicly. Asking the combined
+            # question keeps an unreachable channel from being counted as a
+            # channel that refused the clip.
+            probe = getattr(tiktok_api, "can_publish_public", None) \
+                or getattr(tiktok_api, "can_publish", None) \
                 or getattr(tiktok_api, "available", lambda: True)
             return bool(probe())
         return False

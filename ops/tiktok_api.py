@@ -165,6 +165,19 @@ def can_publish() -> bool:
     return bool(access_token()) or _vault_reachable()
 
 
+def can_publish_public() -> bool:
+    """Can this process publish a *public* TikTok through the API?
+
+    Three independent conditions: the app can publish from this process, the
+    compliance contact K requires is configured, and the account's creator
+    privacy is not SELF_ONLY (an unaudited app). The browser fallback is
+    deliberately not part of this answer.
+    """
+    if not can_publish() or not os.environ.get("TT_POLICY_EMAIL"):
+        return False
+    return public_ok()
+
+
 def exchange_code(code: str, redirect_uri: str) -> dict:
     """Trade the authorization code from our redirect page for the first tokens."""
     body = urllib.parse.urlencode({
@@ -280,6 +293,12 @@ def post_video(video: Path, caption: str, *, allow_private: bool = False) -> str
     is false — an invisible post is worse than no post.
     """
     if not available():
+        return None
+    # K's rule: the API may publish only when the compliance contact is set.
+    # The browser route is intentionally exempt (K, 2026-12-13), so the guard
+    # lives on this API entry point rather than on the shared transport.
+    if not os.environ.get("TT_POLICY_EMAIL"):
+        print("  tiktok: TT_POLICY_EMAIL is unset — refusing API publish")
         return None
     # K's hold: `_req` also serves token refresh and reads, so the gate belongs
     # on the publish entry point rather than the transport.

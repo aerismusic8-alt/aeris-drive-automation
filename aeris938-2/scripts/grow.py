@@ -42,6 +42,29 @@ def _read_json(path: Path, default):
         return default
 
 
+def _latest_history() -> dict:
+    """The newest measured YouTube row, which is fresher than the snapshot.
+
+    `report.py` appends every measurement to history.jsonl but does not rewrite
+    `market-snapshot.json` (that is `market.py`'s output). Reading only the
+    snapshot made `status` show 94 videos / 8,727 views after the channel had
+    106 videos / 9,743 views.
+    """
+    path = surfaces.WORK / "history.jsonl"
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return {}
+    for line in reversed(lines):
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if row.get("yt_videos") is not None:
+            return row
+    return {}
+
+
 # Which crosspost state key holds the posts for each surface. Facebook is
 # "facebook-page", not "facebook": the 60 pre-Page posts went to the personal
 # profile and must not count as Page posts.
@@ -80,16 +103,27 @@ def cmd_status(args) -> int:
               f"{(str(posted.get(STATE_KEY.get(key, key), 0)) if fb else '-'):>7} "
               f"{(str(pending.get(key, 0)) if fb else '-'):>7}")
 
-    yt = _read_json(MUSIC / "work" / "market-snapshot.json", {})
-    cs = yt.get("channel_stats") or {}
-    if cs:
-        print(f"\nYouTube @aerismusicth: {cs.get('subs', 'UNKNOWN')} subs, "
-              f"{cs.get('videos', 'UNKNOWN')} videos, "
-              f"{cs.get('views', 'UNKNOWN')} views")
+    hist = _latest_history()
+    if hist:
+        print(f"\nYouTube @aerismusicth: {hist.get('yt_subs', 'UNKNOWN')} subs, "
+              f"{hist.get('yt_videos', 'UNKNOWN')} videos, "
+              f"{hist.get('yt_views', 'UNKNOWN')} views "
+              f"(measured {hist.get('at', 'UNKNOWN')})")
     else:
-        print("\nYouTube @aerismusicth: UNKNOWN (no market-snapshot.json yet)")
-    print("\nงานค้าง: Facebook มี Reels ค้าง (TikTok ไม่มี) — "
-          "`grow.py facebook --post`; Shopee onboarded แล้ว (ดู report)")
+        yt = _read_json(MUSIC / "work" / "market-snapshot.json", {})
+        cs = yt.get("channel_stats") or {}
+        if cs:
+            print(f"\nYouTube @aerismusicth: {cs.get('subs', 'UNKNOWN')} subs, "
+                  f"{cs.get('videos', 'UNKNOWN')} videos, "
+                  f"{cs.get('views', 'UNKNOWN')} views (snapshot)")
+        else:
+            print("\nYouTube @aerismusicth: UNKNOWN (no measurement yet)")
+
+    backlog = [f"{label} {pending[key]} คลิป"
+               for key, label in (("facebook", "Facebook"), ("tiktok", "TikTok"))
+               if pending.get(key)]
+    print("\nงานค้าง: " + (" · ".join(backlog) if backlog else "ไม่มีคิวโพสต์") +
+          " — ดูรายละเอียดด้วย `report.py`")
     return 0
 
 
