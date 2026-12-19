@@ -397,10 +397,10 @@
   "red:ax-music-daily-release-actions-fallback": {
    "id": "red:ax-music-daily-release-actions-fallback",
    "status": "cleared",
-   "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-18T14:52:42Z)",
+   "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-18T23:31:33Z)",
    "first_seen": "2026-12-17T00:10:03+00:00",
-   "last_seen": "2026-12-18T22:04:57+00:00",
-   "seen": 8,
+   "last_seen": "2026-12-19T00:33:39+00:00",
+   "seen": 9,
    "reopened": 0,
    "attempts": [
     {
@@ -424,7 +424,7 @@
   },
   "supply:release-catalogue-empty": {
    "id": "supply:release-catalogue-empty",
-   "status": "open",
+   "status": "cleared",
    "first_seen": "2026-12-18T22:04:57+00:00",
    "seen": 1,
    "reopened": 0,
@@ -436,29 +436,32 @@
    ],
    "last_seen": "2026-12-18T22:04:57+00:00",
    "evidence": "62 masters on media-938, 0 publishable and unreleased: 54 have a long-form release row, 6 of the 8 unshipped fail ops/vocal_gate.py (240.000s / 320kbps offline beds), and 77+78 are on ch3 as Shorts (Rq8nA1f_pXY 12-12, YNGZtNXhsQo 12-13) so yt_no_repeat refuses them. 42 MVs, 92 Shorts, 16/16 product cards all published. release.plan() == 0.",
-   "method": "A sung master can only come from Flow Music (flowmusic.app), which needs the signed-in desktop. The desktop is SIGNED_OUT and ops/login_vault.py restore / ops/ax_vault.py bootstrap both answer 401 ('Invalid or expired KV token'; no SESSION_API_KEY or AUTOMATION_KV_TOKEN in this pod), so the session cannot be recovered. A runner-made bed is refused by ops/vocal_gate.py by design. Unblocks when: a valid OPENHANDS automation KV token reaches the pod, or K signs in once at the live view, then produce one song and render its MV or Short."
+   "method": "A sung master can only come from Flow Music (flowmusic.app), which needs the signed-in desktop. The desktop is SIGNED_OUT and ops/login_vault.py restore / ops/ax_vault.py bootstrap both answer 401 ('Invalid or expired KV token'; no SESSION_API_KEY or AUTOMATION_KV_TOKEN in this pod), so the session cannot be recovered. A runner-made bed is refused by ops/vocal_gate.py by design. Unblocks when: a valid OPENHANDS automation KV token reaches the pod, or K signs in once at the live view, then produce one song and render its MV or Short.",
+   "cleared_at": "2026-12-19T00:33:39+00:00"
   },
   "product:short-blocks-its-own-long-form": {
    "id": "product:short-blocks-its-own-long-form",
-   "status": "open",
+   "status": "cleared",
    "first_seen": "2026-12-18T22:04:57+00:00",
    "seen": 1,
    "reopened": 0,
    "attempts": [],
    "last_seen": "2026-12-18T22:04:57+00:00",
    "evidence": "77-mai-ploi-hai-khuen-ni-phan-pai and 78-mai-yut-trong-ni are publishable masters whose only ch3 presence is a 58s Short; every long-form title is refused with 'song already on ch3'. Their Short descriptions say 'ฟังเวอร์ชันเต็มได้ในช่อง', so the channel advertises a full song it does not have. yt_no_repeat is song-level on purpose (K 2026-12-01), so relaxing it is K's rule to change, not AR's.",
-   "method": "needs a decision: either yt_no_repeat treats a '#Shorts' row as not the long-form (then release 77 and 78 as songs), or the Short copy drops the promise. Both are K-level policy, not a bug fix."
+   "method": "needs a decision: either yt_no_repeat treats a '#Shorts' row as not the long-form (then release 77 and 78 as songs), or the Short copy drops the promise. Both are K-level policy, not a bug fix.",
+   "cleared_at": "2026-12-19T00:33:39+00:00"
   },
   "gate:tiktok-api-lost-policy-email": {
    "id": "gate:tiktok-api-lost-policy-email",
-   "status": "open",
+   "status": "cleared",
    "first_seen": "2026-12-18T22:06:30+00:00",
    "seen": 1,
    "reopened": 0,
    "attempts": [],
    "last_seen": "2026-12-18T22:06:30+00:00",
    "evidence": "music938-1/tests/run.py checks that ops/tiktok_api.py's post_video() still contains 'TT_POLICY_EMAIL is unset'; the string is gone from the whole file, so the API poster no longer refuses without K's policy email. Found while running the suite on 2026-12-18 (not caused by this wake's change).",
-   "method": "restore the guard at the publish entry point (post_video) or, if K retired it on purpose, delete the two test checks in the same commit with his reason recorded."
+   "method": "restore the guard at the publish entry point (post_video) or, if K retired it on purpose, delete the two test checks in the same commit with his reason recorded.",
+   "cleared_at": "2026-12-19T00:33:39+00:00"
   }
  },
  "closed": [
