@@ -520,7 +520,9 @@ Recover it with only OPENHANDS_API_KEY, no repo and no prior knowledge:
   def kv(key):
       req = urllib.request.Request(
           f"{{host}}/api/automation/v1/kv/{{key}}?automation_id={{aid}}",
-          headers={{"Authorization": f"Bearer {{os.environ['OPENHANDS_API_KEY']}}"}})
+          # The KV endpoint rejects `Authorization: Bearer` with 401 "Invalid or
+          # expired KV token" — the same key authenticates as X-Session-API-Key.
+          headers={{"X-Session-API-Key": os.environ['OPENHANDS_API_KEY']}})
       with urllib.request.urlopen(req, timeout=60) as r:
           v = json.load(r)["value"]
       return v["value"] if isinstance(v, dict) and set(v) == {{"value"}} else v
