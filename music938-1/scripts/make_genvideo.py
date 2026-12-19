@@ -99,23 +99,26 @@ def stitch(shots: list[Path], out: Path, *, width: int, height: int,
     if audio:
         inputs += ["-i", str(audio)]
 
-    # Chain xfade so the joins are dissolves, not visible hard cuts between
-    # separately generated shots. Offsets use the measured duration of every
-    # earlier shot, because the Space returns 1.9 s for a 2 s request.
+    # xfade refuses inputs whose dimensions differ, and this rail mixes LTX
+    # shots (512x896) with still-derived shots (1080x1920). Normalise every
+    # input first, then dissolve; offsets use measured durations because the
+    # Space returns 1.9 s for a 2 s request.
     parts: list[str] = []
-    prev = "0:v"
+    for i in range(len(shots)):
+        parts.append(
+            f"[{i}:v]scale={width}:{height}:force_original_aspect_ratio=increase,"
+            f"crop={width}:{height},setsar=1,fps=30[v{i}n]")
+    prev = "v0n"
     elapsed = 0.0
     for i in range(1, len(shots)):
         elapsed += durations[i - 1]
         offset = max(0.0, elapsed - fade * i)
         label = f"v{i}"
         parts.append(
-            f"[{prev}][{i}:v]xfade=transition=fade:duration={fade}:"
+            f"[{prev}][v{i}n]xfade=transition=fade:duration={fade}:"
             f"offset={offset:.3f}[{label}]")
         prev = label
-    parts.append(
-        f"[{prev}]scale={width}:{height}:flags=lanczos,setsar=1,"
-        f"fps=30,format=yuv420p[vout]")
+    parts.append(f"[{prev}]format=yuv420p[vout]")
     filter_complex = ";".join(parts)
 
     cmd = [_ffmpeg(), "-y", "-v", "error", *inputs,
