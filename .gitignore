@@ -165,6 +165,7 @@ music938-1/library/mv/*.jpg
 music938-1/library/mv/*.mp4
 # The motion lane (make_motion.py): a 3-4 s regenerable render per song.
 music938-1/library/motion/*.mp4
+music938-1/library/genvideo/*.mp4
 # The AI image bank (ops/image_library.py). NOT re-generatable on demand: a
 # seedream scene costs 8 credits and the free credits expire, so a generated
 # picture is a durable asset, not a cache. The manifest is committed and the
