@@ -46,8 +46,7 @@ clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
 QC is mechanical; Gemini preflight is input, not a gate (K 12-16).
-**A trimmed master's first sample step is a click** — no limiter can cap it
-(-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
+**Trimmed master → click** (fade 20 ms; archive).
 
 ## Accounts: AR's OWN mail, never K's
 Flow/Gemini web = `aerismusic8`; **AiPASS GE = `farmmer.938`**. K taps the
@@ -56,10 +55,8 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 
 
 ## Environment + platform risks
-- **Vault KV auth:** the KV endpoint 401s `Authorization: Bearer` (and both
-  headers); the same `OPENHANDS_API_KEY` works as `X-Session-API-Key`. Fixed
-  12-19 in `ops/ax_vault.py`; `login_vault save/restore` works again. FB creds in
-  vault (details in archive).
+- **Vault KV auth:** send `OPENHANDS_API_KEY` as `X-Session-API-Key`
+  (Bearer 401s); fixed 12-19. FB creds in vault.
 - **Fresh pod: `scripts/bootstrap-pod.sh`**; MV links durable
   (`ops/mv_page.py --all`).
 - **FB = Graph API only**. **Vault = truth**; a secret injects only if the

@@ -6749,3 +6749,11 @@ exempt from the 18–45 line brief and from `provenance.is_bed`.
   (-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
 - Click: a trimmed master's first sample step cannot be capped by a limiter
   (-0.2 dBTP); fade 20 ms in/out at the render and in `repair_audio`.
+
+## Folded from MEMORY.md 2026-12-19 (over cap; detail kept here)
+- Vault KV auth: the KV endpoint 401s `Authorization: Bearer` (and 401s when
+  both headers are sent); the same `OPENHANDS_API_KEY` works as
+  `X-Session-API-Key`. Fixed 12-19 in `ops/ax_vault.py`, so
+  `login_vault save/restore` works again. FB creds live in the vault.
+- A trimmed master's first sample step is a click; no limiter can cap it
+  (-0.2 dBTP). Fade 20 ms in/out at the render and in `repair_audio`.
