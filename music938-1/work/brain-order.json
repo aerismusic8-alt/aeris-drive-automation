@@ -1,5 +1,5 @@
 {
- "wake": "2026-12-19T13:01:36+00:00",
+ "wake": "2026-12-19T18:11:24+00:00",
  "gap": "supply:release-catalogue-empty",
  "status": "open",
  "evidence": "re-measured 2026-12-19 from the artifacts: 62 masters on media-938; 54 are on ch3 (47 with a long-form row, 7 only as a 58 s Short); the other 8 fail ops/vocal_gate.py as voiceless instrumentals. 42 MVs, all for songs already live; 16/16 product cards shipped. release.plan() == 0 in every mode, so the release rail exits 5 'produced 0 uploads' (run 50410928751, 12-18 23:32Z).",
