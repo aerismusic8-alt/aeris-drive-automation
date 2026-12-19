@@ -782,5 +782,40 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-74-phak-kon-na-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "74-phak-kon-na#h1 is already on youtube, facebook (bank-song-74-phak-kon-na-songkran-water.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "74-phak-kon-na#h1 is already on youtube, facebook (bank-song-74-phak-kon-na-songkran-water.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-76-mai-yom-phae-khrai-ik-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "76-mai-yom-phae-khrai-ik#h1 is already on youtube, facebook (bank-song-76-mai-yom-phae-khrai-ik-concert-stage.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "76-mai-yom-phae-khrai-ik#h1 is already on youtube, facebook (bank-song-76-mai-yom-phae-khrai-ik-concert-stage.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-62-kep-thoe-wai-nai-phleng-bangkok-night.mp4": {
+    "youtube": {
+      "ok": true,
+      "already": true,
+      "detail": "already on the channel"
+    },
+    "facebook": {
+      "ok": true,
+      "id": "1086406674462752"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
   }
 }
