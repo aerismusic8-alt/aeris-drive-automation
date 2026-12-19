@@ -682,11 +682,11 @@
    ]
   },
   "2026-12-19": {
-   "units": 100,
+   "units": 150,
    "calls": {
-    "channels.update": 2
+    "channels.update": 3
    },
-   "updated": "2026-12-19T14:00:59+00:00",
+   "updated": "2026-12-19T18:13:53+00:00",
    "reserves": [
     {
      "purpose": "release 0 item(s)",
@@ -697,6 +697,11 @@
      "purpose": "release 0 item(s)",
      "units": 0,
      "at": "2026-12-19T14:00:59+00:00"
+    },
+    {
+     "purpose": "release 0 item(s)",
+     "units": 0,
+     "at": "2026-12-19T18:13:53+00:00"
     }
    ]
   }
