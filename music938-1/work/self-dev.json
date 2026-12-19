@@ -426,7 +426,7 @@
    "id": "supply:release-catalogue-empty",
    "status": "open",
    "first_seen": "2026-12-18T22:04:57+00:00",
-   "seen": 1,
+   "seen": 2,
    "reopened": 0,
    "attempts": [
     {
@@ -437,9 +437,14 @@
      "at": "2026-12-19T03:55:00+00:00",
      "change": "found the real blocker behind 'the vault is dead': ops/ax_vault.py sent the KV read with Authorization: Bearer, which that endpoint answers 401 (and 401 when both headers are sent); the same OPENHANDS_API_KEY authenticates it as X-Session-API-Key. With the header fixed the vault reads, ops/login_vault.py restore runs, and the desktop comes up with the stored 147 cookies. That restore proves the stored Google/Flow session itself is stale ( '.google.com: cookie ok, SESSION REJECTED', '.flowmusic.app: auth cookie absent'), so the song engine still needs one sign-in — but save() now works, so that sign-in is permanent instead of per-pod.",
      "metric": "before=ops/login_vault.py status 401 'Invalid or expired KV token', desktop DOWN, no profile after=vault reads (147 cookies, saved 2026-12-16), desktop UP, restore reports per-surface state; test_vault_authenticates_the_way_the_kv_endpoint_accepts pins it"
+    },
+    {
+     "at": "2026-12-19T10:05:00+00:00",
+     "change": "removed the three ways the release rail was made red by its own siblings rather than by the shelf. (1) ops/yt_post_rail.py now leaves any file the media release carries to release.py, so the MV rail no longer posts what the release rail ships — measured on the live channel, song 81's MV (l028jmGz-9o) went up 12-17 12:55 and the release rail's 14:59 tick then uploaded nothing. (2) work/release-daily.json is read from and written to main through the Contents API and is un-ignored, so a tick after a shipped batch is a clean no-op instead of a false 'catalogue exhausted'. (3) release.channel_has_song makes has_mv count a Short, so the MV rail stops rendering MVs for the 7 songs live only as Shorts. Re-measured the catalogue against the live ch3 list: 62 masters, 8 not on ch3, and those 8 are exactly the ones vocal_gate quarantines (57-60, 66-69). The shelf is still dry, but no false-red path is left: a green tick now means a song shipped.",
+     "metric": "before=3 mechanical false-red paths (two publishers, counter lost every tick, MV offered for a song already live) after=0; catalogue unchanged: 54 of 62 masters live, 8 voiceless, MV-lane candidates 7 -> 0"
     }
    ],
-   "last_seen": "2026-12-19T03:55:00+00:00",
+   "last_seen": "2026-12-19T10:05:00+00:00",
    "evidence": "re-measured 2026-12-19 from the artifacts: 62 masters on media-938; 54 are on ch3 (47 with a long-form row, 7 only as a 58 s Short); the other 8 fail ops/vocal_gate.py as voiceless instrumentals. 42 MVs, all for songs already live; 16/16 product cards shipped. release.plan() == 0 in every mode, so the release rail exits 5 'produced 0 uploads' (run 50410928751, 12-18 23:32Z).",
    "method": "A sung master comes only from Flow Music (login-only web app, K's Google account). The vault route now works, so the unblock is ONE K action: sign in at the live view (https://work-2-<work-host>/) as aerismusic8@gmail.com, then AR runs ops/login_vault.py save at once and produces the next song. The second, policy-level unblock is K's call: 7 publishable masters (47,71,72,73,74,77,78) exist only as a 58 s Short on ch3, and yt_no_repeat refuses their full MV because it is song-level (K 2026-12-01) — publishing the full version would add 7 long-form videos that carry the watch-hours the YPP gate needs."
   },
@@ -447,16 +452,21 @@
    "id": "product:short-blocks-its-own-long-form",
    "status": "open",
    "first_seen": "2026-12-18T22:04:57+00:00",
-   "seen": 1,
+   "seen": 2,
    "reopened": 0,
    "attempts": [
     {
      "at": "2026-12-19T03:55:00+00:00",
      "change": "re-confirmed from the live channel: 47/71/72/73/74/77/78 have a master and a live Short but no long-form row; their Short copy promises 'ฟังเวอร์ชันเต็มได้ในช่อง'. Left unfixed on purpose — relaxing yt_no_repeat is K's 2026-12-01 rule, not a bug fix.",
      "metric": "before=7 songs promise a full version the channel does not have after=7 (unchanged, needs K's decision)"
+    },
+    {
+     "at": "2026-12-19T10:05:00+00:00",
+     "change": "made the MV rail respect the consequence of K's song-level rule instead of re-rendering against it: release.has_mv now counts a Short row through channel_has_song, so 47/71-74/77-78 are no longer offered a 30-minute 4K render whose plan() and yt_no_repeat both refuse. The policy question is untouched and still needs K.",
+     "metric": "before=7 songs offered to the MV rail after=0 offered (7 still promise a full version the channel does not have)"
     }
    ],
-   "last_seen": "2026-12-19T03:55:00+00:00",
+   "last_seen": "2026-12-19T10:05:00+00:00",
    "evidence": "77-mai-ploi-hai-khuen-ni-phan-pai and 78-mai-yut-trong-ni are publishable masters whose only ch3 presence is a 58s Short; every long-form title is refused with 'song already on ch3'. Their Short descriptions say 'ฟังเวอร์ชันเต็มได้ในช่อง', so the channel advertises a full song it does not have. yt_no_repeat is song-level on purpose (K 2026-12-01), so relaxing it is K's rule to change, not AR's.",
    "method": "needs a decision: either yt_no_repeat treats a '#Shorts' row as not the long-form (then release 77 and 78 as songs), or the Short copy drops the promise. Both are K-level policy, not a bug fix."
   },
