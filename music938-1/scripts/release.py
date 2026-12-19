@@ -388,20 +388,33 @@ def mv_files(slug: str) -> list[Path]:
     return out
 
 
+def channel_has_song(slug: str, state: dict | None = None) -> bool:
+    """Does any release row name this song? A Short counts — the channel has it.
+
+    `plan()` drops every item of a song whose title is already live on ch3, so an
+    MV for a song that is live as a Short is refused by the no-repeat gate just
+    as firmly as one for a song that is live long-form.
+    """
+    state = state if state is not None else load_state()
+    return any(r.get("slug") == slug for r in (state.get("released") or []))
+
+
 def has_mv(slug: str) -> bool:
     """Does this song already have its long-form video — or is it already out?
 
-    An MV on the release counts, and so does a song with a long-form release
-    row: `yt_no_repeat` refuses a second upload of a song the channel already
-    has, so an MV rendered for it can never be published. On 2026-12-18 the MV
-    lane rendered 17 and 18, both on ch3 since 11-11, and both posts were
-    refused; 29 of the 42 MVs on the release are for songs that were already
-    live, so the lane spent its daily 4K render on output no gate would let out.
+    An MV on the release counts, and so does any release row for the song: an MV
+    rendered for a song the channel already carries can never be published. On
+    2026-12-18 the lane rendered 17 and 18, both on ch3 since 11-11, and both
+    posts were refused; 29 of the 42 MVs on the release are for songs that were
+    already live, so the lane spent its daily 4K render on output no gate would
+    let out. On 2026-12-19 the same trap was still open for the seven songs live
+    only as *Shorts* (47, 71-74, 77-78): `plan()` filters a song by its title,
+    not by its kind, so their long-form was refused too — which is why the
+    release rail had nothing to plan at all (run 50410928751).
     """
     if mv_files(slug):
         return True
-    return any(r.get("slug") == slug and r.get("kind") == "song"
-               for r in (load_state().get("released") or []))
+    return channel_has_song(slug)
 
 
 def load_state() -> dict:

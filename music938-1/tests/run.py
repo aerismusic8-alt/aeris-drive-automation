@@ -1100,6 +1100,118 @@ def test_daily_release_counts_the_rows_it_added() -> None:
     check("the count reads the ledger rows", "count_new(before" in src)
 
 
+def test_release_day_counter_survives_the_tick() -> None:
+    """The day counter must be on `main`, or the ticks after a batch go red.
+
+    The rail ticks three times a day with a two-upload cap. `daily_release.py`
+    wrote `work/release-daily.json` into the runner's throwaway checkout and
+    nothing ever pushed it — `work/*` is gitignored — so every tick started at
+    0. Tick 2 and 3 of a day whose batch had already shipped then re-planned,
+    found nothing left, and failed with "release produced 0 uploads" (run
+    50410928751, 2026-12-18). The counter is what separates "the day is done"
+    (green) from "the catalogue is dry" (red), so it has to survive the run.
+    """
+    section("the release day counter survives the tick")
+    import daily_release
+
+    today = "2026-12-19"
+    _, left = daily_release.day_state({}, {"date": today, "released": 2}, today, 2)
+    check("a batch that shipped on another tick leaves no slots", left == 0,
+          f"left={left}")
+    day, left = daily_release.day_state({}, {}, today, 2)
+    check("a fresh day starts with the whole cap", left == 2 and day["date"] == today)
+    _, left = daily_release.day_state({"date": "2026-12-18", "released": 2}, {},
+                                      today, 2)
+    check("yesterday's count does not carry into today", left == 2)
+    _, left = daily_release.day_state({"date": today, "released": 2},
+                                      {"date": today, "released": 1}, today, 2)
+    check("a newer local count is not undone by a stale remote copy", left == 0)
+
+    src = (ROOT / "scripts" / "daily_release.py").read_text(encoding="utf-8")
+    check("the counter is read from main, not only the checkout",
+          "read_counter(tok)" in src)
+    check("the counter is written back through the Contents API",
+          "def write_counter" in src and "write_counter(tok, day)" in src)
+    check("main folds in the remote counter before the 'day full' return",
+          src.find("day_state(day, read_counter(tok)") != -1
+          and src.find("day_state(day, read_counter(tok)") < src.find("if left <= 0:"))
+    check("a failed counter write is reported, not silent",
+          "could not be persisted" in src)
+    check("a zero-upload day still fails (the check is not weakened)",
+          "release produced 0 uploads" in src and "return 5" in src)
+    gi = (ROOT.parent / ".gitignore").read_text(encoding="utf-8")
+    check("the counter is not gitignored",
+          "!music938-1/work/release-daily.json" in gi)
+
+
+def test_the_mv_rail_leaves_publishing_to_the_release_rail() -> None:
+    """One publisher per channel: the MV rail renders, the release rail ships.
+
+    `ax-music-mv.yml` pushes its 4K render to `media-938` and then called
+    `ops/yt_post_rail.py`, which posted it to YouTube. `release.py` is the
+    declared single publish chokepoint and plans that same MV, so whichever ran
+    first made the other fail: the MV rail posted song 81 on 2026-12-17 12:55 and
+    the release rail's 14:59 tick uploaded nothing and went red. The tool now
+    leaves anything the media release carries to the release rail; a local render
+    the release does not carry is still posted, and `--force` overrides.
+    """
+    section("one publisher per channel")
+    import yt_post_rail
+
+    check("a file the media release carries is deferred",
+          yt_post_rail.deferred_to_release(
+              "mv-71-mai-tong-reep-rak-chan-full.mp4",
+              {"mv-71-mai-tong-reep-rak-chan-full.mp4", "song-71-x.mp3"}))
+    check("a local-only render is still posted",
+          not yt_post_rail.deferred_to_release("mv-99-local.mp4",
+                                               {"mv-71-x-full.mp4"}))
+
+    src = (ROOT.parent / "ops" / "yt_post_rail.py").read_text(encoding="utf-8")
+    body = src[src.find("def main("):]
+    check("the post loop asks the release before uploading",
+          "on_media_release(path.name)" in body)
+    check("an unreadable release listing defers instead of posting",
+          "is not False" in body)
+    check("--force still posts from here",
+          '"--force"' in src and "if not a.force" in body)
+    wf = (ROOT.parent / ".github" / "workflows" / "ax-music-mv.yml").read_text(
+        encoding="utf-8")
+    check("the MV rail's post step goes through this tool",
+          "yt_post_rail.py" in wf)
+    rel = (ROOT / "scripts" / "release.py").read_text(encoding="utf-8")
+    check("the release rail still plans the MV as the long-form release",
+          "mv_files(song)" in rel and '"kind": "song"' in rel)
+
+
+def test_no_mv_is_rendered_for_a_song_the_channel_has() -> None:
+    """A song live only as a Short still cannot get its MV published.
+
+    `plan()` drops every item of a song whose title is already on ch3, and
+    `yt_no_repeat` refuses the upload. `has_mv` only looked for a long-form row,
+    so on 2026-12-19 it offered the seven songs that are live as Shorts only
+    (47, 71-74, 77-78) — a 30-minute 4K render each that no gate would let out.
+    The channel having the song in any form is the test.
+    """
+    section("no MV for a song the channel already has")
+    import release
+
+    live_as_short = {"released": [
+        {"slug": "71-mai-tong-reep-rak-chan", "kind": "short",
+         "variant": "short-song-h1-71-mai-tong-reep-rak-chan", "video_id": "AAA"},
+    ]}
+    check("a song live only as a Short counts as shipped",
+          release.channel_has_song("71-mai-tong-reep-rak-chan", live_as_short))
+    check("an unknown song is still a candidate",
+          not release.channel_has_song("72-luk-khuen-ma-fai-yang-mai-dap",
+                                       live_as_short))
+    check("an empty ledger has nothing",
+          not release.channel_has_song("71-mai-tong-reep-rak-chan", {"released": []}))
+    src = (ROOT / "scripts" / "release.py").read_text(encoding="utf-8")
+    body = src[src.find("def has_mv"):src.find("def load_state")]
+    check("has_mv asks the ledger for any kind, not just a long-form row",
+          'r.get("kind") == "song"' not in body and "channel_has_song(slug)" in body)
+
+
 def test_batch_survives_a_missing_asset() -> None:
     """A transient CDN error on one item must not end the whole batch.
 
@@ -12941,6 +13053,9 @@ def main() -> int:
     test_affiliate_reserve()
     test_daily_release_saves_ledger_on_early_stop()
     test_daily_release_counts_the_rows_it_added()
+    test_release_day_counter_survives_the_tick()
+    test_the_mv_rail_leaves_publishing_to_the_release_rail()
+    test_no_mv_is_rendered_for_a_song_the_channel_has()
     test_batch_survives_a_missing_asset()
     test_release_tolerates_transient_errors()
     test_ledger_write_merges_instead_of_clobbering()

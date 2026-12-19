@@ -56,14 +56,17 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 
 
 ## Environment + platform risks
-- **Vault KV:** the KV endpoint 401s `Authorization: Bearer`; the same
-  `OPENHANDS_API_KEY` works as `X-Session-API-Key` (fixed 12-19). FB creds in vault.
+- **Vault KV auth:** the KV endpoint 401s `Authorization: Bearer` (and both
+  headers); the same `OPENHANDS_API_KEY` works as `X-Session-API-Key`. Fixed
+  12-19 in `ops/ax_vault.py`; `login_vault save/restore` works again. FB creds in
+  vault (details in archive).
 - **Fresh pod: `scripts/bootstrap-pod.sh`**; MV links durable
   (`ops/mv_page.py --all`).
 - **FB = Graph API only**. **Vault = truth**; a secret injects only if the
   command *names* it.
-- **Writes:** `$AX_GH_TOKEN` pushes (`gist, read:org, repo`; verified 12-17). KV
-  `gh-workflow-token` **dead 401**. No `workflow` scope → workflow push rejected.
+- **Writes:** `$AX_GH_TOKEN` pushes (scopes `gist, read:org, repo` — verified
+  12-17, `6019fda..14234e0`). KV `gh-workflow-token` is **dead 401**. No
+  `workflow` scope → a `.github/workflows/` push is rejected; fix the script.
 - **A `work/*` ledger must be un-ignored (`!…`) or a rail re-posts each tick.**
 - rc 4 + `UPLOAD_LIMIT_EXCEEDED` = daily cap = **retry**, not failure.
 - **Never decide on missing/stale data**; **`videos.list` ≤50 ids**.
@@ -72,8 +75,8 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 - **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
   = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
 - **TikTok**: app unaudited → `init` 403, `post_video` None.
-- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`
-  (`pip install -r requirements.txt`).
+- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
+  deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
 - **Flow 2026-12 UI details:** archive (`MEMORY-ARCHIVE.md` → Flow UI).
 
 ## Art + NEW work

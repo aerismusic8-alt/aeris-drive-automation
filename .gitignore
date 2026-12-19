@@ -59,6 +59,11 @@ music938-1/work/*
 # release.py writes it under work/. If it is ignored, a fresh clone re-uploads
 # every song as a duplicate.
 !music938-1/work/release-state.json
+# The per-day release counter (K, 2026-12-01: two new songs a day, three ticks).
+# It is how a later tick knows the day's batch already shipped. Ignored, every
+# tick starts at 0 and the ticks after a successful batch report the day as a
+# dry catalogue and fail (run 50410928751, 2026-12-18).
+!music938-1/work/release-daily.json
 # Which picture went into which MV (K, 2026-11-22). It is the only record that
 # stops the next MV from opening on the same stills, so it must survive a clone;
 # ignored, every MV on a fresh pod restarts from picture one.

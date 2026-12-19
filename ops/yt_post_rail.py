@@ -12,6 +12,18 @@ reads the working tree rather than the media release.
 The ledger (`work/posted-songs.json`) is the record of what already has a
 YouTube id; a slug in it is never uploaded twice, because a duplicate upload is
 worse than a missed one.
+
+**It defers to the release rail for anything on the media release.** The MV
+workflow pushes its render to `media-938` and then calls this tool, so the same
+video is reachable by two publishers: this one and `music938-1/scripts/
+release.py` (the declared single publish chokepoint, and the one that measures
+the clip floor and the thumbnail floor on the way out). Whichever posts first
+makes the other fail: when this tool posted song 81's MV on 2026-12-17 12:55,
+the release rail's 14:59 tick found the song "already on the channel", uploaded
+nothing, and went red with "release produced 0 uploads" — and on 2026-12-18 it
+had nothing left to plan at all. A file that is on the release is left to the
+release rail; `--force` posts it from here anyway (a local render the release
+does not carry is still posted normally).
 """
 from __future__ import annotations
 
@@ -53,6 +65,33 @@ def posted_slugs(entries: list[dict], key: str) -> set[str]:
     return {e["slug"] for e in entries if e.get(key)}
 
 
+def deferred_to_release(name: str, assets: set[str]) -> bool:
+    """True when the release rail can publish this file from the media release.
+
+    One publisher per channel: a file the release carries is `release.py`'s to
+    upload, so this tool leaves it alone rather than racing it.
+    """
+    return name in assets
+
+
+def on_media_release(name: str) -> bool | None:
+    """Is `name` on the media release? `None` when the listing cannot be read.
+
+    Unreadable fails closed (defer), because a video posted from here is one the
+    release rail can no longer ship: it would then find the song "already on the
+    channel" and report the day as dry.
+    """
+    try:
+        sys.path.insert(0, str(ROOT / "music938-1" / "scripts"))
+        import release  # noqa: PLC0415
+
+        return deferred_to_release(name, set(release._media_assets()))
+    except Exception as exc:  # noqa: BLE001 - an unreadable listing is not a licence to post
+        print(f"  media release listing unavailable ({type(exc).__name__}); "
+              f"leaving {name} to the release rail", file=sys.stderr)
+        return None
+
+
 def candidates(hooks: bool) -> list[tuple[str, Path, bool]]:
     """(slug, path, is_hook) for every video on disk, newest first."""
     found: list[tuple[str, Path, bool]] = []
@@ -72,6 +111,9 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, default=1)
     ap.add_argument("--hooks", action="store_true", help="include the 58 s shorts")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--force", action="store_true",
+                    help="post even a file the media release carries (the release "
+                         "rail normally publishes those)")
     a = ap.parse_args(argv)
 
     ensure_ffmpeg()
@@ -80,6 +122,18 @@ def main(argv=None) -> int:
     done_hook = posted_slugs([e for e in entries if e.get("hook")], "youtube")
     todo = [(s, p, h) for s, p, h in candidates(a.hooks)
             if s not in (done_hook if h else done_full)]
+    if not a.force:
+        keep: list[tuple[str, Path, bool]] = []
+        left = 0
+        for slug, path, is_hook in todo:
+            if on_media_release(path.name) is not False:
+                left += 1
+                continue
+            keep.append((slug, path, is_hook))
+        if left:
+            print(f"{left} video(s) are on the media release — left for the "
+                  f"release rail to publish (one chokepoint per channel)")
+        todo = keep
     if not todo:
         print("nothing new to post")
         return 0

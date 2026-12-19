@@ -38,6 +38,7 @@ from pathlib import Path
 REPO = "aerismusic8-alt/aeris-drive-automation"
 API = "https://api.github.com"
 LEDGER = "music938-1/work/release-state.json"
+COUNTER = "music938-1/work/release-daily.json"
 
 
 def token() -> str:
@@ -187,6 +188,69 @@ def write_ledger(tok: str, content: bytes, message: str) -> bool:
     return False
 
 
+def read_counter(tok: str) -> dict:
+    """The day counter as `main` holds it, or {} when it cannot be read.
+
+    The counter is what tells a tick that finds nothing to upload whether the
+    day's batch has already shipped (green) or the catalogue is dry (red). It was
+    written into the runner's throwaway checkout and never pushed — `work/*` is
+    gitignored and no step committed it — so every tick started at 0. The second
+    and third tick of a day whose batch had already gone out therefore reported
+    "catalogue may be exhausted" and failed (run 50410928751, 2026-12-18).
+    """
+    try:
+        st, cur = api(f"/repos/{REPO}/contents/{COUNTER}", tok)
+        if st != 200 or not cur.get("content"):
+            return {}
+        return json.loads(base64.b64decode(cur["content"]))
+    except Exception:  # noqa: BLE001 - an unreadable counter must not stop a release
+        return {}
+
+
+def write_counter(tok: str, day: dict) -> bool:
+    """Persist the day counter to `main`; retries the sha race like the ledger."""
+    body_content = json.dumps(day, ensure_ascii=False).encode("utf-8")
+    for attempt in range(4):
+        st, cur = api(f"/repos/{REPO}/contents/{COUNTER}", tok)
+        sha = cur.get("sha") if st == 200 else None
+        if sha and cur.get("content"):
+            try:
+                if json.loads(base64.b64decode(cur["content"])) == day:
+                    return True
+            except Exception:  # noqa: BLE001 - a bad remote copy is replaced
+                pass
+        body = {"message": f"release: day counter {day.get('date')} "
+                           f"{day.get('released')}",
+                "content": base64.b64encode(body_content).decode(), "branch": "main"}
+        if sha:
+            body["sha"] = sha
+        st, res = api(f"/repos/{REPO}/contents/{COUNTER}", tok, "PUT", body)
+        if st in (200, 201):
+            return True
+        print(f"counter write attempt {attempt + 1} failed: {st} "
+              f"{res.get('error', '')}", file=sys.stderr)
+        if st not in (409, 422):  # only a sha race is worth retrying
+            break
+        time.sleep(2 * (attempt + 1))
+    return False
+
+
+def day_state(day: dict, remote: dict, today: str, cap: int) -> tuple[dict, int]:
+    """Fold `main`'s day counter into the checkout's; (counter for today, slots).
+
+    The checkout is a fresh tarball on every tick, so `day` is normally empty and
+    only `remote` can say that the day's batch already shipped. A local count
+    that is newer than the remote one wins, so a tick's own upload is not undone
+    by a stale copy read a moment later.
+    """
+    if (remote.get("date") == today
+            and int(remote.get("released", 0) or 0) > int(day.get("released", 0) or 0)):
+        day = remote
+    if day.get("date") != today:
+        day = {"date": today, "released": 0}
+    return day, cap - int(day.get("released", 0) or 0)
+
+
 def refresh_site(root: Path, tok: str) -> None:
     """Refresh the GitHub Pages promo page from the newest uploads.
 
@@ -226,9 +290,10 @@ def main() -> int:
     before = ledger.read_bytes() if ledger.exists() else b"{}"
 
     # K (2026-12-01): two new songs a day. The rail ticks three times, so without
-    # a day counter the same schedule publishes six. The counter lives in the
-    # repo next to the ledger, so a tick that finds the day already full is a
-    # clean no-op rather than a burst.
+    # a day counter the same schedule publishes six. The counter lives on `main`
+    # next to the ledger, so a tick that finds the day already full is a clean
+    # no-op rather than a burst — and, just as important, so that a tick which
+    # finds nothing left to upload is not mistaken for a dry catalogue.
     cap = int(os.environ.get("AX_RELEASE_DAILY_CAP", "2"))
     counter = music / "work" / "release-daily.json"
     today = time.strftime("%Y-%m-%d", time.gmtime())
@@ -236,9 +301,8 @@ def main() -> int:
         day = json.loads(counter.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         day = {}
-    if day.get("date") != today:
-        day = {"date": today, "released": 0}
-    left = cap - int(day.get("released", 0))
+    # The checkout can predate a sibling tick's upload; `main` cannot.
+    day, left = day_state(day, read_counter(tok), today, cap)
     if left <= 0:
         print(f"{today}: {cap}/{cap} songs already released today — nothing to do")
         return 0
@@ -271,6 +335,10 @@ def main() -> int:
             counter.parent.mkdir(parents=True, exist_ok=True)
             counter.write_text(json.dumps(day, ensure_ascii=False) + "\n", encoding="utf-8")
             print(f"daily counter: {day['released']}/{cap} on {today}")
+            if not write_counter(tok, day):
+                print("the day counter could not be persisted — the next tick "
+                      "may report a shipped day as a dry catalogue",
+                      file=sys.stderr)
 
     if args.dry_run:
         return 0
