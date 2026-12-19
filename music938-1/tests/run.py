@@ -7901,6 +7901,89 @@ def test_login_vault() -> None:
     check("has a session heartbeat", "def heartbeat" in src and '"heartbeat"' in src)
 
 
+def test_vault_authenticates_the_way_the_kv_endpoint_accepts() -> None:
+    """The KV endpoint rejects `Authorization: Bearer`; the session key works.
+
+    Measured 2026-12-19 against the live service with one key: a KV read answers
+    401 "Invalid or expired KV token" to `Authorization: Bearer`, 401 to a request
+    carrying *both* headers, and 200 to `X-Session-API-Key`. `ops/ax_vault.py`
+    sent only Bearer, so the vault read as dead for two days — and that false
+    "vault is gone" is what let the Flow Music session be written off as
+    unrecoverable while it was still restorable.
+    """
+    section("the vault speaks the header the KV endpoint accepts")
+    import ax_vault  # noqa: E402
+
+    seen: dict[str, dict[str, str]] = {}
+
+    class _Resp:
+        status = 200
+
+        def read(self) -> bytes:
+            return b"{}"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_a):
+            return False
+
+    real_urlopen = ax_vault.urllib.request.urlopen
+    real_key = ax_vault.API_KEY
+
+    def _fake(req, timeout=0):
+        seen[req.full_url] = {k.lower(): v for k, v in req.header_items()}
+        return _Resp()
+
+    ax_vault.urllib.request.urlopen = _fake
+    ax_vault.API_KEY = "test-key"
+    try:
+        ax_vault.api("GET", "/api/automation/v1/kv/x?automation_id=a")
+        ax_vault.api("GET", "/api/automation/v1")
+    finally:
+        ax_vault.urllib.request.urlopen = real_urlopen
+        ax_vault.API_KEY = real_key
+
+    kv = next(v for u, v in seen.items() if "/kv/" in u)
+    api = next(v for u, v in seen.items() if "/kv/" not in u)
+    check("KV sends the session key", kv.get("x-session-api-key") == "test-key")
+    check("KV omits the Bearer header that makes it 401", "authorization" not in kv)
+    check("the automation API still authenticates with Bearer",
+          api.get("authorization") == "Bearer test-key")
+
+
+def test_self_dev_does_not_forget_a_hand_recorded_gap() -> None:
+    """A gap the scan cannot observe must not be cleared by a scan.
+
+    `--record` is how a wake writes down a cause it measured (the exhausted
+    catalogue, the product promise a Short cannot keep). The scan's only evidence
+    feed is the heartbeat board, so it never names those ids — and the auto-clear
+    loop then wiped them on the next tick (2026-12-19: both gaps recorded by the
+    12-18 wake were cleared 40 minutes later), so the following wake had to
+    re-derive the same blocker from zero.
+    """
+    section("the self-dev ledger keeps what a scan cannot see")
+    import self_dev  # noqa: E402
+
+    d = {"version": 1, "closed": [], "gaps": {
+        "supply:release-catalogue-empty": {
+            "id": "supply:release-catalogue-empty", "status": "open",
+            "seen": 2, "attempts": []},
+        "board-dark": {"id": "board-dark", "status": "open", "seen": 4,
+                       "attempts": []},
+    }}
+    real = self_dev.scan_evidence
+    self_dev.scan_evidence = lambda: []
+    try:
+        self_dev.scan(d)
+    finally:
+        self_dev.scan_evidence = real
+    check("a hand-recorded gap stays open",
+          d["gaps"]["supply:release-catalogue-empty"]["status"] == "open")
+    check("a scan-derived gap still clears when its evidence is gone",
+          d["gaps"]["board-dark"]["status"] == "cleared")
+
+
 def test_fb_relogin() -> None:
     """A dead Facebook browser session must be revivable in one command.
 
@@ -12792,6 +12875,8 @@ def main() -> int:
     test_desk_daily_orchestrator()
     test_profile_setup()
     test_login_vault()
+    test_vault_authenticates_the_way_the_kv_endpoint_accepts()
+    test_self_dev_does_not_forget_a_hand_recorded_gap()
     test_fb_relogin()
     test_session_guard()
     test_api_only_surface_is_never_browser_driven()

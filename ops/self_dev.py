@@ -119,6 +119,21 @@ def scan_evidence() -> list[tuple[str, str, str]]:
     return _board_alerts() + _refused()
 
 
+# Every id `scan_evidence()` can produce. A gap outside this set was recorded by
+# hand (`--record`), carries a method and an unblock condition, and the scan
+# never observes it — so its absence from one scan is not evidence that the
+# condition is gone. Auto-clearing those made the ledger forget a blocker on the
+# very next tick: the two gaps recorded by the 2026-12-18 wake were wiped 40
+# minutes later, and the 2026-12-19 wake had to re-derive the exhausted
+# catalogue from zero.
+SCAN_PREFIXES = ("board", "board-", "cron-never:", "never-ran:", "stale:", "red:",
+                 "repair-pending", "refused:")
+
+
+def from_scan(gap_id: str) -> bool:
+    return any(gap_id == p or gap_id.startswith(p) for p in SCAN_PREFIXES)
+
+
 # --- ledger -----------------------------------------------------------------
 
 def scan(d: dict) -> tuple[int, int]:
@@ -158,10 +173,12 @@ def scan(d: dict) -> tuple[int, int]:
             g["reopened_at"] = stamp
             reopened += 1
     # A gap the evidence no longer names has cleared on its own; record that
-    # rather than leaving it open forever.
+    # rather than leaving it open forever. Only a gap the scan itself can name:
+    # a hand-recorded one has no evidence feed here, so its absence proves
+    # nothing and clearing it erases a blocker the next wake must re-derive.
     live = {gid for gid, _, _ in found}
     for gid, g in d["gaps"].items():
-        if gid not in live and g.get("status") in ("open", "reopened"):
+        if gid not in live and from_scan(gid) and g.get("status") in ("open", "reopened"):
             g["status"] = "cleared"
             g["cleared_at"] = stamp
     return new, reopened

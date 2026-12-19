@@ -112,10 +112,19 @@ def api(method: str, path: str, body=None, ctype="application/json"):
     data = None
     if body is not None:
         data = body if isinstance(body, bytes) else json.dumps(body).encode()
+    # The two halves of the same service want different headers: the automation
+    # API accepts `Authorization: Bearer`, but the KV endpoint answers 401
+    # "Invalid or expired KV token" to that header *and* to a request that
+    # carries both, while `X-Session-API-Key` alone answers 200 with the same
+    # key (measured 2026-12-19). Sending only Bearer made the vault look dead,
+    # and that false "vault is gone" is what left the Flow Music session
+    # unrecoverable for two days.
+    headers = {"X-Session-API-Key": API_KEY, "Accept": "application/json",
+               "Content-Type": ctype}
+    if "/kv/" not in path:
+        headers["Authorization"] = f"Bearer {API_KEY}"
     req = urllib.request.Request(
-        HOST + path, data=data, method=method,
-        headers={"Authorization": f"Bearer {API_KEY}", "Accept": "application/json",
-                 "Content-Type": ctype},
+        HOST + path, data=data, method=method, headers=headers,
     )
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
