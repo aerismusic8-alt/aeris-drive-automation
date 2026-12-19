@@ -804,6 +804,14 @@
       "mood": "hopeful",
       "result": "no-lyric",
       "needs": "lyrics/inbox/ngoen-duean-mot-tae-fan-yang-yu.txt"
+    },
+    {
+      "slug": "82-ngoen-duean-mot-tae-fan-yang-yu",
+      "title": "ลุยจนเช้า",
+      "genre": "hiphop",
+      "mood": "hopeful",
+      "result": "no-lyric",
+      "needs": "lyrics/inbox/ngoen-duean-mot-tae-fan-yang-yu.txt"
     }
   ],
   "total_made": 22
