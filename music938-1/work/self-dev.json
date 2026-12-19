@@ -424,7 +424,7 @@
   },
   "supply:release-catalogue-empty": {
    "id": "supply:release-catalogue-empty",
-   "status": "open",
+   "status": "abandoned",
    "first_seen": "2026-12-18T22:04:57+00:00",
    "seen": 2,
    "reopened": 0,
@@ -442,11 +442,25 @@
      "at": "2026-12-19T10:05:00+00:00",
      "change": "removed the three ways the release rail was made red by its own siblings rather than by the shelf. (1) ops/yt_post_rail.py now leaves any file the media release carries to release.py, so the MV rail no longer posts what the release rail ships — measured on the live channel, song 81's MV (l028jmGz-9o) went up 12-17 12:55 and the release rail's 14:59 tick then uploaded nothing. (2) work/release-daily.json is read from and written to main through the Contents API and is un-ignored, so a tick after a shipped batch is a clean no-op instead of a false 'catalogue exhausted'. (3) release.channel_has_song makes has_mv count a Short, so the MV rail stops rendering MVs for the 7 songs live only as Shorts. Re-measured the catalogue against the live ch3 list: 62 masters, 8 not on ch3, and those 8 are exactly the ones vocal_gate quarantines (57-60, 66-69). The shelf is still dry, but no false-red path is left: a green tick now means a song shipped.",
      "metric": "before=3 mechanical false-red paths (two publishers, counter lost every tick, MV offered for a song already live) after=0; catalogue unchanged: 54 of 62 masters live, 8 voiceless, MV-lane candidates 7 -> 0"
+    },
+    {
+     "at": "2026-12-19T18:14:56+00:00",
+     "change": "re-ran the measurement that produced the evidence and confirmed it: 62 masters, 54 on ch3 (47 long-form + 7 Short-only), 8 voiceless; plan()==0 every mode; live Daily Release run 50522050332 exits 5. No AR-only path to a new master; abandoned as K-blocked so the next wake does not re-derive it.",
+     "metric": "masters=62 live_ch3=54 longform=47 shortonly=7 voiceless=8 plan_items=0",
+     "verify": "python3 -c \"import sys;sys.path[:0]=['music938-1/scripts','ops'];import release as R;print('plan_items',len(R.plan(0,ch='ch3')))\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "masters 62; ch3 live 54 (47 long-form + 7 Short-only); 8 voiceless (vocal_gate)",
+      "release.plan()==0 in every mode",
+      "Daily Release run 50522050332 2026-12-19T18:13Z exit 5 'release produced 0 uploads'"
+     ]
     }
    ],
-   "last_seen": "2026-12-19T10:05:00+00:00",
-   "evidence": "re-measured 2026-12-19 from the artifacts: 62 masters on media-938; 54 are on ch3 (47 with a long-form row, 7 only as a 58 s Short); the other 8 fail ops/vocal_gate.py as voiceless instrumentals. 42 MVs, all for songs already live; 16/16 product cards shipped. release.plan() == 0 in every mode, so the release rail exits 5 'produced 0 uploads' (run 50410928751, 12-18 23:32Z).",
-   "method": "A sung master comes only from Flow Music (login-only web app, K's Google account). The vault route now works, so the unblock is ONE K action: sign in at the live view (https://work-2-<work-host>/) as aerismusic8@gmail.com, then AR runs ops/login_vault.py save at once and produces the next song. The second, policy-level unblock is K's call: 7 publishable masters (47,71,72,73,74,77,78) exist only as a 58 s Short on ch3, and yt_no_repeat refuses their full MV because it is song-level (K 2026-12-01) — publishing the full version would add 7 long-form videos that carry the watch-hours the YPP gate needs."
+   "last_seen": "2026-12-19T18:14:56+00:00",
+   "evidence": "re-measured 2026-12-19 from the artifacts: 62 masters on media-938; 54 live on ch3 (47 long-form + 7 only as a 58s Short: 47,71,72,73,74,77,78); 8 voiceless instrumentals (vocal_gate: 57-60,66-69); 42 MVs all for songs already live; 16/16 product cards shipped; release.plan()==0 in every mode; Daily Release run 50522050332 (12-19 18:13Z) exit 5 'produced 0 uploads'.",
+   "method": "Two K-only unblocks: (1) Flow Music sign-in -> new sung master; (2) K's policy call on long-form MVs for Short-only songs (blocked by the 2026-12-01 song-level no-repeat rule). No free AR route to a new sung vocal (TTS+offline synth is the rejected Piper engine).",
+   "abandoned_at": "2026-12-19T18:14:56+00:00",
+   "reason": "Not closable by AR under Rule #1 (free only); both unblocks are K-only. Re-measured 2026-12-19 from the artifacts (fresh output in evidence): 62 masters on media-938; 54 live on ch3 (47 long-form + 7 only as a 58s Short); the other 8 fail ops/vocal_gate.py as voiceless instrumentals; 16/16 product cards shipped; release.plan()==0 in every mode and Daily Release run 50522050332 (12-19 18:13Z) exits 5 'release produced 0 uploads'. A sung master comes only from Flow Music (login-only, K's Google aerismusic8@gmail.com). What would have to change: (1) K signs in at the live view (https://work-2-<work-host>/) as aerismusic8@gmail.com, then AR runs ops/login_vault.py save and produces the next master -> the shelf refills and plan()>0; OR (2) K decides to allow a full long-form MV for a song currently live only as a 58s Short (47,71,72,73,74,77,78) - his 2026-12-01 no-repeat rule forbids it because it is song-level. The policy half is already tracked separately as product:short-blocks-its-own-long-form. Neither is an AR-only action; the red rail (exit 5) stays the live signal that asks for a new master, so abandoning this ledger record does not hide the problem."
   },
   "product:short-blocks-its-own-long-form": {
    "id": "product:short-blocks-its-own-long-form",
