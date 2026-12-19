@@ -1,18 +1,27 @@
 {
- "wake": "2026-12-19T05:52:46+00:00",
- "gap": "supply:release-catalogue-empty",
- "status": "open",
- "evidence": "re-measured 2026-12-19 from the artifacts: 62 masters on media-938; 54 are on ch3 (47 with a long-form row, 7 only as a 58 s Short); the other 8 fail ops/vocal_gate.py as voiceless instrumentals. 42 MVs, all for songs already live; 16/16 product cards shipped. release.plan() == 0 in every mode, so the release rail exits 5 'produced 0 uploads' (run 50410928751, 12-18 23:32Z).",
+ "wake": "2026-12-19T09:47:36+00:00",
+ "gap": "rails:failed:AX Music Daily Release (Actions fallback)",
+ "status": "watch",
+ "evidence": "AX Music Daily Release (Actions fallback) failed",
  "seen": 1,
- "attempts": 2,
- "acceptance": "re-run whatever produced the evidence and show the new output; a gap does not close on an opinion",
+ "attempts": 0,
+ "findings": [
+  {
+   "key": "rails:failed:AX Music Daily Release (Actions fallback)",
+   "severity": 0,
+   "what": "AX Music Daily Release (Actions fallback) failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/50410928751 at 2026-12-18T23:32:37Z"
+  }
+ ],
+ "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the next run — fixed at the cause, not silenced",
  "rules": [
   "free only — no paid API, no credits",
   "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
   "never ask K for a Google login; recover the session from the vault",
-  "one gap per wake; if it cannot be finished, write down why in self_dev so the next wake does not re-derive it",
-  "measure before claiming done; a gap closes on a command's output"
+  "fix the cause; never disable, rename or weaken the check that found it",
+  "one finding per wake — take the highest severity and leave the rest for the next one"
  ],
+ "prompt_kind": "watch",
  "auth_alert": {
   "number": 80,
   "url": "https://github.com/aerismusic8-alt/aeris-drive-automation/issues/80",
