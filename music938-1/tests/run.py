@@ -1212,6 +1212,46 @@ def test_no_mv_is_rendered_for_a_song_the_channel_has() -> None:
           'r.get("kind") == "song"' not in body and "channel_has_song(slug)" in body)
 
 
+def test_short_full_promise_is_conditional() -> None:
+    """A Short only promises a full version the channel actually has.
+
+    `yt_no_repeat` is song-level (K 2026-12-01), so a Short uploaded before its
+    long-form blocks that long-form forever — the copy's "ฟังเวอร์ชันเต็มได้ในช่อง"
+    then points at nothing. On 2026-12-20 thirteen masters were live only as a
+    Short carrying that promise. The line is now conditional on `_long_form_live`:
+    made only when a full sung row is live, replaced by an honest channel
+    invitation otherwise. A song live both ways (01) keeps the promise.
+    """
+    section("a Short promises a full version only when it exists")
+    import release
+
+    check("a #Shorts row is not a long-form",
+          not release._is_long_form_title("คนดีที่จากไป 💔 #shorts"))
+    check("a karaoke cut is not the sung full version",
+          not release._is_long_form_title("คนดีที่จากไป (คาราโอเกะ) ร้องตามได้"))
+    check("an MV is a long-form",
+          release._is_long_form_title("คนดีที่จากไป 💔 | MV เต็มเพลง"))
+
+    slug = "77-mai-ploi-hai-khuen-ni-phan-pai"
+    orig = release._long_form_live
+    try:
+        release._long_form_live = lambda s, ch="ch3": False
+        _, no_full, _ = release.describe(slug, "short", "")
+        check("no long-form live -> no full-version promise",
+              release.SHORT_FULL_LINE not in no_full)
+        check("no long-form live -> an honest channel line instead",
+              release.SHORT_NO_FULL_LINE in no_full)
+
+        release._long_form_live = lambda s, ch="ch3": True
+        _, with_full, _ = release.describe(slug, "short", "")
+        check("long-form live -> the full-version promise is made",
+              release.SHORT_FULL_LINE in with_full)
+        check("long-form live -> no honest-replacement line",
+              release.SHORT_NO_FULL_LINE not in with_full)
+    finally:
+        release._long_form_live = orig
+
+
 def test_batch_survives_a_missing_asset() -> None:
     """A transient CDN error on one item must not end the whole batch.
 
@@ -13056,6 +13096,7 @@ def main() -> int:
     test_release_day_counter_survives_the_tick()
     test_the_mv_rail_leaves_publishing_to_the_release_rail()
     test_no_mv_is_rendered_for_a_song_the_channel_has()
+    test_short_full_promise_is_conditional()
     test_batch_survives_a_missing_asset()
     test_release_tolerates_transient_errors()
     test_ledger_write_merges_instead_of_clobbering()

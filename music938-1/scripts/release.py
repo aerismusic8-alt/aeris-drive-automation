@@ -60,6 +60,16 @@ PRIORITY = ROOT / "work" / "release-priority.json"
 # The affiliate disclosure is mandatory on every card (COMPLIANCE.md).
 AFF_DISCLOSURE = "ลิงก์พันธมิตร Shopee — เราอาจได้ค่าคอมมิชชัน"
 
+# A Short offers the full song only when the channel actually has it.
+# `yt_no_repeat` is song-level (K 2026-12-01), so a Short uploaded before its
+# long-form blocks that long-form forever — the promise would then point at
+# nothing. On 2026-12-20 thirteen masters were live only as a Short whose copy
+# said "ฟังเวอร์ชันเต็มได้ในช่อง" with no full version to find. The line is now
+# conditional on `_long_form_live()`; when it is not live the Short makes an
+# honest channel invitation instead of a promise it cannot keep.
+SHORT_FULL_LINE = "🎧 ฟังเวอร์ชันเต็มได้ในช่อง"
+SHORT_NO_FULL_LINE = "🎧 ฟังเพลงอื่น ๆ ของเราได้ในช่อง"
+
 # Six uploads a day is a *cadence choice*, not a quota wall. Google's default
 # allocation gives `videos.insert` its own bucket of 100 calls/day, separate from
 # the 10,000-unit pool — verified against the official quota docs on 2026-11-05.
@@ -399,6 +409,49 @@ def channel_has_song(slug: str, state: dict | None = None) -> bool:
     return any(r.get("slug") == slug for r in (state.get("released") or []))
 
 
+def _is_long_form_title(title: str) -> bool:
+    """A live row that is the full sung song.
+
+    Not a #Shorts, not a karaoke cut (no vocals), not a compilation. Those are
+    the only rows that satisfy a Short's "full version" promise.
+    """
+    t = title.lower()
+    return "#short" not in t and "คาราโอเกะ" not in title and "เลือกเพลงฟังได้" not in title
+
+
+def _long_form_live(slug: str, ch: str = "ch3") -> bool:
+    """Is this song's long-form already live on the channel?
+
+    The Short copy promises "ฟังเวอร์ชันเต็มได้ในช่อง" only when this is True.
+    Reads the same cached upload list `yt_no_repeat` uses, with the release
+    ledger as a fallback when the channel cannot be read. Fails closed: no
+    confirmation means the copy makes no claim it cannot back.
+    """
+    try:
+        import yt_no_repeat  # noqa: PLC0415 — lazy, so an offline import still works
+    except Exception:  # noqa: BLE001
+        yt_no_repeat = None
+    try:
+        key = yt_no_repeat.song_key(parse_lyrics(slug).get("TITLE", slug)) \
+            if yt_no_repeat else None
+    except Exception:  # noqa: BLE001 — a missing lyric is not a reason to promise
+        key = None
+    if key is not None:
+        try:
+            for r in yt_no_repeat.uploads(ch):
+                if yt_no_repeat.song_key(r["title"]) == key and \
+                        _is_long_form_title(r["title"]):
+                    return True
+        except Exception:  # noqa: BLE001 — unreadable channel falls through to the ledger
+            pass
+    try:
+        state = load_state()
+    except Exception:  # noqa: BLE001
+        return False
+    return any(r.get("slug") == slug and r.get("kind") == "song"
+               for r in (state.get("released") or []))
+
+
 def has_mv(slug: str) -> bool:
     """Does this song already have its long-form video — or is it already out?
 
@@ -615,13 +668,14 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
                  else hook_title(hk))
         title = f"{title_th} | {label} #Shorts"
         angle = hook_angle(hk)
+        full_line = SHORT_FULL_LINE if _long_form_live(slug) else SHORT_NO_FULL_LINE
         desc = (
             f"🎵 {title_th} — {hook_title(hk)}\n"
             f"{tagline}\n\n"
             f"{angle} 👇\n\n"
             f"{LABEL}\n"
             f"{CTA}\n"
-            f"🎧 ฟังเวอร์ชันเต็มได้ในช่อง\n\n"
+            f"{full_line}\n\n"
             f"{HASHTAGS} #Shorts"
         )
     elif kind == "karaoke":
