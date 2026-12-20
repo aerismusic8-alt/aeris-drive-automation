@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-20T07:20:13Z",
+  "at": "2026-12-20T13:55:31Z",
   "winner": "song",
   "trailing": null,
   "stats": {
     "song": {
-      "n": 4,
+      "n": 5,
       "median_per_day": 0.0
     },
     "affiliate": {
