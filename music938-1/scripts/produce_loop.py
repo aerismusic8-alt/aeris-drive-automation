@@ -168,6 +168,13 @@ def attempted_titles(q: dict) -> set[str]:
     The log is a partial record, so the caller that picks a theme uses
     `taken_titles`, which adds the songs that already exist on disk. This function
     stays about the log alone so a single transient failure is still retried.
+
+    A `no-lyric` record is not a failed attempt: it means AR has not written that
+    theme's lyric yet, so the theme is waiting on an input, not on a retry.
+    Counting it burned one theme per run, so the rail asked for a *different*
+    lyric every tick and the one AR wrote could never be the one it wanted
+    (measured 2026-12-20: eight consecutive `no-lyric` runs, eight different
+    themes, no song produced, and the release rail dry behind them).
     """
     made: set[str] = set()
     fails: dict[str, int] = {}
@@ -177,6 +184,8 @@ def attempted_titles(q: dict) -> set[str]:
             continue
         if rec.get("result") == "lyric":
             made.add(title)
+        elif rec.get("result") == "no-lyric":
+            continue
         else:
             fails[title] = fails.get(title, 0) + 1
     return made | {t for t, n in fails.items() if n >= MAX_DRAFT_ATTEMPTS}

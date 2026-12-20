@@ -10538,6 +10538,17 @@ def test_produce_loop() -> None:
     check("a made title is never picked again",
           t0 in pl.attempted_titles(
               {"made": 1, "log": [{"slug": "x", "title": t0, "result": "lyric"}]}))
+    # A missing lyric is a request to AR, not a failed attempt. Counting it as a
+    # failure moved the request to a new theme every run, so the lyric AR wrote
+    # could never be the one the rail asked for (2026-12-20: eight consecutive
+    # `no-lyric` runs, eight different themes, no song produced, and the release
+    # rail dry behind them).
+    asked = {"made": 0, "log": [{"slug": "x", "title": t0, "result": "no-lyric"}]
+             * (pl.MAX_DRAFT_ATTEMPTS + 3)}
+    check("a missing lyric keeps asking for the same theme",
+          t0 not in pl.attempted_titles(asked))
+    check("a no-lyric record is not counted as a failure",
+          pl.pick_theme(pl.attempted_titles(asked))[2] == t0)
     check("a no-draft record carries the title it tried",
           '"title": title, "genre": genre' in src)
 
