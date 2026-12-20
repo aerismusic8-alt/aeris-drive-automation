@@ -1,5 +1,5 @@
 {
-  "made": 32,
+  "made": 33,
   "log": [
     {
       "slug": "25-thai-5bcb50c5",
@@ -828,6 +828,18 @@
       "mood": "mystic",
       "result": "no-lyric",
       "needs": "lyrics/inbox/saeng-fai-nai-hong-chao.txt"
+    },
+    {
+      "slug": "82-saeng-si-thi-yang-tam-ha",
+      "title": "แสงสีที่ยังตามหา",
+      "genre": "pop",
+      "mood": "hopeful",
+      "result": "lyric",
+      "flow": false,
+      "audio": "synth-bed",
+      "offline_rc": 0,
+      "remaster_rc": 0,
+      "instrumental": true
     }
   ],
   "total_made": 22
