@@ -1,6 +1,6 @@
 {
  "why": "no voice measured (ops/vocal_gate.py) — re-render before it may appear in a compilation or a post",
- "at": "2026-12-03T15:59:50Z",
+ "at": "2026-12-20T13:38:49Z",
  "slugs": [
   "57-khuen-ni-mai-tong-khit-arai-v57",
   "58-khuen-ni-mai-tong-khit-arai-v58",
@@ -9,7 +9,8 @@
   "66-wan-di-thi-dai-choe",
   "67-wan-di-thi-dai-choe-v67",
   "68-wan-di-thi-dai-choe-v68",
-  "69-wan-di-thi-dai-choe-v69"
+  "69-wan-di-thi-dai-choe-v69",
+  "82-saeng-si-thi-yang-tam-ha"
  ],
  "unproven": [
   "58-jep-jon-pho-laeo",
@@ -20,5 +21,6 @@
   "63-mai-keng-rueang-ngo",
   "64-mum-thi-mai-mi-khrai-mong-hen",
   "65-aep-rak-thi-sa-taen"
- ]
+ ],
+ "note": "82 added 2026-12-20 by measurement, not by guess: ops/vocal_gate.twin_correlation on the master vs its karaoke = 0.998 (> 0.90), and the two files are the same bytes, so the master is the karaoke. The produce lane ran keyless (--no-flow), so no vocal was ever synthesised."
 }
