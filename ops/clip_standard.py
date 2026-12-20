@@ -40,6 +40,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -672,6 +673,16 @@ def repair_audio(path: str, out: str | None = None) -> str:
     `publish_media.py` sweeps to the release, so a repaired copy must not become
     a new asset) unless `out` is given, and returns the path that now clears the
     audio floor.
+
+    A pass can miss even so. On a 75-minute join of 23 masters (Vol.22,
+    2026-12-20) the constant-gain + limiter chain exhausted all three attempts
+    and handed back a file still above the ceiling — the AAC encode and the
+    decimation after the limiter add more inter-sample peak than the margin has
+    room for — so the run burned 17 minutes and was refused anyway. The last
+    resort is the chain every render lane uses (`loudnorm` then the limiter),
+    which measured -2.2 dBTP on that same join, and the quieter of the two files
+    is returned. When even that is not enough the caller's gate still refuses;
+    this function never claims a file it did not measure.
     """
     import os
     import tempfile
@@ -717,6 +728,31 @@ def repair_audio(path: str, out: str | None = None) -> str:
             limit -= (peak - ceiling) + 0.2
         else:
             gain += REPAIR_TARGET_LUFS - got_lufs
+
+    got_lufs, peak = loudness(dst)
+    if (peak is not None and got_lufs is not None
+            and peak <= ceiling and lo <= got_lufs <= hi):
+        return dst
+    print(f"REPAIR: gain+limiter did not reach the ceiling (peak {peak} dBTP), "
+          f"falling back to the lane chain", file=sys.stderr)
+    alt = dst + ".lane.mp4"
+    subprocess.run(
+        [ffmpeg(), "-y", "-v", "error", "-i", src, "-c:v", "copy", "-af",
+         f"afade=t=in:st=0:d=0.02,loudnorm=I={REPAIR_TARGET_LUFS:g}:"
+         f"TP={REPAIR_TRUE_PEAK:g}:LRA=11,alimiter=limit=0.7:level=0,"
+         f"aresample=48000{fade_out}",
+         "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", alt],
+        check=True)
+    alt_lufs, alt_peak = loudness(alt)
+    if alt_peak is not None and (peak is None or alt_peak < peak):
+        os.replace(alt, dst)
+        peak = alt_peak
+    else:
+        os.unlink(alt)
+    if peak is None or peak > ceiling:
+        print(f"REPAIR: could not bring the audio under the ceiling "
+              f"(best {peak} dBTP) — the gate will refuse this clip",
+              file=sys.stderr)
     return dst
 
 

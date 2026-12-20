@@ -226,7 +226,13 @@ def render(name: str, slugs: list[str], *, out_name: str | None = None,
     # -0.7 dBTP and the clip gate refused the upload (2026-11-30), so K's album
     # lane could not ship at all. Normalise the joined chain and aim the true peak
     # at -2.0 dBTP, which leaves room for the ~0.3-0.5 dB an AAC encode adds.
-    parts.append(f"{src}loudnorm=I=-14:TP=-2.0:LRA=11[aout]")
+    # One-pass loudnorm does not hold that target on a long, wide-LRA join: Vol.22
+    # (23 tracks, 75 min) came out at -0.6 dBTP and the gate refused it again
+    # (2026-12-20). Every other lane (MV, Short, film, karaoke) pairs loudnorm
+    # with this limiter, which is what caps the peak after the encode; measured
+    # on that same join, loudnorm alone -0.6 dBTP, with the limiter -1.5 dBTP.
+    parts.append(f"{src}loudnorm=I=-14:TP=-2.0:LRA=11,"
+                 f"alimiter=limit=0.7:level=0,aresample=48000[aout]")
     audio_map = "[aout]"
 
     # The still is the last input, after all the audio.

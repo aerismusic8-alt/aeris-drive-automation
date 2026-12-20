@@ -658,6 +658,12 @@
    "at": "2026-12-20T05:56:27+00:00",
    "metric": "before=15 live ch3 Shorts promise 'ฟังเวอร์ชันเต็มได้ในช่อง' with no long-form on the channel; after=0 (audit exits 0)",
    "change": "Fixed the false advertisement without touching K's song-level rule: release.describe() now makes the Short's 'ฟังเวอร์ชันเต็มได้ในช่อง' line conditional on release._long_form_live() (honest 'ฟังเพลงอื่น ๆ ของเราได้ในช่อง' otherwise), pinned by test_short_full_promise_is_conditional; and ops/short_promise_audit.py --repair rewrote the 15 already-published ch3 Shorts that carried the false line (backups in music938-1/work/short-promise-backup-*.json). yt_no_repeat stays song-level; 77/78 still have no long-form because K's 2026-12-01 rule blocks it — that remains a K decision, not changed here."
+  },
+  {
+   "id": "rails:failed:AX Music Compilation Release",
+   "at": "2026-12-20T19:35:00+00:00",
+   "metric": "before=run 50644905024 (newest scheduled run) failed: volume-022 (23 songs, 75.0 min) rendered -0.6 dBTP against the -1.0 dBTP floor, repair_audio spent 17 min and returned 0.0 dBTP, yt_publish refused; after=the same join measured locally through the exact compile_album chain is -0.6 dBTP without the limiter and -1.5 dBTP with it, and repair_audio on the same input now ends at -2.2 dBTP instead of 0.0",
+   "change": "compile_album.render now pairs loudnorm with the limiter every other lane already uses (alimiter=limit=0.7:level=0,aresample=48000), so the album is inside the floor at mux time and the gate never has to repair it; pinned by test_the_album_is_normalised_before_it_is_encoded (the limiter must follow the normalise). repair_audio keeps its gain+limiter pass but now measures the result and, when the loop cannot reach the ceiling (it returned 0.0 dBTP on a 75-min join), falls back to the lane chain and returns the quieter file instead of handing back a clip the gate must refuse. Cause of the red run, not the check: clip_standard's -1.0 dBTP floor is unchanged."
   }
  ]
 }

@@ -211,6 +211,12 @@ def test_the_album_is_normalised_before_it_is_encoded() -> None:
     floor, and `yt_publish` refused it — every compilation run ended red. The
     joined chain now normalises with a true-peak target low enough to absorb the
     overshoot an AAC encode adds.
+
+    2026-12-20: one-pass loudnorm alone did not hold that target on a 75-minute
+    join — Vol.22 (23 tracks) measured -0.6 dBTP and the rail went red again,
+    then the audio repair burned 17 minutes and handed back 0.0 dBTP. The chain
+    now carries the limiter every other lane uses; on that same join the render
+    measures -1.5 dBTP.
     """
     src = (ROOT / "scripts" / "compile_album.py").read_text(encoding="utf-8")
     m = re.search(r"loudnorm=I=(-?\d+(?:\.\d+)?):TP=(-?\d+(?:\.\d+)?)", src)
@@ -219,6 +225,12 @@ def test_the_album_is_normalised_before_it_is_encoded() -> None:
     assert float(m.group(2)) <= -1.5, (
         f"true peak {m.group(2)} dBTP leaves no room for AAC overshoot")
     assert '"[aout]"' in src, "the normalised stream must be what gets mapped"
+    body = src.split("def render(", 1)[1].split("\ndef ", 1)[0]
+    assert "alimiter=limit=0.7:level=0" in body, (
+        "the joined chain must be limited after loudnorm: one-pass loudnorm does "
+        "not hold its true-peak target on a long join (Vol.22 measured -0.6 dBTP)")
+    assert body.index("loudnorm=") < body.index("alimiter="), (
+        "the limiter has to run after the normalise, not before it")
     # loudnorm hands on a 96-192 kHz stream, so the encode has to state 48 kHz or
     # the build is refused for its sample rate instead (2026-12-02).
     assert '"-ar", "48000"' in src, "the floor asks for a 48 kHz audio track"
