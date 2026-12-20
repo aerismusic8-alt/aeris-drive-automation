@@ -820,6 +820,14 @@
       "mood": "hopeful",
       "result": "no-lyric",
       "needs": "lyrics/inbox/ngoen-duean-mot-tae-fan-yang-yu.txt"
+    },
+    {
+      "slug": "82-saeng-fai-nai-hong-chao",
+      "title": "ความเหงาในเมืองใหญ่",
+      "genre": "alternative",
+      "mood": "mystic",
+      "result": "no-lyric",
+      "needs": "lyrics/inbox/saeng-fai-nai-hong-chao.txt"
     }
   ],
   "total_made": 22
