@@ -150153,6 +150153,23 @@
 "at": "2026-12-19T05:21:53+00:00",
 "uses": 0,
 "shard": "bank-0054.tar"
+},
+{
+"id": "st-009054",
+"file": "img/st-009054.webp",
+"title": "A Siamese priest (NYPL Hades-2359942-4044707).jpg",
+"query": "thai monk",
+"licence": "Public domain",
+"origin": "Wikimedia Commons",
+"credit": "Scan by NYPL",
+"source": "https://commons.wikimedia.org/wiki/File:A_Siamese_priest_(NYPL_Hades-2359942-4044707).jpg",
+"w": 3840,
+"h": 2503,
+"bytes": 2265496,
+"sha": "d465dc8b75276d15f350",
+"at": "2026-12-20T06:11:19+00:00",
+"uses": 0,
+"shard": "bank-0055.tar"
 }
 ],
 "shards": [
@@ -155867,6 +155884,16 @@
 "at": "2026-12-19T06:51:54+00:00",
 "ids": [
 "st-009053"
+]
+},
+{
+"name": "bank-0055.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0055.tar",
+"images": 1,
+"bytes": 2273280,
+"at": "2026-12-20T06:41:18+00:00",
+"ids": [
+"st-009054"
 ]
 }
 ],
