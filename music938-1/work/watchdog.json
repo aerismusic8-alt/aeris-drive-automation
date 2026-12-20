@@ -1,6 +1,12 @@
 {
- "at": "2026-12-20T15:45:02+00:00",
+ "at": "2026-12-20T18:11:39+00:00",
  "findings": [
+  {
+   "key": "rails:failed:AX Music Compilation Release",
+   "severity": 0,
+   "what": "AX Music Compilation Release failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/50644905024 at 2026-12-20T16:16:53Z"
+  },
   {
    "key": "rails:failed:AX Music Daily Release (Actions fallback)",
    "severity": 0,

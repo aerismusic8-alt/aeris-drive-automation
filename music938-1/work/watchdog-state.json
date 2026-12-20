@@ -6,5 +6,6 @@
  "rails:failed:AX YouTube Audit (weekly)": "2026-12-16T17:14:04+00:00",
  "rails:failed:AX Music Daily Release (Actions fallback)": "2026-12-20T13:26:00+00:00",
  "rails:silent:AX Music Daily Dashboard": "2026-12-20T13:26:00+00:00",
- "rails:silent:AX Music Daily Release (Actions fallback)": "2026-12-20T13:26:00+00:00"
+ "rails:silent:AX Music Daily Release (Actions fallback)": "2026-12-20T13:26:00+00:00",
+ "rails:failed:AX Music Compilation Release": "2026-12-20T18:12:13+00:00"
 }
