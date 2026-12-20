@@ -8,8 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       name:
-        description: page/profile handle to resolve
+        description: page/profile handle or Graph edge to resolve
         default: aeris-akath
+      fields:
+        description: Graph fields for the name lookup
+        default: id,name,username,followers_count,category
 
 permissions:
   contents: read
@@ -25,5 +28,6 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: |
           set -uo pipefail
-          python3 ops/fb_reach.py --name "${{ github.event.inputs.name || 'aeris-akath' }}" | tee reach.log
+          python3 ops/fb_reach.py --name "${{ github.event.inputs.name || 'aeris-akath' }}" \
+            --fields "${{ github.event.inputs.fields || 'id,name,username,followers_count,category' }}" | tee reach.log
           { echo '### Facebook reach'; echo '```'; cat reach.log; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"

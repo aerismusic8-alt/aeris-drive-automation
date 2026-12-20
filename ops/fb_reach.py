@@ -32,6 +32,8 @@ def get(path: str, token: str, **params) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", default="aeris-akath")
+    ap.add_argument("--fields", default="id,name,username,followers_count,category",
+                    help="Graph fields for the --name lookup")
     a = ap.parse_args()
     token = os.environ.get("FB_PAGE_TOKEN", "")
     if not token:
@@ -45,9 +47,8 @@ def main() -> int:
     print("businesses:", json.dumps(get("me/businesses", token,
                                         fields="id,name,verification_status"), ensure_ascii=False)[:400])
     print("perms   :", json.dumps(get("me/permissions", token), ensure_ascii=False)[:600])
-    print(f"by name :", json.dumps(get(a.name, token,
-                                     fields="id,name,username,followers_count,category"),
-                                 ensure_ascii=False)[:400])
+    print(f"by name :", json.dumps(get(a.name, token, fields=a.fields),
+                                 ensure_ascii=False)[:4000])
     return 0
 
 
