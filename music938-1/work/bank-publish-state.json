@@ -817,5 +817,30 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-71-mai-tong-reep-rak-chan-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "71-mai-tong-reep-rak-chan#h1 is already on facebook, youtube (bank-song-71-mai-tong-reep-rak-chan-thai-bus.mp4 on facebook); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "71-mai-tong-reep-rak-chan#h1 is already on facebook, youtube (bank-song-71-mai-tong-reep-rak-chan-thai-bus.mp4 on facebook); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-64-mum-thi-mai-mi-khrai-mong-hen-bangkok-night.mp4": {
+    "youtube": {
+      "ok": true,
+      "already": true,
+      "detail": "already on the channel"
+    },
+    "facebook": {
+      "ok": true,
+      "id": "2526744934516007"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
   }
 }
