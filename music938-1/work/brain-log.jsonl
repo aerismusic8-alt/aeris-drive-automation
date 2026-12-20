@@ -261,3 +261,6 @@
 {"at": "2026-12-19T18:11:57+00:00", "event": "started", "gap": "supply:release-catalogue-empty", "start_task": "69990aa1b91649feb8dfd56a20c1ec2f", "conversation": "17c12c2a20b64d1380cf7eb8f7f27023"}
 {"at": "2026-12-20T01:06:36+00:00", "event": "ordered", "gap": "rails:failed:AX Music Daily Release (Actions fallback)"}
 {"at": "2026-12-20T01:07:09+00:00", "event": "started", "gap": "rails:failed:AX Music Daily Release (Actions fallback)", "start_task": "ada4fe409d4e41e38ce8bf946ebb978d", "conversation": "c99ff522af2e410ead44461f22b4fd13"}
+{"at": "2026-12-20T05:50:22+00:00", "event": "ordered", "gap": "product:short-blocks-its-own-long-form"}
+{"at": "2026-12-20T05:50:22+00:00", "event": "ordered", "gap": "product:short-blocks-its-own-long-form"}
+{"at": "2026-12-20T05:50:55+00:00", "event": "started", "gap": "product:short-blocks-its-own-long-form", "start_task": "4e443cafe6ad4ca4b1024364e773477c", "conversation": "9746adbe68b243e88a2181c7e43307f6"}
