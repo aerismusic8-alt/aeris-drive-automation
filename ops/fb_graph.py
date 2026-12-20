@@ -390,6 +390,10 @@ def post_reel(video: Path, caption: str, *, token: str | None = None) -> str | N
         "video_id": video_id,
         "video_state": "PUBLISHED",
         "description": caption,
+        # Meta's Reels API only accepts this disclosure at publish time. Without
+        # it the Page gets "content not labeled AI" notices even when the caption
+        # carries the AI label.
+        "is_ai_generated": "true",
         "access_token": t,
     })
     if not fin.get("success", True):
