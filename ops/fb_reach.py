@@ -34,11 +34,16 @@ def main() -> int:
     ap.add_argument("--name", default="aeris-akath")
     ap.add_argument("--fields", default="id,name,username,followers_count,category",
                     help="Graph fields for the --name lookup")
+    ap.add_argument("--page", action="store_true",
+                    help="exchange the System User token for the Page token before --name")
     a = ap.parse_args()
     token = os.environ.get("FB_PAGE_TOKEN", "")
     if not token:
         print("FB_PAGE_TOKEN is not in the environment")
         return 2
+    if a.page:
+        import fb_graph  # noqa: PLC0415
+        token = fb_graph.page_access_token(token)
 
     print("me      :", json.dumps(get("me", token, fields="id,name"), ensure_ascii=False))
     accounts = get("me/accounts", token,

@@ -13,6 +13,10 @@ on:
       fields:
         description: Graph fields for the name lookup
         default: id,name,username,followers_count,category
+      page:
+        description: use the Page-scoped token (needed for Page edges)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,5 +33,6 @@ jobs:
         run: |
           set -uo pipefail
           python3 ops/fb_reach.py --name "${{ github.event.inputs.name || 'aeris-akath' }}" \
-            --fields "${{ github.event.inputs.fields || 'id,name,username,followers_count,category' }}" | tee reach.log
+            --fields "${{ github.event.inputs.fields || 'id,name,username,followers_count,category' }}" \
+            ${{ github.event.inputs.page == 'true' && '--page' || '' }} | tee reach.log
           { echo '### Facebook reach'; echo '```'; cat reach.log; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
