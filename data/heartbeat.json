@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-20T06:26:07.373319+00:00",
-  "board_gap_h": 5.33,
+  "checked_at": "2026-12-20T13:25:03.808735+00:00",
+  "board_gap_h": 6.98,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-20T06:25:55Z",
+      "last_at": "2026-12-20T13:24:51Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-20T06:25:55Z"
+      "last_scheduled_at": "2026-12-20T13:24:51Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-20T01:31:43Z",
+      "last_at": "2026-12-20T07:19:14Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-20T01:31:43Z"
+      "last_scheduled_at": "2026-12-20T07:19:14Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -49,10 +49,7 @@
   "red_last_24h": [
     "AX Music Daily Release (Actions fallback) @ 2026-12-19T22:55:25Z",
     "AX Music Daily Release (Actions fallback) @ 2026-12-19T18:13:05Z",
-    "AX Music Daily Release (Actions fallback) @ 2026-12-19T13:59:43Z",
-    "AX Memory Guard @ 2026-12-19T10:02:20Z",
-    "AX Music Daily Release (Actions fallback) @ 2026-12-19T10:02:12Z",
-    "AX Memory Guard @ 2026-12-19T10:01:25Z"
+    "AX Music Daily Release (Actions fallback) @ 2026-12-19T13:59:43Z"
   ],
   "alerts": [
     "AX Music Daily Release (Actions fallback): latest run failed (2026-12-19T22:55:25Z)"
