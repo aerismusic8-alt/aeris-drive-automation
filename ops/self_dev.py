@@ -64,6 +64,14 @@ def load() -> dict:
     d.setdefault("version", 1)
     d.setdefault("gaps", {})
     d.setdefault("closed", [])
+    # The ledger is keyed by gap id, so the id is always the dict key. A row
+    # written by hand can omit it; `status()`/`next` read `g['id']` and a
+    # missing one crashed the whole brain wake (KeyError: 'id', run 50849479567,
+    # 2026-12-21). Normalise from the key so every consumer is safe and the
+    # ledger heals on the next save.
+    for gap_id, gap in d["gaps"].items():
+        if isinstance(gap, dict):
+            gap.setdefault("id", gap_id)
     return d
 
 

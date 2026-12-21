@@ -8213,6 +8213,35 @@ def test_self_dev_does_not_forget_a_hand_recorded_gap() -> None:
           d["gaps"]["board-dark"]["status"] == "cleared")
 
 
+def test_self_dev_status_survives_a_gap_with_no_id() -> None:
+    """A hand-written gap row without an `id` must not crash the brain wake.
+
+    The ledger is keyed by gap id, but a row edited by hand can omit the field.
+    `status()` reads `g['id']`, so one such row took the whole `think` job down
+    with `KeyError: 'id'` on every scheduled wake (runs 50745468999 and
+    50849479567, 2026-12-21) and the brain could not fold its evidence. `load()`
+    now fills the id from the dict key; `status()` must run to completion on it.
+    """
+    section("self-dev status tolerates a gap with no id")
+    import tempfile  # noqa: PLC0415
+    import self_dev  # noqa: PLC0415
+
+    real = self_dev.LEDGER
+    tmp = Path(tempfile.mkdtemp()) / "self-dev.json"
+    tmp.write_text(json.dumps({"version": 1, "closed": [], "gaps": {
+        "gate:x": {"status": "open", "change": "hand written, no id field"},
+    }}), encoding="utf-8")
+    self_dev.LEDGER = tmp
+    try:
+        d = self_dev.load()
+        check("load() fills the id from the dict key",
+              d["gaps"]["gate:x"].get("id") == "gate:x")
+        rc = self_dev.status(d)  # must not raise KeyError: 'id'
+        check("status() completes on a row that had no id", rc == 0)
+    finally:
+        self_dev.LEDGER = real
+
+
 def test_fb_relogin() -> None:
     """A dead Facebook browser session must be revivable in one command.
 
@@ -13118,6 +13147,7 @@ def main() -> int:
     test_login_vault()
     test_vault_authenticates_the_way_the_kv_endpoint_accepts()
     test_self_dev_does_not_forget_a_hand_recorded_gap()
+    test_self_dev_status_survives_a_gap_with_no_id()
     test_fb_relogin()
     test_session_guard()
     test_api_only_surface_is_never_browser_driven()

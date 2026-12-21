@@ -399,8 +399,8 @@
    "status": "cleared",
    "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-20T23:20:39Z)",
    "first_seen": "2026-12-17T00:10:03+00:00",
-   "last_seen": "2026-12-21T16:44:43+00:00",
-   "seen": 30,
+   "last_seen": "2026-12-21T18:14:27+00:00",
+   "seen": 32,
    "reopened": 0,
    "attempts": [
     {
@@ -567,7 +567,32 @@
   "gate:music938-suite-is-red-on-main": {
    "status": "open",
    "change": "Not fixed here (one finding per wake). `python3 music938-1/tests/run.py` on main ends 4873 passed / 53 failed with my bed-gate change and with it stashed, so none of the 53 are new. Three groups: (1) ops/tiktok_api.py no longer contains the `TT_POLICY_EMAIL is unset` guard the tests still demand — the API poster guard was removed without updating test_*tiktok*, so 'tiktok API poster still refuses without a policy email', 'an unaudited TikTok is not treated as postable' and 'tiktok poster follows availability plus the API policy email' fail; (2) test_shopee_ad_card fails 3 checks (banner asset absent in a fresh pod, CTA text, Thai hook wrap) — identical on clean HEAD; (3) 'committed queue points at real media' needs library/affiliate + library/shorts pulled. Decide per group whether the code or the test is right, then make them agree.",
-   "metric": "before=4873 passed, 53 failed on main after=unchanged (pre-existing, proven by running the same tests with the working-tree change stashed)"
+   "metric": "before=4873 passed, 53 failed on main after=unchanged (pre-existing, proven by running the same tests with the working-tree change stashed)",
+   "id": "gate:music938-suite-is-red-on-main"
+  },
+  "brain:think-crashes-on-a-gap-without-id": {
+   "id": "brain:think-crashes-on-a-gap-without-id",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-21T18:13:38+00:00",
+   "last_seen": "2026-12-21T18:13:38+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-21T18:13:38+00:00",
+     "change": "ops/self_dev.py load() now fills each gap's id from its dict key; a hand-written row without an 'id' no longer crashes status()/next (the brain-wake think job's 'Fold the evidence into the ledger' step). Regression test added.",
+     "metric": "before=KeyError:'id' on every think run (50745468999,50849479567) after=0",
+     "verify": "python3 -c \"import sys,json,tempfile;sys.path.insert(0,'ops');import self_dev;from pathlib import Path;t=Path(tempfile.mkdtemp())/'l.json';t.write_text(json.dumps({'gaps':{'x':{'status':'open'}},'closed':[]}));self_dev.LEDGER=t;d=self_dev.load();assert d['gaps']['x']['id']=='x';assert self_dev.status(d)==0\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "  [open] x  seen=None reopened=None"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-21T18:13:38+00:00",
+   "metric": "before=KeyError:'id' on every think run (50745468999,50849479567) after=0",
+   "change": "ops/self_dev.py load() now fills each gap's id from its dict key; a hand-written row without an 'id' no longer crashes status()/next (the brain-wake think job's 'Fold the evidence into the ledger' step). Regression test added."
   }
  },
  "closed": [
@@ -715,6 +740,12 @@
    "at": "2026-12-21T02:07:20+00:00",
    "metric": "before=is_bed(82)=False, quarantine ledger written by hand on 12-20 after=is_bed(82)=True, the produce lane records it at render time, test_a_bed_cannot_reach_the_release_rail pins it",
    "change": "Measured on the release: song-82 is a keyless bed, remaster_songs.py re-encoded it at 48 kHz and provenance.is_bed keys on 44.1 kHz, so is_bed(82)=False (twin correlation 0.998 vs 0.799 for the real song 81) - a remastered instrumental reads as a song and only a hand-written work/instrumental-masters.json kept it out of the MV and release lanes. ops/vocal_gate.mark/unmark now merge that ledger, produce_loop records the synth-bed it rendered (and clears it on a Flow take), and release.is_bed refuses a slug on the record before the blind rate test."
+  },
+  {
+   "id": "brain:think-crashes-on-a-gap-without-id",
+   "at": "2026-12-21T18:13:38+00:00",
+   "metric": "before=KeyError:'id' on every think run (50745468999,50849479567) after=0",
+   "change": "ops/self_dev.py load() now fills each gap's id from its dict key; a hand-written row without an 'id' no longer crashes status()/next (the brain-wake think job's 'Fold the evidence into the ledger' step). Regression test added."
   }
  ]
 }
