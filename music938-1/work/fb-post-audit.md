@@ -1,50 +1,18 @@
 # Facebook Page — post audit
 
-วัดเมื่อ: **2026-12-21T05:06Z**
+วัดเมื่อ: **2026-12-21T05:09Z**
 
 ## ภาพรวม
 
 - โพสต์ทั้งหมด: **289** (post=157, video=125, photo=7)
 - คลิปวิดีโอ: **125** · AI label ผ่าน API: **125** · ยังไม่ยืนยัน: **0**
-- แคปชันมี AI disclosure: **156/289** (music/Shopee/empty: {'shopee': 25, 'music': 32, 'empty': 76})
+- แคปชันมี AI disclosure: **188/289** (music/Shopee/empty: {'shopee': 25, 'empty': 76})
 - มีลิงก์ Shopee: **138** · มีคำว่า “ลิงก์พันธมิตร/สนับสนุนช่อง”: **138/138**
 - กลุ่มแคปชันซ้ำ: **87** (video+post คู่ crosspost 74, video ซ้ำ 11, post ซ้ำ 2)
 - ช่วงเวลา: **2026-11-01T07:51:04+0000 → 2026-12-20T13:56:47+0000**
 
 ## ปัญหาที่ต้องดู
 
-- `1349201551618019_122116677723529696` — music caption lacks AI disclosure
-- `1349201551618019_122115212595529696` — music caption lacks AI disclosure
-- `1636788098182851` — music caption lacks AI disclosure
-- `1349201551618019_122115019263529696` — music caption lacks AI disclosure
-- `2340153063401587` — music caption lacks AI disclosure
-- `1349201551618019_122115010971529696` — music caption lacks AI disclosure
-- `1489676257559742` — music caption lacks AI disclosure
-- `1349201551618019_122114957091529696` — music caption lacks AI disclosure
-- `1683041903262688` — music caption lacks AI disclosure
-- `1349201551618019_122114923581529696` — music caption lacks AI disclosure
-- `1145449011431176` — music caption lacks AI disclosure
-- `1349201551618019_122113678677529696` — music caption lacks AI disclosure
-- `1349201551618019_122113411617529696` — music caption lacks AI disclosure
-- `1349201551618019_122113371687529696` — music caption lacks AI disclosure
-- `2097418324254904` — music caption lacks AI disclosure
-- `1349201551618019_122113368063529696` — music caption lacks AI disclosure
-- `1891757515337211` — music caption lacks AI disclosure
-- `1349201551618019_122113366323529696` — music caption lacks AI disclosure
-- `1115807558080993` — music caption lacks AI disclosure
-- `1349201551618019_122113364211529696` — music caption lacks AI disclosure
-- `1398041318875882` — music caption lacks AI disclosure
-- `1349201551618019_122113362123529696` — music caption lacks AI disclosure
-- `1885217595830532` — music caption lacks AI disclosure
-- `1349201551618019_122113359141529696` — music caption lacks AI disclosure
-- `1163272002815040` — music caption lacks AI disclosure
-- `1349201551618019_122113353705529696` — music caption lacks AI disclosure
-- `1148371827697592` — music caption lacks AI disclosure
-- `1349201551618019_122113342413529696` — music caption lacks AI disclosure
-- `2944895395909641` — music caption lacks AI disclosure
-- `1349201551618019_122110244103529696` — music caption lacks AI disclosure
-- `1349201551618019_122105723373529696` — music caption lacks AI disclosure
-- `1349201551618019_122102033163529696` — music caption lacks AI disclosure
 - `['1138185905660358', '2391864241219755', '1349201551618019_122117703987529696', '1349201551618019_122116935909529696']` — duplicate video caption
 - `['1717281719804278', '2261653264748434', '1349201551618019_122117102619529696', '1349201551618019_122116660785529696']` — duplicate video caption
 - `['1684428923328377', '1683482840040499', '1349201551618019_122112924813529696', '1349201551618019_122112648771529696']` — duplicate video caption

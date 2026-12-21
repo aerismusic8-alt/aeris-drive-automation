@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T05:06Z",
+ "generated": "2026-12-21T05:09Z",
  "summary": {
   "total": 289,
   "by_kind": {
@@ -10,11 +10,10 @@
   "videos": 125,
   "videos_ai_label_api_set": 125,
   "videos_ai_label_unconfirmed": 0,
-  "ai_caption_disclosure": 156,
-  "missing_ai_caption_disclosure": 133,
+  "ai_caption_disclosure": 188,
+  "missing_ai_caption_disclosure": 101,
   "missing_ai_by_category": {
    "shopee": 25,
-   "music": 32,
    "empty": 76
   },
   "with_shopee_link": 138,
@@ -411,7 +410,7 @@
    ]
   },
   {
-   "caption_sha": "afc158eda53e",
+   "caption_sha": "70034de421d4",
    "count": 2,
    "ids": [
     "1636788098182851",
@@ -419,7 +418,7 @@
    ]
   },
   {
-   "caption_sha": "737188fcbaad",
+   "caption_sha": "486baa509415",
    "count": 2,
    "ids": [
     "2340153063401587",
@@ -427,7 +426,7 @@
    ]
   },
   {
-   "caption_sha": "ee03742aa94e",
+   "caption_sha": "ec8f6f72505b",
    "count": 2,
    "ids": [
     "1489676257559742",
@@ -435,7 +434,7 @@
    ]
   },
   {
-   "caption_sha": "a07c250f4a6a",
+   "caption_sha": "2f184a70a034",
    "count": 2,
    "ids": [
     "1683041903262688",
@@ -443,7 +442,7 @@
    ]
   },
   {
-   "caption_sha": "59bb478323ff",
+   "caption_sha": "6336e10a963b",
    "count": 2,
    "ids": [
     "1145449011431176",
@@ -475,7 +474,7 @@
    ]
   },
   {
-   "caption_sha": "c3b80faaaceb",
+   "caption_sha": "258ecb5d4c27",
    "count": 2,
    "ids": [
     "2097418324254904",
@@ -483,7 +482,7 @@
    ]
   },
   {
-   "caption_sha": "67912d43bdb8",
+   "caption_sha": "e511c682cb1b",
    "count": 2,
    "ids": [
     "1891757515337211",
@@ -491,7 +490,7 @@
    ]
   },
   {
-   "caption_sha": "0c1f80656968",
+   "caption_sha": "b3e359de73e9",
    "count": 2,
    "ids": [
     "1115807558080993",
@@ -499,7 +498,7 @@
    ]
   },
   {
-   "caption_sha": "4713281433a7",
+   "caption_sha": "ad3841f59a29",
    "count": 2,
    "ids": [
     "1398041318875882",
@@ -507,7 +506,7 @@
    ]
   },
   {
-   "caption_sha": "9feac150f1af",
+   "caption_sha": "3a0aa2914db1",
    "count": 2,
    "ids": [
     "1885217595830532",
@@ -515,7 +514,7 @@
    ]
   },
   {
-   "caption_sha": "7af3d57e30fb",
+   "caption_sha": "b5a6b69e8f85",
    "count": 2,
    "ids": [
     "1163272002815040",
@@ -523,7 +522,7 @@
    ]
   },
   {
-   "caption_sha": "3a345431b258",
+   "caption_sha": "49c8da821bfe",
    "count": 2,
    "ids": [
     "1148371827697592",
@@ -539,7 +538,7 @@
    ]
   },
   {
-   "caption_sha": "41a801350761",
+   "caption_sha": "fccb2c82a9f9",
    "count": 2,
    "ids": [
     "2944895395909641",
@@ -777,7 +776,7 @@
    ]
   },
   {
-   "caption_sha": "1919f5736b55",
+   "caption_sha": "0d9e0d7a8ef3",
    "count": 2,
    "ids": [
     "1349201551618019_122113411617529696",
@@ -794,134 +793,6 @@
   }
  ],
  "issues": [
-  {
-   "id": "1349201551618019_122116677723529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122115212595529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1636788098182851",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122115019263529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "2340153063401587",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122115010971529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1489676257559742",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122114957091529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1683041903262688",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122114923581529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1145449011431176",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122113678677529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122113411617529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122113371687529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "2097418324254904",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122113368063529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1891757515337211",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122113366323529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1115807558080993",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122113364211529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1398041318875882",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122113362123529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1885217595830532",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122113359141529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1163272002815040",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122113353705529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1148371827697592",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122113342413529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "2944895395909641",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122110244103529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122105723373529696",
-   "issue": "music caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122102033163529696",
-   "issue": "music caption lacks AI disclosure"
-  },
   {
    "ids": [
     "1138185905660358",
@@ -2039,12 +1910,12 @@
    ],
    "created_time": "2026-12-13T07:39:09+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122116677723529696",
-   "caption": "🎵 รวมเพลงใหม่ ชุดที่ 1 — 10 เพลงฟังยาว 33 นาที\nรวมเพลงใหม่ที่เพิ่งออกไว้ฟังต่อเนื่อง ไม่ต้องกดเปลี่ยนเพลง\n\n▶️ ฟังบน YouTube: https://youtu.be/ly39BTzS7OI\n\n🎧 ห้องเพลงของเรา — เพลงไทยที่หลุดโลก\n👉 https://www.youtube.com/@aerismusicth?sub_confirmation=1",
+   "caption": "🎵 รวมเพลงใหม่ ชุดที่ 1 — 10 เพลงฟังยาว 33 นาที\nรวมเพลงใหม่ที่เพิ่งออกไว้ฟังต่อเนื่อง ไม่ต้องกดเปลี่ยนเพลง\n\n▶️ ฟังบน YouTube: https://youtu.be/ly39BTzS7OI\n\n🎧 ห้องเพลงของเรา — เพลงไทยที่หลุดโลก\n👉 https://www.youtube.com/@aerismusicth?sub_confirmation=1\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 250,
-   "caption_sha": "ede74a463865",
-   "ai_disclosure": false,
+   "caption_len": 294,
+   "caption_sha": "0ea36b18cb62",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -2775,12 +2646,12 @@
    ],
    "created_time": "2026-12-06T14:34:49+0000",
    "permalink": "https://www.facebook.com/reel/1636788098182851/",
-   "caption": "พักก่อนนะ 🌙\nเพลงป็อปผ่อนคลาย สำหรับวันที่เหนื่อยจนไม่อยากฝืนต่อ\nไม่ต้องเก่งตลอดเวลาก็ได้ — พักก่อนนะ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "พักก่อนนะ 🌙\nเพลงป็อปผ่อนคลาย สำหรับวันที่เหนื่อยจนไม่อยากฝืนต่อ\nไม่ต้องเก่งตลอดเวลาก็ได้ — พักก่อนนะ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 221,
-   "caption_sha": "afc158eda53e",
-   "ai_disclosure": false,
+   "caption_len": 265,
+   "caption_sha": "70034de421d4",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -2793,12 +2664,12 @@
    ],
    "created_time": "2026-12-06T14:33:46+0000",
    "permalink": "/reel/1636788098182851/",
-   "caption": "พักก่อนนะ 🌙\nเพลงป็อปผ่อนคลาย สำหรับวันที่เหนื่อยจนไม่อยากฝืนต่อ\nไม่ต้องเก่งตลอดเวลาก็ได้ — พักก่อนนะ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "พักก่อนนะ 🌙\nเพลงป็อปผ่อนคลาย สำหรับวันที่เหนื่อยจนไม่อยากฝืนต่อ\nไม่ต้องเก่งตลอดเวลาก็ได้ — พักก่อนนะ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 221,
-   "caption_sha": "afc158eda53e",
-   "ai_disclosure": false,
+   "caption_len": 265,
+   "caption_sha": "70034de421d4",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -2810,12 +2681,12 @@
    ],
    "created_time": "2026-12-06T02:25:09+0000",
    "permalink": "https://www.facebook.com/reel/2340153063401587/",
-   "caption": "คืนที่ดาวยังสว่าง ✨\nเพลงป็อปอบอุ่น สำหรับคืนที่อยากมีใครสักคนอยู่ข้าง ๆ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "คืนที่ดาวยังสว่าง ✨\nเพลงป็อปอบอุ่น สำหรับคืนที่อยากมีใครสักคนอยู่ข้าง ๆ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 192,
-   "caption_sha": "737188fcbaad",
-   "ai_disclosure": false,
+   "caption_len": 236,
+   "caption_sha": "486baa509415",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -2828,12 +2699,12 @@
    ],
    "created_time": "2026-12-06T02:24:35+0000",
    "permalink": "/reel/2340153063401587/",
-   "caption": "คืนที่ดาวยังสว่าง ✨\nเพลงป็อปอบอุ่น สำหรับคืนที่อยากมีใครสักคนอยู่ข้าง ๆ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "คืนที่ดาวยังสว่าง ✨\nเพลงป็อปอบอุ่น สำหรับคืนที่อยากมีใครสักคนอยู่ข้าง ๆ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 192,
-   "caption_sha": "737188fcbaad",
-   "ai_disclosure": false,
+   "caption_len": 236,
+   "caption_sha": "486baa509415",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -2845,12 +2716,12 @@
    ],
    "created_time": "2026-12-06T01:17:25+0000",
    "permalink": "https://www.facebook.com/reel/1489676257559742/",
-   "caption": "ลุกขึ้นมา (ไฟยังไม่ดับ) 🔥\nเพลงร็อกสร้างกำลังใจ สำหรับวันที่อยากยอมแพ้\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "ลุกขึ้นมา (ไฟยังไม่ดับ) 🔥\nเพลงร็อกสร้างกำลังใจ สำหรับวันที่อยากยอมแพ้\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 190,
-   "caption_sha": "ee03742aa94e",
-   "ai_disclosure": false,
+   "caption_len": 234,
+   "caption_sha": "ec8f6f72505b",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -2863,12 +2734,12 @@
    ],
    "created_time": "2026-12-06T01:16:55+0000",
    "permalink": "/reel/1489676257559742/",
-   "caption": "ลุกขึ้นมา (ไฟยังไม่ดับ) 🔥\nเพลงร็อกสร้างกำลังใจ สำหรับวันที่อยากยอมแพ้\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "ลุกขึ้นมา (ไฟยังไม่ดับ) 🔥\nเพลงร็อกสร้างกำลังใจ สำหรับวันที่อยากยอมแพ้\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 190,
-   "caption_sha": "ee03742aa94e",
-   "ai_disclosure": false,
+   "caption_len": 234,
+   "caption_sha": "ec8f6f72505b",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -2880,12 +2751,12 @@
    ],
    "created_time": "2026-12-05T17:55:13+0000",
    "permalink": "https://www.facebook.com/reel/1683041903262688/",
-   "caption": "ไม่ต้องรีบรักฉัน 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "ไม่ต้องรีบรักฉัน 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 174,
-   "caption_sha": "a07c250f4a6a",
-   "ai_disclosure": false,
+   "caption_len": 218,
+   "caption_sha": "2f184a70a034",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -2898,12 +2769,12 @@
    ],
    "created_time": "2026-12-05T17:53:34+0000",
    "permalink": "/reel/1683041903262688/",
-   "caption": "ไม่ต้องรีบรักฉัน 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "ไม่ต้องรีบรักฉัน 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 174,
-   "caption_sha": "a07c250f4a6a",
-   "ai_disclosure": false,
+   "caption_len": 218,
+   "caption_sha": "2f184a70a034",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -2915,12 +2786,12 @@
    ],
    "created_time": "2026-12-05T14:28:57+0000",
    "permalink": "https://www.facebook.com/reel/1145449011431176/",
-   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 196,
-   "caption_sha": "59bb478323ff",
-   "ai_disclosure": false,
+   "caption_len": 240,
+   "caption_sha": "6336e10a963b",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -2933,12 +2804,12 @@
    ],
    "created_time": "2026-12-05T14:27:57+0000",
    "permalink": "/reel/1145449011431176/",
-   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม ห้องเพลงของเรา — เพลงใหม่ทุกวัน\n#ห้องเพลงของเรา #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 196,
-   "caption_sha": "59bb478323ff",
-   "ai_disclosure": false,
+   "caption_len": 240,
+   "caption_sha": "6336e10a963b",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -3045,12 +2916,12 @@
    ],
    "created_time": "2026-11-30T11:15:59+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122113678677529696",
-   "caption": "🎵 ยินดีต้อนรับเข้าห้องเพลงของเรา\n\nเพลงไทยออริจินอล — อกหัก คิดถึง ฟังก่อนนอน\nแต่งใหม่ทุกเพลง ไม่มีคัฟเวอร์ เพลงใหม่ออกทุกวัน\n\n👉 กดถูกใจเพจ แล้วเลือก 'เห็นก่อน' (See first) เพื่อไม่ให้เพลงใหม่หลุดจากฟีด\n👉 อยากฟังเพลงแนวไหน คอมเมนต์บอกไว้ได้เลย เราทำให้ฟัง\n\n#ห้องเพลงของเรา #เพลงไทย #เพลงเศร้า #เพลงอกหัก",
+   "caption": "🎵 ยินดีต้อนรับเข้าห้องเพลงของเรา\n\nเพลงไทยออริจินอล — อกหัก คิดถึง ฟังก่อนนอน\nแต่งใหม่ทุกเพลง ไม่มีคัฟเวอร์ เพลงใหม่ออกทุกวัน\n\n👉 กดถูกใจเพจ แล้วเลือก 'เห็นก่อน' (See first) เพื่อไม่ให้เพลงใหม่หลุดจากฟีด\n👉 อยากฟังเพลงแนวไหน คอมเมนต์บอกไว้ได้เลย เราทำให้ฟัง\n\n#ห้องเพลงของเรา #เพลงไทย #เพลงเศร้า #เพลงอกหัก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 302,
-   "caption_sha": "f366df7602d7",
-   "ai_disclosure": false,
+   "caption_len": 346,
+   "caption_sha": "0c36d989fc28",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -3171,12 +3042,12 @@
    ],
    "created_time": "2026-11-29T10:56:52+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122113411617529696",
-   "caption": "วันนี้อยากฟังเพลงแนวไหนมากที่สุด? 🎧\nป็อป · แดนซ์ · ร็อก · เพลงเศร้า · ให้กำลังใจ\n💬 พิมพ์บอกได้เลย\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #เพลงใหม่",
+   "caption": "วันนี้อยากฟังเพลงแนวไหนมากที่สุด? 🎧\nป็อป · แดนซ์ · ร็อก · เพลงเศร้า · ให้กำลังใจ\n💬 พิมพ์บอกได้เลย\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #เพลงใหม่\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 135,
-   "caption_sha": "1919f5736b55",
-   "ai_disclosure": false,
+   "caption_len": 179,
+   "caption_sha": "0d9e0d7a8ef3",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -3188,12 +3059,12 @@
    ],
    "created_time": "2026-11-29T08:01:59+0000",
    "permalink": "https://www.facebook.com/reel/2097418324254904/",
-   "caption": "แอบรักที่สแตนด์ 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "แอบรักที่สแตนด์ 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 179,
-   "caption_sha": "c3b80faaaceb",
-   "ai_disclosure": false,
+   "caption_len": 223,
+   "caption_sha": "258ecb5d4c27",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -3206,12 +3077,12 @@
    ],
    "created_time": "2026-11-29T07:59:38+0000",
    "permalink": "/reel/2097418324254904/",
-   "caption": "แอบรักที่สแตนด์ 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "แอบรักที่สแตนด์ 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 179,
-   "caption_sha": "c3b80faaaceb",
-   "ai_disclosure": false,
+   "caption_len": 223,
+   "caption_sha": "258ecb5d4c27",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -3223,12 +3094,12 @@
    ],
    "created_time": "2026-11-29T07:39:47+0000",
    "permalink": "https://www.facebook.com/reel/1891757515337211/",
-   "caption": "มุมที่ไม่มีใครมองเห็น 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "มุมที่ไม่มีใครมองเห็น 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 185,
-   "caption_sha": "67912d43bdb8",
-   "ai_disclosure": false,
+   "caption_len": 229,
+   "caption_sha": "e511c682cb1b",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -3241,12 +3112,12 @@
    ],
    "created_time": "2026-11-29T07:38:26+0000",
    "permalink": "/reel/1891757515337211/",
-   "caption": "มุมที่ไม่มีใครมองเห็น 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "มุมที่ไม่มีใครมองเห็น 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 185,
-   "caption_sha": "67912d43bdb8",
-   "ai_disclosure": false,
+   "caption_len": 229,
+   "caption_sha": "e511c682cb1b",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -3258,12 +3129,12 @@
    ],
    "created_time": "2026-11-29T07:30:29+0000",
    "permalink": "https://www.facebook.com/reel/1115807558080993/",
-   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 202,
-   "caption_sha": "0c1f80656968",
-   "ai_disclosure": false,
+   "caption_len": 246,
+   "caption_sha": "b3e359de73e9",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -3276,12 +3147,12 @@
    ],
    "created_time": "2026-11-29T07:28:56+0000",
    "permalink": "/reel/1115807558080993/",
-   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 202,
-   "caption_sha": "0c1f80656968",
-   "ai_disclosure": false,
+   "caption_len": 246,
+   "caption_sha": "b3e359de73e9",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -3293,12 +3164,12 @@
    ],
    "created_time": "2026-11-29T07:19:01+0000",
    "permalink": "https://www.facebook.com/reel/1398041318875882/",
-   "caption": "เก็บเธอไว้ในเพลง (Acoustic Take) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "เก็บเธอไว้ในเพลง (Acoustic Take) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 196,
-   "caption_sha": "4713281433a7",
-   "ai_disclosure": false,
+   "caption_len": 240,
+   "caption_sha": "ad3841f59a29",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -3311,12 +3182,12 @@
    ],
    "created_time": "2026-11-29T07:17:34+0000",
    "permalink": "/reel/1398041318875882/",
-   "caption": "เก็บเธอไว้ในเพลง (Acoustic Take) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "เก็บเธอไว้ในเพลง (Acoustic Take) 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 196,
-   "caption_sha": "4713281433a7",
-   "ai_disclosure": false,
+   "caption_len": 240,
+   "caption_sha": "ad3841f59a29",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -3328,12 +3199,12 @@
    ],
    "created_time": "2026-11-29T07:09:02+0000",
    "permalink": "https://www.facebook.com/reel/1885217595830532/",
-   "caption": "ยังเก็บเธอไว้ 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "ยังเก็บเธอไว้ 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 177,
-   "caption_sha": "9feac150f1af",
-   "ai_disclosure": false,
+   "caption_len": 221,
+   "caption_sha": "3a0aa2914db1",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -3346,12 +3217,12 @@
    ],
    "created_time": "2026-11-29T07:07:12+0000",
    "permalink": "/reel/1885217595830532/",
-   "caption": "ยังเก็บเธอไว้ 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "ยังเก็บเธอไว้ 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 177,
-   "caption_sha": "9feac150f1af",
-   "ai_disclosure": false,
+   "caption_len": 221,
+   "caption_sha": "3a0aa2914db1",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -3363,12 +3234,12 @@
    ],
    "created_time": "2026-11-29T06:55:42+0000",
    "permalink": "https://www.facebook.com/reel/1163272002815040/",
-   "caption": "คนที่เธอไม่เลือก 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "คนที่เธอไม่เลือก 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 180,
-   "caption_sha": "7af3d57e30fb",
-   "ai_disclosure": false,
+   "caption_len": 224,
+   "caption_sha": "b5a6b69e8f85",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -3381,12 +3252,12 @@
    ],
    "created_time": "2026-11-29T06:53:30+0000",
    "permalink": "/reel/1163272002815040/",
-   "caption": "คนที่เธอไม่เลือก 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "คนที่เธอไม่เลือก 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 180,
-   "caption_sha": "7af3d57e30fb",
-   "ai_disclosure": false,
+   "caption_len": 224,
+   "caption_sha": "b5a6b69e8f85",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -3398,12 +3269,12 @@
    ],
    "created_time": "2026-11-29T06:24:58+0000",
    "permalink": "https://www.facebook.com/reel/1148371827697592/",
-   "caption": "คนที่ยังไหว 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "คนที่ยังไหว 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 175,
-   "caption_sha": "3a345431b258",
-   "ai_disclosure": false,
+   "caption_len": 219,
+   "caption_sha": "49c8da821bfe",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -3416,12 +3287,12 @@
    ],
    "created_time": "2026-11-29T06:23:39+0000",
    "permalink": "/reel/1148371827697592/",
-   "caption": "คนที่ยังไหว 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก",
+   "caption": "คนที่ยังไหว 💔\nเพลงอกหักเพราะ ๆ ที่ร้องออกมาจากใจ\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 175,
-   "caption_sha": "3a345431b258",
-   "ai_disclosure": false,
+   "caption_len": 219,
+   "caption_sha": "49c8da821bfe",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -3468,12 +3339,12 @@
    ],
    "created_time": "2026-11-29T05:05:09+0000",
    "permalink": "https://www.facebook.com/reel/2944895395909641/",
-   "caption": "เจ็บจนพอแล้ว 💔 เพลงอกหักที่ฟังแล้วเจ็บจี๊ด\n\"ตั้งแต่วันแรก ที่เฮาฮักกัน คิดว่าแม่นเธอ คนสุดท้ายของใจฉัน\"\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงไทย #เพลงอกหัก #เพลงเศร้า #เพลงใหม่ #เพลงส้นทีนไรเนี่ย",
+   "caption": "เจ็บจนพอแล้ว 💔 เพลงอกหักที่ฟังแล้วเจ็บจี๊ด\n\"ตั้งแต่วันแรก ที่เฮาฮักกัน คิดว่าแม่นเธอ คนสุดท้ายของใจฉัน\"\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงไทย #เพลงอกหัก #เพลงเศร้า #เพลงใหม่ #เพลงส้นทีนไรเนี่ย\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 210,
-   "caption_sha": "41a801350761",
-   "ai_disclosure": false,
+   "caption_len": 254,
+   "caption_sha": "fccb2c82a9f9",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -3486,12 +3357,12 @@
    ],
    "created_time": "2026-11-29T05:04:14+0000",
    "permalink": "/reel/2944895395909641/",
-   "caption": "เจ็บจนพอแล้ว 💔 เพลงอกหักที่ฟังแล้วเจ็บจี๊ด\n\"ตั้งแต่วันแรก ที่เฮาฮักกัน คิดว่าแม่นเธอ คนสุดท้ายของใจฉัน\"\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงไทย #เพลงอกหัก #เพลงเศร้า #เพลงใหม่ #เพลงส้นทีนไรเนี่ย",
+   "caption": "เจ็บจนพอแล้ว 💔 เพลงอกหักที่ฟังแล้วเจ็บจี๊ด\n\"ตั้งแต่วันแรก ที่เฮาฮักกัน คิดว่าแม่นเธอ คนสุดท้ายของใจฉัน\"\n\n🎧 กดติดตาม เพลงส้นทีนไรเนี่ย — เพลงใหม่ทุกวัน\n#เพลงไทย #เพลงอกหัก #เพลงเศร้า #เพลงใหม่ #เพลงส้นทีนไรเนี่ย\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "video",
    "caption_category": "music",
-   "caption_len": 210,
-   "caption_sha": "41a801350761",
-   "ai_disclosure": false,
+   "caption_len": 254,
+   "caption_sha": "fccb2c82a9f9",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "api_set"
@@ -4843,12 +4714,12 @@
    ],
    "created_time": "2026-11-18T10:49:41+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122110244103529696",
-   "caption": "วันนี้อยากฟังเพลงแนวไหนมากที่สุด? 🎧\nป็อป · แดนซ์ · ร็อก · เพลงเศร้า · ให้กำลังใจ\n💬 พิมพ์บอกได้เลย\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #เพลงใหม่",
+   "caption": "วันนี้อยากฟังเพลงแนวไหนมากที่สุด? 🎧\nป็อป · แดนซ์ · ร็อก · เพลงเศร้า · ให้กำลังใจ\n💬 พิมพ์บอกได้เลย\n#เพลงส้นทีนไรเนี่ย #เพลงไทย #เพลงใหม่\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 135,
-   "caption_sha": "1919f5736b55",
-   "ai_disclosure": false,
+   "caption_len": 179,
+   "caption_sha": "0d9e0d7a8ef3",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -5877,12 +5748,12 @@
    ],
    "created_time": "2026-11-06T10:11:56+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122105723373529696",
-   "caption": "❤️ ยินดีต้อนรับสู่ AERIS Music\nเพลงไทยหลากหลายอารมณ์ เพลงใหม่มาลงเรื่อย ๆ\n🎵 เพลงเศร้า สำหรับวันที่คิดถึงใครบางคน\n🎸 เพื่อชีวิต สำหรับวันที่ต้องการพลัง\n🌾 ลูกทุ่ง กลิ่นอายบ้านเรา\n🎤 คาราโอเกะ สำหรับคนที่อยากร้องตาม\nกดติดตามเพจไว้ ไม่พลาดเพลงใหม่ครับ ❤️",
+   "caption": "❤️ ยินดีต้อนรับสู่ AERIS Music\nเพลงไทยหลากหลายอารมณ์ เพลงใหม่มาลงเรื่อย ๆ\n🎵 เพลงเศร้า สำหรับวันที่คิดถึงใครบางคน\n🎸 เพื่อชีวิต สำหรับวันที่ต้องการพลัง\n🌾 ลูกทุ่ง กลิ่นอายบ้านเรา\n🎤 คาราโอเกะ สำหรับคนที่อยากร้องตาม\nกดติดตามเพจไว้ ไม่พลาดเพลงใหม่ครับ ❤️\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 248,
-   "caption_sha": "2f773e3baf0b",
-   "ai_disclosure": false,
+   "caption_len": 292,
+   "caption_sha": "a27d9e4112bd",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
@@ -6311,12 +6182,12 @@
    ],
    "created_time": "2026-11-02T11:28:42+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122102033163529696",
-   "caption": "🎧 ยินดีต้อนรับสู่ AERIS Music\n\nเพลงไทยเพราะ ๆ ใหม่ทุกวัน 🎵\nร้องตามได้ (คาราโอเกะ) 🎤\nไว้ฟังยามเหงา คิดถึง ก่อนนอน 🌙\n\nกดติดตามไว้ ไม่พลาดเพลงใหม่ 👇\n▶️ ฟังเต็มที่ YouTube: @aerismusicth",
+   "caption": "🎧 ยินดีต้อนรับสู่ AERIS Music\n\nเพลงไทยเพราะ ๆ ใหม่ทุกวัน 🎵\nร้องตามได้ (คาราโอเกะ) 🎤\nไว้ฟังยามเหงา คิดถึง ก่อนนอน 🌙\n\nกดติดตามไว้ ไม่พลาดเพลงใหม่ 👇\n▶️ ฟังเต็มที่ YouTube: @aerismusicth\n\n🤖 สร้างด้วย AI — เพลง/เสียง/ภาพสร้างโดย AI",
    "kind": "post",
    "caption_category": "music",
-   "caption_len": 182,
-   "caption_sha": "bb01688ec948",
-   "ai_disclosure": false,
+   "caption_len": 226,
+   "caption_sha": "ae4fd943447e",
+   "ai_disclosure": true,
    "shopee_links": [],
    "affiliate_disclosure": false,
    "ai_label": "not_applicable"
