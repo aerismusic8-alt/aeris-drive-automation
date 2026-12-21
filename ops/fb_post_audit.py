@@ -237,8 +237,11 @@ def write_markdown(report: dict) -> None:
             "caption_len", "caption",
         ])
         w.writeheader()
+        fields = w.fieldnames
         for r in report["posts"]:
-            w.writerow({**r, "shopee_links": " ".join(r["shopee_links"])})
+            row = {k: r.get(k) for k in fields}
+            row["shopee_links"] = " ".join(r["shopee_links"])
+            w.writerow(row)
 
 
 def main(argv: list[str] | None = None) -> int:
