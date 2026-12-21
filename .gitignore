@@ -55,6 +55,9 @@ music938-1/work/*
 # The Page report and plan are the record the weekly rail is judged by.
 !music938-1/work/fb-page-report.json
 !music938-1/work/fb-page-plan.json
+!music938-1/work/fb-ai-label.json
+!music938-1/work/fb-post-audit.json
+!music938-1/work/fb-post-audit.md
 # The release ledger is the only record of what is already on YouTube, and
 # release.py writes it under work/. If it is ignored, a fresh clone re-uploads
 # every song as a duplicate.
