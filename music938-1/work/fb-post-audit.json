@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T05:02Z",
+ "generated": "2026-12-21T05:04Z",
  "summary": {
   "total": 289,
   "by_kind": {
@@ -16,6 +16,9 @@
   "shopee_with_affiliate_disclosure": 138,
   "shopee_without_affiliate_disclosure": 0,
   "duplicate_caption_groups": 87,
+  "duplicate_crosspost_pairs": 74,
+  "duplicate_multi_video_groups": 11,
+  "duplicate_multi_post_groups": 2,
   "oldest": "2026-11-01T07:51:04+0000",
   "newest": "2026-12-20T13:56:47+0000"
  },
