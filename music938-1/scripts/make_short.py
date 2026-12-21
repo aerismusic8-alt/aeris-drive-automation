@@ -367,6 +367,14 @@ def vertical_art(slug: str, count: int = 12) -> list[Path]:
     A failure here is not fatal — the caller falls back to the letterbox chain —
     but it is the difference between a 4/10 clip and a passing one.
     """
+    # A song-specific folder wins over the shared scene library: the bridge in
+    # "สะพานแห่งความไว้ใจ" has to be on screen, not a random street.
+    song_dir = VERT / slug
+    if song_dir.is_dir():
+        own = sorted(song_dir.glob("*.jpg"))
+        if len(own) >= MIN_SHOTS:
+            return own
+
     sys.path.insert(0, str(ROOT / "scripts"))
     sys.path.insert(0, str(ROOT.parent / "ops"))
     import ai_covers  # noqa: PLC0415  heavy import, only needed on a render

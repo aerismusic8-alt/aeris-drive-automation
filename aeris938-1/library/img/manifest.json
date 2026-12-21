@@ -364,7 +364,63 @@
       "bytes_written": 2109587,
       "width": 1024,
       "height": 1024
+    },
+    {
+      "id": "img-vert84-1",
+      "kind": "img",
+      "file": "library/img/img-vert84-1.png",
+      "bytes": 1776484,
+      "sha256": "8c07ef0760af8faa94347bd2c9350b436145e3c660dcd6a1c2bab2ae376b0f38",
+      "created_at": "2026-12-21T15:12:04Z",
+      "source": "gemini-web",
+      "prompt": "Vertical 9:16 portrait cinematic still for a Thai acoustic pop song about trust. A luminous wooden rope bridge crosses a misty river at dawn; a young Thai woman in a coral blouse walks forward along the bridge toward warm golden sunlight, wide shot, lush green valley, soft fog, premium album art, natural film colour, no text, no letters, no words, no logo, no watermark.",
+      "provider": "gemini.google.com",
+      "bytes_written": 1776484,
+      "width": 756,
+      "height": 1344
+    },
+    {
+      "id": "img-vert84-2",
+      "kind": "img",
+      "file": "library/img/img-vert84-2.png",
+      "bytes": 1728643,
+      "sha256": "0a1aae889833ac8734a4c4d804578e63a7ce7cab8d0507b1da96f9e42436a8ca",
+      "created_at": "2026-12-21T15:13:08Z",
+      "source": "gemini-web",
+      "prompt": "Vertical 9:16 portrait cinematic still for the same Thai acoustic pop song. Medium shot of the same young Thai woman in a coral blouse on the wooden rope bridge, one hand resting on the rope railing, looking toward the sunrise, soft mist and warm rim light, shallow depth of field, no text, no letters, no words, no logo, no watermark.",
+      "provider": "gemini.google.com",
+      "bytes_written": 1728643,
+      "width": 756,
+      "height": 1344
+    },
+    {
+      "id": "img-vert84-3",
+      "kind": "img",
+      "file": "library/img/img-vert84-3.png",
+      "bytes": 1479407,
+      "sha256": "c6b4d852e5d64354ed8dbc2d6453a509499b59fb4206ec4657a5ed02634263b2",
+      "created_at": "2026-12-21T15:13:50Z",
+      "source": "gemini-web",
+      "prompt": "Vertical 9:16 portrait cinematic still for a Thai acoustic pop song about trust. Close symbolic shot of two hands meeting and gently holding on the rope railing of a wooden bridge at sunrise, warm golden light, soft bokeh, emotional, premium album art, no faces, no text, no letters, no words, no logo, no watermark.",
+      "provider": "gemini.google.com",
+      "bytes_written": 1479407,
+      "width": 756,
+      "height": 1344
+    },
+    {
+      "id": "img-vert84-4",
+      "kind": "img",
+      "file": "library/img/img-vert84-4.png",
+      "bytes": 1747878,
+      "sha256": "dac21d7898f30721e01bef7f0b64c79a80d00b9595156586bf5dd70d0da48f1e",
+      "created_at": "2026-12-21T15:14:33Z",
+      "source": "gemini-web",
+      "prompt": "Vertical 9:16 portrait cinematic still for the same Thai acoustic pop song. The same young Thai woman in a coral blouse has reached the far side of the wooden rope bridge and looks back with a soft trusting smile, sunrise behind her, misty valley and bridge receding, hopeful, premium album art, no text, no letters, no words, no logo, no watermark.",
+      "provider": "gemini.google.com",
+      "bytes_written": 1747878,
+      "width": 756,
+      "height": 1344
     }
   ],
-  "updated_at": "2026-12-21T14:57:13Z"
+  "updated_at": "2026-12-21T15:14:33Z"
 }
