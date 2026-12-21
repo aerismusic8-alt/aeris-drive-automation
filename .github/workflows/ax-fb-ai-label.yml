@@ -1,10 +1,14 @@
-name: AX Facebook AI Label (existing Reels)
+name: AX Facebook AI Label (existing clips)
 on:
   workflow_dispatch:
     inputs:
+      all:
+        description: every Reel and video on the Page
+        type: boolean
+        default: true
       video_ids:
-        description: comma-separated Reel/video ids
-        required: true
+        description: optional comma-separated ids (used when all is false)
+        required: false
       apply:
         description: actually write the label (default dry run)
         type: boolean
@@ -16,34 +20,27 @@ permissions:
 jobs:
   label:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Label
+      - name: Label existing clips
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          ALL: ${{ inputs.all }}
           IDS: ${{ inputs.video_ids }}
           APPLY: ${{ inputs.apply }}
         run: |
-          python3 - <<'PY'
-          import os, sys
-          sys.path.insert(0, 'ops')
-          import fb_graph
-          ids = [x.strip() for x in os.environ['IDS'].split(',') if x.strip()]
-          t = fb_graph.page_access_token()
-          apply = os.environ.get('APPLY') == 'true'
-          print('ids', ids, 'apply', apply)
-          for vid in ids:
-              if not apply:
-                  print(vid, 'dry-run')
-                  continue
-              try:
-                  r = fb_graph._post(f"{fb_graph.GRAPH}/{vid}",
-                                     {'is_ai_generated': 'true', 'access_token': t})
-                  print(vid, 'OK', r)
-              except Exception as exc:
-                  print(vid, 'ERR', type(exc).__name__, str(exc)[:300])
-          PY
+          set -uo pipefail
+          ARGS=""
+          if [ "${ALL}" = "true" ]; then
+            ARGS="--all"
+          else
+            ARGS="--ids ${IDS}"
+          fi
+          if [ "${APPLY}" = "true" ]; then
+            ARGS="$ARGS --apply"
+          fi
+          python3 ops/fb_ai_label.py $ARGS
