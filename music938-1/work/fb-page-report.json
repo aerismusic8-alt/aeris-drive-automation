@@ -7,32 +7,5 @@
  "page": {
   "name": "ห้องเพลงของเรา",
   "about": "ห้องเพลงของเรา — เพลงไทยที่หลุดโลก\nศิลปะเสียงหลุดโลก · ของธรรมดา 1 อย่าง → ความรู้สึกที่เป็นไปไม่ได้ 1 อย่าง\nกดติดตามไว้ ดูของชิ้นถัดไปที่เราจะแปลง ❤️\n▶️ YouTube @aerismusicth\n🛒 ลิงก์พันธมิตร: https://s.shopee.co.th/2qVq75ACtW"
- },
- "audit": {
-  "total": 289,
-  "by_kind": {
-   "post": 157,
-   "video": 125,
-   "photo": 7
-  },
-  "videos": 125,
-  "videos_ai_label_api_set": 125,
-  "videos_ai_label_unconfirmed": 0,
-  "ai_caption_disclosure": 188,
-  "missing_ai_caption_disclosure": 101,
-  "missing_ai_by_category": {
-   "shopee": 25,
-   "empty": 76
-  },
-  "with_shopee_link": 138,
-  "shopee_with_affiliate_disclosure": 138,
-  "shopee_without_affiliate_disclosure": 0,
-  "duplicate_caption_groups": 87,
-  "duplicate_crosspost_pairs": 74,
-  "duplicate_multi_video_groups": 11,
-  "duplicate_multi_post_groups": 2,
-  "oldest": "2026-11-01T07:51:04+0000",
-  "newest": "2026-12-20T13:56:47+0000"
- },
- "generated": "2026-12-21T05:09Z"
+ }
 }
