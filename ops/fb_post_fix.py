@@ -36,7 +36,7 @@ def targets(rows: list[dict], *, affiliate: bool, ai: bool) -> list[dict]:
             continue
         if affiliate and r.get("shopee_links") and not r.get("affiliate_disclosure"):
             out.append(r)
-        elif ai and not r.get("ai_disclosure") and r.get("kind") == "video":
+        elif ai and not r.get("ai_disclosure") and r.get("caption_category") == "music":
             out.append(r)
     return out
 

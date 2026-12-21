@@ -66,6 +66,17 @@ def norm_caption(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+def caption_category(text: str) -> str:
+    text = text or ""
+    if not text.strip():
+        return "empty"
+    if "Shopee" in text or "shopee.co.th" in text or "สินค้า" in text:
+        return "shopee"
+    if "🎵" in text or "เพลง" in text:
+        return "music"
+    return "other"
+
+
 def load_ledger() -> set[str]:
     try:
         return set(json.loads(LEDGER.read_text(encoding="utf-8")).get("labeled") or [])
@@ -120,6 +131,7 @@ def audit(records: dict[str, dict], ledger: set[str]) -> dict:
         row = {
             **rec,
             "kind": kind,
+            "caption_category": caption_category(cap),
             "caption_len": len(cap),
             "caption_sha": hashlib.sha1(norm.encode()).hexdigest()[:12] if norm else "",
             "ai_disclosure": bool(AI_WORD.search(cap)),
@@ -155,6 +167,7 @@ def audit(records: dict[str, dict], ledger: set[str]) -> dict:
         "videos_ai_label_unconfirmed": sum(r["ai_label"] == "not_confirmed" for r in videos),
         "ai_caption_disclosure": sum(r["ai_disclosure"] for r in rows),
         "missing_ai_caption_disclosure": sum(not r["ai_disclosure"] for r in rows),
+        "missing_ai_by_category": dict(Counter(r["caption_category"] for r in rows if not r["ai_disclosure"])),
         "with_shopee_link": len(with_link),
         "shopee_with_affiliate_disclosure": sum(r["affiliate_disclosure"] for r in with_link),
         "shopee_without_affiliate_disclosure": sum(not r["affiliate_disclosure"] for r in with_link),
@@ -167,12 +180,16 @@ def audit(records: dict[str, dict], ledger: set[str]) -> dict:
     }
     issues = []
     for r in rows:
-        if r["kind"] == "video" and not r["ai_disclosure"]:
-            issues.append({"id": r["id"], "issue": "video caption lacks AI disclosure"})
+        if (not r["ai_disclosure"] and r["caption_category"] == "music"):
+            issues.append({"id": r["id"], "issue": "music caption lacks AI disclosure"})
         if r["shopee_links"] and not r["affiliate_disclosure"]:
             issues.append({"id": r["id"], "issue": "Shopee link lacks affiliate disclosure"})
     for d in duplicates:
-        issues.append({"ids": d["ids"], "issue": "duplicate caption"})
+        kinds = [by_id[i]["kind"] for i in d["ids"]]
+        if kinds.count("video") >= 2:
+            issues.append({"ids": d["ids"], "issue": "duplicate video caption"})
+        elif kinds.count("post") >= 2:
+            issues.append({"ids": d["ids"], "issue": "duplicate post caption"})
     return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
             "summary": summary, "daily": dict(sorted(daily.items())),
             "duplicates": duplicates, "issues": issues, "posts": rows}
@@ -202,9 +219,11 @@ def write_markdown(report: dict) -> None:
         "",
         f"- โพสต์ทั้งหมด: **{s['total']}** ({', '.join(f'{k}={v}' for k, v in s['by_kind'].items())})",
         f"- คลิปวิดีโอ: **{s['videos']}** · AI label ผ่าน API: **{s['videos_ai_label_api_set']}** · ยังไม่ยืนยัน: **{s['videos_ai_label_unconfirmed']}**",
-        f"- แคปชันมี AI disclosure: **{s['ai_caption_disclosure']}/{s['total']}**",
+        f"- แคปชันมี AI disclosure: **{s['ai_caption_disclosure']}/{s['total']}** "
+        f"(music/Shopee/empty: {s.get('missing_ai_by_category', {})})",
         f"- มีลิงก์ Shopee: **{s['with_shopee_link']}** · มีคำว่า “ลิงก์พันธมิตร/สนับสนุนช่อง”: **{s['shopee_with_affiliate_disclosure']}/{s['with_shopee_link']}**",
-        f"- กลุ่มแคปชันซ้ำ: **{s['duplicate_caption_groups']}**",
+        f"- กลุ่มแคปชันซ้ำ: **{s['duplicate_caption_groups']}** "
+        f"(video+post คู่ crosspost {s.get('duplicate_crosspost_pairs', 0)}, video ซ้ำ {s.get('duplicate_multi_video_groups', 0)}, post ซ้ำ {s.get('duplicate_multi_post_groups', 0)})",
         f"- ช่วงเวลา: **{s['oldest']} → {s['newest']}**",
         "",
         "## ปัญหาที่ต้องดู",
