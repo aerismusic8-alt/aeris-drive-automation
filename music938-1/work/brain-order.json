@@ -1,33 +1,18 @@
 {
- "wake": "2026-12-21T18:06:15+00:00",
- "gap": "rails:failed:AX Music Daily Release (Actions fallback)",
- "status": "watch",
- "evidence": "AX Music Daily Release (Actions fallback) failed",
+ "wake": "2026-12-21T21:59:10+00:00",
+ "gap": "gate:music938-suite-is-red-on-main",
+ "status": "open",
+ "evidence": "",
  "seen": 1,
  "attempts": 0,
- "findings": [
-  {
-   "key": "rails:failed:AX Music Daily Release (Actions fallback)",
-   "severity": 0,
-   "what": "AX Music Daily Release (Actions fallback) failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/50861997448 at 2026-12-21T17:49:29Z"
-  },
-  {
-   "key": "rails:failed:AX Brain Wake",
-   "severity": 0,
-   "what": "AX Brain Wake failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/50849479567 at 2026-12-21T16:44:47Z"
-  }
- ],
- "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the next run — fixed at the cause, not silenced",
+ "acceptance": "re-run whatever produced the evidence and show the new output; a gap does not close on an opinion",
  "rules": [
   "free only — no paid API, no credits",
   "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
   "never ask K for a Google login; recover the session from the vault",
-  "fix the cause; never disable, rename or weaken the check that found it",
-  "one finding per wake — take the highest severity and leave the rest for the next one"
+  "one gap per wake; if it cannot be finished, write down why in self_dev so the next wake does not re-derive it",
+  "measure before claiming done; a gap closes on a command's output"
  ],
- "prompt_kind": "watch",
  "auth_alert": {
   "number": 80,
   "url": "https://github.com/aerismusic8-alt/aeris-drive-automation/issues/80",
