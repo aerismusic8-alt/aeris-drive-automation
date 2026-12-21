@@ -805,6 +805,13 @@
    "instruments": "dark 808 bass, sparse trap hats, minor-key synth stab, vinyl texture",
    "groove": "half-time trap groove with a rolling hat pattern",
    "mix": "night-city low end, vocal dry and upfront"
+  },
+  {
+   "id": "pop-acoustic-bridge",
+   "genre": "pop",
+   "instruments": "fingerpicked acoustic guitar, felt piano, upright bass, brushed kit, light strings",
+   "groove": "gentle 80 bpm acoustic pop sway, shaker on the backbeat",
+   "mix": "warm intimate acoustic mix, vocal close and natural, guitar and piano balanced"
   }
  ]
 }
