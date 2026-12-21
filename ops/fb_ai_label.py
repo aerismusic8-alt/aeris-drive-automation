@@ -31,17 +31,18 @@ def edge_ids(edge: str) -> list[str]:
     out: list[str] = []
     path = f"{fb_graph.PAGE_ID}/{edge}"
     params = {"fields": FIELDS, "limit": "100"}
+    next_url = ""
     while True:
-        data = fb_graph.get(path, params)
+        if next_url:
+            data = fb_graph._get(next_url)  # the next URL already carries the token
+        else:
+            data = fb_graph.get(path, params)
         for row in data.get("data") or []:
             if row.get("id"):
                 out.append(row["id"])
-        nxt = (data.get("paging") or {}).get("next")
-        if not nxt:
+        next_url = (data.get("paging") or {}).get("next") or ""
+        if not next_url:
             return out
-        data = fb_graph._get(nxt)  # the next URL already carries the token
-        params = None
-        path = ""
 
 
 def all_ids() -> list[str]:
