@@ -350,7 +350,21 @@
       "bytes_written": 606059,
       "width": 572,
       "height": 1024
+    },
+    {
+      "id": "img-aicover-84-square",
+      "kind": "img",
+      "file": "library/img/img-aicover-84-square.png",
+      "bytes": 2109587,
+      "sha256": "9a2f68ff29bcee7b7ed18104e07469955edeb5dd4b31531bd05e897e9e6c6b5c",
+      "created_at": "2026-12-21T14:57:13Z",
+      "source": "gemini-web",
+      "prompt": "Square 1:1 album cover artwork for a Thai acoustic pop song about trust and a bridge between two hearts. A luminous wooden rope bridge crossing a misty river at dawn, a lone woman walking forward and slightly upward toward warm golden light, soft teal and coral sky, cinematic, surreal, premium album art, no text, no letters, no words, no numbers, no logo, no watermark, no border.",
+      "provider": "gemini.google.com",
+      "bytes_written": 2109587,
+      "width": 1024,
+      "height": 1024
     }
   ],
-  "updated_at": "2026-11-19T15:16:42Z"
+  "updated_at": "2026-12-21T14:57:13Z"
 }
