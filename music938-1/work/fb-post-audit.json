@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T04:56Z",
+ "generated": "2026-12-21T05:02Z",
  "summary": {
   "total": 289,
   "by_kind": {
@@ -13,8 +13,8 @@
   "ai_caption_disclosure": 156,
   "missing_ai_caption_disclosure": 133,
   "with_shopee_link": 138,
-  "shopee_with_affiliate_disclosure": 104,
-  "shopee_without_affiliate_disclosure": 34,
+  "shopee_with_affiliate_disclosure": 138,
+  "shopee_without_affiliate_disclosure": 0,
   "duplicate_caption_groups": 87,
   "oldest": "2026-11-01T07:51:04+0000",
   "newest": "2026-12-20T13:56:47+0000"
@@ -63,7 +63,7 @@
  },
  "duplicates": [
   {
-   "caption_sha": "8a90008e6ad5",
+   "caption_sha": "2b2982af000a",
    "count": 2,
    "ids": [
     "1558284126362632",
@@ -79,7 +79,7 @@
    ]
   },
   {
-   "caption_sha": "3fe1441adf47",
+   "caption_sha": "e49905de4864",
    "count": 2,
    "ids": [
     "1236338128726576",
@@ -87,7 +87,7 @@
    ]
   },
   {
-   "caption_sha": "33bc81d64e3a",
+   "caption_sha": "b4ffaa58181f",
    "count": 2,
    "ids": [
     "27755326914165282",
@@ -103,7 +103,7 @@
    ]
   },
   {
-   "caption_sha": "7a0f925815a2",
+   "caption_sha": "5c156d6c8122",
    "count": 2,
    "ids": [
     "1043700438052435",
@@ -119,7 +119,7 @@
    ]
   },
   {
-   "caption_sha": "3aa58649739f",
+   "caption_sha": "29a7c589ef2e",
    "count": 4,
    "ids": [
     "1138185905660358",
@@ -355,7 +355,7 @@
    ]
   },
   {
-   "caption_sha": "0e3847a5d1d5",
+   "caption_sha": "1528210433c4",
    "count": 2,
    "ids": [
     "1685532639929975",
@@ -363,7 +363,7 @@
    ]
   },
   {
-   "caption_sha": "566d20c825a6",
+   "caption_sha": "e79ae3915935",
    "count": 2,
    "ids": [
     "2563548807488469",
@@ -371,7 +371,7 @@
    ]
   },
   {
-   "caption_sha": "331495abd7dc",
+   "caption_sha": "148fec1ceca3",
    "count": 2,
    "ids": [
     "1171343439207006",
@@ -379,7 +379,7 @@
    ]
   },
   {
-   "caption_sha": "22b8aa1f2a38",
+   "caption_sha": "c07501c6d84d",
    "count": 2,
    "ids": [
     "1190360476747750",
@@ -443,7 +443,7 @@
    ]
   },
   {
-   "caption_sha": "d339503316d0",
+   "caption_sha": "1574a0cb54dd",
    "count": 2,
    "ids": [
     "2233141923902228",
@@ -451,7 +451,7 @@
    ]
   },
   {
-   "caption_sha": "a6273cf5f5f1",
+   "caption_sha": "ee37b666979d",
    "count": 2,
    "ids": [
     "4688936361395208",
@@ -459,7 +459,7 @@
    ]
   },
   {
-   "caption_sha": "665435ace286",
+   "caption_sha": "67a9f10f35f4",
    "count": 2,
    "ids": [
     "1826626165240553",
@@ -761,7 +761,7 @@
    ]
   },
   {
-   "caption_sha": "38903b148852",
+   "caption_sha": "fee2a7ee8f7e",
    "count": 2,
    "ids": [
     "1634569521552276",
@@ -787,56 +787,8 @@
  ],
  "issues": [
   {
-   "id": "1349201551618019_122118199455529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1558284126362632",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122118142803529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1236338128726576",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122117979945529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "27755326914165282",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122117806269529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1043700438052435",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122117703987529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1138185905660358",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
    "id": "2145828032732093",
    "issue": "video caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122116935909529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "2391864241219755",
-   "issue": "Shopee link lacks affiliate disclosure"
   },
   {
    "id": "1625395732692051",
@@ -879,40 +831,8 @@
    "issue": "video caption lacks AI disclosure"
   },
   {
-   "id": "1349201551618019_122116625877529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122116625565529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1685532639929975",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "2563548807488469",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122116625433529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1171343439207006",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122116179159529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
    "id": "1190360476747750",
    "issue": "video caption lacks AI disclosure"
-  },
-  {
-   "id": "1190360476747750",
-   "issue": "Shopee link lacks affiliate disclosure"
   },
   {
    "id": "1636788098182851",
@@ -933,34 +853,6 @@
   {
    "id": "1145449011431176",
    "issue": "video caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122114804085529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "2233141923902228",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122113951875529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "4688936361395208",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122113670217529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122113503555529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1826626165240553",
-   "issue": "Shopee link lacks affiliate disclosure"
   },
   {
    "id": "2097418324254904",
@@ -993,18 +885,6 @@
   {
    "id": "2944895395909641",
    "issue": "video caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122110597047529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122110413375529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122110173129529696",
-   "issue": "Shopee link lacks affiliate disclosure"
   },
   {
    "id": "2104097773560710",
@@ -1073,22 +953,6 @@
   {
    "id": "1117772431123956",
    "issue": "video caption lacks AI disclosure"
-  },
-  {
-   "id": "1349201551618019_122106527151529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122106501111529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1349201551618019_122106487701529696",
-   "issue": "Shopee link lacks affiliate disclosure"
-  },
-  {
-   "id": "1634569521552276",
-   "issue": "Shopee link lacks affiliate disclosure"
   },
   {
    "id": "1818953006112120",
@@ -1774,15 +1638,15 @@
    ],
    "created_time": "2026-12-20T13:56:47+0000",
    "permalink": "https://www.facebook.com/reel/1558284126362632/",
-   "caption": "คืนที่ดาวยังสว่าง | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "คืนที่ดาวยังสว่าง | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 410,
-   "caption_sha": "8a90008e6ad5",
+   "caption_len": 453,
+   "caption_sha": "2b2982af000a",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -1793,15 +1657,15 @@
    ],
    "created_time": "2026-12-20T13:56:08+0000",
    "permalink": "/reel/1558284126362632/",
-   "caption": "คืนที่ดาวยังสว่าง | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "คืนที่ดาวยังสว่าง | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 410,
-   "caption_sha": "8a90008e6ad5",
+   "caption_len": 453,
+   "caption_sha": "2b2982af000a",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -1848,15 +1712,15 @@
    ],
    "created_time": "2026-12-20T07:21:26+0000",
    "permalink": "https://www.facebook.com/reel/1236338128726576/",
-   "caption": "ลุกขึ้นมา (ไฟยังไม่ดับ) | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ลุกขึ้นมา (ไฟยังไม่ดับ) | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 431,
-   "caption_sha": "3fe1441adf47",
+   "caption_len": 474,
+   "caption_sha": "e49905de4864",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -1867,15 +1731,15 @@
    ],
    "created_time": "2026-12-20T07:20:50+0000",
    "permalink": "/reel/1236338128726576/",
-   "caption": "ลุกขึ้นมา (ไฟยังไม่ดับ) | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ลุกขึ้นมา (ไฟยังไม่ดับ) | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 431,
-   "caption_sha": "3fe1441adf47",
+   "caption_len": 474,
+   "caption_sha": "e49905de4864",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -1885,15 +1749,15 @@
    ],
    "created_time": "2026-12-19T11:14:16+0000",
    "permalink": "https://www.facebook.com/reel/27755326914165282/",
-   "caption": "ไม่ต้องรีบรักฉัน | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ไม่ต้องรีบรักฉัน | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 409,
-   "caption_sha": "33bc81d64e3a",
+   "caption_len": 452,
+   "caption_sha": "b4ffaa58181f",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -1904,15 +1768,15 @@
    ],
    "created_time": "2026-12-19T11:13:46+0000",
    "permalink": "/reel/27755326914165282/",
-   "caption": "ไม่ต้องรีบรักฉัน | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ไม่ต้องรีบรักฉัน | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 409,
-   "caption_sha": "33bc81d64e3a",
+   "caption_len": 452,
+   "caption_sha": "b4ffaa58181f",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -1959,15 +1823,15 @@
    ],
    "created_time": "2026-12-18T12:13:21+0000",
    "permalink": "https://www.facebook.com/reel/1043700438052435/",
-   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 431,
-   "caption_sha": "7a0f925815a2",
+   "caption_len": 474,
+   "caption_sha": "5c156d6c8122",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -1978,15 +1842,15 @@
    ],
    "created_time": "2026-12-18T12:12:40+0000",
    "permalink": "/reel/1043700438052435/",
-   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ไม่เก่งเรื่องง้อ (แต่เก่งเรื่องรักเธอ) | ร้องต่อไหม?\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 431,
-   "caption_sha": "7a0f925815a2",
+   "caption_len": 474,
+   "caption_sha": "5c156d6c8122",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -2033,15 +1897,15 @@
    ],
    "created_time": "2026-12-18T00:14:34+0000",
    "permalink": "https://www.facebook.com/reel/1138185905660358/",
-   "caption": "จัดเต็มทุกบาร์ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "จัดเต็มทุกบาร์ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 422,
-   "caption_sha": "3aa58649739f",
+   "caption_len": 465,
+   "caption_sha": "29a7c589ef2e",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -2052,15 +1916,15 @@
    ],
    "created_time": "2026-12-18T00:13:53+0000",
    "permalink": "/reel/1138185905660358/",
-   "caption": "จัดเต็มทุกบาร์ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "จัดเต็มทุกบาร์ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 422,
-   "caption_sha": "3aa58649739f",
+   "caption_len": 465,
+   "caption_sha": "29a7c589ef2e",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -2329,15 +2193,15 @@
    ],
    "created_time": "2026-12-14T13:27:09+0000",
    "permalink": "https://www.facebook.com/reel/2391864241219755/",
-   "caption": "จัดเต็มทุกบาร์ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "จัดเต็มทุกบาร์ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 422,
-   "caption_sha": "3aa58649739f",
+   "caption_len": 465,
+   "caption_sha": "29a7c589ef2e",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -2348,15 +2212,15 @@
    ],
    "created_time": "2026-12-14T13:26:19+0000",
    "permalink": "/reel/2391864241219755/",
-   "caption": "จัดเต็มทุกบาร์ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "จัดเต็มทุกบาร์ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 422,
-   "caption_sha": "3aa58649739f",
+   "caption_len": 465,
+   "caption_sha": "29a7c589ef2e",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -3172,15 +3036,15 @@
    ],
    "created_time": "2026-12-13T01:23:10+0000",
    "permalink": "https://www.facebook.com/reel/1685532639929975/",
-   "caption": "ไม่ยอมแพ้ใครอีกแล้ว | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ไม่ยอมแพ้ใครอีกแล้ว | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 427,
-   "caption_sha": "0e3847a5d1d5",
+   "caption_len": 470,
+   "caption_sha": "1528210433c4",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -3190,15 +3054,15 @@
    ],
    "created_time": "2026-12-13T01:22:56+0000",
    "permalink": "https://www.facebook.com/reel/2563548807488469/",
-   "caption": "ไม่ปล่อยให้คืนนี้ผ่านไป | ร้องต่อไหม?\n🎵 เพลงให้กำลังใจ เริ่มวันใหม่อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ไม่ปล่อยให้คืนนี้ผ่านไป | ร้องต่อไหม?\n🎵 เพลงให้กำลังใจ เริ่มวันใหม่อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 427,
-   "caption_sha": "566d20c825a6",
+   "caption_len": 470,
+   "caption_sha": "e79ae3915935",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -3209,15 +3073,15 @@
    ],
    "created_time": "2026-12-13T01:22:44+0000",
    "permalink": "/reel/1685532639929975/",
-   "caption": "ไม่ยอมแพ้ใครอีกแล้ว | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ไม่ยอมแพ้ใครอีกแล้ว | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 427,
-   "caption_sha": "0e3847a5d1d5",
+   "caption_len": 470,
+   "caption_sha": "1528210433c4",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -3228,15 +3092,15 @@
    ],
    "created_time": "2026-12-13T01:22:23+0000",
    "permalink": "/reel/2563548807488469/",
-   "caption": "ไม่ปล่อยให้คืนนี้ผ่านไป | ร้องต่อไหม?\n🎵 เพลงให้กำลังใจ เริ่มวันใหม่อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ไม่ปล่อยให้คืนนี้ผ่านไป | ร้องต่อไหม?\n🎵 เพลงให้กำลังใจ เริ่มวันใหม่อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 427,
-   "caption_sha": "566d20c825a6",
+   "caption_len": 470,
+   "caption_sha": "e79ae3915935",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -3246,15 +3110,15 @@
    ],
    "created_time": "2026-12-13T01:22:10+0000",
    "permalink": "https://www.facebook.com/reel/1171343439207006/",
-   "caption": "ไม่หยุดตรงนี้ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ไม่หยุดตรงนี้ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 421,
-   "caption_sha": "331495abd7dc",
+   "caption_len": 464,
+   "caption_sha": "148fec1ceca3",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -3265,15 +3129,15 @@
    ],
    "created_time": "2026-12-13T01:21:47+0000",
    "permalink": "/reel/1171343439207006/",
-   "caption": "ไม่หยุดตรงนี้ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "ไม่หยุดตรงนี้ | ร้องต่อไหม?\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎼 รับทำเพลงสั่งทำ ฿990/เพลง · เพลงแทนใจ เพลงวันเกิด ทักแชทได้เลย\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 421,
-   "caption_sha": "331495abd7dc",
+   "caption_len": 464,
+   "caption_sha": "148fec1ceca3",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -3283,15 +3147,15 @@
    ],
    "created_time": "2026-12-11T01:43:40+0000",
    "permalink": "https://www.facebook.com/reel/1190360476747750/",
-   "caption": "สวยไม่หยุด 💃 | เพลงใหม่จาก AERIS Music\nป็อปไทยสดใส จังหวะดี ฟังแล้วอยากขยับตาม\n\nท่อนนี้ทำให้คิดถึงใคร? คอมเมนต์บอกกันได้เลย 👇\n\n🔔 ติดตามช่อง YouTube: https://www.youtube.com/@aerismusicth\n❤️ กดติดตามเพจ Facebook: https://www.facebook.com/profile.php?id=61595890900382\n🛒 ของน่าซื้อ: https://s.shopee.co.th/8pn3G4alfI\n\n#เพลงไทย #เพลงใหม่ #สวยไม่หยุด #AERISMusic #Reels",
+   "caption": "สวยไม่หยุด 💃 | เพลงใหม่จาก AERIS Music\nป็อปไทยสดใส จังหวะดี ฟังแล้วอยากขยับตาม\n\nท่อนนี้ทำให้คิดถึงใคร? คอมเมนต์บอกกันได้เลย 👇\n\n🔔 ติดตามช่อง YouTube: https://www.youtube.com/@aerismusicth\n❤️ กดติดตามเพจ Facebook: https://www.facebook.com/profile.php?id=61595890900382\n🛒 ของน่าซื้อ: https://s.shopee.co.th/8pn3G4alfI\n\n#เพลงไทย #เพลงใหม่ #สวยไม่หยุด #AERISMusic #Reels\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 365,
-   "caption_sha": "22b8aa1f2a38",
+   "caption_len": 408,
+   "caption_sha": "c07501c6d84d",
    "ai_disclosure": false,
    "shopee_links": [
     "https://s.shopee.co.th/8pn3G4alfI"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -3302,15 +3166,15 @@
    ],
    "created_time": "2026-12-11T01:42:52+0000",
    "permalink": "/reel/1190360476747750/",
-   "caption": "สวยไม่หยุด 💃 | เพลงใหม่จาก AERIS Music\nป็อปไทยสดใส จังหวะดี ฟังแล้วอยากขยับตาม\n\nท่อนนี้ทำให้คิดถึงใคร? คอมเมนต์บอกกันได้เลย 👇\n\n🔔 ติดตามช่อง YouTube: https://www.youtube.com/@aerismusicth\n❤️ กดติดตามเพจ Facebook: https://www.facebook.com/profile.php?id=61595890900382\n🛒 ของน่าซื้อ: https://s.shopee.co.th/8pn3G4alfI\n\n#เพลงไทย #เพลงใหม่ #สวยไม่หยุด #AERISMusic #Reels",
+   "caption": "สวยไม่หยุด 💃 | เพลงใหม่จาก AERIS Music\nป็อปไทยสดใส จังหวะดี ฟังแล้วอยากขยับตาม\n\nท่อนนี้ทำให้คิดถึงใคร? คอมเมนต์บอกกันได้เลย 👇\n\n🔔 ติดตามช่อง YouTube: https://www.youtube.com/@aerismusicth\n❤️ กดติดตามเพจ Facebook: https://www.facebook.com/profile.php?id=61595890900382\n🛒 ของน่าซื้อ: https://s.shopee.co.th/8pn3G4alfI\n\n#เพลงไทย #เพลงใหม่ #สวยไม่หยุด #AERISMusic #Reels\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 365,
-   "caption_sha": "22b8aa1f2a38",
+   "caption_len": 408,
+   "caption_sha": "c07501c6d84d",
    "ai_disclosure": false,
    "shopee_links": [
     "https://s.shopee.co.th/8pn3G4alfI"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -3575,15 +3439,15 @@
    ],
    "created_time": "2026-12-05T01:54:55+0000",
    "permalink": "https://www.facebook.com/reel/2233141923902228/",
-   "caption": "🎵 เพลงขลัง (เครื่องดนตรีจริง)\n🎧 ขลัง ๆ แบบไทย\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n#เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "🎵 เพลงขลัง (เครื่องดนตรีจริง)\n🎧 ขลัง ๆ แบบไทย\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n#เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 265,
-   "caption_sha": "d339503316d0",
+   "caption_len": 308,
+   "caption_sha": "1574a0cb54dd",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -3594,15 +3458,15 @@
    ],
    "created_time": "2026-12-05T01:54:30+0000",
    "permalink": "/reel/2233141923902228/",
-   "caption": "🎵 เพลงขลัง (เครื่องดนตรีจริง)\n🎧 ขลัง ๆ แบบไทย\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n#เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "🎵 เพลงขลัง (เครื่องดนตรีจริง)\n🎧 ขลัง ๆ แบบไทย\nดนตรีบรรเลงเครื่องดนตรีจริง สร้างด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n#เพลงบรรเลง #เพลงผ่อนคลาย #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 265,
-   "caption_sha": "d339503316d0",
+   "caption_len": 308,
+   "caption_sha": "1574a0cb54dd",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -3628,15 +3492,15 @@
    ],
    "created_time": "2026-12-01T12:52:50+0000",
    "permalink": "https://www.facebook.com/reel/4688936361395208/",
-   "caption": "คนดีที่จากไป | ร้องต่อท่อนต่อไป\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ถ้าให้ร้องต่อ ท่อนต่อไปควรพูดว่าอะไร? คอมเมนต์บอกได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "คนดีที่จากไป | ร้องต่อท่อนต่อไป\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ถ้าให้ร้องต่อ ท่อนต่อไปควรพูดว่าอะไร? คอมเมนต์บอกได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 365,
-   "caption_sha": "a6273cf5f5f1",
+   "caption_len": 408,
+   "caption_sha": "ee37b666979d",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -3647,15 +3511,15 @@
    ],
    "created_time": "2026-12-01T12:52:17+0000",
    "permalink": "/reel/4688936361395208/",
-   "caption": "คนดีที่จากไป | ร้องต่อท่อนต่อไป\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ถ้าให้ร้องต่อ ท่อนต่อไปควรพูดว่าอะไร? คอมเมนต์บอกได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "คนดีที่จากไป | ร้องต่อท่อนต่อไป\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ถ้าให้ร้องต่อ ท่อนต่อไปควรพูดว่าอะไร? คอมเมนต์บอกได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 365,
-   "caption_sha": "a6273cf5f5f1",
+   "caption_len": 408,
+   "caption_sha": "ee37b666979d",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -3681,15 +3545,15 @@
    ],
    "created_time": "2026-11-30T10:46:21+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122113670217529696",
-   "caption": "🎨 ใจดีมีสไตล์อีกครั้ง\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #ห้องเพลงของเรา #ค่ายเพลงAI",
+   "caption": "🎨 ใจดีมีสไตล์อีกครั้ง\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 ห้องเพลงของเรา — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #ห้องเพลงของเรา #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 295,
-   "caption_sha": "08007570a199",
+   "caption_len": 338,
+   "caption_sha": "672071ea84a0",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -3747,15 +3611,15 @@
    ],
    "created_time": "2026-11-29T18:58:22+0000",
    "permalink": "https://www.facebook.com/reel/1826626165240553/",
-   "caption": "คนดีที่จากไป | ท่อนนี้คิดถึงใคร?\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 เพลงส้นทีนไรเนี่ย — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้ทำให้คิดถึงใคร? พิมพ์ชื่อไว้ได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #เพลงส้นทีนไรเนี่ย #ค่ายเพลงAI",
+   "caption": "คนดีที่จากไป | ท่อนนี้คิดถึงใคร?\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 เพลงส้นทีนไรเนี่ย — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้ทำให้คิดถึงใคร? พิมพ์ชื่อไว้ได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #เพลงส้นทีนไรเนี่ย #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 358,
-   "caption_sha": "665435ace286",
+   "caption_len": 401,
+   "caption_sha": "67a9f10f35f4",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -3766,15 +3630,15 @@
    ],
    "created_time": "2026-11-29T18:57:43+0000",
    "permalink": "/reel/1826626165240553/",
-   "caption": "คนดีที่จากไป | ท่อนนี้คิดถึงใคร?\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 เพลงส้นทีนไรเนี่ย — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้ทำให้คิดถึงใคร? พิมพ์ชื่อไว้ได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #เพลงส้นทีนไรเนี่ย #ค่ายเพลงAI",
+   "caption": "คนดีที่จากไป | ท่อนนี้คิดถึงใคร?\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 เพลงส้นทีนไรเนี่ย — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้ทำให้คิดถึงใคร? พิมพ์ชื่อไว้ได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #เพลงส้นทีนไรเนี่ย #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 358,
-   "caption_sha": "665435ace286",
+   "caption_len": 401,
+   "caption_sha": "67a9f10f35f4",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {
@@ -5166,15 +5030,15 @@
    ],
    "created_time": "2026-11-19T12:31:39+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122110597047529696",
-   "caption": "🎨 จัดเต็มทุกบาร์อีกครั้ง\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 เพลงส้นทีนไรเนี่ย — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #เพลงส้นทีนไรเนี่ย #ค่ายเพลงAI",
+   "caption": "🎨 จัดเต็มทุกบาร์อีกครั้ง\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 เพลงส้นทีนไรเนี่ย — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #เพลงส้นทีนไรเนี่ย #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 319,
-   "caption_sha": "2834344f9814",
+   "caption_len": 362,
+   "caption_sha": "06e82a76f1da",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -5184,15 +5048,15 @@
    ],
    "created_time": "2026-11-18T22:55:15+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122110413375529696",
-   "caption": "🎨 จัดเต็มทุกบาร์ในฝัน\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 เพลงส้นทีนไรเนี่ย — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #เพลงส้นทีนไรเนี่ย #ค่ายเพลงAI",
+   "caption": "🎨 จัดเต็มทุกบาร์ในฝัน\n🎵 เพลงทรงพลัง ปลุกใจให้ลุกขึ้นสู้อีกครั้ง\n🤖 เพลงส้นทีนไรเนี่ย — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #เพลงส้นทีนไรเนี่ย #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 316,
-   "caption_sha": "b039f4d76f93",
+   "caption_len": 359,
+   "caption_sha": "760de046c816",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -5529,15 +5393,15 @@
    ],
    "created_time": "2026-11-18T07:34:18+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122110173129529696",
-   "caption": "🎨 คิดถึงเธอทุกคืน\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 AERIS Music — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #AERISMusic #ค่ายเพลงAI",
+   "caption": "🎨 คิดถึงเธอทุกคืน\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 AERIS Music — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #AERISMusic #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 289,
-   "caption_sha": "bb91adc749ce",
+   "caption_len": 332,
+   "caption_sha": "5d1a405c2fdc",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -6236,15 +6100,15 @@
    ],
    "created_time": "2026-11-08T08:28:18+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122106527151529696",
-   "caption": "🎨 รักที่ไม่มีวันจบ\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 AERIS Music — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #AERISMusic #ค่ายเพลงAI",
+   "caption": "🎨 รักที่ไม่มีวันจบ\n🎵 เพลงอบอุ่น ฟังแล้วใจนุ่ม\n🤖 AERIS Music — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #AERISMusic #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 285,
-   "caption_sha": "23fce0605182",
+   "caption_len": 328,
+   "caption_sha": "abba92ceafc5",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -6254,15 +6118,15 @@
    ],
    "created_time": "2026-11-08T07:11:30+0000",
    "permalink": "https://www.facebook.com/122106498129529696/posts/122106501111529696",
-   "caption": "🎨 คนดีที่จากไป\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 AERIS Music — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #AERISMusic #ค่ายเพลงAI",
+   "caption": "🎨 คนดีที่จากไป\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 AERIS Music — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ ฟังเพลงใหม่ทุกวัน\n🎧 ฟังเต็ม ๆ: YouTube @aerismusicth · TikTok @aeris.music4\n🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n#เพลงไทย #เพลงใหม่ #AERISMusic #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 286,
-   "caption_sha": "5d97b26c085a",
+   "caption_len": 329,
+   "caption_sha": "3c76ba99b86e",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -6272,15 +6136,15 @@
    ],
    "created_time": "2026-11-08T06:10:14+0000",
    "permalink": "https://www.facebook.com/reel/1634569521552276/",
-   "caption": "หัวใจสีเทา | ร้องต่อไหม?\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 AERIS Music — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #AERISMusic #ค่ายเพลงAI",
+   "caption": "หัวใจสีเทา | ร้องต่อไหม?\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 AERIS Music — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #AERISMusic #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "post",
-   "caption_len": 336,
-   "caption_sha": "38903b148852",
+   "caption_len": 379,
+   "caption_sha": "fee2a7ee8f7e",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "not_applicable"
   },
   {
@@ -6291,15 +6155,15 @@
    ],
    "created_time": "2026-11-08T06:09:37+0000",
    "permalink": "/reel/1634569521552276/",
-   "caption": "หัวใจสีเทา | ร้องต่อไหม?\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 AERIS Music — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #AERISMusic #ค่ายเพลงAI",
+   "caption": "หัวใจสีเทา | ร้องต่อไหม?\n🎵 เพลงเศร้า ที่เข้าใจความเสียใจ\n🤖 AERIS Music — ค่ายเพลง AI สร้างเพลงและเสียงร้องด้วย AI\n❤️ กดติดตามเพจ · ของน่าซื้อ 👉 https://s.shopee.co.th/2qVq75ACtW\n🎬 ดูใหม่ทุกวัน: YouTube @aerismusicth · TikTok @aeris.music4\n💬 ท่อนนี้เตือนถึงใคร? คอมเมนต์บอกกันได้เลย\n#เพลงไทย #เพลงใหม่ #ร้องต่อไหม #AERISMusic #ค่ายเพลงAI\n\n🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร)",
    "kind": "video",
-   "caption_len": 336,
-   "caption_sha": "38903b148852",
+   "caption_len": 379,
+   "caption_sha": "fee2a7ee8f7e",
    "ai_disclosure": true,
    "shopee_links": [
     "https://s.shopee.co.th/2qVq75ACtW"
    ],
-   "affiliate_disclosure": false,
+   "affiliate_disclosure": true,
    "ai_label": "api_set"
   },
   {

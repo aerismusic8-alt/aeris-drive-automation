@@ -21,11 +21,11 @@
   "ai_caption_disclosure": 156,
   "missing_ai_caption_disclosure": 133,
   "with_shopee_link": 138,
-  "shopee_with_affiliate_disclosure": 104,
-  "shopee_without_affiliate_disclosure": 34,
+  "shopee_with_affiliate_disclosure": 138,
+  "shopee_without_affiliate_disclosure": 0,
   "duplicate_caption_groups": 87,
   "oldest": "2026-11-01T07:51:04+0000",
   "newest": "2026-12-20T13:56:47+0000"
  },
- "generated": "2026-12-21T04:56Z"
+ "generated": "2026-12-21T05:02Z"
 }
