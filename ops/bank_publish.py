@@ -455,7 +455,8 @@ def main() -> int:
             # refresh token, so it can never post; asking `can_publish` keeps a
             # channel that is unreachable here from being counted as a channel
             # that refused the clip.
-            probe = getattr(tiktok_api, "can_publish", None) \
+            probe = getattr(tiktok_api, "can_publish_public", None) \
+                or getattr(tiktok_api, "can_publish", None) \
                 or getattr(tiktok_api, "available", lambda: True)
             return bool(probe())
         return False

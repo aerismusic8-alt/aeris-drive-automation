@@ -100,6 +100,11 @@ def _recheck_due(gap: dict, at: datetime | None = None) -> bool:
 def candidates(doc: dict, at: datetime | None = None) -> list[dict]:
     out = []
     for gap in doc.get("gaps", {}).values():
+        # A malformed/partial ledger entry must not crash the whole wake. The
+        # live ledger can carry a note-shaped dict with no id; skip it rather
+        # than letting `candidates()` raise on a field every caller assumes.
+        if not isinstance(gap, dict) or not gap.get("id"):
+            continue
         status = gap.get("status", "")
         if status not in RANK:
             continue

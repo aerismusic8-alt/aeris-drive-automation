@@ -90,13 +90,15 @@ def _measure(audio: Path, start: float, seconds: float) -> dict:
 
 
 def build(clips: list[Path], audio: Path, start: float, seconds: float,
-          out: Path, title: str, subtitle: str) -> Path:
+          out: Path, title: str, subtitle: str, slow: float = 1.0) -> Path:
     if len(clips) < 1:
         raise SystemExit("need at least one motion clip")
+    if slow < 0.5 or slow > 3.0:
+        raise SystemExit("--slow must be between 0.5 and 3.0")
     card = _card(title, subtitle, end=False)
     end = _card(title, subtitle, end=True)
     bar = _bar()
-    total = sum(_probe(c) for c in clips) - (len(clips) - 1) * 0.55
+    total = sum(_probe(c) * slow for c in clips) - (len(clips) - 1) * 0.55
     total = min(seconds, total)
     if total < 5:
         raise SystemExit(f"assembled clip would be {total:.2f}s; need >= 5s")
@@ -116,10 +118,11 @@ def build(clips: list[Path], audio: Path, start: float, seconds: float,
 
     parts = []
     for i, c in enumerate(clips):
-        d = _probe(c)
+        d = _probe(c) * slow
         parts.append(
             f"[{i + 1}:v]scale={W}:{H}:force_original_aspect_ratio=increase:"
-            f"flags=lanczos,crop={W}:{H},fps={FPS},setsar=1,"
+            f"flags=lanczos,crop={W}:{H},setsar=1,setpts={slow:.3f}*PTS,"
+            f"fps={FPS},"
             f"eq=contrast=1.08:saturation=1.18:brightness=-0.015,"
             f"vignette=PI/5,noise=alls=5:allf=t+u,"
             f"trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}]")
@@ -127,7 +130,7 @@ def build(clips: list[Path], audio: Path, start: float, seconds: float,
     offset = 0.0
     for i in range(1, len(clips)):
         nxt = f"x{i}"
-        offset += _probe(clips[i - 1]) - 0.55
+        offset += _probe(clips[i - 1]) * slow - 0.55
         parts.append(f"[{cur}][v{i}]xfade=transition=fade:duration=0.55:"
                      f"offset={offset:.3f}[{nxt}]")
         cur = nxt
@@ -156,12 +159,14 @@ def main() -> int:
     ap.add_argument("--audio", required=True)
     ap.add_argument("--start", type=float, default=0.0)
     ap.add_argument("--seconds", type=float, default=12.0)
+    ap.add_argument("--slow", type=float, default=1.0,
+                    help="stretch the shots (1.5 = 50%% longer, still real motion)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--title", default="NEON RAIN")
     ap.add_argument("--subtitle", default="AI MUSIC VIDEO")
     a = ap.parse_args()
     out = build([Path(x) for x in a.clips], Path(a.audio), a.start,
-                a.seconds, Path(a.out), a.title, a.subtitle)
+                a.seconds, Path(a.out), a.title, a.subtitle, a.slow)
     print(out)
     return 0
 

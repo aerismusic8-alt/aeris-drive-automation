@@ -1341,7 +1341,8 @@ def api_poster(platform: str):
     if platform == "facebook" and fb_graph is not None \
             and fb_graph.available() and fb_graph.token_alive():
         return fb_graph.post_reel
-    if platform == "tiktok" and tiktok_api is not None and tiktok_api.available():
+    if platform == "tiktok" and tiktok_api is not None and tiktok_api.available() \
+            and os.environ.get("TT_POLICY_EMAIL"):
         # `available()` only means the app keys exist. On a runner there is no
         # vault, so the rotating refresh token cannot be written back and the API
         # route has no access token to spend — it returned None on every post and

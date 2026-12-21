@@ -6675,6 +6675,8 @@ def test_tiktok_api_route_needs_a_token_in_hand() -> None:
             return "publish-id"
 
     real = crosspost.tiktok_api
+    saved_policy = os.environ.get("TT_POLICY_EMAIL")
+    os.environ["TT_POLICY_EMAIL"] = "policy@example.test"
     crosspost.tiktok_api = FakeApi
     try:
         check("no access token falls back to the browser route",
@@ -6687,6 +6689,10 @@ def test_tiktok_api_route_needs_a_token_in_hand() -> None:
               crosspost.api_poster("tiktok") is None)
     finally:
         crosspost.tiktok_api = real
+        if saved_policy is None:
+            os.environ.pop("TT_POLICY_EMAIL", None)
+        else:
+            os.environ["TT_POLICY_EMAIL"] = saved_policy
 
     src = (ROOT / "scripts" / "crosspost.py").read_text()
     check("a silent poster is not explained by a line that does not exist",
