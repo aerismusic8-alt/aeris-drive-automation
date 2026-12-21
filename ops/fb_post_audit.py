@@ -13,6 +13,7 @@ posted twice.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -30,6 +31,7 @@ WORK = ROOT / "music938-1" / "work"
 LEDGER = WORK / "fb-ai-label.json"
 OUT = WORK / "fb-post-audit.json"
 MD = WORK / "fb-post-audit.md"
+CSV = WORK / "fb-post-audit.csv"
 PAGE_REPORT = WORK / "fb-page-report.json"
 
 EDGES = {
@@ -134,6 +136,17 @@ def audit(records: dict[str, dict], ledger: set[str]) -> dict:
                   for k, v in groups.items() if len(v) > 1]
     videos = [r for r in rows if r["kind"] == "video"]
     with_link = [r for r in rows if r["shopee_links"]]
+    by_id = {r["id"]: r for r in rows}
+
+    crosspost = multi_video = multi_post = 0
+    for d in duplicates:
+        kinds = [by_id[i]["kind"] for i in d["ids"]]
+        if kinds.count("video") >= 2:
+            multi_video += 1
+        elif kinds.count("post") >= 2:
+            multi_post += 1
+        elif "video" in kinds and "post" in kinds:
+            crosspost += 1
     summary = {
         "total": len(rows),
         "by_kind": dict(Counter(r["kind"] for r in rows)),
@@ -146,6 +159,9 @@ def audit(records: dict[str, dict], ledger: set[str]) -> dict:
         "shopee_with_affiliate_disclosure": sum(r["affiliate_disclosure"] for r in with_link),
         "shopee_without_affiliate_disclosure": sum(not r["affiliate_disclosure"] for r in with_link),
         "duplicate_caption_groups": len(duplicates),
+        "duplicate_crosspost_pairs": crosspost,
+        "duplicate_multi_video_groups": multi_video,
+        "duplicate_multi_post_groups": multi_post,
         "oldest": rows[-1].get("created_time") if rows else None,
         "newest": rows[0].get("created_time") if rows else None,
     }
@@ -201,10 +217,28 @@ def write_markdown(report: dict) -> None:
             lines.append(f"- `{item.get('id') or item.get('ids')}` — {item['issue']}")
         if len(report["issues"]) > 80:
             lines.append(f"- … อีก {len(report['issues']) - 80} รายการ")
-    lines += ["", "## โพสต์ต่อวัน", ""]
+    lines += [
+        "",
+        "## ไฟล์ตรวจละเอียด",
+        "",
+        "ทุกโพสต์อยู่ใน `music938-1/work/fb-post-audit.csv` "
+        "(id, วันที่, ประเภท, AI label, AI caption, Shopee link, affiliate disclosure, caption)",
+        "",
+        "## โพสต์ต่อวัน",
+        "",
+    ]
     for day, n in report["daily"].items():
         lines.append(f"- {day}: {n}")
     MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    with CSV.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=[
+            "id", "created_time", "kind", "ai_label", "ai_disclosure",
+            "affiliate_disclosure", "shopee_links", "permalink",
+            "caption_len", "caption",
+        ])
+        w.writeheader()
+        for r in report["posts"]:
+            w.writerow({**r, "shopee_links": " ".join(r["shopee_links"])})
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -233,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
         }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     s = report["summary"]
     print(json.dumps({"summary": s, "errors": errors}, ensure_ascii=False, indent=1))
-    print(f"wrote {OUT.relative_to(ROOT)} and {MD.relative_to(ROOT)}")
+    print(f"wrote {OUT.relative_to(ROOT)}, {MD.relative_to(ROOT)} and {CSV.relative_to(ROOT)}")
     return 0 if not errors else 1
 
 

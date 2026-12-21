@@ -58,6 +58,7 @@ music938-1/work/*
 !music938-1/work/fb-ai-label.json
 !music938-1/work/fb-post-audit.json
 !music938-1/work/fb-post-audit.md
+!music938-1/work/fb-post-audit.csv
 # The release ledger is the only record of what is already on YouTube, and
 # release.py writes it under work/. If it is ignored, a fresh clone re-uploads
 # every song as a duplicate.
