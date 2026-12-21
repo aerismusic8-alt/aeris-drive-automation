@@ -842,5 +842,60 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-10-dok-mai-rim-thang-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "10-dok-mai-rim-thang#h1 is already on youtube, facebook, tiktok (ดอกไม้ริมทาง | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "10-dok-mai-rim-thang#h1 is already on youtube, facebook, tiktok (ดอกไม้ริมทาง | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-29-takorn-kong-fa-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "29-takorn-kong-fa#h1 is already on youtube, facebook, tiktok (ตะโกนก้องฟ้า | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "29-takorn-kong-fa#h1 is already on youtube, facebook, tiktok (ตะโกนก้องฟ้า | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-51-wan-di-thi-dai-choe-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "51-wan-di-thi-dai-choe#h1 is already on youtube, facebook, tiktok (วันดีที่ได้เจอ | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "51-wan-di-thi-dai-choe#h1 is already on youtube, facebook, tiktok (วันดีที่ได้เจอ | ร้องต่อไหม? #Shorts ()); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-80-fai-nai-chai-mai-khoei-dap-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "80-fai-nai-chai-mai-khoei-dap#h1 is already on youtube, facebook (bank-song-80-fai-nai-chai-mai-khoei-dap-night-neon-30s.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "80-fai-nai-chai-mai-khoei-dap#h1 is already on youtube, facebook (bank-song-80-fai-nai-chai-mai-khoei-dap-night-neon-30s.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-65-aep-rak-thi-sa-taen-bangkok-night.mp4": {
+    "youtube": {
+      "ok": true,
+      "already": true,
+      "detail": "already on the channel"
+    },
+    "facebook": {
+      "ok": true,
+      "id": "1695235492250080"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
   }
 }
