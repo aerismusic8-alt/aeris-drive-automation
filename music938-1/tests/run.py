@@ -4247,6 +4247,65 @@ def test_provenance() -> None:
           "MIN_SECONDS and not _is_bed(out)" in flow)
 
 
+def test_a_bed_cannot_reach_the_release_rail() -> None:
+    """The lane's own record, not a sample rate, keeps an instrumental out.
+
+    2026-12-21, measured: `remaster_songs.py` re-encodes every master at 48 kHz,
+    which is the rate a Flow render arrives at, so `provenance.is_bed` reads a
+    remastered bed as a song — song-82 is a keyless instrumental, `is_bed` says
+    False, and only a hand-written `work/instrumental-masters.json` kept it out of
+    the MV and release lanes. The produce lane knows the truth at the moment it
+    renders, so it records it there, and the release chokepoint refuses on that
+    record as well as on the rate.
+    """
+    section("a bed the produce lane made cannot reach the release rail")
+    import tempfile  # noqa: PLC0415
+
+    import release  # noqa: PLC0415
+    import vocal_gate  # noqa: PLC0415
+
+    real = vocal_gate.QUARANTINE
+    real_queue = vocal_gate.PRODUCE_QUEUE
+    with tempfile.TemporaryDirectory() as tmp:
+        vocal_gate.QUARANTINE = Path(tmp) / "instrumental-masters.json"
+        vocal_gate.PRODUCE_QUEUE = Path(tmp) / "produce-queue.json"
+        try:
+            vocal_gate.mark(["x-bed"], "test")
+            check("the lane's record is written", "x-bed" in vocal_gate.quarantined())
+            vocal_gate.mark(["y-bed"], "test")
+            check("a second record keeps the first",
+                  {"x-bed", "y-bed"} <= vocal_gate.quarantined())
+            vocal_gate.unmark(["x-bed"])
+            check("a Flow take clears its own record",
+                  "x-bed" not in vocal_gate.quarantined()
+                  and "y-bed" in vocal_gate.quarantined())
+            check("the release chokepoint refuses a recorded bed",
+                  release.is_bed("y-bed") is True)
+            check("a song with no record is not called a bed",
+                  release.is_bed("no-such-slug") is False)
+            # The produce workflow commits the queue and not the ledger, so a bed
+            # recorded only in the ledger is lost with the runner's pod.
+            vocal_gate.PRODUCE_QUEUE.write_text(
+                json.dumps({"beds": ["q-bed"]}), encoding="utf-8")
+            check("a bed the produce queue carries is quarantined too",
+                  "q-bed" in vocal_gate.quarantined()
+                  and release.is_bed("q-bed") is True)
+        finally:
+            vocal_gate.QUARANTINE = real
+            vocal_gate.PRODUCE_QUEUE = real_queue
+
+    loop = (ROOT / "scripts" / "produce_loop.py").read_text(encoding="utf-8")
+    check("the produce lane records the bed it rendered",
+          'vocal_gate.mark([slug]' in loop and 'rec["audio"] == "synth-bed"' in loop)
+    check("a Flow render clears that record",
+          "vocal_gate.unmark([slug])" in loop)
+    check("the bed record rides the queue the workflow commits",
+          'q["beds"] = sorted(' in loop)
+    rel = (ROOT / "scripts" / "release.py").read_text(encoding="utf-8")
+    check("the release gate reads the measured ledger",
+          "vocal_gate.quarantined()" in rel)
+
+
 def test_youtube_quota_ledger() -> None:
     section("YouTube shared quota (WIRING: an upload must never ship thumbnail-less)")
     sys.path.insert(0, str(ROOT.parent / "ops"))
@@ -12964,6 +13023,7 @@ def main() -> int:
     test_mood_short()
     test_refresh_sleep_video()
     test_provenance()
+    test_a_bed_cannot_reach_the_release_rail()
     test_genres()
     test_catalogue_report_counts_masters()
     test_brief_reads_artifacts()

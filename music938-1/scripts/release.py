@@ -318,7 +318,19 @@ def is_bed(slug: str) -> bool:
     is 48 kHz. Releasing a bed would put an instrumental on the channel under a
     song title, which is the bug K caught on 2026-11-07. A file not on disk is
     judged as "not a bed": the release asset list only ever holds Flow renders.
+
+    The measured ledger comes first, because the sample rate stops discriminating
+    once `remaster_songs.py` re-encodes the bed at 48 kHz: song-82 is an
+    instrumental and `provenance.is_bed` calls it a song (measured 2026-12-21).
+    `ops/vocal_gate.py` records what the produce lane knows, and this is the
+    publish chokepoint, so it refuses on that record too.
     """
+    try:
+        import vocal_gate
+        if slug in vocal_gate.quarantined():
+            return True
+    except Exception:  # noqa: BLE001 — an unreadable ledger must not stop the rail
+        pass
     song = SONGS / f"song-{slug}.mp3"
     if not song.exists():
         return False

@@ -44,6 +44,10 @@ ROOT = Path(__file__).resolve().parent.parent
 LIBRARY = ROOT / "music938-1" / "library"
 SONGS = LIBRARY / "songs"
 QUARANTINE = ROOT / "music938-1" / "work" / "instrumental-masters.json"
+# The produce lane records the beds it renders in its own queue as well: the
+# produce workflow commits that file and not this one, so a record written only
+# here dies with the runner's pod.
+PRODUCE_QUEUE = ROOT / "music938-1" / "work" / "produce-queue.json"
 
 SR = 22050
 FRAME = 1024
@@ -181,12 +185,65 @@ def write_quarantine(rows: list[dict]) -> list[str]:
 
 
 def quarantined() -> set[str]:
-    if not QUARANTINE.exists():
-        return set()
+    """Slugs with no voice: the measured ledger plus the produce lane's own record.
+
+    The ledger is where a measurement lands. The produce lane's queue carries the
+    beds it rendered itself, because the produce workflow commits the queue and not
+    the ledger, so a record written only to the ledger dies with the runner's pod.
+    """
+    slugs = set(_ledger().get("slugs") or [])
     try:
-        return set(json.loads(QUARANTINE.read_text(encoding="utf-8")).get("slugs", []))
-    except json.JSONDecodeError:
-        return set()
+        queued = json.loads(PRODUCE_QUEUE.read_text(encoding="utf-8")).get("beds")
+    except (OSError, ValueError):
+        queued = None
+    return slugs | set(queued or [])
+
+
+def _ledger() -> dict:
+    try:
+        data = json.loads(QUARANTINE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _save_ledger(data: dict) -> None:
+    QUARANTINE.parent.mkdir(parents=True, exist_ok=True)
+    QUARANTINE.write_text(json.dumps(data, ensure_ascii=False, indent=1),
+                          encoding="utf-8")
+
+
+def mark(slugs, why: str) -> set[str]:
+    """Quarantine slugs without a scan, for a lane that *knows* it made no vocal.
+
+    The keyless render knows by construction that there is no voice, so it must
+    record that here: the remaster re-encodes the bed at 48 kHz, the same rate a
+    Flow render arrives at, so `provenance.is_bed` cannot tell them apart once the
+    master is remastered (measured 2026-12-21: song-82 is a bed and reads as a
+    song). Without this record the MV lane renders a 4K video for an instrumental
+    and the release rail ships it under a song title — the 2026-11-07 bug.
+    """
+    data = _ledger()
+    keep = set(data.get("slugs") or []) | set(slugs)
+    data["slugs"] = sorted(keep)
+    data["why"] = why
+    data["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    _save_ledger(data)
+    return keep
+
+
+def unmark(slugs) -> set[str]:
+    """Forget slugs after a render that did produce a vocal (a Flow take).
+
+    A slug that is re-rendered with a voice must leave the ledger, or the compass
+    hides a real song for good.
+    """
+    data = _ledger()
+    keep = set(data.get("slugs") or []) - set(slugs)
+    data["slugs"] = sorted(keep)
+    data["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    _save_ledger(data)
+    return keep
 
 
 def main(argv: list[str] | None = None) -> int:

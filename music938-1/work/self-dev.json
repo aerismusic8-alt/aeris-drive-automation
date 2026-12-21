@@ -470,6 +470,11 @@
      "verify_tail": [
       "saeng-si-thi-yang-tam-ha"
      ]
+    },
+    {
+     "at": "2026-12-21T02:07:24+00:00",
+     "change": "wake 2026-12-21 01:46: re-measured the shelf from artifacts instead of the ledger — 63 masters on the release, compass.songs('mv')=54, publishable without MV=[], so the release rail's 0-upload red is a true production signal. Restored the cloud desktop (all services UP) and ran ops/login_vault.py restore: 106 cookies back, then '.google.com: cookie ok, SESSION REJECTED' and '.flowmusic.app: auth cookie absent'; check_login=SIGNED_OUT and flowmusic.app serves 'Log in | Sign up', so the 2026-12-16 vault snapshot is rotated out and the one Flow sign-in is still outstanding. Did the AR-owned step instead: wrote lyrics/inbox/fan-yai-nai-mueang-yai.txt (alternative/ฝันใหญ่ในเมืองใหญ่, lint PASS, max shingle overlap 0.10, test_ar_lyrics_in_the_inbox_pass_the_lint green) so the produce lane is not blocked at no-lyric and the slug re-renders with a vocal as soon as a session exists. Also closed the adjacent hole that could have made this rail green by shipping an instrumental (see gap gate:a-remastered-bed-reads-as-a-song).",
+     "metric": "before=release plan 0 pending, MV plan empty, Flow signed out, 82 reachable as a song after=same shelf (K-blocked) + lyric ready + a remastered bed can no longer be listed or released"
     }
    ],
    "last_seen": "2026-12-20T13:39:00Z",
@@ -524,6 +529,35 @@
    "evidence": "music938-1/tests/run.py checks that ops/tiktok_api.py's post_video() still contains 'TT_POLICY_EMAIL is unset'; the string is gone from the whole file, so the API poster no longer refuses without K's policy email. Found while running the suite on 2026-12-18 (not caused by this wake's change).",
    "method": "restore the guard at the publish entry point (post_video) or, if K retired it on purpose, delete the two test checks in the same commit with his reason recorded.",
    "cleared_at": "2026-12-19T00:33:39+00:00"
+  },
+  "gate:a-remastered-bed-reads-as-a-song": {
+   "id": "gate:a-remastered-bed-reads-as-a-song",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-21T02:07:20+00:00",
+   "last_seen": "2026-12-21T02:07:20+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-21T02:07:20+00:00",
+     "change": "Measured on the release: song-82 is a keyless bed, remaster_songs.py re-encoded it at 48 kHz and provenance.is_bed keys on 44.1 kHz, so is_bed(82)=False (twin correlation 0.998 vs 0.799 for the real song 81) - a remastered instrumental reads as a song and only a hand-written work/instrumental-masters.json kept it out of the MV and release lanes. ops/vocal_gate.mark/unmark now merge that ledger, produce_loop records the synth-bed it rendered (and clears it on a Flow take), and release.is_bed refuses a slug on the record before the blind rate test.",
+     "metric": "before=is_bed(82)=False, quarantine ledger written by hand on 12-20 after=is_bed(82)=True, the produce lane records it at render time, test_a_bed_cannot_reach_the_release_rail pins it",
+     "verify": "cd music938-1 && python3 -c \"import sys; sys.path.insert(0,'tests'); import run as T; T.test_a_bed_cannot_reach_the_release_rail(); print('bed gate ok')\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "bed gate ok"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-21T02:07:20+00:00",
+   "metric": "before=is_bed(82)=False, quarantine ledger written by hand on 12-20 after=is_bed(82)=True, the produce lane records it at render time, test_a_bed_cannot_reach_the_release_rail pins it",
+   "change": "Measured on the release: song-82 is a keyless bed, remaster_songs.py re-encoded it at 48 kHz and provenance.is_bed keys on 44.1 kHz, so is_bed(82)=False (twin correlation 0.998 vs 0.799 for the real song 81) - a remastered instrumental reads as a song and only a hand-written work/instrumental-masters.json kept it out of the MV and release lanes. ops/vocal_gate.mark/unmark now merge that ledger, produce_loop records the synth-bed it rendered (and clears it on a Flow take), and release.is_bed refuses a slug on the record before the blind rate test."
+  },
+  "gate:music938-suite-is-red-on-main": {
+   "status": "open",
+   "change": "Not fixed here (one finding per wake). `python3 music938-1/tests/run.py` on main ends 4873 passed / 53 failed with my bed-gate change and with it stashed, so none of the 53 are new. Three groups: (1) ops/tiktok_api.py no longer contains the `TT_POLICY_EMAIL is unset` guard the tests still demand — the API poster guard was removed without updating test_*tiktok*, so 'tiktok API poster still refuses without a policy email', 'an unaudited TikTok is not treated as postable' and 'tiktok poster follows availability plus the API policy email' fail; (2) test_shopee_ad_card fails 3 checks (banner asset absent in a fresh pod, CTA text, Thai hook wrap) — identical on clean HEAD; (3) 'committed queue points at real media' needs library/affiliate + library/shorts pulled. Decide per group whether the code or the test is right, then make them agree.",
+   "metric": "before=4873 passed, 53 failed on main after=unchanged (pre-existing, proven by running the same tests with the working-tree change stashed)"
   }
  },
  "closed": [
@@ -665,6 +699,12 @@
    "metric": "before=run 50644905024 (newest scheduled run) failed: volume-022 (23 songs, 75.0 min) rendered -0.6 dBTP against the -1.0 dBTP floor, repair_audio spent 17 min and returned 0.0 dBTP, yt_publish refused; after=the same join measured locally through the exact compile_album chain is -0.6 dBTP without the limiter and -1.5 dBTP with it, and repair_audio on the same input now ends at -2.2 dBTP instead of 0.0",
    "change": "compile_album.render now pairs loudnorm with the limiter every other lane already uses (alimiter=limit=0.7:level=0,aresample=48000), so the album is inside the floor at mux time and the gate never has to repair it; pinned by test_the_album_is_normalised_before_it_is_encoded (the limiter must follow the normalise). repair_audio keeps its gain+limiter pass but now measures the result and, when the loop cannot reach the ceiling (it returned 0.0 dBTP on a 75-min join), falls back to the lane chain and returns the quieter file instead of handing back a clip the gate must refuse. Cause of the red run, not the check: clip_standard's -1.0 dBTP floor is unchanged.",
    "verified": "dispatched run 50669633229 on the fixed main (262a192) went green in 33 min: volume-022 (23 tracks, 75.0 min) rendered, `CLIP STANDARD: ok (14/14 rules)` with no repair pass, uploaded to ch3 as video LCYb-sXFJTU (public), and compilation-state-volume-022.json recorded. The watchdog's rails:failed key reads the newest *schedule* run, so it clears on the next scheduled tick (cron 0 10 * * *, fired ~15:37 UTC) rather than from a dispatch; the same code path is now proven green."
+  },
+  {
+   "id": "gate:a-remastered-bed-reads-as-a-song",
+   "at": "2026-12-21T02:07:20+00:00",
+   "metric": "before=is_bed(82)=False, quarantine ledger written by hand on 12-20 after=is_bed(82)=True, the produce lane records it at render time, test_a_bed_cannot_reach_the_release_rail pins it",
+   "change": "Measured on the release: song-82 is a keyless bed, remaster_songs.py re-encoded it at 48 kHz and provenance.is_bed keys on 44.1 kHz, so is_bed(82)=False (twin correlation 0.998 vs 0.799 for the real song 81) - a remastered instrumental reads as a song and only a hand-written work/instrumental-masters.json kept it out of the MV and release lanes. ops/vocal_gate.mark/unmark now merge that ledger, produce_loop records the synth-bed it rendered (and clears it on a Flow take), and release.is_bed refuses a slug on the record before the blind rate test."
   }
  ]
 }

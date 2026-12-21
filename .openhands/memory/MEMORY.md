@@ -46,9 +46,7 @@ clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
 `ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
 QC is mechanical; Gemini preflight is input, not a gate (K 12-16).
-**Every mux = loudnorm + `alimiter=limit=0.7:level=0`** (one-pass loudnorm misses TP
-on long joins: Vol.22 -0.6 dBTP).
-**Trimmed master → click** (fade 20 ms).
+**Trimmed master → click** (fade 20 ms in/out; archive).
 
 ## Accounts: AR's OWN mail, never K's
 Flow/Gemini web = `aerismusic8`; **AiPASS GE = `farmmer.938`**. K taps the
@@ -58,7 +56,7 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 
 ## Environment + platform risks
 - **Vault KV auth:** `OPENHANDS_API_KEY` as `X-Session-API-Key` (Bearer 401s).
-  `login_vault restore` needs `AX_VAULT_BOOTSTRAP` in the cmd env (archive).
+  `login_vault restore` needs `AX_VAULT_BOOTSTRAP` in the cmd env else 401. FB creds in vault (archive).
 - **Fresh pod: `scripts/bootstrap-pod.sh`**; MV links durable
   (`ops/mv_page.py --all`).
 - **FB = Graph API only**. **Vault = truth**; a secret injects only if the
@@ -88,9 +86,10 @@ every MV: audio SHA-256, lyric shingle ≥90%, picture SHA-1 vs `picture-ledger.
 `music938-1/tests/run.py` green.
 
 ## Standing orders (K, 2026-11-26) — never re-ask
-**Clip length is FREE (K 11-29): "กฏเรื่องคลิปลบทิ้งไปเลย"** — the 90–600 s band,
-`duration_verdict()` and the special-release registry are deleted; never reintroduce.
-A `SOURCE: k-master` lyric is exempt from the 18–45 line brief and `provenance.is_bed`.
+**Clip length is FREE (K 2026-11-29): "กฏเรื่องคลิปลบทิ้งไปเลย"** — the 90–600 s
+band, `duration_verdict()` and the special-release registry are deleted; a clip of
+any length ships. Never reintroduce them. A `SOURCE: k-master` lyric is also
+exempt from the 18–45 line brief and from `provenance.is_bed`.
 **Vol.4: hold to 2026-12-15** or ≥5 new songs → `volume_series.deadline_decision()`;
 **overlap >0.8 = absolute veto**. New single ships ≤60 s at once. **A/B ends
 2026-12-18** (<20% gap = noise → round 2). **TikTok = pipeline test only**;

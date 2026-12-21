@@ -330,6 +330,22 @@ def make_one(theme: tuple[str, str, str, str, str, str], *, flow: bool) -> dict:
         print(f"  remaster: rc={rm.returncode} "
               f"{(rm.stdout or rm.stderr or '').strip()[-140:]}", flush=True)
 
+    # The remaster above re-encodes at 48 kHz, which is the rate a Flow render
+    # arrives at, so `provenance.is_bed` can no longer tell this bed from a song.
+    # Record the truth here, where the lane knows it, or the MV lane renders a 4K
+    # video for an instrumental and the release rail ships it as a song (the
+    # 2026-11-07 bug; song-82 was caught by hand on 2026-12-20). A Flow take
+    # clears the record so a re-render can ship.
+    sys.path.insert(0, str(REPO / "ops"))
+    import vocal_gate  # noqa: PLC0415 — ops/ is only on the path for this step
+    if rec["audio"] == "synth-bed":
+        vocal_gate.mark([slug], "the produce lane rendered it keyless (no vocal)")
+        rec["quarantined"] = True
+        print("  recorded as a bed: no lane may list it as a song", flush=True)
+    elif rec["audio"] == "flow":
+        vocal_gate.unmark([slug])
+        rec["quarantined"] = False
+
     # flow_song --offline already writes `karaoke-<slug>.mp3` beside the master
     # (the synth bed has no vocal, so it *is* the instrumental). A Flow render has
     # a vocal, so its karaoke is a separate stem and must not be overwritten.
@@ -404,6 +420,12 @@ def main() -> int:
             break
         rec = make_one(theme, flow=args.flow)
         q["log"].append(rec)
+        # The bed record must ride this file: the workflow commits the queue, not
+        # work/instrumental-masters.json, so a record kept only there is lost.
+        if "quarantined" in rec:
+            beds = set(q.get("beds") or [])
+            q["beds"] = sorted(beds | {rec["slug"]} if rec["quarantined"]
+                               else beds - {rec["slug"]})
         if rec.get("result") == "lyric":
             q["made"] += 1
             made.append(rec)
