@@ -1,0 +1,139 @@
+# Facebook Page — post audit
+
+วัดเมื่อ: **2026-12-21T04:56Z**
+
+## ภาพรวม
+
+- โพสต์ทั้งหมด: **289** (post=157, video=125, photo=7)
+- คลิปวิดีโอ: **125** · AI label ผ่าน API: **125** · ยังไม่ยืนยัน: **0**
+- แคปชันมี AI disclosure: **156/289**
+- มีลิงก์ Shopee: **138** · มีคำว่า “ลิงก์พันธมิตร/สนับสนุนช่อง”: **104/138**
+- กลุ่มแคปชันซ้ำ: **87**
+- ช่วงเวลา: **2026-11-01T07:51:04+0000 → 2026-12-20T13:56:47+0000**
+
+## ปัญหาที่ต้องดู
+
+- `1349201551618019_122118199455529696` — Shopee link lacks affiliate disclosure
+- `1558284126362632` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122118142803529696` — Shopee link lacks affiliate disclosure
+- `1236338128726576` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122117979945529696` — Shopee link lacks affiliate disclosure
+- `27755326914165282` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122117806269529696` — Shopee link lacks affiliate disclosure
+- `1043700438052435` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122117703987529696` — Shopee link lacks affiliate disclosure
+- `1138185905660358` — Shopee link lacks affiliate disclosure
+- `2145828032732093` — video caption lacks AI disclosure
+- `1349201551618019_122116935909529696` — Shopee link lacks affiliate disclosure
+- `2391864241219755` — Shopee link lacks affiliate disclosure
+- `1625395732692051` — video caption lacks AI disclosure
+- `1185946614402728` — video caption lacks AI disclosure
+- `2444346256305576` — video caption lacks AI disclosure
+- `1142604795233969` — video caption lacks AI disclosure
+- `1703468278055257` — video caption lacks AI disclosure
+- `1588195666449770` — video caption lacks AI disclosure
+- `1549612067226900` — video caption lacks AI disclosure
+- `1186629937238229` — video caption lacks AI disclosure
+- `1171795662488756` — video caption lacks AI disclosure
+- `4901720630049960` — video caption lacks AI disclosure
+- `1349201551618019_122116625877529696` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122116625565529696` — Shopee link lacks affiliate disclosure
+- `1685532639929975` — Shopee link lacks affiliate disclosure
+- `2563548807488469` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122116625433529696` — Shopee link lacks affiliate disclosure
+- `1171343439207006` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122116179159529696` — Shopee link lacks affiliate disclosure
+- `1190360476747750` — video caption lacks AI disclosure
+- `1190360476747750` — Shopee link lacks affiliate disclosure
+- `1636788098182851` — video caption lacks AI disclosure
+- `2340153063401587` — video caption lacks AI disclosure
+- `1489676257559742` — video caption lacks AI disclosure
+- `1683041903262688` — video caption lacks AI disclosure
+- `1145449011431176` — video caption lacks AI disclosure
+- `1349201551618019_122114804085529696` — Shopee link lacks affiliate disclosure
+- `2233141923902228` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122113951875529696` — Shopee link lacks affiliate disclosure
+- `4688936361395208` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122113670217529696` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122113503555529696` — Shopee link lacks affiliate disclosure
+- `1826626165240553` — Shopee link lacks affiliate disclosure
+- `2097418324254904` — video caption lacks AI disclosure
+- `1891757515337211` — video caption lacks AI disclosure
+- `1115807558080993` — video caption lacks AI disclosure
+- `1398041318875882` — video caption lacks AI disclosure
+- `1885217595830532` — video caption lacks AI disclosure
+- `1163272002815040` — video caption lacks AI disclosure
+- `1148371827697592` — video caption lacks AI disclosure
+- `2944895395909641` — video caption lacks AI disclosure
+- `1349201551618019_122110597047529696` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122110413375529696` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122110173129529696` — Shopee link lacks affiliate disclosure
+- `2104097773560710` — video caption lacks AI disclosure
+- `2006524496681961` — video caption lacks AI disclosure
+- `3609011502594676` — video caption lacks AI disclosure
+- `1523163129863640` — video caption lacks AI disclosure
+- `1147269557834121` — video caption lacks AI disclosure
+- `1449403403300736` — video caption lacks AI disclosure
+- `1068881589544761` — video caption lacks AI disclosure
+- `1679391310420585` — video caption lacks AI disclosure
+- `1104839248856158` — video caption lacks AI disclosure
+- `1702555431509201` — video caption lacks AI disclosure
+- `1773469567470509` — video caption lacks AI disclosure
+- `2321137885302874` — video caption lacks AI disclosure
+- `1923046381999231` — video caption lacks AI disclosure
+- `2260129774552707` — video caption lacks AI disclosure
+- `1818815976028171` — video caption lacks AI disclosure
+- `1599916384690300` — video caption lacks AI disclosure
+- `1117772431123956` — video caption lacks AI disclosure
+- `1349201551618019_122106527151529696` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122106501111529696` — Shopee link lacks affiliate disclosure
+- `1349201551618019_122106487701529696` — Shopee link lacks affiliate disclosure
+- `1634569521552276` — Shopee link lacks affiliate disclosure
+- `1818953006112120` — video caption lacks AI disclosure
+- `1875086770148159` — video caption lacks AI disclosure
+- `1644382197089870` — video caption lacks AI disclosure
+- `1133278552736477` — video caption lacks AI disclosure
+- … อีก 93 รายการ
+
+## โพสต์ต่อวัน
+
+- 2026-11-01: 2
+- 2026-11-02: 4
+- 2026-11-04: 12
+- 2026-11-05: 5
+- 2026-11-06: 5
+- 2026-11-07: 2
+- 2026-11-08: 4
+- 2026-11-10: 5
+- 2026-11-11: 8
+- 2026-11-12: 6
+- 2026-11-13: 16
+- 2026-11-14: 4
+- 2026-11-16: 3
+- 2026-11-18: 22
+- 2026-11-19: 5
+- 2026-11-20: 2
+- 2026-11-21: 4
+- 2026-11-22: 24
+- 2026-11-23: 6
+- 2026-11-25: 2
+- 2026-11-26: 2
+- 2026-11-27: 14
+- 2026-11-29: 21
+- 2026-11-30: 5
+- 2026-12-01: 2
+- 2026-12-02: 1
+- 2026-12-05: 6
+- 2026-12-06: 6
+- 2026-12-07: 1
+- 2026-12-09: 2
+- 2026-12-10: 2
+- 2026-12-11: 2
+- 2026-12-13: 52
+- 2026-12-14: 2
+- 2026-12-15: 6
+- 2026-12-16: 4
+- 2026-12-17: 4
+- 2026-12-18: 6
+- 2026-12-19: 4
+- 2026-12-20: 6
