@@ -877,6 +877,14 @@
       "remaster_rc": 0,
       "quarantined": true,
       "instrumental": true
+    },
+    {
+      "slug": "85-ni-mueang-pai-thale",
+      "title": "ลมทะเลกับใจเรา",
+      "genre": "alternative",
+      "mood": "calm",
+      "result": "no-lyric",
+      "needs": "lyrics/inbox/ni-mueang-pai-thale.txt"
     }
   ],
   "total_made": 22,
