@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-20T22:27:38.384853+00:00",
-  "board_gap_h": 3.99,
+  "checked_at": "2026-12-21T02:12:15.708494+00:00",
+  "board_gap_h": 3.74,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-20T22:27:22Z",
+      "last_at": "2026-12-21T02:12:03Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-20T22:27:22Z"
+      "last_scheduled_at": "2026-12-21T02:12:03Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-20T21:59:36Z",
+      "last_at": "2026-12-21T00:57:07Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-20T21:59:36Z"
+      "last_scheduled_at": "2026-12-21T00:57:07Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,20 +26,20 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-20T14:20:00Z",
+      "last_at": "2026-12-20T23:20:39Z",
       "last_conclusion": "failure",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-20T14:20:00Z"
+      "last_scheduled_at": "2026-12-20T23:20:39Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-20T15:43:07Z",
+      "last_at": "2026-12-20T23:44:54Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-20T14:43:09Z"
+      "last_scheduled_at": "2026-12-20T23:44:54Z"
     },
     "AX Music Repairs": {
       "pending": 0,
@@ -47,12 +47,13 @@
     }
   },
   "red_last_24h": [
+    "AX Facebook AI Label (existing clips) @ 2026-12-21T01:38:50Z",
+    "AX Music Daily Release (Actions fallback) @ 2026-12-20T23:20:39Z",
     "AX Music Compilation Release @ 2026-12-20T15:37:16Z",
-    "AX Music Daily Release (Actions fallback) @ 2026-12-20T14:20:00Z",
-    "AX Music Daily Release (Actions fallback) @ 2026-12-19T22:55:25Z"
+    "AX Music Daily Release (Actions fallback) @ 2026-12-20T14:20:00Z"
   ],
   "alerts": [
-    "AX Music Daily Release (Actions fallback): latest run failed (2026-12-20T14:20:00Z)"
+    "AX Music Daily Release (Actions fallback): latest run failed (2026-12-20T23:20:39Z)"
   ],
   "ok": false
 }
