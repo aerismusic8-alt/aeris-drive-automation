@@ -1,6 +1,6 @@
 # ห้องเพลงของเรา — ความคืบหน้า (อัตโนมัติ)
 
-อัพเดท: 2026-12-20 23:45 UTC
+อัพเดท: 2026-12-21 18:05 UTC
 
 ## เป้าหมาย monetize
 - ผู้ติดตาม: 28 / 1,000   [.................... 2%]
@@ -17,7 +17,7 @@
 - เพลย์ลิสต์: karaoke=PLYqvExU9-SLE, song=PLeA2Vf8N8O5c, short=PLKlARHtRpKkI, compilation=PLQyOtKueeTgs, naviya=PLA2A_jek56jw, mood-sad=PLEAzEDjP3vgk, mood-warm=PLUQemmr8-kPw, mood-hopeful=PLeLdgn9BjlEY, affiliate=PLJGMe_36qsS8
 
 ## ครอสโพสต์
-- โพสต์แล้ว: facebook=60, facebook-page=43, tiktok=52
+- โพสต์แล้ว: facebook=60, facebook-page=44, tiktok=53
 - คิวคงเหลือ: facebook=13, tiktok=13
 
 ## หมายเหตุ
