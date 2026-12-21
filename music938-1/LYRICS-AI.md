@@ -1,5 +1,9 @@
 # เนื้อร้อง: เขียนด้วย AI (Gemini) แทนการเขียนมือ
 
+> **AR song method (2026-12-21): Google Flow Music only — no Suno.**
+> See `FLOW-SONG-METHOD.md` for the lyric shape, 4-line hook rule, render
+> command, and the login blocker rule.
+
 K ติง 2026-11-03: ดนตรีเพราะ แต่เนื้อร้องไม่สอดคล้อง เรียบเรียงไม่คี เว้นวรรคไม่ดี
 ฟังติดหูยาก และทำนองกับเสียงร้องขัดกัน
 
