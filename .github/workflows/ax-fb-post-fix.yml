@@ -1,0 +1,41 @@
+name: AX Facebook Post Fix (disclosures)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: affiliate or ai
+        type: choice
+        options: [affiliate, ai]
+        default: affiliate
+      ids:
+        description: optional comma-separated ids; empty = all matching
+        required: false
+      apply:
+        description: actually write; default dry run
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fix disclosures
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          IDS: ${{ inputs.ids }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          set -uo pipefail
+          ARGS="--${MODE}"
+          if [ -n "${IDS}" ]; then ARGS="$ARGS --ids ${IDS}"; fi
+          if [ "${APPLY}" = "true" ]; then ARGS="$ARGS --apply"; fi
+          python3 ops/fb_post_fix.py $ARGS
