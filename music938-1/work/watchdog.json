@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T18:06:15+00:00",
+ "at": "2026-12-21T18:29:56+00:00",
  "findings": [
   {
    "key": "rails:failed:AX Music Daily Release (Actions fallback)",
@@ -8,15 +8,9 @@
    "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/50861997448 at 2026-12-21T17:49:29Z"
   },
   {
-   "key": "rails:failed:AX Brain Wake",
-   "severity": 0,
-   "what": "AX Brain Wake failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/50849479567 at 2026-12-21T16:44:47Z"
-  },
-  {
    "key": "silence:stale-reading",
    "severity": 1,
-   "what": "the silence check is reading a 18h-old snapshot",
+   "what": "the silence check is reading a 19h-old snapshot",
    "detail": "a publish after 2026-12-20T23:45:42+00:00 is invisible here; live read unavailable (no YouTube credentials in this sandbox)"
   }
  ],
