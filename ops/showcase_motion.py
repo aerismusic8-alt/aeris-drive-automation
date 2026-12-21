@@ -158,7 +158,7 @@ def main() -> int:
     ap.add_argument("--seconds", type=float, default=12.0)
     ap.add_argument("--out", required=True)
     ap.add_argument("--title", default="NEON RAIN")
-    ap.add_argument("--subtitle", default="AERIS MUSIC")
+    ap.add_argument("--subtitle", default="AI MUSIC VIDEO")
     a = ap.parse_args()
     out = build([Path(x) for x in a.clips], Path(a.audio), a.start,
                 a.seconds, Path(a.out), a.title, a.subtitle)
