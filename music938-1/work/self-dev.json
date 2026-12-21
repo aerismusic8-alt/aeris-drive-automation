@@ -426,7 +426,7 @@
    "id": "supply:release-catalogue-empty",
    "status": "abandoned",
    "first_seen": "2026-12-18T22:04:57+00:00",
-   "seen": 3,
+   "seen": 4,
    "reopened": 0,
    "attempts": [
     {
@@ -475,13 +475,23 @@
      "at": "2026-12-21T02:07:24+00:00",
      "change": "wake 2026-12-21 01:46: re-measured the shelf from artifacts instead of the ledger — 63 masters on the release, compass.songs('mv')=54, publishable without MV=[], so the release rail's 0-upload red is a true production signal. Restored the cloud desktop (all services UP) and ran ops/login_vault.py restore: 106 cookies back, then '.google.com: cookie ok, SESSION REJECTED' and '.flowmusic.app: auth cookie absent'; check_login=SIGNED_OUT and flowmusic.app serves 'Log in | Sign up', so the 2026-12-16 vault snapshot is rotated out and the one Flow sign-in is still outstanding. Did the AR-owned step instead: wrote lyrics/inbox/fan-yai-nai-mueang-yai.txt (alternative/ฝันใหญ่ในเมืองใหญ่, lint PASS, max shingle overlap 0.10, test_ar_lyrics_in_the_inbox_pass_the_lint green) so the produce lane is not blocked at no-lyric and the slug re-renders with a vocal as soon as a session exists. Also closed the adjacent hole that could have made this rail green by shipping an instrumental (see gap gate:a-remastered-bed-reads-as-a-song).",
      "metric": "before=release plan 0 pending, MV plan empty, Flow signed out, 82 reachable as a song after=same shelf (K-blocked) + lyric ready + a remastered bed can no longer be listed or released"
+    },
+    {
+     "at": "2026-12-21T08:40:00+00:00",
+     "change": "wake 2026-12-21 08:15 (7th): re-measured from artifacts, not memory — 64 masters on media-938, 106 songs live on ch3, 10 masters quarantined by vocal_gate (57-60, 66-69, 82, 83 — instrumental), compass.songs('mv')=0, publishable-without-MV=[], affiliate 16/16 released, release.plan(0,ch='ch3')=0 in every mode. Every publishable master is live on the channel; the three rails that consume the shelf are all empty, so run 50694019696's exit 5 is a true production signal and not a planner defect (the same 'Release the day's batch' step failed in 50636603104 and 50550576798). Re-tested the one free source of a NEW sung master on this pod rather than trusting the 6 h old note: bootstrap.py brought the cloud desktop up and restored the vault's 147 cookies (snapshot 2026-12-16T04:40Z, account farmmer.938@gmail.com), then check_login.py returned RESULT=SIGNED_OUT — 36 .google.com cookies but ACCOUNT_CHOOSER, and .flowmusic.app has no auth cookie. So the vault cannot recover the session and the Flow route is blocked on one Google sign-in, which K's 2026-11-13 rule makes K-only. The policy alternative (long-form MV for the Short-only songs) is refused by K's 2026-12-01 song-level no-repeat rule and would also need a render. No AR-only path to a publishable item exists; the rail is correctly red and this wake adds no code because every false-red path was already removed (12-19) and 3 tests pin that the check is not weakened.",
+     "metric": "before=plan_items=0 (unchanged) after=plan_items=0; measured masters=64 live_ch3=106 quarantined=10 mv_lane=0 affiliate_pending=0; flow=SIGNED_OUT after a fresh vault restore",
+     "verify": "python3 -c \"import sys;sys.path[:0]=['music938-1/scripts','ops'];import release as R;n=len(R.plan(0,ch='ch3'));print('plan_items',n);sys.exit(0 if n==0 else 1)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "plan_items 0"
+     ]
     }
    ],
-   "last_seen": "2026-12-20T13:39:00Z",
+   "last_seen": "2026-12-21T08:40:00+00:00",
    "evidence": "62 masters on media-938 + 82-saeng-si-thi-yang-tam-ha (instrumental, quarantined); 54 of 62 live on ch3 (47 long-form + 7 only as a 58s Short); 8 voiceless; release.plan()==0 in every mode; Daily Release run 50550576798 (12-19 22:55Z) exit 5 'release produced 0 uploads'. The produce rail's lyric gate was burning one theme per run and is fixed (12-20); the remaining unblock is a sung master.",
    "method": "Fixed what was in AR's hands: the produce rail's lyric request is now stable and satisfiable, and the missing lyric exists (song 82 produced). What is left is the sung vocal: free tooling cannot sing (TTS + offline synth is the rejected engine), so the only route is Flow Music, a login-only web app. The vaulted session is a 12-16 snapshot whose .google.com cookie was measured REJECTED on 12-19, this pod has no browser profile (/workspace/ax-tools holds only pylibs) and no playwright, so only K can sign in once.",
-   "abandoned_at": "2026-12-19T18:14:56+00:00",
-   "reason": "K-blocked content drought: the release rail ships a finite queue and every lane is consumed. Two K-only unblocks — (1) one Flow Music sign-in to produce a new sung master, or (2) K's decision to allow long-form MVs for the 7 Short-only songs despite the 2026-12-01 song-level no-repeat rule. The rail is correctly red by design (3 tests pin 'the check is not weakened'); making it green without new content would require weakening that check."
+   "abandoned_at": "2026-12-21T08:40:00+00:00",
+   "reason": "K-blocked content drought, re-confirmed 2026-12-21 with the session tested live: every publishable master is on ch3 and the only free source of a NEW sung master is Flow Music, whose vault snapshot (2026-12-16) restores to Google's account chooser (check_login=SIGNED_OUT). One operator action unblocks it: K signs in to flowmusic.app once at https://work-2-roodocdnxcjrekzg.prod-runtime.all-hands.dev/ , AR then runs ops/login_vault.py save and scripts/flow_song.py <slug>. Until then the release rail is correctly red: a green tick must mean a song shipped, pinned by 3 tests."
   },
   "product:short-blocks-its-own-long-form": {
    "id": "product:short-blocks-its-own-long-form",
