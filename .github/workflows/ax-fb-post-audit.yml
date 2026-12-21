@@ -1,0 +1,53 @@
+name: AX Facebook Post Audit (ทุกโพสต์)
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: re-apply the AI label to every current clip first
+        type: boolean
+        default: true
+      commit:
+        description: commit the refreshed audit reports
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Label every current clip
+        if: ${{ inputs.label }}
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 ops/fb_ai_label.py --all --apply
+      - name: Audit every post
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 ops/fb_post_audit.py --report
+      - name: Commit refreshed reports
+        if: ${{ inputs.commit }}
+        run: |
+          set -uo pipefail
+          git config user.name openhands
+          git config user.email openhands@all-hands.dev
+          git add music938-1/work/fb-ai-label.json \
+                  music938-1/work/fb-post-audit.json \
+                  music938-1/work/fb-post-audit.md \
+                  music938-1/work/fb-page-report.json
+          if git diff --cached --quiet; then
+            echo "no report changes"
+            exit 0
+          fi
+          git commit -m "data(fb): audit every Page post and refresh the AI-label ledger"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

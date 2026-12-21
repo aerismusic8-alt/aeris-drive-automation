@@ -13,8 +13,10 @@ reuploads, so views and comments stay intact.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -24,6 +26,7 @@ import fb_graph  # noqa: E402
 
 EDGES = ("video_reels", "videos")
 FIELDS = "id,created_time,permalink_url"
+LEDGER = ROOT.parent / "music938-1" / "work" / "fb-ai-label.json"
 
 
 def edge_ids(edge: str) -> list[str]:
@@ -77,17 +80,31 @@ def main(argv: list[str] | None = None) -> int:
 
     t = fb_graph.page_access_token()
     ok = failed = 0
+    labeled: list[str] = []
     for vid in ids:
         try:
             r = fb_graph._post(f"{fb_graph.GRAPH}/{vid}",
                                {"is_ai_generated": "true", "access_token": t})
             print(f"ok {vid} {r}")
+            labeled.append(vid)
             ok += 1
         except Exception as exc:  # noqa: BLE001 - report per clip, keep going
             print(f"FAIL {vid} {type(exc).__name__}: {str(exc)[:240]}")
             failed += 1
         time.sleep(a.sleep)
-    print(f"labeled={ok} failed={failed}")
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        old = json.loads(LEDGER.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        old = {}
+    merged = sorted(set(old.get("labeled") or []) | set(labeled))
+    LEDGER.write_text(json.dumps({
+        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "labeled": merged,
+        "last_run_labeled": len(labeled),
+        "last_run_failed": failed,
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"labeled={ok} failed={failed} ledger={len(merged)}")
     return 0 if failed == 0 else 1
 
 
