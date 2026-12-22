@@ -425,6 +425,34 @@ crossfade fixes are real), but it is no longer a format to produce. The trivia
 lane (`ops/trivia_reel.py`) is a separate factual format K named explicitly and
 is unaffected.
 
+## The daily release rail goes red when the catalogue is dry (2026-12-22)
+
+`AX Music Daily Release (Actions fallback)` uploads the day's batch to ch3 and
+exits **5** with `release produced 0 uploads` when `release.py --next` plans
+nothing. That red is correct — `release.py` refuses an `offline bed` on purpose, so
+the `synth-bed` output of `ax-music-produce` can never feed it. A **sung** master
+comes only from Flow Music, so the cure is to produce a song, not to debug the rail:
+
+```bash
+scripts/bootstrap-pod.sh                                   # deps under /workspace
+python3 .agents/skills/ax-cloud-desktop/scripts/bootstrap.py
+OPENHANDS_API_KEY=… python3 ops/login_vault.py restore      # name the secret or it 401s
+python3 music938-1/scripts/flow_song.py <slug>              # ~2 min, real vocal
+python3 ops/remaster_songs.py --only <slug>                 # raw Flow MP3 comes back +0.9 dBTP
+python3 music938-1/scripts/publish_media.py --only songs
+gh workflow dispatch ax-music-mv.yml slug=<slug> height=3840   # gives the planner a video
+```
+
+`python3 -c "import sys;sys.path.insert(0,'music938-1/scripts');import release;print(len(release.plan(0,ch='ch3')))"`
+is the one-command answer to "is the catalogue dry?". Two things cost time:
+
+- The MV workflow checks the **remote** tree, so the lyric has to be committed and
+  pushed before the dispatch or it fails in two minutes with `is not a song`.
+- A GitHub `schedule` tick can arrive **hours late** (the 20:05 UTC tick fired at
+  02:02 the next morning on 2026-12-22). Read the newest run's `event` and
+  `conclusion` before concluding the rail is broken — a red run may already have a
+  successor queued that nobody triggered.
+
 ## Clip quality — one floor, every format (K, 2026-11-17)
 
 > "อันนี้เป็นแค่มาตรฐานเริ่มต้นสามารถทำได้ ห้ามมาตรฐานต่ำกว่านี้เด็ดขาดในช่องของเรา"

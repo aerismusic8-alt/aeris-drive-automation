@@ -593,6 +593,30 @@
    "verified_at": "2026-12-21T18:13:38+00:00",
    "metric": "before=KeyError:'id' on every think run (50745468999,50849479567) after=0",
    "change": "ops/self_dev.py load() now fills each gap's id from its dict key; a hand-written row without an 'id' no longer crashes status()/next (the brain-wake think job's 'Fold the evidence into the ledger' step). Regression test added."
+  },
+  "release:dry-sung-catalogue": {
+   "id": "release:dry-sung-catalogue",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-22T03:08:43+00:00",
+   "last_seen": "2026-12-22T03:08:43+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-22T03:08:50+00:00",
+     "change": "Produced two real sung masters through the free Flow Music route (cloud desktop bootstrapped, vault session restored, flow_song.py 84 + new lyric 85), remastered both into the clip floor, published master+karaoke+clipmeta to media-938 and rendered a 4K MV for each (dispatched ax-music-mv). The rail was not broken: release.py correctly refused ten offline beds and reported 0 pending, and daily_release.py returns 5 by design. No gate was weakened.",
+     "metric": "before=0 pending (run 50861997448 exit 5) after=1 pending with a 4K MV on the release, and 84 already live on ch3 as -Swny76_nB0 by scheduled run 50950201250",
+     "verify": "python3 -c \"import sys;sys.path.insert(0,'music938-1/scripts');import release;t=release.plan(0,ch='ch3');print('pending',len(t));raise SystemExit(0 if len(t)>=1 else 1)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "pending 1"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-22T03:08:50+00:00",
+   "metric": "before=0 pending (run 50861997448 exit 5) after=1 pending with a 4K MV on the release, and 84 already live on ch3 as -Swny76_nB0 by scheduled run 50950201250",
+   "change": "Produced two real sung masters through the free Flow Music route (cloud desktop bootstrapped, vault session restored, flow_song.py 84 + new lyric 85), remastered both into the clip floor, published master+karaoke+clipmeta to media-938 and rendered a 4K MV for each (dispatched ax-music-mv). The rail was not broken: release.py correctly refused ten offline beds and reported 0 pending, and daily_release.py returns 5 by design. No gate was weakened."
   }
  },
  "closed": [
@@ -746,6 +770,12 @@
    "at": "2026-12-21T18:13:38+00:00",
    "metric": "before=KeyError:'id' on every think run (50745468999,50849479567) after=0",
    "change": "ops/self_dev.py load() now fills each gap's id from its dict key; a hand-written row without an 'id' no longer crashes status()/next (the brain-wake think job's 'Fold the evidence into the ledger' step). Regression test added."
+  },
+  {
+   "id": "release:dry-sung-catalogue",
+   "at": "2026-12-22T03:08:50+00:00",
+   "metric": "before=0 pending (run 50861997448 exit 5) after=1 pending with a 4K MV on the release, and 84 already live on ch3 as -Swny76_nB0 by scheduled run 50950201250",
+   "change": "Produced two real sung masters through the free Flow Music route (cloud desktop bootstrapped, vault session restored, flow_song.py 84 + new lyric 85), remastered both into the clip floor, published master+karaoke+clipmeta to media-938 and rendered a 4K MV for each (dispatched ax-music-mv). The rail was not broken: release.py correctly refused ten offline beds and reported 0 pending, and daily_release.py returns 5 by design. No gate was weakened."
   }
  ]
 }
