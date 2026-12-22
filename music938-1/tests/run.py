@@ -1786,6 +1786,82 @@ def test_a_chorus_is_never_published_twice() -> None:
           all("#h" in k and k.rsplit("#h", 1)[1].isdigit() for k in live))
 
 
+def test_a_dead_clip_does_not_pin_the_bank_rail_red() -> None:
+    """A bank of only-instrumental clips must not paint the rail red every tick.
+
+    2026-12-22: 8 of 68 bank clips were cut from masters whose vocal never
+    rendered. The genre gate refused them correctly, but with nothing else left
+    the planner exited 1 with "nothing publishable", so the rail went red every
+    tick for a condition only a re-cut can cure. An instrumental is permanent
+    (the file carries it); a parked genre or a missing master is temporary and
+    stays a red signal until fixed.
+    """
+    section("a dead clip does not pin the bank rail red")
+    import bank_publish as bp  # noqa: PLC0415
+    import contextlib as _cl  # noqa: PLC0415
+    import io as _io  # noqa: PLC0415
+    import tempfile as _tempfile  # noqa: PLC0415
+
+    check("a missing master is not called dead",
+          not bp._permanently_dead("no master on disk (run pull_media.py)"))
+    check("a parked genre is not called dead",
+          not bp._permanently_dead("genre 'lukthung' is parked (K 2026-11-21)"))
+    check("a master with no voice is dead",
+          bp._permanently_dead(
+              "no voice measured (ops/vocal_gate.py) — re-render before publishing"))
+    check("a synthesised bed is dead",
+          bp._permanently_dead("a synthesised bed, not a sung song"))
+
+    def run(verdicts: dict[str, tuple[bool, str]]) -> tuple[int, str]:
+        td = Path(_tempfile.mkdtemp())
+        bank = td / "bank"
+        bank.mkdir()
+        for n in verdicts:
+            (bank / n).write_bytes(b"x")
+        state = td / "state.json"
+        state.write_text("{}", encoding="utf-8")
+        ledger = td / "choruses.json"
+        ledger.write_text("{}", encoding="utf-8")
+
+        def fake_verdict(clip: Path) -> tuple[bool, str]:
+            return verdicts[clip.name]
+
+        old = (bp.BANK, bp.STATE, bp.CHORUS_LEDGER, bp.genre_verdict, sys.argv)
+        buf = _io.StringIO()
+        try:
+            bp.BANK, bp.STATE, bp.CHORUS_LEDGER = bank, state, ledger
+            bp.genre_verdict = fake_verdict
+            sys.argv = ["bank_publish.py", "--limit", "1", "--dry-run"]
+            with _cl.redirect_stdout(buf):
+                rc = bp.main()
+        finally:
+            bp.BANK, bp.STATE, bp.CHORUS_LEDGER, bp.genre_verdict, sys.argv = old
+        return rc, buf.getvalue()
+
+    # Only instrumentals left: the gate is working, so the run is green.
+    rc, out = run({
+        "bank-song-57-khuen-ni-mai-tong-khit-arai-v57-bangkok-night.mp4":
+            (False, "no voice measured (ops/vocal_gate.py) — re-render"),
+        "bank-song-58-khuen-ni-mai-tong-khit-arai-v58-bangkok-night.mp4":
+            (False, "no voice measured (ops/vocal_gate.py) — re-render"),
+    })
+    check("a bank of only instrumentals does not fail the run", rc == 0, rc)
+    check("the run names the instrumentals as the reason",
+          "are instrumentals" in out, out.strip().splitlines()[:3])
+
+    # A parked genre is temporary: unpark it and the clip posts, so it stays a
+    # real "nothing publishable" (exit 1) until it is fixed.
+    rc, out = run({
+        "bank-song-09-phleng-khong-khon-nueai-x.mp4":
+            (False, "genre 'lukthung' is parked (K 2026-11-21)"),
+    })
+    check("a parked genre alone still fails the run", rc == 1, rc)
+    check("the parked-genre run says nothing is publishable",
+          "nothing publishable" in out and "blocked at the gate" in out,
+          out.strip().splitlines()[:3])
+
+
+
 def test_a_short_can_be_published_under_either_title_arm() -> None:
     """Both A/B shapes must come from the one renderer that ships clips.
 
@@ -13266,6 +13342,7 @@ def main() -> int:
     test_the_world_map_never_guesses_a_level()
     test_the_fb_page_never_plans_a_repeat()
     test_a_chorus_is_never_published_twice()
+    test_a_dead_clip_does_not_pin_the_bank_rail_red()
     test_a_short_can_be_published_under_either_title_arm()
     test_the_title_ab_keeps_one_song_in_both_arms()
     test_title_experiment_compares_like_with_like()

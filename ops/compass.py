@@ -283,6 +283,15 @@ def is_publishable(slug: str) -> tuple[bool, str]:
     ok, why = genres.publishable(slug)
     if not ok:
         return ok, why
+    # A slug the vocal gate has already measured as an instrumental is refused
+    # by that measurement, not by a missing master: the quarantine ledger is
+    # authoritative evidence and must read the same on a fresh pod (no masters)
+    # as on one holding them. Checked before the disk, so the reason is
+    # deterministic and a re-render clears it the moment the ledger is rescanned.
+    import vocal_gate  # noqa: PLC0415
+
+    if slug in vocal_gate.quarantined():
+        return False, "no voice measured (ops/vocal_gate.py) — re-render before publishing"
     # The single-slug form must answer the same question as `songs()`, or a lane
     # handed one slug (a rail input, an MV build) publishes what the list form
     # would have refused. A synthesised bed is not a song at any genre.
@@ -293,10 +302,6 @@ def is_publishable(slug: str) -> tuple[bool, str]:
         return False, "no master on disk (run music938-1/scripts/pull_media.py)"
     if provenance.is_bed(path):
         return False, "a synthesised bed, not a sung song"
-    import vocal_gate  # noqa: PLC0415
-
-    if slug in vocal_gate.quarantined():
-        return False, "no voice measured (ops/vocal_gate.py) — re-render before publishing"
     return True, why
 
 

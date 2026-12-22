@@ -367,6 +367,18 @@ def clip_finished(rec: dict, live: list[str]) -> bool:
                for ch in live)
 
 
+def _permanently_dead(why: str) -> bool:
+    """Is a gate refusal permanent for THIS clip (its own audio is instrumental)?
+
+    A parked genre is temporary — unpark it and the same clip may post. A missing
+    master is temporary — restore it. But a clip cut from a bed or from a master
+    whose vocal never rendered carries that instrumental in its own audio: even a
+    re-rendered song cannot fix the file, only a fresh cut can. Such a clip can
+    never ship, so a bank holding only these must not paint the rail red.
+    """
+    return "no voice measured" in why or "synthesised bed" in why
+
+
 def genre_verdict(clip: Path) -> tuple[bool, str]:
     """May this clip's song be published at all? (K's genre direction.)
 
@@ -488,6 +500,7 @@ def main() -> int:
         pending = []
         nowhere = 0
         gated = 0
+        dead = 0
         for c in clips:
             if clip_finished(state.get(c.name, {}), live):
                 continue
@@ -499,6 +512,14 @@ def main() -> int:
             ok, why = genre_verdict(c)
             if not ok:
                 gated += 1
+                # A clip cut from a bed or from a master whose vocal never
+                # rendered carries that instrumental in its own audio: only a
+                # fresh cut can fix it, so it counts as permanently dead and, on
+                # its own, must not paint the rail red (run 51035528855,
+                # 2026-12-22: 8 of 68 clips were instrumentals and the whole rail
+                # exited 1 every tick).
+                if _permanently_dead(why):
+                    dead += 1
                 print(f"BLOCKED  {c.name}: {why}")
                 continue
             why = blocked_channels(c)
@@ -520,10 +541,19 @@ def main() -> int:
             print(f"{gated} clip(s) blocked at the gate: re-render the song, "
                   f"not a rail failure")
         if not clips:
-            if gated:
+            if gated and gated > dead:
+                # A parked genre or a missing master is temporary and is a real
+                # "nothing publishable" until it is fixed: that is a red signal.
                 print(f"nothing publishable: {gated} of {total} clip(s) blocked at "
                       f"the gate")
                 return 1
+            if dead:
+                # Only instrumentals remain. The gate is working; the cure is a
+                # re-cut after the song is re-rendered, not a red rail every tick.
+                print(f"nothing publishable: {dead} of {total} clip(s) are "
+                      f"instrumentals — re-cut them after the song is re-rendered "
+                      f"(not a rail failure)")
+                return 0
             print(f"nothing pending: all {total} bank clips are published")
             return 0
         print(f"batch: {len(clips)} of {len(pending)} pending clips")
