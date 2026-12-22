@@ -1,7 +1,7 @@
 # ตรวจของจริงบนช่อง — ห้องเพลงของเรา
 
-ตรวจเมื่อ: 2026-12-21T18:05:05Z
+ตรวจเมื่อ: 2026-12-22T02:17:16Z
 
-⚠️ อ่านไม่ได้วันนี้: videos.list HTTP 403 (quota spent)
+⚠️ อ่านไม่ได้วันนี้: channels.list/playlistItems.list answered 403 quotaExceeded (the pool for this Pacific day is spent)
 
 quota หมด (รีเซ็ตเที่ยงคืน Pacific) — จะตรวจใหม่รอบถัดไป ไม่ถือว่าเป็นความผิดพลาดของช่อง

@@ -1,6 +1,6 @@
 # ห้องเพลงของเรา — ความคืบหน้า (อัตโนมัติ)
 
-อัพเดท: 2026-12-21 18:05 UTC
+อัพเดท: 2026-12-22 02:17 UTC
 
 ## เป้าหมาย monetize
 - ผู้ติดตาม: 28 / 1,000   [.................... 2%]
@@ -13,7 +13,7 @@
 - `ax-music-dashboard` 07:20Z — เขียนหน้านี้ + รายงาน
 
 ## เนื้อหาที่ปล่อยแล้ว (ledger)
-- รวม 132 รายการ: affiliate=16, karaoke=6, short=56, song=54
+- รวม 133 รายการ: affiliate=16, karaoke=6, short=56, song=55
 - เพลย์ลิสต์: karaoke=PLYqvExU9-SLE, song=PLeA2Vf8N8O5c, short=PLKlARHtRpKkI, compilation=PLQyOtKueeTgs, naviya=PLA2A_jek56jw, mood-sad=PLEAzEDjP3vgk, mood-warm=PLUQemmr8-kPw, mood-hopeful=PLeLdgn9BjlEY, affiliate=PLJGMe_36qsS8
 
 ## ครอสโพสต์
