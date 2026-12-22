@@ -2,7 +2,7 @@
 
 **Paper only. No broker order was placed. No paid data or API is used.**
 
-- Latest completed session: **2026-12-18**
+- Latest completed session: **2026-12-21**
 - Equity: **$148.28** (-1.15%)
 - Cash: **$148.28**
 - Positions: **0**
@@ -11,12 +11,12 @@
 ## Rule
 Max 1 position, max ~50% of cash, risk 2–3% per trade, whole shares, A+ breakout only. WaveTrend green dots are research candidates, not orders. Cash is a position when no A+ setup exists.
 
-## Scan — 2026-12-18
+## Scan — 2026-12-21
 - Universe: 897 names (S&P 500 + S&P 400)
 - A+ setups: **0**
-- WaveTrend green dots: **0** tradeable / **27** raw (research; no order)
+- WaveTrend green dots: **0** tradeable / **6** raw (research; no order)
 - WaveTrend red dots: **0** (research; exit watch)
-- Watchlist: 6
+- Watchlist: 13
 - None. Cash is the position.
 
 ## Closed
