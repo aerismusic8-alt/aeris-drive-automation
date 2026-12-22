@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-22T01:29:24.478919+00:00",
-  "board_gap_h": 6.44,
+  "checked_at": "2026-12-22T08:59:01.852944+00:00",
+  "board_gap_h": 7.49,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-22T01:29:13Z",
+      "last_at": "2026-12-22T08:58:47Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-22T01:29:13Z"
+      "last_scheduled_at": "2026-12-22T08:58:47Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-21T23:21:05Z",
+      "last_at": "2026-12-22T04:44:07Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-21T23:21:05Z"
+      "last_scheduled_at": "2026-12-22T04:44:07Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,39 +26,33 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-21T17:48:46Z",
-      "last_conclusion": "failure",
-      "fresh": true,
-      "max_age_h": 40,
-      "paused": false,
-      "last_scheduled_at": "2026-12-21T17:48:46Z"
-    },
-    "AX Music Daily Dashboard": {
-      "last_at": "2026-12-21T18:04:28Z",
+      "last_at": "2026-12-22T02:02:48Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-21T18:04:28Z"
+      "last_scheduled_at": "2026-12-22T02:02:48Z"
+    },
+    "AX Music Daily Dashboard": {
+      "last_at": "2026-12-22T02:16:44Z",
+      "last_conclusion": "success",
+      "fresh": true,
+      "max_age_h": 40,
+      "paused": false,
+      "last_scheduled_at": "2026-12-22T02:16:44Z"
     },
     "AX Music Repairs": {
-      "pending": 0,
+      "pending": 1,
       "unconfirmed": 0
     }
   },
   "red_last_24h": [
+    "AX Music MV (มิวสิควีดีโอ 4K) @ 2026-12-22T02:04:49Z",
     "AX Music Daily Release (Actions fallback) @ 2026-12-21T17:48:46Z",
-    "AX Brain Wake @ 2026-12-21T16:44:31Z",
-    "AX Brain Wake @ 2026-12-21T06:45:15Z",
-    "AX Facebook Post Fix (disclosures) @ 2026-12-21T05:07:52Z",
-    "AX Facebook Post Audit (ทุกโพสต์) @ 2026-12-21T05:03:15Z",
-    "AX Facebook Post Fix (disclosures) @ 2026-12-21T04:59:57Z",
-    "AX Facebook Post Audit (ทุกโพสต์) @ 2026-12-21T04:53:43Z",
-    "AX Facebook Post Audit (ทุกโพสต์) @ 2026-12-21T04:50:07Z",
-    "AX Facebook AI Label (existing clips) @ 2026-12-21T01:38:50Z"
+    "AX Brain Wake @ 2026-12-21T16:44:31Z"
   ],
   "alerts": [
-    "AX Music Daily Release (Actions fallback): latest run failed (2026-12-21T17:48:46Z)"
+    "music: 1 release(s) waiting on a thumbnail/playlist repair"
   ],
   "ok": false
 }
