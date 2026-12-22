@@ -749,11 +749,19 @@
    ]
   },
   "2026-12-22": {
-   "units": 1,
+   "units": 51,
    "calls": {
-    "playlistItems.list": 1
+    "playlistItems.list": 1,
+    "channels.update": 1
    },
-   "updated": "2026-12-22T15:46:20+00:00"
+   "updated": "2026-12-22T15:46:28+00:00",
+   "reserves": [
+    {
+     "purpose": "release 1 item(s)",
+     "units": 100,
+     "at": "2026-12-22T15:46:28+00:00"
+    }
+   ]
   }
  }
 }
