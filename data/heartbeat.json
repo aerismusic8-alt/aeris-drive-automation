@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-21T19:02:57.555542+00:00",
-  "board_gap_h": 9.94,
+  "checked_at": "2026-12-22T01:29:24.478919+00:00",
+  "board_gap_h": 6.44,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-21T19:02:46Z",
+      "last_at": "2026-12-22T01:29:13Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-21T19:02:46Z"
+      "last_scheduled_at": "2026-12-22T01:29:13Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-21T16:25:40Z",
+      "last_at": "2026-12-21T23:21:05Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-21T16:25:40Z"
+      "last_scheduled_at": "2026-12-21T23:21:05Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -55,8 +55,7 @@
     "AX Facebook Post Fix (disclosures) @ 2026-12-21T04:59:57Z",
     "AX Facebook Post Audit (ทุกโพสต์) @ 2026-12-21T04:53:43Z",
     "AX Facebook Post Audit (ทุกโพสต์) @ 2026-12-21T04:50:07Z",
-    "AX Facebook AI Label (existing clips) @ 2026-12-21T01:38:50Z",
-    "AX Music Daily Release (Actions fallback) @ 2026-12-20T23:20:39Z"
+    "AX Facebook AI Label (existing clips) @ 2026-12-21T01:38:50Z"
   ],
   "alerts": [
     "AX Music Daily Release (Actions fallback): latest run failed (2026-12-21T17:48:46Z)"
