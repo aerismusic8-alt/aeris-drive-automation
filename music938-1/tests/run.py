@@ -2766,6 +2766,33 @@ def test_outputs() -> None:
                   f"{kd:.1f}s vs {dur:.1f}s")
 
 
+def test_a_take_without_artwork_gets_a_cover() -> None:
+    section("cover fallback (WIRING: songs 84/85 shipped with no cover)")
+    import tempfile
+
+    from PIL import Image
+
+    import covers
+    import flow_song
+
+    td = Path(tempfile.mkdtemp())
+    dest = td / "cover-85-yim-hai-tua-eng-sak-khrang.jpg"
+    # Flow returns no image_url for some takes. The lane must still leave a cover,
+    # or the release carries a song with no artwork and test_outputs goes red on
+    # the next pod that pulls the masters.
+    ok = flow_song._cover(None, {}, dest)
+    check("a take with no artwork still gets a cover", ok and dest.exists())
+    if dest.exists():
+        with Image.open(dest) as im:
+            check("the fallback cover is the pack's 1280x1280 JPEG",
+                  im.format == "JPEG" and im.size == (1280, 1280),
+                  f"{im.format} {im.size}")
+    # The header parse that feeds it reads the same TITLE/MOOD covers.py draws from.
+    hdr = covers.header_of("85-yim-hai-tua-eng-sak-khrang")
+    check("the cover header carries a title and a mood",
+          bool(hdr.get("TITLE")) and bool(hdr.get("MOOD")), str(hdr))
+
+
 # --- regression: syllable repair -------------------------------------------
 
 def test_syllable_repair() -> None:
@@ -13261,6 +13288,7 @@ def main() -> int:
     test_reference_profile_measures_a_known_track()
     test_compass_is_the_one_direction()
     test_outputs()
+    test_a_take_without_artwork_gets_a_cover()
     print(f"\n{PASS} passed, {FAIL} failed")
     if FAILURES:
         print("failed: " + ", ".join(FAILURES[:10]))

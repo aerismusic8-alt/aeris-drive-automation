@@ -457,11 +457,13 @@ def _join(head: Path, tail: Path, dest: Path):
     )
 
 
-def _cover(page, clip, dest: Path):
+def _cover(page, clip, dest: Path) -> bool:
     """The model's own cover art, saved beside the audio.
 
-    A song with no artwork gets a flat placeholder instead, so the pack always
-    has one image per track.
+    A take that carries no artwork (or whose fetch fails) gets the deterministic
+    PIL cover instead, so the pack always has one image per track. This used to
+    promise that placeholder and never write it, so songs 84 and 85 reached the
+    release with no cover at all and only the suite noticed (2026-12-22).
     """
     url = clip.get("image_url")
     if url:
@@ -470,7 +472,13 @@ def _cover(page, clip, dest: Path):
             return True
         except Exception:
             pass
-    return False
+    try:
+        import covers  # noqa: PLC0415 — PIL is needed only on this fallback
+        covers.write_cover(dest.stem.removeprefix("cover-"), dest)
+        return dest.exists()
+    except Exception as exc:  # noqa: BLE001 — artwork must never kill a render
+        print(f"[warn] cover fallback failed for {dest.name}: {exc}", file=sys.stderr)
+        return False
 
 
 def _save_clip_meta(clip: dict, dest: Path) -> None:

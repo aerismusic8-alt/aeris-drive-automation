@@ -9,6 +9,7 @@ from __future__ import annotations
 import colorsys
 import math
 import random
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -240,10 +241,42 @@ def make_thumbnail(slug: str, title: str, mood: str, *, kind: str = "song",
     return out
 
 
+def header_of(slug: str) -> dict[str, str]:
+    """The TITLE/SUBTITLE/MOOD lines at the top of a song's lyric file."""
+    path = Path(__file__).resolve().parent.parent / "lyrics" / f"{slug}.txt"
+    out: dict[str, str] = {}
+    if not path.exists():
+        return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"#\s*(TITLE|SUBTITLE|MOOD)\s*:\s*(.+)", line)
+        if m:
+            out[m.group(1)] = m.group(2).strip()
+            continue
+        if line.strip() and not line.startswith("#"):
+            break
+    return out
+
+
+def write_cover(slug: str, dest: Path | None = None) -> Path:
+    """Draw and save `cover-<slug>.jpg` from the lyric header; return its path.
+
+    The one writer for a cover, so a lane that had no model artwork (Flow Music
+    returns none for some takes) still gets the same deterministic image every
+    other song has. `dest` lets that lane drop it beside its own take.
+    """
+    hdr = header_of(slug)
+    png = make_cover(slug, hdr.get("TITLE", slug), hdr.get("SUBTITLE", ""),
+                     hdr.get("MOOD", "calm"))
+    dest = dest or png.with_suffix(".jpg")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    Image.open(png).convert("RGB").save(dest, "JPEG", quality=92, optimize=True)
+    png.unlink()
+    return dest
+
+
 def main() -> int:
     """Build a cover and both thumbnails for every lyric file."""
     import argparse
-    import re as _re
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--only", default="", help="comma-separated slugs")
     args = ap.parse_args()
@@ -255,19 +288,9 @@ def main() -> int:
         slug = f.stem
         if only and slug not in only:
             continue
-        hdr = {}
-        for line in f.read_text(encoding="utf-8").splitlines():
-            m = _re.match(r"#\s*(TITLE|SUBTITLE|MOOD)\s*:\s*(.+)", line)
-            if m:
-                hdr[m.group(1)] = m.group(2).strip()
-                continue
-            if line.strip() and not line.startswith("#"):
-                break
+        hdr = header_of(slug)
+        write_cover(slug)
         title, mood = hdr.get("TITLE", slug), hdr.get("MOOD", "calm")
-        png = make_cover(slug, title, hdr.get("SUBTITLE", ""), mood)
-        Image.open(png).convert("RGB").save(png.with_suffix(".jpg"),
-                                            "JPEG", quality=92, optimize=True)
-        png.unlink()
         make_thumbnail(slug, title, mood, kind="song")
         make_thumbnail(slug, title, mood, kind="karaoke")
         made += 1

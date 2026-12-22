@@ -85,6 +85,32 @@ def slugs() -> list[str]:
 _ASSIGN_CACHE: dict[tuple, dict[str, dict]] = {}
 
 
+# A genre whose songs outnumber its arrangements (pop reached 27 songs against 26
+# arrangements) used to take an unused signature from any other genre, so song 85
+# shipped as pop with a luk-thung organ (measured 2026-12-22). The extra song now
+# gets an alternate take of one of its *own* genre's arrangements instead.
+ALT_TAKES = (
+    ("half-time feel on the same progression",
+     "alternate take with the drums half-time and the bass an octave down"),
+    ("double-time ride on the same progression",
+     "alternate take with a busier ride pattern and a brighter top end"),
+    ("stripped-back intro that builds at the chorus",
+     "alternate take with a wider stereo image and the vocal doubled"),
+)
+
+
+def _alternate(pool: list[dict], out: dict[str, dict]) -> dict:
+    """A new arrangement inside `pool`'s genre, distinct from every one used."""
+    base = min(pool, key=lambda a: sum(1 for v in out.values()
+                                       if v["id"].split("-alt")[0] == a["id"]))
+    taken = {v["id"] for v in out.values()}
+    n = 1
+    while f"{base['id']}-alt{n}" in taken:
+        n += 1
+    groove, mix = ALT_TAKES[(n - 1) % len(ALT_TAKES)]
+    return {**base, "id": f"{base['id']}-alt{n}", "groove": groove, "mix": mix}
+
+
 def assign(catalogue: list[str] | None = None) -> dict[str, dict]:
     """slug -> its arrangement, unique across the whole catalogue.
 
@@ -101,8 +127,10 @@ def assign(catalogue: list[str] | None = None) -> dict[str, dict]:
     used: set[str] = set()
     out: dict[str, dict] = {}
 
-    def place(slug: str, pool: list[dict]) -> None:
+    def place(slug: str, pool: list[dict], genre: str = "") -> None:
         pick = next((a for a in pool if a["id"] not in used), None)
+        if pick is None and genre:
+            pick = _alternate(pool, out)
         if pick is None:
             pick = next((a for a in all_sigs if a["id"] not in used), pool[0])
         used.add(pick["id"])
@@ -112,7 +140,8 @@ def assign(catalogue: list[str] | None = None) -> dict[str, dict]:
     plain = [s for s in cat if s not in tagged]
     for slug in tagged:
         genre = header(slug).get("genre", "").lower()
-        place(slug, [a for a in all_sigs if a.get("genre") == genre] or all_sigs)
+        pool = [a for a in all_sigs if a.get("genre") == genre]
+        place(slug, pool or all_sigs, genre if pool else "")
     for slug in plain:
         place(slug, all_sigs)
     _ASSIGN_CACHE[cat] = out
