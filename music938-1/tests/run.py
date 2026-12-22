@@ -12254,6 +12254,81 @@ def test_watchdog_silence_reads_a_current_reading() -> None:
           not any(f["key"] == "silence:no-publish" for f in got))
 
 
+def test_watchdog_silence_survives_a_spent_quota() -> None:
+    """The silence check must stay live when the Data API quota is spent.
+
+    2026-12-22: the release rail spent the shared quota at 07:00, so the
+    watchdog's Data API read answered 403. It then fell back to a 35 h-old
+    market snapshot and reported `silence:stale-reading` — a blind spot — while
+    ch3 had actually published 12 h earlier. The public RSS feed costs no quota
+    and needs no OAuth, so it answers in exactly that case; and a rail a later
+    successful run (a manual re-run) has already recovered must not stay red.
+    """
+    section("watchdog silence (a spent quota is not a blind spot)")
+    import importlib.util
+    import io
+    import tempfile
+    from datetime import datetime, timedelta, timezone
+
+    spec = importlib.util.spec_from_file_location(
+        "ax_watchdog", ROOT.parent / "ops" / "watchdog.py")
+    wd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wd)
+
+    tmp = Path(tempfile.mkdtemp())
+    wd.HOLD = tmp / "PUBLISH-HOLD"          # lifted: the path does not exist
+
+    def at(hours_ago: float) -> str:
+        return (datetime.now(timezone.utc) - timedelta(hours=hours_ago)).isoformat()
+
+    # 1. RSS parses the newest <published> out of a real Atom feed shape.
+    feed = (b'<?xml version="1.0" encoding="UTF-8"?>'
+            b'<feed xmlns="http://www.w3.org/2005/Atom">'
+            b'<entry><published>2026-12-20T20:03:24+00:00</published></entry>'
+            b'<entry><published>2026-12-22T02:08:13+00:00</published></entry>'
+            b'</feed>')
+    real = wd.urllib.request.urlopen
+    wd.urllib.request.urlopen = lambda *a, **k: io.BytesIO(feed)
+    try:
+        got, why = wd._newest_from_rss()
+    finally:
+        wd.urllib.request.urlopen = real
+    check("rss returns the newest publish", got == "2026-12-22T02:08:13+00:00", got)
+    check("rss reports its source", why == "rss", why)
+
+    # 2. A spent Data API falls through to RSS, not the stale snapshot.
+    fresh = at(2)
+    wd._newest_via_data_api = lambda: (None, "HTTPError: 403 quotaExceeded")
+    wd._newest_from_rss = lambda: (fresh, "rss")
+    newest, why = wd.newest_live_upload()
+    check("a spent quota still reads live via rss", newest == fresh and "rss" in why, why)
+    check("a live rss read clears the silence", wd.check_silence() == [])
+
+    # 3. A rail recovered by a later successful run is not held red.
+    def run(name: str, event: str, concl: str, hours_ago: float) -> dict:
+        return {"name": name, "event": event, "conclusion": concl,
+                "created_at": at(hours_ago), "updated_at": at(hours_ago),
+                "html_url": "http://x"}
+
+    # newest-first, as the GitHub API returns them
+    wd.gh = lambda path: {"workflow_runs": [
+        run("R", "workflow_dispatch", "success", 1),
+        run("R", "schedule", "failure", 3),
+        run("R", "schedule", "success", 27),
+    ]}
+    check("a green after the red recovers the rail",
+          not any(f["key"] == "rails:failed:R" for f in wd.check_rails()))
+
+    wd.gh = lambda path: {"workflow_runs": [
+        run("R", "schedule", "failure", 1),
+        run("R", "workflow_dispatch", "success", 3),
+        run("R", "schedule", "success", 27),
+    ]}
+    check("a red with no later green is still HIGH",
+          any(f["key"] == "rails:failed:R" and f["severity"] == wd.HIGH
+              for f in wd.check_rails()))
+
+
 def test_fill_playlists() -> None:
     """Playlists must cover every video and stay idempotent.
 
@@ -13302,6 +13377,7 @@ def main() -> int:
     test_brand_identity()
     test_watchdog()
     test_watchdog_silence_reads_a_current_reading()
+    test_watchdog_silence_survives_a_spent_quota()
     test_fill_playlists()
     test_playlist_patch_is_idempotent()
     test_affiliate_short()

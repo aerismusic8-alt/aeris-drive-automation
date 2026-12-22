@@ -26,6 +26,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -35,6 +36,13 @@ SELF_DEV = ROOT / "music938-1" / "work" / "self-dev.json"
 SNAPSHOT = ROOT / "music938-1" / "work" / "market-snapshot.json"
 HOLD = ROOT / "ops" / "PUBLISH-HOLD"
 REPO = "aerismusic8-alt/aeris-drive-automation"
+# ch3 (@aerismusicth). The public RSS feed answers "when did this channel last
+# publish" with no OAuth and no Data API quota, so the silence check stays live
+# even after the shared quota pool is spent (which is what made it read a stale
+# snapshot on 2026-12-22 while the channel had posted 12 h earlier).
+CH3_CHANNEL_ID = "UCm44BjAn03ruOF-WaA3ZRww"
+CH3_RSS = ("https://www.youtube.com/feeds/videos.xml?channel_id="
+           + CH3_CHANNEL_ID)
 
 HIGH, MED, LOW = 0, 1, 2
 SILENCE_HOURS = 26
@@ -170,8 +178,10 @@ def check_rails() -> list[dict]:
 
     out: list[dict] = []
     by_name: dict[str, list[dict]] = {}
+    latest_any: dict[str, dict] = {}
     for r in runs.get("workflow_runs", []):
         name = r.get("name") or r.get("path", "")
+        latest_any.setdefault(name, r)                 # runs arrive newest-first
         if r.get("event") != "schedule":
             continue
         by_name.setdefault(name, []).append(r)
@@ -179,9 +189,16 @@ def check_rails() -> list[dict]:
     for name, hist in by_name.items():
         newest = hist[0]
         if newest.get("conclusion") == "failure":
-            out.append({"key": f"rails:failed:{name}", "severity": HIGH,
-                        "what": f"{name} failed",
-                        "detail": f"{newest.get('html_url')} at {newest.get('updated_at')}"})
+            # A successful run created after the failed one — a manual re-run is
+            # the normal way to recover a rail — proves the code is fixed. Do not
+            # hold the red past a green that came after it.
+            after = latest_any.get(name) or {}
+            recovered = (after.get("created_at", "") > newest.get("created_at", "")
+                         and after.get("conclusion") == "success")
+            if not recovered:
+                out.append({"key": f"rails:failed:{name}", "severity": HIGH,
+                            "what": f"{name} failed",
+                            "detail": f"{newest.get('html_url')} at {newest.get('updated_at')}"})
         age = hours_since(newest.get("created_at", ""))
         if len(hist) >= 3:
             stamps = sorted(hours_since(h.get("created_at", "")) for h in hist[:8])
@@ -223,8 +240,8 @@ def _yt_get(path: str, token: str, **params) -> dict:
         return json.loads(resp.read() or b"{}")
 
 
-def newest_live_upload() -> tuple[str | None, str]:
-    """Newest PUBLIC upload on ch3, read live; (None, reason) when unavailable.
+def _newest_via_data_api() -> tuple[str | None, str]:
+    """Newest PUBLIC upload on ch3 via the Data API; (None, reason) on failure.
 
     The market snapshot is a reading taken at one instant, and the dashboard
     rewrites it only three times a day. Comparing that reading's newest publish
@@ -270,6 +287,45 @@ def newest_live_upload() -> tuple[str | None, str]:
         return newest, "live"
     except Exception as exc:                           # noqa: BLE001
         return None, f"{type(exc).__name__}: {exc}"[:120]
+
+
+def _newest_from_rss() -> tuple[str | None, str]:
+    """Newest publish on ch3 from the public RSS feed; (None, reason) on failure.
+
+    Costs no quota and needs no OAuth, so it answers even when the shared Data
+    API pool is spent — the exact case that left the check reading a 35 h-old
+    snapshot while the channel had posted 12 h earlier (2026-12-22).
+    """
+    try:
+        with urllib.request.urlopen(CH3_RSS, timeout=30) as resp:
+            xml = resp.read()
+        root = ET.fromstring(xml)
+    except Exception as exc:                           # noqa: BLE001
+        return None, f"{type(exc).__name__}: {exc}"[:120]
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    pubs = [e.findtext("a:published", default="", namespaces=ns)
+            for e in root.findall("a:entry", ns)]
+    pubs = [p for p in pubs if p]
+    if not pubs:
+        return None, "the RSS feed listed no entries"
+    return max(pubs), "rss"
+
+
+def newest_live_upload() -> tuple[str | None, str]:
+    """Newest PUBLIC upload on ch3, read live; (None, reason) when unavailable.
+
+    Tries the Data API first (per-video status, so it can skip a private draft),
+    then falls back to the public RSS feed when the quota is spent or the token
+    is missing. The snapshot is never trusted for "how recent" while either live
+    source answers.
+    """
+    at, why = _newest_via_data_api()
+    if at:
+        return at, "live"
+    rss_at, rss_why = _newest_from_rss()
+    if rss_at:
+        return rss_at, f"live (rss; data API: {why})"
+    return None, f"data API: {why}; rss: {rss_why}"
 
 
 def _silence_from_snapshot(why: str) -> list[dict]:
