@@ -82,6 +82,12 @@ THEMES = [
     ("hiphop", "เงินเดือนหมดแต่ฝันยังอยู่", "ลุยจนเช้า", "hopeful", "ngoen-duean-mot-tae-fan-yang-yu"),
     ("alternative", "แสงไฟในห้องเช่า", "ความเหงาในเมืองใหญ่", "mystic", "saeng-fai-nai-hong-chao"),
     ("pop", "กลับบ้านในคืนฝน", "ทางเดิมที่คุ้นเคย", "calm", "klap-ban-nai-khuen-fon"),
+    # 2026-12-23: hiphop still had two arrangement slots free (8 arranged, 6 used)
+    # while every other active genre was at its cap. Two themes fill them without
+    # spilling into another genre's sound; after these the pool is at its planned
+    # size and needs new arrangements, not more titles.
+    ("hiphop", "ลุกขึ้นสู้ในวันที่แย่", "ไม่ยอมจำนน", "epic", "mai-yom-chamnon"),
+    ("hiphop", "ใจยังไหวในเมืองใหญ่", "ยังหายใจอยู่", "hopeful", "yang-hai-chai-yu"),
 ]
 
 # Each theme yields several songs before the pool runs dry. The variant is a
