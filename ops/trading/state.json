@@ -90,6 +90,13 @@
       "equity": 148.28,
       "positions": 0,
       "pending": false
+    },
+    {
+      "at": "2026-12-23T01:46:39+00:00",
+      "latest": "2026-12-21",
+      "equity": 148.28,
+      "positions": 0,
+      "pending": false
     }
   ],
   "notes": [
@@ -103,7 +110,7 @@
     "reason": "trigger not reached on 2026-12-15",
     "time": "2026-12-16T08:09:15+00:00"
   },
-  "last_run": "2026-12-22T02:53:06+00:00",
+  "last_run": "2026-12-23T01:46:39+00:00",
   "last_signal": {
     "date": "2026-12-21",
     "a_plus": 0,

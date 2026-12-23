@@ -1,6 +1,6 @@
 # Growth scan — 2026-12-21
 
-Universe: 897 names (S&P 500 + S&P 400)
+Universe: 895 names (S&P 500 + S&P 400)
 
 ## A+ setups: 0
 None. Cash is a position.
