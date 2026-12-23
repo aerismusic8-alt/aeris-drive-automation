@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-23T17:25:18.222460+00:00",
-  "board_gap_h": 7.22,
+  "checked_at": "2026-12-23T23:01:45.510690+00:00",
+  "board_gap_h": 5.61,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-23T17:25:01Z",
+      "last_at": "2026-12-23T23:01:34Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-23T17:25:01Z"
+      "last_scheduled_at": "2026-12-23T23:01:34Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-23T14:29:25Z",
+      "last_at": "2026-12-23T20:17:12Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-23T14:29:25Z"
+      "last_scheduled_at": "2026-12-23T20:17:12Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
