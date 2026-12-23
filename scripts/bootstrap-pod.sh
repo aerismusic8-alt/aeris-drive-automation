@@ -75,6 +75,30 @@ if [ "$CHECK_ONLY" = 0 ]; then
       'exec /workspace/ax-tools/bin/ffprobe.bin "$@"' > "$BIN/ffprobe"
     chmod +x "$BIN/ffprobe"
   fi
+  # Only ffprobe/fluidsynth were persisted, so a recycle left ffprobe working but
+  # ffmpeg missing and the produce render died at the first conversion (measured
+  # 2026-12-23). Persist the apt ffmpeg with its libraries like ffprobe above — NOT
+  # the imageio-ffmpeg static build: its loudnorm (v9) overshoots the -1.0 dBTP floor
+  # (a master came out -0.7 dBTP), while apt's 7.1.6 holds it. Only fall back to the
+  # static build when no apt ffmpeg exists at all.
+  if [ ! -x "$BIN/ffmpeg" ]; then
+    if command -v ffmpeg >/dev/null 2>&1; then
+      mkdir -p "$BIN" /workspace/ax-tools/lib/ffmpeg
+      ldd "$(command -v ffmpeg)" | awk '/=> \// {print $3} /^\// {print $1}' \
+        | sort -u | while IFS= read -r lib; do
+          [ -n "$lib" ] && cp -L "$lib" /workspace/ax-tools/lib/ffmpeg/
+        done
+      cp -L "$(command -v ffmpeg)" "$BIN/ffmpeg.bin"
+      printf '%s\n' '#!/bin/sh' \
+        'LD_LIBRARY_PATH=/workspace/ax-tools/lib/ffmpeg${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}' \
+        'export LD_LIBRARY_PATH' \
+        'exec /workspace/ax-tools/bin/ffmpeg.bin "$@"' > "$BIN/ffmpeg"
+      chmod +x "$BIN/ffmpeg"
+    else
+      static_ff=$(ls /workspace/ax-tools/pylibs/imageio_ffmpeg/binaries/ffmpeg-* 2>/dev/null | head -1)
+      [ -n "$static_ff" ] && ln -sf "$static_ff" "$BIN/ffmpeg"
+    fi
+  fi
   if command -v fluidsynth >/dev/null 2>&1; then
     mkdir -p "$BIN" /workspace/ax-tools/lib/fluidsynth
     ldd "$(command -v fluidsynth)" | awk '/=> \// {print $3} /^\// {print $1}' \
