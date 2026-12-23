@@ -388,11 +388,21 @@
      "verify_tail": [
       "count_new=(1,1); top-level-key count gone"
      ]
+    },
+    {
+     "at": "2026-12-23T08:28:28+00:00",
+     "change": "Diagnosed from artifacts: run 51206954568 (a 20:05 tick delivered 4h14m late, 00:19Z) planned 0 because the planners new masters 86-89 reached media-938 at 00:03:56-00:04:00 with no video yet, and the MVs only landed 01:14-03:16Z. release.py can only upload a rendered clip, so the shelf held nothing uploadable at that instant; it was not exhausted. Nothing was weakened: the same plan() now returns 4 pending. Ran the day's batch on a fresh Pacific quota pool (dispatch 51283919852): songs 86 and 87 uploaded with their MVs, 2/2 daily counter, ledger written. This completes the deferred step of the earlier wake that dispatched the MV renders (release:masters-without-video).",
+     "metric": "before=run 51206954568 exit 5 'release produced 0 uploads / plan: 0 pending' after=run 51283919852 success, 2 uploads (86 G23M8NEv_j0, 87 Tf2Z1RMB3qY), counter 2/2 on 2026-12-23",
+     "verify": "python3 -c 'import json,os,urllib.request as u;t=os.environ[\"AX_GH_TOKEN\"];h={\"Authorization\":\"Bearer \"+t};g=lambda p:json.load(u.urlopen(u.Request(\"https://api.github.com\"+p,headers=h)));run=g(\"/repos/aerismusic8-alt/aeris-drive-automation/actions/workflows/ax-music-release.yml/runs?per_page=1\")[\"workflow_runs\"][0];assert run[\"conclusion\"]==\"success\",run[\"conclusion\"];print(\"newest release run\",run[\"id\"],run[\"conclusion\"])'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "newest release run 51283919852 success"
+     ]
     }
    ],
-   "verified_at": "2026-12-16T19:27:16+00:00",
-   "metric": "before=run 49876681177 (2026-12-16T18:49Z): 1 product card uploaded + 1 song refused as a repeat, added=0, exit 5, watchdog HIGH after=count_new on that run's own ledger diff = (1 upload, 1 skip) -> added=1 -> rc 0 green; 6 new checks in test_daily_release_counts_the_rows_it_added",
-   "change": "daily_release.py counted its own work by subtracting the ledger's top-level JSON keys ({released,playlists}), which are identical in every snapshot, so 'added' was 0 on every run and a run that really uploaded exited 5 'release produced 0 uploads'. It now counts new rows via count_new()/ledger_rows(): an upload is a new row with a video_id, a refused repeat is a new row with skipped=already-on-channel and does not count. The zero-upload red stays exactly as it was."
+   "verified_at": "2026-12-23T08:28:28+00:00",
+   "metric": "before=run 51206954568 exit 5 'release produced 0 uploads / plan: 0 pending' after=run 51283919852 success, 2 uploads (86 G23M8NEv_j0, 87 Tf2Z1RMB3qY), counter 2/2 on 2026-12-23",
+   "change": "Diagnosed from artifacts: run 51206954568 (a 20:05 tick delivered 4h14m late, 00:19Z) planned 0 because the planners new masters 86-89 reached media-938 at 00:03:56-00:04:00 with no video yet, and the MVs only landed 01:14-03:16Z. release.py can only upload a rendered clip, so the shelf held nothing uploadable at that instant; it was not exhausted. Nothing was weakened: the same plan() now returns 4 pending. Ran the day's batch on a fresh Pacific quota pool (dispatch 51283919852): songs 86 and 87 uploaded with their MVs, 2/2 daily counter, ledger written. This completes the deferred step of the earlier wake that dispatched the MV renders (release:masters-without-video)."
   },
   "red:ax-music-daily-release-actions-fallback": {
    "id": "red:ax-music-daily-release-actions-fallback",
@@ -825,6 +835,12 @@
    "at": "2026-12-23T01:23:56+00:00",
    "metric": "before=0 pending, run 51206954568 exit 5 (catalogue had no video for its newest masters) after=1 pending (mv-87-dance-thang-khuen-full.mp4 on media-938), so the next scheduled tick has an upload and cannot exit 5",
    "change": "Diagnosed from the artifact: run 51206954568 planned 0 because the ten remaining masters on media-938 are offline beds and the four newest (86-89, uploaded 00:03Z) had no video at all — release.py can only upload a rendered clip. Dispatched ax-music-mv for the plan; mv-87 landed on media-938 (01:14Z) and the MV run's first slug (86) died only because its Commons fill fetched nothing for a whole pass while the next slug filled 32/32 a minute later. Fixed that stall in ops/picture_library.py: a zero-progress fill pass is now retried with backoff (3 tries, 20-60 s), pinned by test_picture_fill_retries_a_stalled_pass; re-dispatched the MV rail so 86 and 88 render with the retry in place. No gate, floor or no-repeat check was weakened."
+  },
+  {
+   "id": "rails:failed:AX Music Daily Release (Actions fallback)",
+   "at": "2026-12-23T08:28:28+00:00",
+   "metric": "before=run 51206954568 exit 5 'release produced 0 uploads / plan: 0 pending' after=run 51283919852 success, 2 uploads (86 G23M8NEv_j0, 87 Tf2Z1RMB3qY), counter 2/2 on 2026-12-23",
+   "change": "Diagnosed from artifacts: run 51206954568 (a 20:05 tick delivered 4h14m late, 00:19Z) planned 0 because the planners new masters 86-89 reached media-938 at 00:03:56-00:04:00 with no video yet, and the MVs only landed 01:14-03:16Z. release.py can only upload a rendered clip, so the shelf held nothing uploadable at that instant; it was not exhausted. Nothing was weakened: the same plan() now returns 4 pending. Ran the day's batch on a fresh Pacific quota pool (dispatch 51283919852): songs 86 and 87 uploaded with their MVs, 2/2 daily counter, ledger written. This completes the deferred step of the earlier wake that dispatched the MV renders (release:masters-without-video)."
   }
  ]
 }
