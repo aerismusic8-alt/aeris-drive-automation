@@ -33,6 +33,7 @@ import os
 import random
 import re
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,6 +41,9 @@ sys.path.insert(0, str(ROOT / "ops"))
 
 MIN_W = 3840            # the 4K floor; a smaller source is refused, not upscaled
 TARGET_W = 3840
+# A fill pass that fetches nothing is a stall, not an empty shelf (see
+# `from_commons`); it is retried this many times before the day is given up.
+STALL_RETRIES = 3
 
 # Story themes the channel makes. Each is a set of English Commons queries —
 # Commons returns nothing for Thai — chosen to be visually distinct so clips do
@@ -164,6 +168,7 @@ def from_commons(theme: str, want: int, lib: Path, log=print,
     start = (max(nums) + 1) if nums else 0
     budget = max(want * 3, want + 8)     # a dead query set must not download forever
     attempts = 0
+    stalls = 0
     while len(rows) < want and attempts < budget:
         random.shuffle(queries)
         progressed = False
@@ -214,7 +219,18 @@ def from_commons(theme: str, want: int, lib: Path, log=print,
                 })
             log(f"  [{theme}] {len(rows)}/{want} new from Commons")
         if not progressed:
-            break
+            # Nothing was fetched on a whole pass. That is a stall on the network
+            # or on Commons' upload host (429s and timeouts arrive in bursts),
+            # not an empty shelf: on 2026-12-23 the first MV of the run got 0/32
+            # for this theme and the next MV filled 32/32 a minute later. Waiting
+            # and trying again is what keeps one bad minute from abandoning a
+            # 4K render — the 4K floor and the no-repeat gate are untouched.
+            stalls += 1
+            if stalls > STALL_RETRIES:
+                break
+            log(f"  [{theme}] nothing fetched on this pass — "
+                f"retry {stalls}/{STALL_RETRIES}")
+            time.sleep(20.0 * stalls)
     if rejected:
         log(f"  [{theme}] {rejected} download(s) dropped: already used by an MV, "
             f"duplicate bytes, or below {MIN_W}px")

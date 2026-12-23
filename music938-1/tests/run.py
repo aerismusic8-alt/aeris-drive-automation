@@ -1447,6 +1447,69 @@ def test_picture_fill_counts_only_new_pictures() -> None:
           "spent=spent" in (ops / "picture_library.py").read_text(encoding="utf-8"))
 
 
+def test_picture_fill_retries_a_stalled_pass() -> None:
+    """A pass that fetches nothing is the network, not an empty shelf.
+
+    The defect this pins (2026-12-23): the first MV of a run asked the `nature`
+    shelf for 32 pictures, Commons answered nothing for the whole pass, and the
+    4K render was abandoned with "only 4 unused picture(s) left" — while the
+    second MV of the same run filled 32/32 for the same theme a minute later.
+    A 30-minute render must not die on one bad minute of HTTP.
+    """
+    section("picture fill retries a stalled pass")
+    import importlib.util
+    import sys as _sys
+
+    ops = ROOT.parent / "ops"
+    spec = importlib.util.spec_from_file_location("picture_library", ops / "picture_library.py")
+    pl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pl)
+
+    calls = {"search": 0, "download": 0}
+    slept: list[float] = []
+
+    class SilentRail:
+        """Commons that answers nothing at all — a stall, not an empty shelf."""
+
+        @staticmethod
+        def search(query, limit=8, min_width=1400, offset=0):
+            calls["search"] += 1
+            return []
+
+        @staticmethod
+        def download(batch, dest, log=None, start=0):
+            calls["download"] += 1
+            return []
+
+    had = "stills_rail" in _sys.modules
+    prev = _sys.modules.get("stills_rail")
+    _sys.modules["stills_rail"] = SilentRail
+    real_sleep = pl.time.sleep
+    pl.time.sleep = lambda s: slept.append(s)
+    try:
+        with __import__("tempfile").TemporaryDirectory() as td:
+            rows = pl.from_commons("nature", 4, Path(td), log=lambda *_: None,
+                                   spent=set())
+    finally:
+        pl.time.sleep = real_sleep
+        if had:
+            _sys.modules["stills_rail"] = prev
+        else:
+            _sys.modules.pop("stills_rail", None)
+
+    queries = len(pl.THEMES["nature"])
+    check("a stalled pass is retried, not given up on",
+          calls["search"] >= 2 * queries,
+          f"{calls['search']} search call(s) for {queries} queries — "
+          f"expected at least {2 * queries}")
+    check("the retries back off instead of spinning",
+          len(slept) == pl.STALL_RETRIES and slept == sorted(slept) and min(slept) > 0,
+          f"slept={slept}, STALL_RETRIES={pl.STALL_RETRIES}")
+    check("a fill that never succeeds still returns no picture",
+          rows == [], f"rows={rows}")
+
+
+
 def test_image_bank_harvest_is_bounded() -> None:
     """Six image-bank runs spent the full 120-minute cap and committed nothing.
 
@@ -13407,6 +13470,7 @@ def main() -> int:
     test_genart_is_original_reproducible_print_art()
     test_picture_library_is_4k()
     test_picture_fill_counts_only_new_pictures()
+    test_picture_fill_retries_a_stalled_pass()
     test_image_bank_harvest_is_bounded()
     test_image_bank_skips_spent_queries()
     test_clip_length_is_free()
