@@ -4286,7 +4286,339 @@
      "sha1": "62a845d073595a1d50947a1d957f33aa392ce764"
     }
    ]
+  },
+  "mv-86-ni-mueang-pai-thale": {
+   "built": "2026-12-23T01:57:19Z",
+   "count": 32,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/nature/s025.jpg",
+     "sha1": "0e0346270d3366f051239570b011ab88d6e256f1"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/nature/s026.jpg",
+     "sha1": "3f550e4515d2efedc05bf1e400ea2275b697e250"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/nature/s021.jpg",
+     "sha1": "db1edc64033964e50e07580713a5106c7226e224"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/nature/s022.jpg",
+     "sha1": "04c5b80dfdb1133f641271c26615558c9acaabac"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/nature/s031.jpg",
+     "sha1": "713e20b1954d4753eec2072caf583b331bd5ed9b"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/nature/s032.jpg",
+     "sha1": "7722cc296b2060bb9cf3b669c813ae388ad30018"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/nature/s010.jpg",
+     "sha1": "80a788f762f0222e98a73d05ef36a70476c7bb77"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/nature/s012.jpg",
+     "sha1": "45f11331cb0026a01c79934970920f49b5efc162"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/nature/s017.jpg",
+     "sha1": "166d0fc254e5f81d17605ba8e3eb8938aeae9c89"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/nature/s019.jpg",
+     "sha1": "bed699d22f80097cc34ac29cd41654ee7c3c19e2"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/nature/s020.jpg",
+     "sha1": "8fc8fe8438acd515d1809ba574bf5ab2a3966da2"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/pictures/nature/s023.jpg",
+     "sha1": "28ddb703ab3dc110fb70744b5fd5096b354310ce"
+    },
+    {
+     "shot": 12,
+     "key": "music938-1/library/pictures/nature/s024.jpg",
+     "sha1": "6ce954639723cf88d001bfe0c66e2fc8c5b6dc70"
+    },
+    {
+     "shot": 13,
+     "key": "music938-1/library/pictures/nature/s027.jpg",
+     "sha1": "f749a5f8f7275f42baa587fcf39d65adba5c2e3a"
+    },
+    {
+     "shot": 14,
+     "key": "music938-1/library/pictures/nature/s028.jpg",
+     "sha1": "2dbe0df778f8b04bb3f78e2192628ddf0d27f616"
+    },
+    {
+     "shot": 15,
+     "key": "music938-1/library/pictures/nature/s029.jpg",
+     "sha1": "bcb64cb83b7d0690fd70f2c0568edf62eb77710b"
+    },
+    {
+     "shot": 16,
+     "key": "music938-1/library/pictures/nature/s030.jpg",
+     "sha1": "7fadab117f6000d03c9679e87ce8e0c78c165006"
+    },
+    {
+     "shot": 17,
+     "key": "music938-1/library/pictures/nature/s011.jpg",
+     "sha1": "bedf4f4cd827638ce85db1a9a6ef9765bb7a37b5"
+    },
+    {
+     "shot": 18,
+     "key": "music938-1/library/pictures/nature/s013.jpg",
+     "sha1": "010d75b43bec2d7d6dd9afe98508be38dd858167"
+    },
+    {
+     "shot": 19,
+     "key": "music938-1/library/pictures/nature/s014.jpg",
+     "sha1": "3f429e16fc56ee5ffdc3dad48b12c520d94c9931"
+    },
+    {
+     "shot": 20,
+     "key": "music938-1/library/pictures/nature/s015.jpg",
+     "sha1": "dce817777135864451cadd7344993b995bf10702"
+    },
+    {
+     "shot": 21,
+     "key": "music938-1/library/pictures/nature/s016.jpg",
+     "sha1": "93cbd160dc636995d424e4631eab388179fa9f4b"
+    },
+    {
+     "shot": 22,
+     "key": "music938-1/library/pictures/nature/s018.jpg",
+     "sha1": "42d9674fff0654fbd831907159261922aae12a3f"
+    },
+    {
+     "shot": 23,
+     "key": "music938-1/library/pictures/nature/s000.jpg",
+     "sha1": "dfacb89ec8d23719687a68b0b2f6ef3c065a5b6d"
+    },
+    {
+     "shot": 24,
+     "key": "music938-1/library/pictures/nature/s002.jpg",
+     "sha1": "b101a640545e947f27f02e500f0b3c1b10c493a3"
+    },
+    {
+     "shot": 25,
+     "key": "music938-1/library/pictures/nature/s006.jpg",
+     "sha1": "ba987e873d04fcb905441fb38649de5c349225b4"
+    },
+    {
+     "shot": 26,
+     "key": "music938-1/library/pictures/nature/s003.jpg",
+     "sha1": "55443869921b41ddcb72202ee1bf8778ab04f58f"
+    },
+    {
+     "shot": 27,
+     "key": "music938-1/library/pictures/nature/s005.jpg",
+     "sha1": "eba25f688b7044896b9c3958eb5de8272dff9def"
+    },
+    {
+     "shot": 28,
+     "key": "music938-1/library/pictures/nature/s007.jpg",
+     "sha1": "227789fcb060c33971bc2eb040b8a756a1d0c8b0"
+    },
+    {
+     "shot": 29,
+     "key": "music938-1/library/pictures/nature/s008.jpg",
+     "sha1": "08882eccd56da283250220e08eb74ae39916ff16"
+    },
+    {
+     "shot": 30,
+     "key": "music938-1/library/pictures/nature/s009.jpg",
+     "sha1": "ce4bf15f44681a5d3404bf2fe90590dc0c9947db"
+    },
+    {
+     "shot": 31,
+     "key": "music938-1/library/pictures/nature/s004.jpg",
+     "sha1": "2b5d6dcd190a9a21f28fb67bcc4ebc4a062b02e1"
+    }
+   ]
+  },
+  "mv-88-takon-sai-fa": {
+   "built": "2026-12-23T02:35:43Z",
+   "count": 32,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/temple/s004.png",
+     "sha1": "a44d31a897f698315cfacb6af24930a743fc824d"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/temple/s036.jpg",
+     "sha1": "b21615ec5dfcf14256d76112c02349b33063c9bf"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/temple/s037.jpg",
+     "sha1": "e48a5fb6a72cfc45c4c6d15403163c27b3b2022f"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/temple/s038.jpg",
+     "sha1": "0173819fd593745a2f5fd846cedf9f92e22a2ba9"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/temple/s039.jpg",
+     "sha1": "c7ce02877e27e8ae08ef35aa7ff717b5571607c2"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/temple/s040.jpg",
+     "sha1": "e8d2d716f4b08aa97c72937bee47b6f8a72344d7"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/temple/s041.jpg",
+     "sha1": "73c25e7fc74f321388e0d6870cbf5d4d5be8c541"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/temple/s042.png",
+     "sha1": "61bc82a39e5585bbac1503c32e0fb4ef2ce7fc3f"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/temple/s045.jpg",
+     "sha1": "f34214657eae00b868d6d0db8ea4791d01e60074"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/temple/s046.jpg",
+     "sha1": "36fd03adc7b3384cf940dffcea236eeb52540f6d"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/temple/s047.jpg",
+     "sha1": "25fd38cb1b569379aeef414a7a1d6f7f6728f635"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/pictures/temple/s028.jpg",
+     "sha1": "b6c23ca30017e9817bc0501e0e5be3820c62dfb1"
+    },
+    {
+     "shot": 12,
+     "key": "music938-1/library/pictures/temple/s029.jpg",
+     "sha1": "1dcbaf94ea1e71ccf8b08ab24bd1868f87664341"
+    },
+    {
+     "shot": 13,
+     "key": "music938-1/library/pictures/temple/s030.jpg",
+     "sha1": "73bab6e0828216f291916efffaa68570f0372fbf"
+    },
+    {
+     "shot": 14,
+     "key": "music938-1/library/pictures/temple/s031.jpg",
+     "sha1": "e862aedbb141169a5544c02cc1091d830794fa65"
+    },
+    {
+     "shot": 15,
+     "key": "music938-1/library/pictures/temple/s032.jpg",
+     "sha1": "bae686d70a645235d2bdfb1df3c015b249f4bec4"
+    },
+    {
+     "shot": 16,
+     "key": "music938-1/library/pictures/temple/s033.jpg",
+     "sha1": "6920fd19bebcb4c3f49fa9815d4ab106b7b88bf8"
+    },
+    {
+     "shot": 17,
+     "key": "music938-1/library/pictures/temple/s034.jpg",
+     "sha1": "04f7a54b225b9a91e6d2e4f0f835f3cbbaceefa2"
+    },
+    {
+     "shot": 18,
+     "key": "music938-1/library/pictures/temple/s035.jpg",
+     "sha1": "1579be88aa14893601313a34f53a0ecbfed07d80"
+    },
+    {
+     "shot": 19,
+     "key": "music938-1/library/pictures/temple/s000.jpg",
+     "sha1": "64ee9ee65d8417923373ff171636d4c548961dbb"
+    },
+    {
+     "shot": 20,
+     "key": "music938-1/library/pictures/temple/s001.jpg",
+     "sha1": "d0869e294255bc1e33eb6715255527b49d0d3729"
+    },
+    {
+     "shot": 21,
+     "key": "music938-1/library/pictures/temple/s002.jpg",
+     "sha1": "8fdd9da0227f24979018b4585b4dcf59b0ae754a"
+    },
+    {
+     "shot": 22,
+     "key": "music938-1/library/pictures/temple/s003.jpg",
+     "sha1": "b13806384782206075adf94d720c373f419d8287"
+    },
+    {
+     "shot": 23,
+     "key": "music938-1/library/pictures/temple/s005.jpg",
+     "sha1": "4a0db59840834572fb611b23dc1b6324c7fe70a3"
+    },
+    {
+     "shot": 24,
+     "key": "music938-1/library/pictures/temple/s007.jpg",
+     "sha1": "f602e8ccc0471d631aa5a3de4cb5fcd3a8d4896a"
+    },
+    {
+     "shot": 25,
+     "key": "music938-1/library/pictures/temple/s008.jpg",
+     "sha1": "3f03e6e8a40ffe99dd5f2991629521abd29ea33a"
+    },
+    {
+     "shot": 26,
+     "key": "music938-1/library/pictures/temple/s009.jpg",
+     "sha1": "d3015e556c1ac5ef05def8e3d519401fb1412c4f"
+    },
+    {
+     "shot": 27,
+     "key": "music938-1/library/pictures/temple/s010.jpg",
+     "sha1": "a2482690d9c127dcd8461edec19336f1e451ba3d"
+    },
+    {
+     "shot": 28,
+     "key": "music938-1/library/pictures/temple/s011.jpg",
+     "sha1": "585247d4f004074e65fbb665984bc5b4829cafbb"
+    },
+    {
+     "shot": 29,
+     "key": "music938-1/library/pictures/temple/s025.jpg",
+     "sha1": "14d913e52862fb1e341f35c02e675d91ba78ce30"
+    },
+    {
+     "shot": 30,
+     "key": "music938-1/library/pictures/temple/s026.jpg",
+     "sha1": "13a6b02d30dbde49b1c2cfd70962fe993afc87f2"
+    },
+    {
+     "shot": 31,
+     "key": "music938-1/library/pictures/temple/s027.jpg",
+     "sha1": "c6b6eaab3b85b039564b397731ce10dc50500c6f"
+    }
+   ]
   }
  },
- "updated": "2026-12-23T01:14:24Z"
+ "updated": "2026-12-23T02:35:43Z"
 }
