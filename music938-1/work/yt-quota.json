@@ -770,13 +770,21 @@
    ]
   },
   "2026-12-23": {
-   "units": 152,
+   "units": 202,
    "calls": {
     "playlistItems.list": 2,
     "playlistItems.insert": 2,
-    "thumbnails.set": 1
+    "thumbnails.set": 1,
+    "channels.update": 1
    },
-   "updated": "2026-12-23T08:13:56+00:00"
+   "updated": "2026-12-23T08:14:07+00:00",
+   "reserves": [
+    {
+     "purpose": "release 2 item(s)",
+     "units": 200,
+     "at": "2026-12-23T08:14:07+00:00"
+    }
+   ]
   }
  }
 }
