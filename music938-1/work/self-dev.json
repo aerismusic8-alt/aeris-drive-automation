@@ -630,6 +630,30 @@
    "verified_at": "2026-12-22T03:08:50+00:00",
    "metric": "before=0 pending (run 50861997448 exit 5) after=1 pending with a 4K MV on the release, and 84 already live on ch3 as -Swny76_nB0 by scheduled run 50950201250",
    "change": "Produced two real sung masters through the free Flow Music route (cloud desktop bootstrapped, vault session restored, flow_song.py 84 + new lyric 85), remastered both into the clip floor, published master+karaoke+clipmeta to media-938 and rendered a 4K MV for each (dispatched ax-music-mv). The rail was not broken: release.py correctly refused ten offline beds and reported 0 pending, and daily_release.py returns 5 by design. No gate was weakened."
+  },
+  "release:masters-without-video": {
+   "id": "release:masters-without-video",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-23T01:23:51+00:00",
+   "last_seen": "2026-12-23T01:23:51+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-23T01:23:56+00:00",
+     "change": "Diagnosed from the artifact: run 51206954568 planned 0 because the ten remaining masters on media-938 are offline beds and the four newest (86-89, uploaded 00:03Z) had no video at all — release.py can only upload a rendered clip. Dispatched ax-music-mv for the plan; mv-87 landed on media-938 (01:14Z) and the MV run's first slug (86) died only because its Commons fill fetched nothing for a whole pass while the next slug filled 32/32 a minute later. Fixed that stall in ops/picture_library.py: a zero-progress fill pass is now retried with backoff (3 tries, 20-60 s), pinned by test_picture_fill_retries_a_stalled_pass; re-dispatched the MV rail so 86 and 88 render with the retry in place. No gate, floor or no-repeat check was weakened.",
+     "metric": "before=0 pending, run 51206954568 exit 5 (catalogue had no video for its newest masters) after=1 pending (mv-87-dance-thang-khuen-full.mp4 on media-938), so the next scheduled tick has an upload and cannot exit 5",
+     "verify": "AX_GH_TOKEN=$GITHUB_TOKEN python3 -c \"import sys; sys.path.insert(0,\\\"music938-1/scripts\\\"); import release; p=release.plan(0, ch=\\\"ch3\\\"); print(\\\"pending\\\", len(p), [i[\\\"slug\\\"] for i in p]); raise SystemExit(0 if p else 1)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "pending 1 ['87-dance-thang-khuen']"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-23T01:23:56+00:00",
+   "metric": "before=0 pending, run 51206954568 exit 5 (catalogue had no video for its newest masters) after=1 pending (mv-87-dance-thang-khuen-full.mp4 on media-938), so the next scheduled tick has an upload and cannot exit 5",
+   "change": "Diagnosed from the artifact: run 51206954568 planned 0 because the ten remaining masters on media-938 are offline beds and the four newest (86-89, uploaded 00:03Z) had no video at all — release.py can only upload a rendered clip. Dispatched ax-music-mv for the plan; mv-87 landed on media-938 (01:14Z) and the MV run's first slug (86) died only because its Commons fill fetched nothing for a whole pass while the next slug filled 32/32 a minute later. Fixed that stall in ops/picture_library.py: a zero-progress fill pass is now retried with backoff (3 tries, 20-60 s), pinned by test_picture_fill_retries_a_stalled_pass; re-dispatched the MV rail so 86 and 88 render with the retry in place. No gate, floor or no-repeat check was weakened."
   }
  },
  "closed": [
@@ -795,6 +819,12 @@
    "at": "2026-12-22T08:12:11+00:00",
    "metric": "before=4873 passed / 53 failed (12-21 note) and 4993 passed / 2 failed on this pod after pulling songs+shorts+affiliate+covers after=4998 passed, 0 failed, exit 0 (run twice, same tree)",
    "change": "Three separate defects behind the red suite, each fixed at its own root: (1) arrangement.assign() spilled a genre whose songs outnumber its arrangements into any other genre's pool, so song 85 (GENRE pop) resolved to lukthung-organ — the extra song now gets an alternate take of its own genre (pop-piano-drive-alt1), pinned by the existing 'arrangement matches its genre' check; (2) songs 84 and 85 reached media-938 with no cover at all because flow_song._cover() promised a placeholder in its docstring and never wrote one — it now calls covers.write_cover() (extracted from covers.main) so a take with no model artwork still leaves the pack's 1280x1280 JPEG, and test_a_take_without_artwork_gets_a_cover pins it; (3) the two missing covers+thumbs were generated and published to media-938 so a fresh pod pulls them. The TikTok policy-guard and Shopee-banner groups from the 12-21 note were already green by the time of this run."
+  },
+  {
+   "id": "release:masters-without-video",
+   "at": "2026-12-23T01:23:56+00:00",
+   "metric": "before=0 pending, run 51206954568 exit 5 (catalogue had no video for its newest masters) after=1 pending (mv-87-dance-thang-khuen-full.mp4 on media-938), so the next scheduled tick has an upload and cannot exit 5",
+   "change": "Diagnosed from the artifact: run 51206954568 planned 0 because the ten remaining masters on media-938 are offline beds and the four newest (86-89, uploaded 00:03Z) had no video at all — release.py can only upload a rendered clip. Dispatched ax-music-mv for the plan; mv-87 landed on media-938 (01:14Z) and the MV run's first slug (86) died only because its Commons fill fetched nothing for a whole pass while the next slug filled 32/32 a minute later. Fixed that stall in ops/picture_library.py: a zero-progress fill pass is now retried with backoff (3 tries, 20-60 s), pinned by test_picture_fill_retries_a_stalled_pass; re-dispatched the MV rail so 86 and 88 render with the retry in place. No gate, floor or no-repeat check was weakened."
   }
  ]
 }
