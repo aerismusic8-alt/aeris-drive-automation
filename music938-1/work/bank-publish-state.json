@@ -897,5 +897,20 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-16-khwam-fan-thi-yang-mai-tai-bangkok-night.mp4": {
+    "youtube": {
+      "ok": true,
+      "already": true,
+      "detail": "already on the channel"
+    },
+    "facebook": {
+      "ok": true,
+      "id": "2190479025174940"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
   }
 }
