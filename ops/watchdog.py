@@ -487,18 +487,37 @@ def _silence_from_snapshot(why: str) -> list[dict]:
     return out
 
 
-def check_silence() -> list[dict]:
+def silence_reading() -> dict:
+    """What the silence check actually read, so a green cannot hide a blind check.
+
+    The same "nothing to report" is printed by a live read of a healthy channel
+    and by a check that could not see the channel at all — that is exactly how
+    the 74 h-old snapshot passed for a reading on 2026-12-24. The route and the
+    newest publish are therefore written next to the verdict.
+    """
     if HOLD.exists():
-        return []
+        return {"skipped": "publish hold"}
     newest, why = newest_live_upload()
     if newest:
-        age = hours_since(newest)
+        return {"newest": newest, "source": why,
+                "age_hours": round(hours_since(newest), 1)}
+    return {"newest": None, "source": why}
+
+
+def check_silence(reading: dict | None = None) -> list[dict]:
+    r = reading if reading is not None else silence_reading()
+    if "skipped" in r:
+        return []
+    newest = r.get("newest")
+    if newest:
+        age = r.get("age_hours", hours_since(newest))
         if age > SILENCE_HOURS:
             return [{"key": "silence:no-publish", "severity": HIGH,
                      "what": f"nothing published for {age:.0f}h",
-                     "detail": f"newest public upload {newest}, read live from ch3"}]
+                     "detail": f"newest public upload {newest}, "
+                               f"read live from ch3 ({r.get('source')})"}]
         return []
-    return _silence_from_snapshot(why)
+    return _silence_from_snapshot(r.get("source", ""))
 
 
 def check_stale() -> list[dict]:
@@ -574,19 +593,30 @@ def check_stuck() -> list[dict]:
     return out
 
 
+def _check_failed(fn, exc: Exception) -> dict:
+    return {"key": f"check:{fn.__name__}:error", "severity": MED,
+            "what": f"{fn.__name__} could not run",
+            "detail": f"{type(exc).__name__}: {exc}"[:160]}
+
+
 def check() -> dict:
     findings: list[dict] = []
-    for fn in (check_rails, check_silence, check_audit_age, check_stale,
-               check_stuck):
+    try:
+        reading = silence_reading()
+    except Exception as exc:                         # noqa: BLE001
+        reading = {"newest": None, "source": f"{type(exc).__name__}: {exc}"[:160]}
+    for fn in (check_rails, check_audit_age, check_stale, check_stuck):
         try:
             findings.extend(fn())
         except Exception as exc:                     # noqa: BLE001
-            findings.append({"key": f"check:{fn.__name__}:error", "severity": MED,
-                             "what": f"{fn.__name__} could not run",
-                             "detail": f"{type(exc).__name__}: {exc}"[:160]})
+            findings.append(_check_failed(fn, exc))
+    try:
+        findings.extend(check_silence(reading))
+    except Exception as exc:                         # noqa: BLE001
+        findings.append(_check_failed(check_silence, exc))
     findings.sort(key=lambda f: f["severity"])
     doc = {"at": now().isoformat(timespec="seconds"), "findings": findings,
-           "green": not findings}
+           "green": not findings, "silence": reading}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     return doc
@@ -603,7 +633,11 @@ def main() -> int:
         print(json.dumps(doc["findings"], ensure_ascii=False, indent=1))
     elif not a.quiet:
         if doc["green"]:
-            print(f"{doc['at']}  green — nothing dead, nothing silent")
+            r = doc.get("silence") or {}
+            how = (f"silence read: newest publish {r['newest']} via {r.get('source')}"
+                   if r.get("newest") else
+                   f"silence read unavailable: {r.get('source')}")
+            print(f"{doc['at']}  green — nothing dead, nothing silent ({how})")
         else:
             for f in doc["findings"]:
                 tag = ("HIGH", "MED", "LOW")[min(f["severity"], 2)]

@@ -12459,6 +12459,22 @@ def test_watchdog_silence_reads_the_channel_page() -> None:
           calls == ["rss", "page"], calls)
     check("a live page read clears the silence", wd.check_silence() == [])
 
+    # A green that does not say how it knew is the failure this check exists to
+    # catch: "nothing to report" is what a blind check prints too.
+    wd.OUT = tmp / "watchdog.json"
+    wd.check_rails = lambda: []
+    wd.check_audit_age = lambda *a: []
+    wd.check_stale = lambda: []
+    wd.check_stuck = lambda: []
+    doc = wd.check()
+    reading = doc.get("silence") or {}
+    check("a green record says which route read the channel",
+          reading.get("newest") == "2026-12-23T19:25:34+00:00"
+          and "page" in str(reading.get("source")), reading)
+    check("the record on disk carries it",
+          json.loads(wd.OUT.read_text())["silence"]["newest"]
+          == "2026-12-23T19:25:34+00:00")
+
 
 def test_fill_playlists() -> None:
     """Playlists must cover every video and stay idempotent.
