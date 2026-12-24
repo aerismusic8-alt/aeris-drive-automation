@@ -1118,9 +1118,9 @@ def release_one(item: dict, args) -> int:
     used = uploads_today(state)
     if used >= UPLOADS_PER_DAY:
         print(f"today's uploads are done: {used}/{UPLOADS_PER_DAY} already "
-              f"made this Pacific day. This is the 6/day cadence, not a quota "
-              f"wall — videos.insert has its own 100/day bucket. Try after "
-              f"09:00 UTC.",
+              f"made this Pacific day. This is the {UPLOADS_PER_DAY}/day cadence, "
+              f"not a quota wall — videos.insert has its own 100/day bucket. Try "
+              f"after 09:00 UTC.",
               file=sys.stderr)
         return 3
     if kind == "affiliate":
