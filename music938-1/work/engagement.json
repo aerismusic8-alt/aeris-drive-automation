@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T15:14:14Z",
+  "at": "2026-12-24T20:56:56Z",
   "winner": "song",
   "trailing": null,
   "stats": {
@@ -8,6 +8,10 @@
       "median_per_day": 0.0
     },
     "affiliate": {
+      "n": 1,
+      "median_per_day": 0.0
+    },
+    "lyric": {
       "n": 1,
       "median_per_day": 0.0
     }
