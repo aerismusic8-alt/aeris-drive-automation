@@ -30,6 +30,7 @@ REGISTER = ROOT / "AKATH_CORE" / "OPENHANDS_RISK_REGISTER.json"
 # names differ; everything else is matched by the import name itself.
 DIST = {
     "faster_whisper": "faster-whisper",   # the PyPI name has a hyphen
+    "stable_whisper": "stable-ts",        # package stable-ts, module stable_whisper
     "PIL": "pillow", "websocket": "websocket-client", "nacl": "PyNaCl",
     "eth_account": "eth-account", "edge_tts": "edge-tts",
     "imageio_ffmpeg": "imageio-ffmpeg", "fontTools": "fonttools",

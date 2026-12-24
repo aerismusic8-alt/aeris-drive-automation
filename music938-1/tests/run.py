@@ -13399,6 +13399,24 @@ def test_lyric_reel_contract() -> None:
         check("every timed line carries real word times",
               all(ln.get("words") for ln in tl))
 
+    # The wiring: a reel becomes a queue item, its caption never collides with the
+    # plain hook Short of the same song, and a fresh pod restores the clip.
+    import crosspost
+    import pull_media
+
+    li = crosspost.lyric_items()
+    check("lyric reels become queue items",
+          bool(li) and all(x["kind"] == "lyric" for x in li))
+    for plat in ("tiktok", "facebook"):
+        caps = [x["caption"] for x in li if x["platform"] == plat]
+        check(f"{plat}: lyric captions are distinct",
+              len(set(caps)) == len(caps), f"{len(set(caps))} of {len(caps)}")
+    check("a lyric caption differs from the hook Short caption",
+          crosspost.caption(slug, "facebook", 0, "lyric")
+          != crosspost.caption(slug, "facebook", 1, "song"))
+    check("pull_media restores lyric reels into vertical/",
+          pull_media.group_of("lyric-91-yang-hai-chai-yu.mp4") == "vertical")
+
 
 def main() -> int:
     test_lyrics()

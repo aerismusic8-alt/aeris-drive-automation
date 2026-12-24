@@ -90,6 +90,15 @@ LANES: dict[str, dict] = {
                 "Its rail was the karaoke Short rail, deleted with karaoke "
                 "(K 2026-11-21: 'คาโอเกะไม่ต้องทำแล้ว').",
     },
+    "lyric": {
+        "script": "ops/lyric_reel.py",
+        "kind": PRODUCT, "audio": SONG, "profile": "vertical",
+        "out": "music938-1/library/vertical", "name": "lyric-<slug>.mp4",
+        "rail": None,
+        "note": "synced lyric reel over the cover: the line is shown at its REAL "
+                "aligned time (ops/lyric_align.py), not an estimated sweep — the "
+                "reason K repealed 'songs only' (2026-12-24). <=58s hook window.",
+    },
     "surreal": {
         "script": "music938-1/scripts/make_surreal_short.py",
         "kind": PRODUCT, "audio": SONG, "profile": "vertical",

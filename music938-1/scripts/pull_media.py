@@ -48,6 +48,10 @@ def group_of(name: str) -> str | None:
         return "affiliate"
     if name.startswith("short-") and name.endswith(".mp4"):
         return "shorts"
+    # Synced lyric reels (ops/lyric_reel.py) live in vertical/; restore them there
+    # so a fresh pod has the clip the crosspost queue points at.
+    if name.startswith("lyric-") and name.endswith(".mp4"):
+        return "vertical"
     # The absurdist "exhibit" clips (K's FB/TK rebrand) live in their own group,
     # not shorts/, so the surreal lane and the song rail never cross.
     if name.startswith("surreal-") and name.endswith(".mp4"):

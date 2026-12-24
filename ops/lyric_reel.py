@@ -142,13 +142,45 @@ def render(slug: str, start: float | None, end: float | None,
     return out
 
 
+def render_all() -> int:
+    """Render every publishable song that already has a timing file.
+
+    Songs without a timing need `ops/lyric_align.py <slug>` first (Whisper, slow),
+    so they are skipped with a note rather than aligned inline.
+    """
+    import compass  # the one way a song lane lists songs (fails closed)
+
+    n = 0
+    for slug in compass.songs("lyric"):
+        tp = SONGS / "library" / "songs" / f"timing-{slug}.json"
+        if not tp.exists():
+            print(f"  skip {slug}: no timing (run ops/lyric_align.py {slug})")
+            continue
+        try:
+            out = render(slug, None, None, tp)
+        except SystemExit as exc:
+            print(f"  skip {slug}: {exc}")
+            continue
+        print(f"  {slug}: {out} ({out.stat().st_size // 1024} KB)")
+        n += 1
+    return n
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("slug")
+    ap.add_argument("slug", nargs="?")
+    ap.add_argument("--all", action="store_true",
+                    help="every publishable song that has a timing file")
     ap.add_argument("--start", type=float, default=None)
     ap.add_argument("--end", type=float, default=None)
     ap.add_argument("--timing")
     a = ap.parse_args()
+    if a.all:
+        n = render_all()
+        print(f"rendered {n} lyric reel(s)")
+        return 0
+    if not a.slug:
+        ap.error("give a slug or --all")
     out = render(a.slug, a.start, a.end,
                  Path(a.timing) if a.timing else None)
     print(f"{a.slug}: {out} ({out.stat().st_size // 1024} KB)")

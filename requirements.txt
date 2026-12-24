@@ -41,6 +41,7 @@ eth-account
 # --- tests ---
 pytest
 faster-whisper       # optional local ASR for ops/lyric_text.py; no rail calls it
+stable-ts            # forced-aligns known lyrics to the vocal stem for ops/lyric_align.py (free, local; no rail)
 pyloudnorm
 soundfile
 scipy

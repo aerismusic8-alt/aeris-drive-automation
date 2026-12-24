@@ -127,6 +127,12 @@ def caption(slug: str, platform: str, hook: int = 0, kind: str = "song") -> str:
     if kind == "karaoke":
         series = f"{title} | คาราโอเกะร้องตาม"
         ask = "🎤 อยากลองร้องไหม? กดบันทึกไว้ร้องตามได้เลย"
+    elif kind == "lyric":
+        # A synced lyric reel (ops/lyric_reel.py): one clip per song, the hook
+        # with the words on screen at their real sung time. Its own label and ask
+        # so it never captions like the plain hook Short of the same song.
+        series = f"{title} | เนื้อเพลงขึ้นจอ"
+        ask = "🎤 ร้องตามได้ไหม? เนื้อขึ้นตรงจังหวะเลย"
     else:
         # The 2026-11-05 advisor panel (3/3): the numbered "(ท่อน N)" tag made the
         # profile read as "part N of 3" of the same clip. It is replaced by the
@@ -404,6 +410,34 @@ def song_items() -> list[dict]:
                 "kind": kind,
                 "video": rel,
                 "caption": caption(slug, platform, hook, kind),
+            })
+    return items
+
+
+def lyric_items() -> list[dict]:
+    """Synced lyric reels (ops/lyric_reel.py) as queue items, one per surface.
+
+    A lyric reel is one clip per song (hook 0), not the three hook variants a
+    Short has, so it never reads as "part N". Its caption carries its own series
+    label and ask, so it is a distinct post from the plain hook Short of the same
+    song. A song whose lyric file is missing cannot be captioned, so it is skipped
+    like an uncaptionable Short.
+    """
+    items = []
+    for reel in sorted((ROOT / "library" / "vertical").glob("lyric-*.mp4")):
+        slug = reel.stem[len("lyric-"):]
+        if not (release.LYRICS / f"{slug}.txt").exists():
+            continue
+        rel = str(reel.relative_to(ROOT))
+        for platform, cfg in PLATFORMS.items():
+            items.append({
+                "id": f"{cfg['state_key']}:lyric-{slug}",
+                "platform": platform,
+                "slug": slug,
+                "hook": 0,
+                "kind": "lyric",
+                "video": rel,
+                "caption": caption(slug, platform, 0, "lyric"),
             })
     return items
 
