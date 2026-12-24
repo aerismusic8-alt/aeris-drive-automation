@@ -10770,10 +10770,13 @@ def test_produce_loop() -> None:
     check("the focus genres lead the pool",
           {t[0] for t in pl.THEMES[:6]} == {"pop", "rock", "rap"},
           str([t[0] for t in pl.THEMES[:6]]))
-    # Rotation: a used title must not be picked again.
-    first = pl.pick_theme(set())
-    second = pl.pick_theme({first[2]})
-    check("the picker skips a title already used", first[2] != second[2])
+    # Rotation: a used title must not be picked again. Pass counts={} so this
+    # exercises the picker, not the live queue: the real pool can be full (an
+    # exhausted pool legitimately returns None), which must not fail this check.
+    first = pl.pick_theme(set(), counts={})
+    second = pl.pick_theme({first[2]}, counts={})
+    check("the picker skips a title already used",
+          first is not None and second is not None and first[2] != second[2])
     # A genre must not be produced past its plan: an over-full genre exhausts its
     # arrangement pool, so `assign` spills the extras into another genre's pool
     # and the songs ship with the wrong sound (measured 2026-11-14: 11 pop songs,
@@ -10799,7 +10802,7 @@ def test_produce_loop() -> None:
     # often transient, so it gets a few retries before it is set aside. Measured
     # 2026-11-15: `30-khuen-thi-yang-mai-lap-v30` was attempted 8 times with no
     # song produced because the picker never counted the failed attempt.
-    t0 = pl.pick_theme(set())[2]
+    t0 = pl.pick_theme(set(), counts={})[2]
     one = {"made": 0, "log": [{"slug": "x", "title": t0, "result": "no-draft"}]}
     check("a once-failed theme is still retried (transient failures recover)",
           pl.attempted_titles(one) == set())
@@ -10820,7 +10823,7 @@ def test_produce_loop() -> None:
     check("a missing lyric keeps asking for the same theme",
           t0 not in pl.attempted_titles(asked))
     check("a no-lyric record is not counted as a failure",
-          pl.pick_theme(pl.attempted_titles(asked))[2] == t0)
+          pl.pick_theme(pl.attempted_titles(asked), counts={})[2] == t0)
     check("a no-draft record carries the title it tried",
           '"title": title, "genre": genre' in src)
 

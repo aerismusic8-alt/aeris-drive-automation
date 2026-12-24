@@ -422,7 +422,10 @@ def main() -> int:
         used = taken_titles(q)
         theme = pick_theme(used, only=args.theme)
         if not theme:
-            print("theme pool exhausted — extend THEMES in produce_loop.py")
+            print("theme pool exhausted — every planned genre is at its cap (or "
+                  "all variants are used). A new THEMES entry alone is skipped by "
+                  "the cap: add an arrangement in channel/arrangements.json and "
+                  "raise that genre's `planned`.")
             break
         rec = make_one(theme, flow=args.flow)
         q["log"].append(rec)
