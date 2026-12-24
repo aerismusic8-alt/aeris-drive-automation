@@ -32,6 +32,9 @@ from lyric_align import sung_lines  # noqa: E402
 W, H, FPS = 1080, 1920, 30
 HOOK_SECONDS = 58.0
 LEAD_IN = 1.0
+SHOT_SECONDS = 4.5   # one 4K still on screen; a cut every ~4.5s keeps it moving
+MIN_SHOTS = 6        # fewer than this reads as a slideshow — refill the library
+ZMAX = 1.16          # zoom cap within one shot
 
 
 def chorus_indices(slug: str) -> list[int]:
@@ -82,6 +85,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return head + "\n".join(events) + "\n"
 
 
+def _shots_for(slug: str, dur: float) -> list[Path]:
+    """The 4K stills for this reel: the song's mood shelf first, no repeats.
+
+    Uses the same no-repeat 4K picker the MV rail uses (`library_scenes`), so a
+    reel cycles many distinct photographs instead of one looping cover — K's
+    "use new pictures, stop repeating the old ones". Falls back to make_short's
+    art, then the cover, so a thin library never blocks a render.
+    """
+    want = max(MIN_SHOTS, round(dur / SHOT_SECONDS))
+    sys.path.insert(0, str(SONGS / "scripts"))
+    try:
+        import make_music_video as mmv  # noqa: PLC0415
+        shots = mmv.library_scenes(slug, want, log=lambda *_a, **_k: None)
+        if len(shots) >= MIN_SHOTS:
+            return shots[:want]
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        import make_short  # noqa: PLC0415
+        arts = make_short.vertical_art(slug, want)
+        if len(arts) >= MIN_SHOTS:
+            return arts[:want]
+    except Exception:  # noqa: BLE001
+        pass
+    cover = SONGS / "library" / "covers" / f"cover-{slug}.jpg"
+    return [cover] if cover.exists() else []
+
+
 def render(slug: str, start: float | None, end: float | None,
            timing: Path | None = None) -> Path:
     timing = timing or (SONGS / "library" / "songs" / f"timing-{slug}.json")
@@ -98,11 +129,9 @@ def render(slug: str, start: float | None, end: float | None,
         end = min(start + HOOK_SECONDS, lines[-1]["end"] + 1.5)
     dur = end - start
 
-    cover = SONGS / "library" / "covers" / f"cover-{slug}.jpg"
     audio = SONGS / "library" / "songs" / f"song-{slug}.mp3"
-    for p in (cover, audio):
-        if not p.exists():
-            raise SystemExit(f"missing {p}")
+    if not audio.exists():
+        raise SystemExit(f"missing {audio}")
 
     window = [dict(ln, start=round(ln["start"] - start, 3),
                    end=round(ln["end"] - start, 3))
@@ -118,26 +147,48 @@ def render(slug: str, start: float | None, end: float | None,
     out = SONGS / "library" / "vertical" / f"lyric-{slug}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    # A single still fed to zoompan with d=<total frames> so `zoom` accumulates
-    # across the clip (d=1 resets it every frame and freezes the picture — measured
-    # frozen on the first attempt). Oversize the source first so the pan never
-    # squashes the square cover into 9:16.
-    n = max(1, int(dur * FPS))
-    incr = 0.12 / n
-    vf = ("[0:v]scale=1620:2880:force_original_aspect_ratio=increase,"
-          "crop=1620:2880,"
-          "zoompan=z='min(zoom+%f,1.15)':d=%d:"
-          "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=%dx%d:fps=%d,"
-          "%s[v]" % (incr, n, W, H, FPS, ass_filter(ass_path)))
-    args = ["-i", str(cover),
-            "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", str(audio),
-            "-filter_complex",
-            f"{vf};[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.9:level=0[a]",
-            "-map", "[v]", "-map", "[a]",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-            "-pix_fmt", "yuv420p", "-r", str(FPS),
-            "-c:a", "aac", "-ar", "48000", "-b:a", "192k",
-            "-t", f"{dur:.3f}", "-movflags", "+faststart", str(out)]
+    # A montage of many distinct 4K stills (not one looping cover), each held with
+    # a slow zoom/pan and cut every ~4.5s, with the lyrics laid over the top. Each
+    # still is a single input to its own zoompan with d=<its frames> so the zoom
+    # accumulates within the shot (d=1 would freeze it — measured median 0.0).
+    shots = _shots_for(slug, dur)
+    if not shots:
+        raise SystemExit(f"{slug}: no pictures — fill the library "
+                         "(python3 ops/picture_library.py fill --theme nature --want 16)")
+    n = len(shots)
+    per = dur / n
+    total = max(1, int(round(dur * FPS)))
+    chains = []
+    for i in range(n):
+        fr = (int(round(per * FPS)) if i < n - 1
+              else max(1, total - int(round(per * FPS)) * (n - 1)))
+        fr = max(1, fr)
+        incr = (ZMAX - 1.0) / fr
+        z = (f"min(zoom+{incr:.6f},{ZMAX})" if i % 2 == 0
+             else f"if(eq(on,0),{ZMAX},max(zoom-{incr:.6f},1.0))")
+        xd = 40 if i % 3 == 0 else (-40 if i % 3 == 1 else 0)
+        chains.append(
+            f"[{i}:v]scale=1620:2880:force_original_aspect_ratio=increase,"
+            f"crop=1620:2880,"
+            f"zoompan=z='{z}':d={fr}:x='iw/2-(iw/zoom/2)+{xd}*(on/{fr})':"
+            f"y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS},setsar=1[v{i}]")
+    concat = "".join(f"[v{i}]" for i in range(n))
+    chains.append(f"{concat}concat=n={n}:v=1:a=0[vc]")
+    chains.append(f"[vc]{ass_filter(ass_path)}[v]")
+    chains.append(f"[{n}:a]loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.9:level=0[a]")
+
+    inputs: list[str] = []
+    for p in shots:
+        inputs += ["-i", str(p)]
+    inputs += ["-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", str(audio)]
+    args = inputs + [
+        "-filter_complex", ";".join(chains),
+        "-map", "[v]", "-map", "[a]",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+        "-maxrate", "5M", "-bufsize", "10M",
+        "-pix_fmt", "yuv420p", "-r", str(FPS),
+        "-c:a", "aac", "-ar", "48000", "-b:a", "192k",
+        "-t", f"{dur:.3f}", "-movflags", "+faststart", str(out)]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
     return out
 
