@@ -1,14 +1,7 @@
 {
- "at": "2026-12-24T15:50:24+00:00",
- "findings": [
-  {
-   "key": "rails:failed:AX Risk Audit",
-   "severity": 0,
-   "what": "AX Risk Audit failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/51599427873 at 2026-12-24T13:57:11Z"
-  }
- ],
- "green": false,
+ "at": "2026-12-24T15:53:05+00:00",
+ "findings": [],
+ "green": true,
  "silence": {
   "newest": "2026-12-24T15:38:39+00:00",
   "source": "live (rss)",
