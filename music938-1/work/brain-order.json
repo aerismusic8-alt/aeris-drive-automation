@@ -1,16 +1,16 @@
 {
- "wake": "2026-12-24T02:08:11+00:00",
- "gap": "silence:stale-reading",
+ "wake": "2026-12-24T15:50:24+00:00",
+ "gap": "rails:failed:AX Risk Audit",
  "status": "watch",
- "evidence": "the silence check is reading a 74h-old snapshot",
+ "evidence": "AX Risk Audit failed",
  "seen": 1,
  "attempts": 0,
  "findings": [
   {
-   "key": "silence:stale-reading",
-   "severity": 1,
-   "what": "the silence check is reading a 74h-old snapshot",
-   "detail": "a publish after 2026-12-20T23:45:42+00:00 is invisible here; live read unavailable (data API: no YouTube credentials in this sandbox; rss: HTTPError: HTTP Error 503: Service Unavailable)"
+   "key": "rails:failed:AX Risk Audit",
+   "severity": 0,
+   "what": "AX Risk Audit failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/51599427873 at 2026-12-24T13:57:11Z"
   }
  ],
  "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the next run — fixed at the cause, not silenced",
