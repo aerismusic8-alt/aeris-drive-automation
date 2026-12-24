@@ -12392,6 +12392,74 @@ def test_watchdog_silence_survives_a_spent_quota() -> None:
               for f in wd.check_rails()))
 
 
+def test_watchdog_silence_reads_the_channel_page() -> None:
+    """A runner with no token and a spent quota must still read the channel.
+
+    Measured 2026-12-24 on the runner the wake actually uses: the Data API
+    answered 403 `quotaExceeded` and the RSS feed 503, so the check fell back to
+    a 74 h-old snapshot and could not see a publish 7 h old. The channel's own
+    pages need no token and no quota, so they are the route that works there.
+    These pin the parse, the date-only fallback and the order of the routes.
+    """
+    section("watchdog silence (a runner with no token still reads the channel)")
+    import importlib.util
+    import io
+    import tempfile
+
+    spec = importlib.util.spec_from_file_location(
+        "ax_watchdog_page", ROOT.parent / "ops" / "watchdog.py")
+    wd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wd)
+
+    tmp = Path(tempfile.mkdtemp())
+    wd.HOLD = tmp / "PUBLISH-HOLD"          # lifted: the path does not exist
+
+    # A tab lists newest first and carries only the id; the watch page has the
+    # absolute date, in the channel owner's own offset.
+    tab = (b'{"richItemRenderer":{"content":{"lockupViewModel":{"contentImage":'
+           b'{"thumbnailViewModel":{"image":{"sources":[{"url":'
+           b'"https://i.ytimg.com/vi/abcdefghijk/hq720.jpg"}]}}}}}}}},'
+           b'"videoId":"abcdefghijk"}')
+    watch = (b'{"microformat":{"playerMicroformatRenderer":'
+             b'{"uploadDate":"2026-12-23T11:25:34-08:00"}}}')
+    pages = {wd.CH3_VIDEO_TAB: tab, wd.CH3_SHORTS_TAB: tab,
+             "https://www.youtube.com/watch?v=abcdefghijk": watch}
+    real = wd.urllib.request.urlopen
+    wd.urllib.request.urlopen = lambda req, *a, **k: io.BytesIO(
+        pages[req.full_url])
+    try:
+        got, _ = wd._newest_from_page()
+    finally:
+        wd.urllib.request.urlopen = real
+    check("the page route reads the upload date",
+          got == "2026-12-23T19:25:34+00:00", got)
+
+    # A bot-checked page carries only dateText. The end of that day is used so a
+    # date-only reading can never overstate the age and invent an alarm.
+    wd.urllib.request.urlopen = lambda *a, **k: io.BytesIO(
+        b'{"dateText":{"simpleText":"Dec 23, 2026"}}')
+    try:
+        got, _ = wd._upload_date("abcdefghijk")
+    finally:
+        wd.urllib.request.urlopen = real
+    check("a date-only page is pinned to the end of its day",
+          got == "2026-12-23T23:59:59+00:00", got)
+
+    # Order: both free routes are tried before the one that spends quota that
+    # another rail needs.
+    calls: list[str] = []
+    wd._newest_from_rss = lambda: (calls.append("rss"), (None, "503"))[1]
+    wd._newest_from_page = lambda: (
+        calls.append("page"), ("2026-12-23T19:25:34+00:00", "page"))[1]
+    wd._newest_via_data_api = lambda: (calls.append("api"), (None, "quota"))[1]
+    newest, why = wd.newest_live_upload()
+    check("a page read counts as a live read",
+          newest == "2026-12-23T19:25:34+00:00" and "page" in why, why)
+    check("the quota-spending route is not used when a free one answers",
+          calls == ["rss", "page"], calls)
+    check("a live page read clears the silence", wd.check_silence() == [])
+
+
 def test_fill_playlists() -> None:
     """Playlists must cover every video and stay idempotent.
 
@@ -13441,6 +13509,7 @@ def main() -> int:
     test_watchdog()
     test_watchdog_silence_reads_a_current_reading()
     test_watchdog_silence_survives_a_spent_quota()
+    test_watchdog_silence_reads_the_channel_page()
     test_fill_playlists()
     test_playlist_patch_is_idempotent()
     test_affiliate_short()

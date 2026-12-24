@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -43,6 +44,18 @@ REPO = "aerismusic8-alt/aeris-drive-automation"
 CH3_CHANNEL_ID = "UCm44BjAn03ruOF-WaA3ZRww"
 CH3_RSS = ("https://www.youtube.com/feeds/videos.xml?channel_id="
            + CH3_CHANNEL_ID)
+# The channel's own pages answer where the RSS feed does not. Measured
+# 2026-12-24 from a GitHub runner (the only place the wake runs): the RSS feed
+# returned 503 while the page returned 200, and the Data API returned 403
+# quotaExceeded because the fleet spends the shared 10,000-unit pool on most
+# Pacific days. So the page route is the one that can be trusted to answer.
+CH3_VIDEO_TAB = f"https://www.youtube.com/channel/{CH3_CHANNEL_ID}/videos"
+# A Short is not listed on /videos, and ch3 publishes Shorts, so both tabs are
+# read. Reading only /videos would hide a fresh Short and turn it into a false
+# "nothing published" alarm.
+CH3_SHORTS_TAB = f"https://www.youtube.com/channel/{CH3_CHANNEL_ID}/shorts"
+BROWSER_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
 HIGH, MED, LOW = 0, 1, 2
 SILENCE_HOURS = 26
@@ -289,16 +302,108 @@ def _newest_via_data_api() -> tuple[str | None, str]:
         return None, f"{type(exc).__name__}: {exc}"[:120]
 
 
+def _fetch(url: str, tries: int = 1) -> bytes:
+    """GET a public page, retrying a burst failure.
+
+    YouTube answers 503 / a `LOGIN_REQUIRED` bot check in short bursts on the
+    same URL that answered 200 seconds earlier, so one attempt is not a
+    measurement. The retries are bounded and spaced; a permanent failure still
+    returns the exception rather than a made-up answer.
+    """
+    last: Exception | None = None
+    for attempt in range(tries):
+        if attempt:
+            time.sleep(1.5 * attempt)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.read()
+        except Exception as exc:                       # noqa: BLE001
+            last = exc
+    if last is None:
+        raise RuntimeError(f"{url}: no attempt was made")
+    raise last
+
+
+def _iso(stamp: str) -> str | None:
+    """Normalise an ISO stamp (any offset) to UTC, or None when unparseable."""
+    try:
+        return datetime.fromisoformat(
+            stamp.replace("Z", "+00:00")).astimezone(timezone.utc).isoformat(
+                timespec="seconds")
+    except ValueError:
+        return None
+
+
+def _upload_date(video_id: str) -> tuple[str | None, str]:
+    """The absolute upload time of one video, from its public watch page.
+
+    `uploadDate` is exact. When YouTube serves the page with a bot check only
+    `dateText` ("Dec 23, 2026") is left, so that is the fallback — pinned to the
+    end of its day so a date-only reading can never *overstate* the age, which
+    is the direction that would invent a silence alarm.
+    """
+    url = f"https://www.youtube.com/watch?v={video_id}"
+    for _ in range(3):
+        try:
+            html = _fetch(url, tries=2).decode("utf-8", "replace")
+        except Exception as exc:                       # noqa: BLE001
+            return None, f"watch {video_id}: {type(exc).__name__}"
+        m = re.search(r'"uploadDate":"([^"]+)"', html)
+        if m:
+            at = _iso(m.group(1))
+            if at:
+                return at, "watch"
+        m = re.search(r'"dateText":\{"simpleText":"([^"]+)"', html)
+        if m:
+            try:
+                day = datetime.strptime(m.group(1).strip(), "%b %d, %Y")
+            except ValueError:
+                day = None
+            if day:
+                return f"{day:%Y-%m-%d}T23:59:59+00:00", "watch-date"
+    return None, f"watch {video_id}: no upload date"
+
+
+def _newest_from_page() -> tuple[str | None, str]:
+    """Newest publish on ch3 read from the channel's own pages; (None, reason).
+
+    Needs no OAuth and no Data API quota, and answers on a GitHub runner where
+    the RSS feed 503s and the quota pool is spent. The tab lists newest first
+    and carries only a video id; the watch page carries the date.
+    """
+    newest, tried = None, []
+    for tab in (CH3_VIDEO_TAB, CH3_SHORTS_TAB):
+        name = tab.rsplit("/", 1)[-1]
+        try:
+            html = _fetch(tab, tries=2).decode("utf-8", "replace")
+        except Exception as exc:                       # noqa: BLE001
+            tried.append(f"{name}: {type(exc).__name__}")
+            continue
+        m = re.search(r'"videoId":"([A-Za-z0-9_-]{11})"', html)
+        if not m:
+            tried.append(f"{name}: no video id")
+            continue
+        at, why = _upload_date(m.group(1))
+        if at and (newest is None or at > newest):
+            newest = at
+        elif not at:
+            tried.append(why)
+    if newest:
+        return newest, "page"
+    return None, "; ".join(tried) or "the channel pages listed no video"
+
+
 def _newest_from_rss() -> tuple[str | None, str]:
     """Newest publish on ch3 from the public RSS feed; (None, reason) on failure.
 
     Costs no quota and needs no OAuth, so it answers even when the shared Data
     API pool is spent — the exact case that left the check reading a 35 h-old
-    snapshot while the channel had posted 12 h earlier (2026-12-22).
+    snapshot while the channel had posted 12 h earlier (2026-12-22). The feed
+    answers 503 in bursts, so a failure here is retried before it is believed.
     """
     try:
-        with urllib.request.urlopen(CH3_RSS, timeout=30) as resp:
-            xml = resp.read()
+        xml = _fetch(CH3_RSS, tries=4)
         root = ET.fromstring(xml)
     except Exception as exc:                           # noqa: BLE001
         return None, f"{type(exc).__name__}: {exc}"[:120]
@@ -314,18 +419,28 @@ def _newest_from_rss() -> tuple[str | None, str]:
 def newest_live_upload() -> tuple[str | None, str]:
     """Newest PUBLIC upload on ch3, read live; (None, reason) when unavailable.
 
-    Tries the Data API first (per-video status, so it can skip a private draft),
-    then falls back to the public RSS feed when the quota is spent or the token
-    is missing. The snapshot is never trusted for "how recent" while either live
-    source answers.
+    Three routes, free-and-reliable first:
+
+    1. the public RSS feed — no OAuth, no quota, but 503s in bursts;
+    2. the channel's own pages — no OAuth, no quota, and answers where the feed
+       does not (a GitHub runner);
+    3. the Data API — exact, but it needs a token and the shared 10,000-unit
+       pool, which the fleet spends on most Pacific days.
+
+    The Data API is deliberately *last*: it is the only route that can spend
+    quota another rail needs, and on 2026-12-24 it answered 403 quotaExceeded
+    while the two free routes were available. The snapshot is never trusted for
+    "how recent" while any live source answers.
     """
-    at, why = _newest_via_data_api()
-    if at:
-        return at, "live"
-    rss_at, rss_why = _newest_from_rss()
-    if rss_at:
-        return rss_at, f"live (rss; data API: {why})"
-    return None, f"data API: {why}; rss: {rss_why}"
+    reasons = []
+    for label, route in (("rss", _newest_from_rss),
+                         ("page", _newest_from_page),
+                         ("data API", _newest_via_data_api)):
+        at, why = route()
+        if at:
+            return at, "live" if label == "data API" else f"live ({why})"
+        reasons.append(f"{label}: {why}")
+    return None, "; ".join(reasons)
 
 
 def _silence_from_snapshot(why: str) -> list[dict]:
