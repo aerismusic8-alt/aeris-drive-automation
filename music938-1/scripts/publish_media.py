@@ -37,6 +37,9 @@ SOURCES = [
     ("karaoke", "*.mp4"),
     ("musicvideo", "*.mp4"),
     ("shorts", "*.mp4"),
+    # The synced lyric reels (ops/lyric_reel.py). Pattern `lyric-*` so this row
+    # never sweeps the frame jpgs make_short leaves in the same directory.
+    ("vertical", "lyric-*.mp4"),
     ("affiliate", "*.mp4"),
     ("surreal", "*.mp4"),
     ("concert", "*.mp4"),
