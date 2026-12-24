@@ -1,16 +1,16 @@
 {
- "wake": "2026-12-23T08:09:06+00:00",
- "gap": "rails:failed:AX Music Daily Release (Actions fallback)",
+ "wake": "2026-12-24T02:08:11+00:00",
+ "gap": "silence:stale-reading",
  "status": "watch",
- "evidence": "AX Music Daily Release (Actions fallback) failed",
+ "evidence": "the silence check is reading a 74h-old snapshot",
  "seen": 1,
  "attempts": 0,
  "findings": [
   {
-   "key": "rails:failed:AX Music Daily Release (Actions fallback)",
-   "severity": 0,
-   "what": "AX Music Daily Release (Actions fallback) failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/51206954568 at 2026-12-23T00:20:51Z"
+   "key": "silence:stale-reading",
+   "severity": 1,
+   "what": "the silence check is reading a 74h-old snapshot",
+   "detail": "a publish after 2026-12-20T23:45:42+00:00 is invisible here; live read unavailable (data API: no YouTube credentials in this sandbox; rss: HTTPError: HTTP Error 503: Service Unavailable)"
   }
  ],
  "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the next run — fixed at the cause, not silenced",
