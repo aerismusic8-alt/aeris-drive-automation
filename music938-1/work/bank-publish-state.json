@@ -912,5 +912,22 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-90-mai-yom-chamnon-bangkok-night.mp4": {
+    "youtube": {
+      "ok": true,
+      "id": "q9FUElmgM6w",
+      "detail": [
+        "https://youtu.be/q9FUElmgM6w"
+      ]
+    },
+    "facebook": {
+      "ok": true,
+      "id": "1441510961124668"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
   }
 }
