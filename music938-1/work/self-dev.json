@@ -664,6 +664,30 @@
    "verified_at": "2026-12-23T01:23:56+00:00",
    "metric": "before=0 pending, run 51206954568 exit 5 (catalogue had no video for its newest masters) after=1 pending (mv-87-dance-thang-khuen-full.mp4 on media-938), so the next scheduled tick has an upload and cannot exit 5",
    "change": "Diagnosed from the artifact: run 51206954568 planned 0 because the ten remaining masters on media-938 are offline beds and the four newest (86-89, uploaded 00:03Z) had no video at all — release.py can only upload a rendered clip. Dispatched ax-music-mv for the plan; mv-87 landed on media-938 (01:14Z) and the MV run's first slug (86) died only because its Commons fill fetched nothing for a whole pass while the next slug filled 32/32 a minute later. Fixed that stall in ops/picture_library.py: a zero-progress fill pass is now retried with backoff (3 tries, 20-60 s), pinned by test_picture_fill_retries_a_stalled_pass; re-dispatched the MV rail so 86 and 88 render with the retry in place. No gate, floor or no-repeat check was weakened."
+  },
+  "silence:stale-reading": {
+   "id": "silence:stale-reading",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-24T02:17:35+00:00",
+   "last_seen": "2026-12-24T02:17:35+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-24T02:17:37+00:00",
+     "change": "The hourly wake could not read ch3 live, so the silence check fell back to a 74h-old market snapshot and reported a blind spot. Root cause measured from the run log (dashboard run 51474619784) and from the wake run 51488636750: the Data API answers 403 quotaExceeded (the fleet spends the shared 10,000-unit pool most Pacific days) and the RSS feed answers 503 in bursts. ops/watchdog.py now retries the RSS feed (4 attempts) before believing a burst, then reads the channel's own /videos and /shorts tabs for the newest video id and its watch page uploadDate (no OAuth, no quota; both tabs because a Short is not on /videos), and only then spends quota on the Data API. A bot-checked page that carries only dateText is pinned to the end of its day so a date-only read can never overstate the age and invent an alarm. The record now carries silence{newest,source,age_hours} so a green cannot hide a blind read.",
+     "metric": "before=2 findings (silence:stale-reading '74h-old snapshot', live read unavailable: data API no credentials / rss 503) after=0 findings; runner run 51489721370 recorded silence.source=live (rss), newest=2026-12-23T19:25:34+00:00, age 6.8h",
+     "verify": "python3 -c \"import json,subprocess,sys; subprocess.run(['python3','ops/watchdog.py'],capture_output=True); d=json.load(open('music938-1/work/watchdog.json')); keys=[f['key'] for f in d['findings']]; src=(d.get('silence') or {}).get('source',''); print('findings',keys,'source',src); sys.exit(0 if 'silence:stale-reading' not in keys and src.startswith('live') else 1)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "findings [] source live (rss)"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-24T02:17:37+00:00",
+   "metric": "before=2 findings (silence:stale-reading '74h-old snapshot', live read unavailable: data API no credentials / rss 503) after=0 findings; runner run 51489721370 recorded silence.source=live (rss), newest=2026-12-23T19:25:34+00:00, age 6.8h",
+   "change": "The hourly wake could not read ch3 live, so the silence check fell back to a 74h-old market snapshot and reported a blind spot. Root cause measured from the run log (dashboard run 51474619784) and from the wake run 51488636750: the Data API answers 403 quotaExceeded (the fleet spends the shared 10,000-unit pool most Pacific days) and the RSS feed answers 503 in bursts. ops/watchdog.py now retries the RSS feed (4 attempts) before believing a burst, then reads the channel's own /videos and /shorts tabs for the newest video id and its watch page uploadDate (no OAuth, no quota; both tabs because a Short is not on /videos), and only then spends quota on the Data API. A bot-checked page that carries only dateText is pinned to the end of its day so a date-only read can never overstate the age and invent an alarm. The record now carries silence{newest,source,age_hours} so a green cannot hide a blind read."
   }
  },
  "closed": [
@@ -841,6 +865,12 @@
    "at": "2026-12-23T08:28:28+00:00",
    "metric": "before=run 51206954568 exit 5 'release produced 0 uploads / plan: 0 pending' after=run 51283919852 success, 2 uploads (86 G23M8NEv_j0, 87 Tf2Z1RMB3qY), counter 2/2 on 2026-12-23",
    "change": "Diagnosed from artifacts: run 51206954568 (a 20:05 tick delivered 4h14m late, 00:19Z) planned 0 because the planners new masters 86-89 reached media-938 at 00:03:56-00:04:00 with no video yet, and the MVs only landed 01:14-03:16Z. release.py can only upload a rendered clip, so the shelf held nothing uploadable at that instant; it was not exhausted. Nothing was weakened: the same plan() now returns 4 pending. Ran the day's batch on a fresh Pacific quota pool (dispatch 51283919852): songs 86 and 87 uploaded with their MVs, 2/2 daily counter, ledger written. This completes the deferred step of the earlier wake that dispatched the MV renders (release:masters-without-video)."
+  },
+  {
+   "id": "silence:stale-reading",
+   "at": "2026-12-24T02:17:37+00:00",
+   "metric": "before=2 findings (silence:stale-reading '74h-old snapshot', live read unavailable: data API no credentials / rss 503) after=0 findings; runner run 51489721370 recorded silence.source=live (rss), newest=2026-12-23T19:25:34+00:00, age 6.8h",
+   "change": "The hourly wake could not read ch3 live, so the silence check fell back to a 74h-old market snapshot and reported a blind spot. Root cause measured from the run log (dashboard run 51474619784) and from the wake run 51488636750: the Data API answers 403 quotaExceeded (the fleet spends the shared 10,000-unit pool most Pacific days) and the RSS feed answers 503 in bursts. ops/watchdog.py now retries the RSS feed (4 attempts) before believing a burst, then reads the channel's own /videos and /shorts tabs for the newest video id and its watch page uploadDate (no OAuth, no quota; both tabs because a Short is not on /videos), and only then spends quota on the Data API. A bot-checked page that carries only dateText is pinned to the end of its day so a date-only read can never overstate the age and invent an alarm. The record now carries silence{newest,source,age_hours} so a green cannot hide a blind read."
   }
  ]
 }
