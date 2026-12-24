@@ -166,6 +166,9 @@ music938-1/library/shorts/*.mp4
 # song and the caption, so only the finished Short in library/shorts/ matters.
 music938-1/library/vertical/*.jpg
 music938-1/library/vertical/*.png
+# The lyric-reel render (ops/lyric_reel.py) is a regenerable render; the durable
+# copy rides the media release like a Short. Timing JSON is small and committed.
+music938-1/library/vertical/*.mp4
 # The music-video rail (make_music_video.py): the finished video and the AI
 # scenes are large, and a scene is re-generatable from its prompt in seconds.
 # The scenes live under library/mv/, the video under library/musicvideo/.

@@ -13357,6 +13357,49 @@ def test_pc1_reads_the_users_chrome_not_systems() -> None:
           "copy_profile.profile / (rel + suffix)" in src)
 
 
+def test_lyric_reel_contract() -> None:
+    """The real-lyric video (K 2026-12-24: lyrics allowed again, synced not estimated).
+
+    Pins the contract, not the render: importing does not need Whisper (it loads
+    lazily), so this is fast. A line must map to its real sung time, the ASS is
+    the vertical 1080x1920 script, and a line is never left frozen on an
+    instrumental gap.
+    """
+    import lyric_align
+    import lyric_reel
+
+    section("real lyric video (synced, not estimated)")
+    check("the reel is the vertical 9:16 profile",
+          (lyric_reel.W, lyric_reel.H, lyric_reel.FPS) == (1080, 1920, 30),
+          f"{(lyric_reel.W, lyric_reel.H, lyric_reel.FPS)}")
+    slug = "91-yang-hai-chai-yu"
+    lines = lyric_align.sung_lines(slug)
+    check("sung lines drop headers and section tags",
+          bool(lines) and all(not ln.startswith(("#", "[")) for ln in lines))
+    ci = lyric_reel.chorus_indices(slug)
+    check("the first-chorus window exists",
+          bool(ci) and all(0 <= i < len(lines) for i in ci))
+    win = [{"text": "ก" * i, "start": float(i), "end": float(i) + 0.8}
+           for i in range(1, 4)]
+    ass = lyric_reel.build_ass(win)
+    check("the ASS is a 1080x1920 script",
+          "PlayResX: 1080" in ass and "PlayResY: 1920" in ass)
+    check("one Dialogue per lyric line", ass.count("Dialogue:") == len(win))
+    starts = [float(m) for m in re.findall(r"Dialogue: 0,0:00:(\d+\.\d+)", ass)]
+    check("lyric lines are non-decreasing in time",
+          starts == sorted(starts) and len(starts) == len(win), str(starts))
+    check("a line duration is clamped (never frozen on an outro)",
+          0 < lyric_align.MAX_LINE_SECONDS <= 15)
+    tp = lyric_align.SONGS / "library" / "songs" / f"timing-{slug}.json"
+    if tp.exists():
+        data = json.loads(tp.read_text(encoding="utf-8"))
+        tl = data["lines"]
+        check("committed timing is monotonic",
+              all(a["end"] <= b["start"] + 0.001 for a, b in zip(tl, tl[1:])))
+        check("every timed line carries real word times",
+              all(ln.get("words") for ln in tl))
+
+
 def main() -> int:
     test_lyrics()
     test_tokenizer()
@@ -13501,6 +13544,7 @@ def main() -> int:
     test_experiment_loop_answers_every_diagnosis()
     test_heartbeat_repair_signal()
     test_produce_loop()
+    test_lyric_reel_contract()
     test_share_pack()
     test_k_free_status()
     test_vault_key_fallback()

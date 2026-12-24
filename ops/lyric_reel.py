@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Render a vertical (1080x1920) lyric video from a REAL aligned timing.
+
+The lyric appears at its real sung time (from ops/lyric_align.py), not an
+estimate — that is what let K approve lyrics on screen again (2026-12-24) after
+the drifting estimated sweep was rejected. The default window is the first
+chorus (the hook), ~58 s, so the file drops straight into a FB Reel / Short.
+
+  python3 ops/lyric_align.py 91-yang-hai-chai-yu         # build the timing first
+  python3 ops/lyric_reel.py  91-yang-hai-chai-yu         # -> library/vertical/lyric-<slug>.mp4
+  python3 ops/lyric_reel.py  <slug> --start 29 --end 87  # explicit window
+
+The reel uses the full mix (song-<slug>.mp3) so the vocal is heard with the
+words; loudnorm brings it into the clip floor's band.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SONGS = ROOT / "music938-1"
+sys.path.insert(0, str(SONGS / "scripts"))
+sys.path.insert(0, str(ROOT / "ops"))
+
+from make_karaoke import _ts, _escape, ass_filter, FONT  # noqa: E402  reuse the lyric engine
+from lyric_align import sung_lines  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+HOOK_SECONDS = 58.0
+LEAD_IN = 1.0
+
+
+def chorus_indices(slug: str) -> list[int]:
+    """Indices (into sung_lines order) of lines inside a [chorus] section."""
+    text = (SONGS / "lyrics" / f"{slug}.txt").read_text(encoding="utf-8")
+    idx: list[int] = []
+    section = ""
+    n = 0
+    for raw in text.splitlines():
+        s = raw.strip()
+        if not s or s.startswith("#"):
+            continue
+        if s.startswith("[") and s.endswith("]"):
+            section = s[1:-1].strip().lower()
+            continue
+        if section == "chorus":
+            idx.append(n)
+        n += 1
+    return idx
+
+
+def build_ass(lines: list[dict]) -> str:
+    """ASS with one line on screen per sung line, at its real (window-relative) time."""
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Lyric,{FONT},60,&H00FFFFFF,&H00FFFFFF,&H00141414,&H80000000,1,0,0,0,100,100,0.5,0,1,4,3,2,64,64,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    events = []
+    for i, ln in enumerate(lines):
+        start = ln["start"]
+        # Hold a line until the next begins (no flicker), but never past the clip.
+        nxt = lines[i + 1]["start"] if i + 1 < len(lines) else start + 2.0
+        end = max(start + 0.8, min(nxt, ln["end"] + 1.2))
+        events.append(
+            f"Dialogue: 0,{_ts(start)},{_ts(end)},Lyric,,0,0,0,,"
+            f"{{\\fad(160,160)}}{_escape(ln['text'])}")
+    return head + "\n".join(events) + "\n"
+
+
+def render(slug: str, start: float | None, end: float | None,
+           timing: Path | None = None) -> Path:
+    timing = timing or (SONGS / "library" / "songs" / f"timing-{slug}.json")
+    if not timing.exists():
+        raise SystemExit(f"no {timing}; run: python3 ops/lyric_align.py {slug}")
+    data = json.loads(timing.read_text(encoding="utf-8"))
+    lines = data["lines"]
+
+    if start is None:
+        ci = chorus_indices(slug)
+        start = lines[ci[0]]["start"] if ci else lines[0]["start"]
+        start = max(0.0, start - LEAD_IN)
+    if end is None:
+        end = min(start + HOOK_SECONDS, lines[-1]["end"] + 1.5)
+    dur = end - start
+
+    cover = SONGS / "library" / "covers" / f"cover-{slug}.jpg"
+    audio = SONGS / "library" / "songs" / f"song-{slug}.mp3"
+    for p in (cover, audio):
+        if not p.exists():
+            raise SystemExit(f"missing {p}")
+
+    window = [dict(ln, start=round(ln["start"] - start, 3),
+                   end=round(ln["end"] - start, 3))
+              for ln in lines if start <= ln["start"] < end]
+    if not window:
+        raise SystemExit(f"no lyric lines inside {start:.1f}-{end:.1f}s")
+
+    work = SONGS / "work" / slug
+    work.mkdir(parents=True, exist_ok=True)
+    ass_path = work / "lyric-reel.ass"
+    ass_path.write_text(build_ass(window), encoding="utf-8")
+
+    out = SONGS / "library" / "vertical" / f"lyric-{slug}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    # A single still fed to zoompan with d=<total frames> so `zoom` accumulates
+    # across the clip (d=1 resets it every frame and freezes the picture — measured
+    # frozen on the first attempt). Oversize the source first so the pan never
+    # squashes the square cover into 9:16.
+    n = max(1, int(dur * FPS))
+    incr = 0.12 / n
+    vf = ("[0:v]scale=1620:2880:force_original_aspect_ratio=increase,"
+          "crop=1620:2880,"
+          "zoompan=z='min(zoom+%f,1.15)':d=%d:"
+          "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=%dx%d:fps=%d,"
+          "%s[v]" % (incr, n, W, H, FPS, ass_filter(ass_path)))
+    args = ["-i", str(cover),
+            "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", str(audio),
+            "-filter_complex",
+            f"{vf};[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.9:level=0[a]",
+            "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+            "-pix_fmt", "yuv420p", "-r", str(FPS),
+            "-c:a", "aac", "-ar", "48000", "-b:a", "192k",
+            "-t", f"{dur:.3f}", "-movflags", "+faststart", str(out)]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("slug")
+    ap.add_argument("--start", type=float, default=None)
+    ap.add_argument("--end", type=float, default=None)
+    ap.add_argument("--timing")
+    a = ap.parse_args()
+    out = render(a.slug, a.start, a.end,
+                 Path(a.timing) if a.timing else None)
+    print(f"{a.slug}: {out} ({out.stat().st_size // 1024} KB)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
