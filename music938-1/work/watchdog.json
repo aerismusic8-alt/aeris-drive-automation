@@ -1,10 +1,10 @@
 {
- "at": "2026-12-24T15:54:00+00:00",
+ "at": "2026-12-24T16:57:47+00:00",
  "findings": [],
  "green": true,
  "silence": {
   "newest": "2026-12-24T15:38:39+00:00",
   "source": "live (rss)",
-  "age_hours": 0.3
+  "age_hours": 1.3
  }
 }
