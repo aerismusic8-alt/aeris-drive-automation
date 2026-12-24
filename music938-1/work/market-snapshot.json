@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-20T23:45:42+00:00",
+  "at": "2026-12-24T15:49:17+00:00",
   "channel": "ch3",
   "channel_stats": {
-    "subs": 28,
-    "views": 10418,
-    "videos": 109
+    "subs": 30,
+    "views": 11484,
+    "videos": 118
   },
   "videos": {
     "K7NjtW5YrzE": {
@@ -14,7 +14,7 @@
       "public": true,
       "title": "คนดีที่จากไป 💔 | MV เต็มเพลง",
       "published": "2026-11-29T12:02:43Z",
-      "views": 89,
+      "views": 91,
       "likes": 0,
       "comments": 0
     },
@@ -432,7 +432,7 @@
       "public": true,
       "title": "ไมโครโฟน USB อัดเสียงร้องที่บ้าน เลือกยังไง | #Shorts",
       "published": "2026-12-13T10:54:57Z",
-      "views": 56,
+      "views": 57,
       "likes": 0,
       "comments": 0
     },
@@ -476,7 +476,7 @@
       "public": false,
       "title": "ซาวด์การ์ด อัดเสียงมือใหม่ จำเป็นไหม | #Shorts",
       "published": "2026-12-14T16:54:39Z",
-      "views": 28,
+      "views": 30,
       "likes": 0,
       "comments": 0
     },
@@ -520,7 +520,7 @@
       "public": false,
       "title": "เว็บแคม 1080p สำหรับไลฟ์/ประชุม | Shopee | #Shorts",
       "published": "2026-12-15T16:54:20Z",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0
     },
@@ -542,7 +542,7 @@
       "public": true,
       "title": "หูฟังฟังเพลงวันฝนตก เลือกแบบไหนดี | #Shorts",
       "published": "2026-12-16T18:51:38Z",
-      "views": 12,
+      "views": 13,
       "likes": 0,
       "comments": 0
     },
@@ -553,7 +553,73 @@
       "public": true,
       "title": "ใจยังจำ 💔 | MV เต็มเพลง",
       "published": "2026-12-17T12:55:35Z",
-      "views": 10,
+      "views": 11,
+      "likes": 0,
+      "comments": 0
+    },
+    "-Swny76_nB0": {
+      "video_id": "-Swny76_nB0",
+      "slug": "84-saphan-haeng-khwam-wai-jai",
+      "kind": "song",
+      "public": true,
+      "title": "สะพานแห่งความไว้ใจ — มิวสิควีดีโอ เพลงฟังสบาย ขับรถ ทำงาน",
+      "published": "2026-12-22T02:08:13Z",
+      "views": 2,
+      "likes": 0,
+      "comments": 0
+    },
+    "pB9EdNToYFU": {
+      "video_id": "pB9EdNToYFU",
+      "slug": "85-yim-hai-tua-eng-sak-khrang",
+      "kind": "song",
+      "public": true,
+      "title": "ยิ้มให้ตัวเองสักครั้ง — เพลงให้กำลังใจ เริ่มวันใหม่",
+      "published": "2026-12-22T15:52:49Z",
+      "views": 9,
+      "likes": 0,
+      "comments": 0
+    },
+    "G23M8NEv_j0": {
+      "video_id": "G23M8NEv_j0",
+      "slug": "86-ni-mueang-pai-thale",
+      "kind": "song",
+      "public": true,
+      "title": "ลมทะเลกับใจเรา — มิวสิควีดีโอ เพลงฟังสบาย ขับรถ ทำงาน",
+      "published": "2026-12-23T08:20:01Z",
+      "views": 5,
+      "likes": 0,
+      "comments": 0
+    },
+    "Tf2Z1RMB3qY": {
+      "video_id": "Tf2Z1RMB3qY",
+      "slug": "87-dance-thang-khuen",
+      "kind": "song",
+      "public": true,
+      "title": "ยกมือขึ้น — มิวสิควีดีโอ เพลงให้กำลังใจ เริ่มวันใหม่",
+      "published": "2026-12-23T16:14:44Z",
+      "views": 1,
+      "likes": 0,
+      "comments": 0
+    },
+    "LEyjh746gOA": {
+      "video_id": "LEyjh746gOA",
+      "slug": "88-takon-sai-fa",
+      "kind": "short",
+      "public": true,
+      "title": "เสียงที่ไม่มีใครได้ยิน | ร้องต่อไหม? #Shorts",
+      "published": "2026-12-24T15:38:39Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    "lx5OC7kDtsE": {
+      "video_id": "lx5OC7kDtsE",
+      "slug": "89-ngoen-duean-mot-tae-fan-yang-yu",
+      "kind": "short",
+      "public": true,
+      "title": "ลุยจนเช้า | ร้องต่อไหม? #Shorts",
+      "published": "2026-12-24T15:38:39Z",
+      "views": 0,
       "likes": 0,
       "comments": 0
     },
@@ -564,8 +630,19 @@
       "public": true,
       "title": "รวมเพลงใหม่ ชุดที่ 1 10 เพลง (เลือกเพลงฟังได้)",
       "published": "2026-12-13T07:36:23Z",
-      "views": 111,
+      "views": 150,
       "likes": 1,
+      "comments": 0
+    },
+    "ObAZy3OOH6Y": {
+      "video_id": "ObAZy3OOH6Y",
+      "slug": "album-2",
+      "kind": "compilation",
+      "public": true,
+      "title": "รวมเพลงใหม่ ชุดที่ 2 10 เพลง (เลือกเพลงฟังได้)",
+      "published": "2026-12-22T17:42:50Z",
+      "views": 132,
+      "likes": 0,
       "comments": 0
     },
     "RCUcjb7i_Xo": {
@@ -674,7 +751,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.4 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-02T14:14:48Z",
-      "views": 386,
+      "views": 388,
       "likes": 1,
       "comments": 0
     },
@@ -696,7 +773,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.6 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-04T19:37:11Z",
-      "views": 251,
+      "views": 252,
       "likes": 0,
       "comments": 0
     },
@@ -707,7 +784,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.7 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-05T19:31:47Z",
-      "views": 329,
+      "views": 331,
       "likes": 3,
       "comments": 0
     },
@@ -718,7 +795,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.8 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-06T19:15:57Z",
-      "views": 284,
+      "views": 294,
       "likes": 2,
       "comments": 0
     },
@@ -729,8 +806,8 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.9 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-08T00:27:23Z",
-      "views": 271,
-      "likes": 0,
+      "views": 291,
+      "likes": 1,
       "comments": 0
     },
     "Qe3gN3aNkEs": {
@@ -740,7 +817,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.10 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-08T22:30:08Z",
-      "views": 431,
+      "views": 449,
       "likes": 2,
       "comments": 0
     },
@@ -751,7 +828,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.11 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-10T01:37:09Z",
-      "views": 302,
+      "views": 311,
       "likes": 0,
       "comments": 0
     },
@@ -762,7 +839,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.12 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-11T03:50:55Z",
-      "views": 241,
+      "views": 254,
       "likes": 1,
       "comments": 0
     },
@@ -773,8 +850,8 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.13 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-12T03:41:58Z",
-      "views": 258,
-      "likes": 0,
+      "views": 281,
+      "likes": 1,
       "comments": 0
     },
     "5D_UPRcjX3k": {
@@ -784,7 +861,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.14 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-13T02:24:18Z",
-      "views": 250,
+      "views": 300,
       "likes": 1,
       "comments": 0
     },
@@ -795,7 +872,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.15 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-14T02:12:07Z",
-      "views": 303,
+      "views": 308,
       "likes": 1,
       "comments": 0
     },
@@ -806,7 +883,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.16 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-15T08:10:23Z",
-      "views": 295,
+      "views": 323,
       "likes": 1,
       "comments": 0
     },
@@ -817,7 +894,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.17 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-16T06:56:20Z",
-      "views": 96,
+      "views": 110,
       "likes": 1,
       "comments": 0
     },
@@ -828,7 +905,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.18 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-16T20:51:05Z",
-      "views": 13,
+      "views": 17,
       "likes": 0,
       "comments": 0
     },
@@ -839,7 +916,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.19 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-17T17:08:07Z",
-      "views": 219,
+      "views": 261,
       "likes": 2,
       "comments": 0
     },
@@ -850,7 +927,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.20 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-18T17:01:11Z",
-      "views": 106,
+      "views": 175,
       "likes": 0,
       "comments": 0
     },
@@ -861,7 +938,7 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.21 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-19T16:02:47Z",
-      "views": 69,
+      "views": 122,
       "likes": 0,
       "comments": 0
     },
@@ -872,7 +949,29 @@
       "public": true,
       "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.22 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
       "published": "2026-12-20T20:03:24Z",
-      "views": 4,
+      "views": 322,
+      "likes": 1,
+      "comments": 0
+    },
+    "yqrvYkVTp0k": {
+      "video_id": "yqrvYkVTp0k",
+      "slug": "volume-023",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.23 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-21T22:01:15Z",
+      "views": 71,
+      "likes": 1,
+      "comments": 0
+    },
+    "qmY1a64sEdU": {
+      "video_id": "qmY1a64sEdU",
+      "slug": "volume-024",
+      "kind": "compilation",
+      "public": true,
+      "title": "🎵 เพลงเพราะๆ ฟังสบาย Vol.24 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)",
+      "published": "2026-12-23T19:25:34Z",
+      "views": 12,
       "likes": 0,
       "comments": 0
     }
