@@ -929,5 +929,25 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-73-khuen-thi-dao-yang-sawang-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "73-khuen-thi-dao-yang-sawang#h1 is already on youtube, facebook (bank-song-73-khuen-thi-dao-yang-sawang-night-sky.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "73-khuen-thi-dao-yang-sawang#h1 is already on youtube, facebook (bank-song-73-khuen-thi-dao-yang-sawang-night-sky.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-77-mai-ploi-hai-khuen-ni-phan-pai-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "77-mai-ploi-hai-khuen-ni-phan-pai#h1 is already on youtube, facebook (bank-song-77-mai-ploi-hai-khuen-ni-phan-pai-sunrise-city.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "77-mai-ploi-hai-khuen-ni-phan-pai#h1 is already on youtube, facebook (bank-song-77-mai-ploi-hai-khuen-ni-phan-pai-sunrise-city.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
   }
 }
