@@ -214,4 +214,13 @@ def block(kind: str = "song") -> str:
         lines.append("📱 ติดตาม ห้องเพลงของเรา:")
         lines.append(" · ".join(socials))
 
+    # Funnel every viewer to the long compilations. Watch-hours is the YPP gate
+    # that a Short can never fill, so the description points at the one playlist
+    # that can (the 75-min mixes), not just "other songs in the channel".
+    mixes = c.get("playlist_longmixes")
+    if mixes:
+        lines.append("")
+        lines.append("🎧 ฟังเพลินเป็นชั่วโมง (รวมเพลงยาว):")
+        lines.append(mixes)
+
     return "\n".join(lines)

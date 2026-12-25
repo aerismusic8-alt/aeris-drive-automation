@@ -1,0 +1,24 @@
+{
+ "subscribers": 31,
+ "watch_hours_28d": 247.2,
+ "watch_hours_28d_actual": 214.3,
+ "monthly_viewers": 8199,
+ "_note": "watch_hours_28d holds the 12-MONTH watch-hours (YPP 4,000 gate) from YouTube Analytics; _actual is the 28-day figure. Written by AR 2026-12-25; the old 2026-11-13 scrape had 23.5 (28d, stale) which understated the gate 10x.",
+ "top_content_28d": [
+  {
+   "views": 1236
+  },
+  {
+   "views": 446
+  },
+  {
+   "views": 388
+  },
+  {
+   "views": 331
+  },
+  {
+   "views": 313
+  }
+ ]
+}
