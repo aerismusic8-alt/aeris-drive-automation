@@ -819,7 +819,11 @@ MAX_GAP_SECONDS = 6 * 60 * 60 + 15 * 60
 # burst from emptying a whole day's queue at once. Lowered 12 -> 4 with the gap
 # so the cap and the rhythm agree.
 DAILY_CAP = 4
-FACEBOOK_DAILY_CAP = 4
+# Facebook is a 4-follower page with ~0 organic reach (2026-12-25 report): two
+# reels a day earn nothing. Hold it to one a day — presence kept, compute cut —
+# until followers come from the YouTube/TikTok funnel. Raise this once FB shows
+# real reach again.
+FACEBOOK_DAILY_CAP = 1
 
 # At most one *link* post a day. A link post is the format that reads as an ad,
 # so the rule is "never two links in a row, <=1 a day"; a photo or a Reel

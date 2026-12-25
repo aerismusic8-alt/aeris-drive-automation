@@ -209,6 +209,13 @@ def block(kind: str = "song") -> str:
     socials = [x for x in (_link("Facebook", c.get("facebook", "")),
                            _link("TikTok", c.get("tiktok", "")),
                            _link("YouTube", c.get("youtube", ""))) if x]
+    # A dedicated "like the Page" CTA above the generic handles: the Page is the
+    # one surface that needs followers (4 at 2026-12-25, ~0 reach), and a plain
+    # handle line does not ask for the follow.
+    fb = (c.get("facebook") or "").strip()
+    if fb:
+        lines.append("")
+        lines.append(f"👍 กดถูกใจเพจ Facebook 👉 {fb}")
     if socials:
         lines.append("")
         lines.append("📱 ติดตาม ห้องเพลงของเรา:")

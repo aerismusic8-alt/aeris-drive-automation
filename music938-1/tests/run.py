@@ -7333,11 +7333,11 @@ def test_crosspost_pace_and_captions() -> None:
     # day on top of the surface cap: a link already posted today blocks the next
     # one, while a non-link post at the same age is still allowed. The age is past
     # the maximum gap so the gap rule is not what decides this case.
-    link_day = {"posted": {"facebook-page:link-x": {"at": at(crosspost.MAX_GAP_SECONDS + 120)}}}
+    link_day = {"posted": {"tiktok:link-x": {"at": at(crosspost.MAX_GAP_SECONDS + 120)}}}
     check("a second link post in a day is held back",
-          not crosspost.pace_ok(link_day, "facebook", now, kind="link")[0])
+          not crosspost.pace_ok(link_day, "tiktok", now, kind="link")[0])
     check("a non-link post is not blocked by the link cap",
-          crosspost.pace_ok(link_day, "facebook", now, kind="song")[0])
+          crosspost.pace_ok(link_day, "tiktok", now, kind="song")[0])
 
     # Cadence is per platform: a busy TikTok must not hold Facebook back. Both
     # surfaces now share the same ceiling, so the test is a tiktok-only state:
@@ -7360,11 +7360,13 @@ def test_crosspost_pace_and_captions() -> None:
     check("a run of Page posts in a day hits the daily cap",
           not crosspost.pace_ok(page_burst, "facebook", now)[0])
 
-    # Facebook carries the extra photo/link formats, so its total ceiling now
-    # matches TikTok's; what still differs is the per-format guard: at most one
-    # link post a day, which is what keeps the feed from reading as an ad wall.
-    check("Facebook allows the full daily cap",
-          crosspost.FACEBOOK_DAILY_CAP >= 2)
+    # Facebook is held to ONE post a day (2026-12-25): a 4-follower page with ~0
+    # organic reach earns nothing from two reels a day, so the cap was cut from 4
+    # to 1 — presence kept, compute cut — until followers arrive from the
+    # YouTube/TikTok funnel. What still differs from TikTok is the per-format
+    # guard: at most one link post a day, which keeps the feed off an ad wall.
+    check("Facebook is held to one post a day",
+          crosspost.FACEBOOK_DAILY_CAP == 1)
     check("at most one link post a day",
           crosspost.LINK_DAILY_CAP <= 1)
     two_pages = {"posted": {f"facebook-page:s{i}": {"at": at(crosspost.MAX_GAP_SECONDS + 300 + i * 90)}
