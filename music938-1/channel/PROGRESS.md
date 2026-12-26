@@ -1,11 +1,11 @@
 # ห้องเพลงของเรา — ความคืบหน้า (อัตโนมัติ)
 
-อัพเดท: 2026-12-26 00:23 UTC
+อัพเดท: 2026-12-26 15:03 UTC
 
 ## เป้าหมาย monetize
-- ผู้ติดตาม: 31 / 1,000   [.................... 3%]
-- ยอดดูรวม: 11698
-- วิดีโอทั้งหมด: 121
+- ผู้ติดตาม: 33 / 1,000   [.................... 3%]
+- ยอดดูรวม: 11827
+- วิดีโอทั้งหมด: 122
 
 ## ระบบที่รันอัตโนมัติ (GitHub Actions, ไม่ใช้ sandbox)
 - `ax-music-release` 09:00Z — ปล่อย 6 คลิป/วัน (ตั้งเวลา public กระจาย)
@@ -17,7 +17,7 @@
 - เพลย์ลิสต์: karaoke=PLYqvExU9-SLE, song=PLeA2Vf8N8O5c, short=PLKlARHtRpKkI, compilation=PLQyOtKueeTgs, naviya=PLA2A_jek56jw, mood-sad=PLEAzEDjP3vgk, mood-warm=PLUQemmr8-kPw, mood-hopeful=PLeLdgn9BjlEY, affiliate=PLJGMe_36qsS8
 
 ## ครอสโพสต์
-- โพสต์แล้ว: facebook=60, facebook-page=48, tiktok=57
+- โพสต์แล้ว: facebook=60, facebook-page=48, tiktok=58
 - คิวคงเหลือ: facebook=17, tiktok=17
 
 ## หมายเหตุ
