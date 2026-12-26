@@ -1,16 +1,16 @@
 {
- "wake": "2026-12-24T15:50:24+00:00",
- "gap": "rails:failed:AX Risk Audit",
+ "wake": "2026-12-26T15:04:48+00:00",
+ "gap": "rails:failed:AX Music Daily Release (Actions fallback)",
  "status": "watch",
- "evidence": "AX Risk Audit failed",
+ "evidence": "AX Music Daily Release (Actions fallback) failed",
  "seen": 1,
  "attempts": 0,
  "findings": [
   {
-   "key": "rails:failed:AX Risk Audit",
+   "key": "rails:failed:AX Music Daily Release (Actions fallback)",
    "severity": 0,
-   "what": "AX Risk Audit failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/51599427873 at 2026-12-24T13:57:11Z"
+   "what": "AX Music Daily Release (Actions fallback) failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/51963694297 at 2026-12-26T14:50:38Z"
   }
  ],
  "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the next run — fixed at the cause, not silenced",
