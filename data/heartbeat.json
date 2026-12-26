@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-26T13:13:48.111164+00:00",
-  "board_gap_h": 7.24,
+  "checked_at": "2026-12-26T18:12:14.060849+00:00",
+  "board_gap_h": 4.97,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-26T13:13:35Z",
+      "last_at": "2026-12-26T18:12:03Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-26T13:13:35Z"
+      "last_scheduled_at": "2026-12-26T18:12:03Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-26T06:53:36Z",
+      "last_at": "2026-12-26T13:52:23Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-26T06:53:36Z"
+      "last_scheduled_at": "2026-12-26T13:52:23Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,27 +26,31 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-25T23:50:49Z",
-      "last_conclusion": "success",
+      "last_at": "2026-12-26T14:49:55Z",
+      "last_conclusion": "failure",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-25T23:50:49Z"
+      "last_scheduled_at": "2026-12-26T14:49:55Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-26T00:22:39Z",
+      "last_at": "2026-12-26T15:02:58Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-26T00:22:39Z"
+      "last_scheduled_at": "2026-12-26T15:02:58Z"
     },
     "AX Music Repairs": {
       "pending": 0,
       "unconfirmed": 0
     }
   },
-  "red_last_24h": [],
-  "alerts": [],
-  "ok": true
+  "red_last_24h": [
+    "AX Music Daily Release (Actions fallback) @ 2026-12-26T14:49:55Z"
+  ],
+  "alerts": [
+    "AX Music Daily Release (Actions fallback): latest run failed (2026-12-26T14:49:55Z)"
+  ],
+  "ok": false
 }
