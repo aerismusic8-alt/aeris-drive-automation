@@ -8296,6 +8296,18 @@ def test_login_vault() -> None:
     # Inactivity is a re-auth cause a snapshot cannot fix, so a heartbeat loads
     # each surface to reset the timer.
     check("has a session heartbeat", "def heartbeat" in src and '"heartbeat"' in src)
+    # A save taken while every surface is signed out must not replace the
+    # snapshot: on 2026-12-21 that happened with Flow Music, so the vault held a
+    # dead session for five days and a wake "restored 170 cookies" that no
+    # surface accepted. The verdict is recorded and a dead save is refused.
+    save_src = src.split("def save()", 1)[1].split("\ndef ", 1)[0]
+    check("save() records the auth verdict",
+          "_has_auth_cookie(ctx, d) for d in WATCH" in save_src
+          and 'index["auth"] = auth' in save_src)
+    check("save() refuses a snapshot with no signed-in surface",
+          "not any(auth.values())" in save_src and "return 3" in save_src)
+    check("status reports the verdict",
+          "index.get(\"auth\")" in src and "DEAD snapshot" in src)
 
 
 def test_vault_authenticates_the_way_the_kv_endpoint_accepts() -> None:

@@ -403,11 +403,25 @@ def save() -> int:
             pg.close()
         except Exception:  # noqa: BLE001
             pass
+        # A snapshot is only worth restoring if a surface in it is actually
+        # signed in. The 2026-12-21 save was taken with Flow Music already
+        # signed out (its auth cookie was absent), so the vault held a dead
+        # session for five days and the 2026-12-26 wake "restored 170 cookies"
+        # that no surface accepted. Record the verdict, and never overwrite a
+        # usable snapshot with a dead one.
+        auth = {d: _has_auth_cookie(ctx, d) for d in WATCH if d in AUTH}
     finally:
         pw.stop()
     if not cookies:
         raise SystemExit("the browser has no cookies to save")
+    if auth and not any(auth.values()):
+        print("[!] no surface in this browser carries its auth cookie — this "
+              "snapshot would be dead on arrival, so nothing was saved")
+        print("    surfaces: " + ", ".join(sorted(auth)))
+        print("    sign in once, then run this again")
+        return 3
     index, chunks = pack(cookies, account)
+    index["auth"] = auth
     aid = ax_vault.ensure_anchor()
     for i, c in enumerate(chunks):
         ax_vault.kv_put(aid, CHUNK_KEY.format(i=i), c)
@@ -591,6 +605,11 @@ def status() -> int:
         print(f"saved {index['n_cookies']} cookies at {index['saved_at']}")
         print(f"  account : {index.get('account') or '(unknown)'}")
         print(f"  surfaces: {index.get('surfaces')}")
+        auth = index.get("auth")
+        if auth is not None:
+            dead = sorted(d for d, ok in auth.items() if not ok)
+            print(f"  verdict : {'DEAD snapshot — sign in again' if dead and len(dead) == len(auth) else 'has a live surface'}"
+                  + (f" (no auth cookie: {', '.join(dead)})" if dead else ""))
     blob = ax_vault.kv_get(ax_vault.ensure_anchor(), BOOKMARKS_KEY)
     if blob:
         print(f"saved {len(blob.get('entries', []))} bookmark(s) at {blob.get('saved_at')}")
