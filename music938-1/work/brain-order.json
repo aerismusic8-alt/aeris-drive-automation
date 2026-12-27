@@ -1,18 +1,27 @@
 {
- "wake": "2026-12-27T06:47:41+00:00",
- "gap": "release:dry-catalogue-needs-K-google-signin",
- "status": "open",
- "evidence": "AX Music Daily Release (Actions fallback) run 51963694297 (2026-12-26T14:50Z, schedule) exit 5 'release produced 0 uploads'. Read from the run log + live ch3: release.plan() offers 4 items, all refused because the song is already on the channel (yt_no_repeat is song-level, K 2026-12-01) - Short 90 + MVs 88/89/90; 10 masters skipped as offline beds; all 16 affiliate cards already uploaded; and a live yt_no_repeat.uploads('ch3') read shows every one of the 62 sung publishable masters already on ch3 (124 uploads). The catalogue is genuinely dry, so the red is correct, not a rail bug. The only free source of a new sung master is Flow Music, and the vaulted session is dead: login_vault restore says '.google.com cookie ok, SESSION REJECTED' and '.flowmusic.app auth cookie absent'; myaccount.google.com renders 'Sign in' and flowmusic.app/session renders the logged-out 'Create a song' page. The snapshot was saved 2026-12-21, i.e. it was taken with Flow already signed out. Everything else is prepared: cloud desktop up (Xvfb/openbox/x11vnc/CDP/live view), lyric 92-mai-pen-rai-kor-dai-na written and linted (ai_lyrics PASS, 30 sung lines) and no_repeat.check() clean (max 12% overlap with any existing lyric).",
+ "wake": "2026-12-27T15:32:14+00:00",
+ "gap": "rails:failed:AX Music Daily Release (Actions fallback)",
+ "status": "watch",
+ "evidence": "AX Music Daily Release (Actions fallback) failed",
  "seen": 1,
- "attempts": 1,
- "acceptance": "re-run whatever produced the evidence and show the new output; a gap does not close on an opinion",
+ "attempts": 0,
+ "findings": [
+  {
+   "key": "rails:failed:AX Music Daily Release (Actions fallback)",
+   "severity": 0,
+   "what": "AX Music Daily Release (Actions fallback) failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/52128559680 at 2026-12-27T15:15:47Z"
+  }
+ ],
+ "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the next run — fixed at the cause, not silenced",
  "rules": [
   "free only — no paid API, no credits",
   "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
   "never ask K for a Google login; recover the session from the vault",
-  "one gap per wake; if it cannot be finished, write down why in self_dev so the next wake does not re-derive it",
-  "measure before claiming done; a gap closes on a command's output"
+  "fix the cause; never disable, rename or weaken the check that found it",
+  "one finding per wake — take the highest severity and leave the rest for the next one"
  ],
+ "prompt_kind": "watch",
  "auth_alert": {
   "number": 80,
   "url": "https://github.com/aerismusic8-alt/aeris-drive-automation/issues/80",
