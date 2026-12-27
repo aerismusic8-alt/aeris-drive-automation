@@ -453,6 +453,35 @@ is the one-command answer to "is the catalogue dry?". Two things cost time:
   `conclusion` before concluding the rail is broken — a red run may already have a
   successor queued that nobody triggered.
 
+### A dead Google session is revivable — do not call it a K-only blocker (2026-12-27)
+
+Two wakes in a row treated a dry catalogue as "wait for K to sign in". It is not:
+the vault holds `axsecrets:google-password`, and `ops/session_guard.py` revives
+Google **and** Flow Music headlessly with it. Measured 2026-12-27 on a pod whose
+snapshot had been saved signed-out: `session_guard.py --check` said
+`.flowmusic.app DEAD`, `--no-push` printed `flow music revived`, and
+`check_login.py` then answered `RESULT=SIGNED_IN account=aerismusic8@gmail.com`
+with Flow's `sb-sb-auth-token` present. The vaulted save that followed holds that
+live session.
+
+So the order is: `session_guard.py --check` → `session_guard.py --no-push` →
+`check_login.py`. Only then, if identity still says signed out, is it K's turn.
+`session_guard`'s `_revive_google()` crashes with a `TimeoutError` on
+`input[type=email]` once Google is already signed in — harmless, and it runs
+*after* the Flow revive, so a traceback there does not mean the revive failed.
+
+The Flow UI changes under us, and both changes below cost a real song:
+
+- **Google's consent bar blocks every click.** A fresh Chrome profile has no
+  consent cookie, so `button[aria-label="Send message"]` is reported as
+  "subtree intercepts pointer events". Its own `OK, got it` button does not always
+  clear it; `flow_song.py::_drop_consent_bar` removes the node.
+- **The song card menu no longer offers `Open in editor`** (2026-12-27: Remix /
+  Download / New side chat / Trim). The editor route is tried first and now falls
+  back to asking the Producer chat to extend, which renders the same
+  `Extended <from> to <to>` take. The editor's Send is also disabled until the
+  extend carries an instruction.
+
 ## Clip quality — one floor, every format (K, 2026-11-17)
 
 > "อันนี้เป็นแค่มาตรฐานเริ่มต้นสามารถทำได้ ห้ามมาตรฐานต่ำกว่านี้เด็ดขาดในช่องของเรา"
