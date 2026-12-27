@@ -1751,7 +1751,12 @@ def main() -> int:
         return 0
     if args.augment_formats:
         n = augment_formats()
-        print(f"queue: {n} photo/link item(s) present")
+        # Newly rendered clips (karaoke, songs) must enter the rotation too, not
+        # just the photo/link formats — else the queue drains to ~1 pending and
+        # the rail idles while rendered clips sit unposted. merge_queue is
+        # add-only and never drops an existing pending post.
+        a = merge_queue(build_queue())
+        print(f"queue: {n} photo/link item(s) present; added {a} new video item(s)")
         return 0
     if args.merge_queue:
         n = merge_queue(build_queue())
