@@ -453,6 +453,19 @@ is the one-command answer to "is the catalogue dry?". Two things cost time:
   `conclusion` before concluding the rail is broken — a red run may already have a
   successor queued that nobody triggered.
 
+**Read the day counter before you debug the planner** (2026-12-27). `daily_release.py`
+returns 5 when a batch uploads nothing *and* the day counter is not full, so a red at
+the second or third tick usually means **one song is owed**, not that `release.py` is
+wrong. Run 52128559680 planned 0 at 14:05Z with `music938-1/work/release-daily.json`
+at `1/2` (song 92 had shipped at 08:10Z): K's cadence is two new songs a day, and
+production had supplied one. The counter is what separates "day done" (returns 0,
+`2/2 songs already released today`) from "catalogue dry" (returns 5) — check it first,
+then produce.
+
+```bash
+python3 -c "import json;print(json.load(open('music938-1/work/release-daily.json')))"
+```
+
 ### A dead Google session is revivable — do not call it a K-only blocker (2026-12-27)
 
 Two wakes in a row treated a dry catalogue as "wait for K to sign in". It is not:
