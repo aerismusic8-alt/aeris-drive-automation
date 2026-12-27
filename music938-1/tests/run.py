@@ -12464,14 +12464,19 @@ def test_watchdog_silence_reads_the_channel_page() -> None:
 
     # Order: both free routes are tried before the one that spends quota that
     # another rail needs.
+    # The live read must be recent *relative to the clock the check runs on*, or
+    # the 26 h silence gate fires once the hard-coded date ages out. Read "7 h
+    # ago", the scenario the page route exists for (a publish 7 h old).
+    from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+    recent = (_dt.now(_tz.utc) - _td(hours=7)).isoformat()
     calls: list[str] = []
     wd._newest_from_rss = lambda: (calls.append("rss"), (None, "503"))[1]
     wd._newest_from_page = lambda: (
-        calls.append("page"), ("2026-12-23T19:25:34+00:00", "page"))[1]
+        calls.append("page"), (recent, "page"))[1]
     wd._newest_via_data_api = lambda: (calls.append("api"), (None, "quota"))[1]
     newest, why = wd.newest_live_upload()
     check("a page read counts as a live read",
-          newest == "2026-12-23T19:25:34+00:00" and "page" in why, why)
+          newest == recent and "page" in why, why)
     check("the quota-spending route is not used when a free one answers",
           calls == ["rss", "page"], calls)
     check("a live page read clears the silence", wd.check_silence() == [])
@@ -12486,11 +12491,10 @@ def test_watchdog_silence_reads_the_channel_page() -> None:
     doc = wd.check()
     reading = doc.get("silence") or {}
     check("a green record says which route read the channel",
-          reading.get("newest") == "2026-12-23T19:25:34+00:00"
+          reading.get("newest") == recent
           and "page" in str(reading.get("source")), reading)
     check("the record on disk carries it",
-          json.loads(wd.OUT.read_text())["silence"]["newest"]
-          == "2026-12-23T19:25:34+00:00")
+          json.loads(wd.OUT.read_text())["silence"]["newest"] == recent)
 
 
 def test_fill_playlists() -> None:
