@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-26T21:59:42.931112+00:00",
-  "board_gap_h": 3.79,
+  "checked_at": "2026-12-27T01:34:16.107158+00:00",
+  "board_gap_h": 3.58,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-26T21:59:30Z",
+      "last_at": "2026-12-27T01:34:05Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-26T21:59:30Z"
+      "last_scheduled_at": "2026-12-27T01:34:05Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-26T18:31:37Z",
+      "last_at": "2026-12-26T22:31:28Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-26T18:31:37Z"
+      "last_scheduled_at": "2026-12-26T22:31:28Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,20 +26,20 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-26T14:49:55Z",
+      "last_at": "2026-12-26T23:31:42Z",
       "last_conclusion": "failure",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-26T14:49:55Z"
+      "last_scheduled_at": "2026-12-26T23:31:42Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-26T15:02:58Z",
+      "last_at": "2026-12-26T23:52:11Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-26T15:02:58Z"
+      "last_scheduled_at": "2026-12-26T23:52:11Z"
     },
     "AX Music Repairs": {
       "pending": 0,
@@ -47,10 +47,11 @@
     }
   },
   "red_last_24h": [
+    "AX Music Daily Release (Actions fallback) @ 2026-12-26T23:31:42Z",
     "AX Music Daily Release (Actions fallback) @ 2026-12-26T14:49:55Z"
   ],
   "alerts": [
-    "AX Music Daily Release (Actions fallback): latest run failed (2026-12-26T14:49:55Z)"
+    "AX Music Daily Release (Actions fallback): latest run failed (2026-12-26T23:31:42Z)"
   ],
   "ok": false
 }
