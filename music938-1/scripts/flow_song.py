@@ -236,6 +236,11 @@ def _dismiss_overlays(page):
             document.querySelectorAll('[role=dialog]').forEach(d => {
                 if ((d.textContent || '').includes('Privacy Notice')) d.remove();
             });
+            // Google's consent bar ignores its own OK button and keeps
+            // intercepting the Send click on a fresh profile ("subtree
+            // intercepts pointer events"), so the node is dropped instead.
+            document.querySelectorAll('.glue-cookie-notification-bar')
+                .forEach(n => n.remove());
         }""", list(labels))
     page.wait_for_timeout(1200)
 
@@ -328,6 +333,7 @@ def _chat_create(page, clips, since: str, prompt: str, timeout: float, flags: di
     ta = page.locator('textarea[aria-label="Chat message"]').first
     ta.fill(prompt, timeout=15_000)
     page.wait_for_timeout(500)
+    _dismiss_overlays(page)
     page.locator('button[aria-label="Send message"]').first.click(timeout=15_000)
     clip = _wait_new_clip(page, clips, since, exclude=set(), timeout=timeout,
                           kinds=("lyria__generate_song",), flags=flags)
@@ -338,14 +344,48 @@ def _chat_create(page, clips, since: str, prompt: str, timeout: float, flags: di
     return clip
 
 
-def _chat_extend(page, base: dict, clips, timeout: float, flags: dict):
-    """Open the song editor and extend a short Lyria take to the pack floor.
+def _drop_consent_bar(page) -> None:
+    """Remove Google's cookie-consent bar, which intercepts every click.
 
-    The editor's Extend control adds 30 s by default and exposes +15 s buttons.
-    Flow's generated take is often ~2:50, so one extend is enough; the target is
-    deliberately overshot because the rendered tail can land short of the UI's
-    displayed end time.
+    A fresh Chrome profile has no consent cookie, so the bar is on every page
+    load and Playwright refuses the click with "subtree intercepts pointer
+    events". Its own OK button does not always clear it (measured 2026-12-27),
+    so the node goes. It has no other job, so removing it costs nothing.
     """
+    try:
+        page.evaluate("""() => {
+            document.querySelectorAll('.glue-cookie-notification-bar')
+                .forEach(n => n.remove());
+        }""")
+    except Exception:  # noqa: BLE001 — a missing bar must never stop a render
+        pass
+
+
+def _chat_extend(page, base: dict, clips, timeout: float, flags: dict):
+    """Extend a short Lyria take to the pack floor — by the editor, else the chat.
+
+    Both routes produce the same artifact (a new `lyria__generate_song` take the
+    UI labels `Extended <from> to <to>`). The editor is more precise, so it is
+    tried first; it is also the route that can disappear. Measured 2026-12-27: the
+    song's card menu no longer offers `Open in editor` at all (it now lists
+    Remix / New side chat / Trim), so a helper that only knew the editor spent a
+    create, staged an extend it could not send, and threw the take away. A UI
+    change must cost a fallback, not a song.
+    """
+    try:
+        ext = _editor_extend(page, base, clips, timeout, flags)
+        if ext:
+            return ext
+        print("[warn] the editor produced no extension; asking the chat",
+              file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001 — any editor failure falls through
+        print(f"[warn] the editor route failed ({type(exc).__name__}: "
+              f"{str(exc)[:90]}); asking the chat", file=sys.stderr)
+    return _chat_extend_by_prompt(page, base, clips, timeout, flags)
+
+
+def _editor_extend(page, base: dict, clips, timeout: float, flags: dict):
+    """Card menu -> Open in editor -> Extend -> Send (the 2026-11 UI)."""
     page.goto(f"https://www.flowmusic.app/song/{base['id']}",
               wait_until="domcontentloaded", timeout=60_000)
     page.wait_for_timeout(4000)
@@ -354,6 +394,7 @@ def _chat_extend(page, base: dict, clips, timeout: float, flags: dict):
     page.get_by_text("Open in editor", exact=True).first.click(timeout=10_000)
     page.wait_for_timeout(5000)
     print(f"[info] Flow editor opened for {base['id']}: {page.url}", file=sys.stderr)
+    _drop_consent_bar(page)
     try:
         got = page.get_by_text("Got it", exact=True).first
         if got.count() and got.is_visible():
@@ -370,6 +411,14 @@ def _chat_extend(page, base: dict, clips, timeout: float, flags: dict):
             break
         plus.click(timeout=5000)
         page.wait_for_timeout(500)
+    # The editor's Send is disabled until the extend has an instruction, so a
+    # staged +75s chip alone sends nothing (measured 2026-12-27).
+    box = page.locator('textarea[placeholder^="Describe how"]').first
+    if box.count():
+        box.fill("Continue with a final chorus and a gentle outro, same singer "
+                 "and same key")
+        page.wait_for_timeout(500)
+    _drop_consent_bar(page)
     since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     print(f"[info] Flow extend {clicks} steps from {current:.0f}s; sending",
           file=sys.stderr)
@@ -377,11 +426,36 @@ def _chat_extend(page, base: dict, clips, timeout: float, flags: dict):
     ext = _wait_new_clip(page, clips, since, exclude={base["id"]},
                          timeout=timeout, kinds=("lyria__generate_song",),
                          flags=flags)
+    return ext
+
+
+def _chat_extend_by_prompt(page, base: dict, clips, timeout: float, flags: dict):
+    """Ask the Producer for a longer take of the song it just made.
+
+    Measured 2026-12-27: the chat answers "extend by about 60 seconds" with a new
+    take the UI labels `Extended <from> to <to>` — the same artifact the editor
+    produced, and how the channel's earlier extended takes were made.
+    """
+    page.goto(SESSION_URL, wait_until="domcontentloaded", timeout=60_000)
+    page.wait_for_timeout(4000)
+    _drop_consent_bar(page)
+    ta = page.locator('textarea[aria-label="Chat message"]').first
+    ta.fill("Extend the song you just made by about 60 seconds — same singer, "
+            "same key, same arrangement. Add a final chorus and a gentle outro "
+            "so the whole take runs about 4 minutes 30 seconds.", timeout=15_000)
+    page.wait_for_timeout(500)
+    _drop_consent_bar(page)
+    since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    print("[info] asking the Producer chat for a longer take", file=sys.stderr)
+    page.locator('button[aria-label="Send message"]').first.click(timeout=15_000)
+    ext = _wait_new_clip(page, clips, since, exclude={base["id"]},
+                         timeout=timeout, kinds=("lyria__generate_song",),
+                         flags=flags)
     if not ext:
         page.screenshot(path=str(ROOT / "work" / "flow-extend-fail.png"))
         if flags.get("rate_limited"):
             raise B.RateLimited("Flow Music credits exhausted")
-        raise TimeoutError("Flow editor produced no completed extension")
+        raise TimeoutError("the Producer chat produced no longer take")
     return ext
 
 
