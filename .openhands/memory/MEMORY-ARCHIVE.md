@@ -6757,3 +6757,12 @@ exempt from the 18–45 line brief and from `provenance.is_bed`.
   `login_vault save/restore` works again. FB creds live in the vault.
 - A trimmed master's first sample step is a click; no limiter can cap it
   (-0.2 dBTP). Fade 20 ms in/out at the render and in `repair_audio`.
+
+## Folded from the index 2026-12-27 (cap)
+
+- **TikTok**: app unaudited → `init` 403, `post_video` None. (Superseded by the
+  standing order "TikTok = pipeline test only" in the index.)
+- **Flow 2026-12 UI details:** the concrete selectors and click paths are in
+  `AGENTS.md` ("A dead Google session is revivable", 2026-12-27) and the
+  2026-12-27 daily log: consent bar removal, the missing `Open in editor`, the
+  disabled Send on an instruction-less extend.

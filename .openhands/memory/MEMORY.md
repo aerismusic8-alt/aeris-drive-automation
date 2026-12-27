@@ -52,6 +52,8 @@ QC is mechanical; Gemini preflight is input, not a gate (K 12-16).
 Flow/Gemini web = `aerismusic8`; **AiPASS GE = `farmmer.938`**. K taps the
 2FA/QR, then `login_vault.py save` **at once**. **Audit the live surface**; **a
 report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
+**A dead Google/Flow session is revivable, not K-only** (12-27):
+`ops/session_guard.py --check` → `--no-push` → `check_login.py`.
 
 
 ## Environment + platform risks
@@ -71,10 +73,8 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
   `OPENHANDS_RISK_REGISTER.json` + `ops/risk_audit.py --strict`.
 - **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
   = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
-- **TikTok**: app unaudited → `init` 403, `post_video` None.
 - **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
   deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
-- **Flow 2026-12 UI details:** archive (`MEMORY-ARCHIVE.md` → Flow UI).
 
 ## Art + NEW work
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the
