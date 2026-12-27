@@ -844,11 +844,11 @@
    ]
   },
   "2026-12-27": {
-   "units": 100,
+   "units": 150,
    "calls": {
-    "channels.update": 2
+    "channels.update": 3
    },
-   "updated": "2026-12-27T15:15:43+00:00",
+   "updated": "2026-12-27T22:47:56+00:00",
    "reserves": [
     {
      "purpose": "release 1 item(s)",
@@ -859,6 +859,11 @@
      "purpose": "release 0 item(s)",
      "units": 0,
      "at": "2026-12-27T15:15:43+00:00"
+    },
+    {
+     "purpose": "release 1 item(s)",
+     "units": 100,
+     "at": "2026-12-27T22:47:56+00:00"
     }
    ]
   }
