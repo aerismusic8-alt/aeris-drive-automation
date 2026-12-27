@@ -13,10 +13,9 @@ a channel without K's approval. **K 12-16: no K pre-review — gates decide.**
 standard, into which folder*. **Read it before touching a clip lane; add a row
 before adding a rail.** Row shape in archive; it **fails closed**.
 - **`compass.songs(lane)` is the only way a lane lists songs**; `is_publishable`
-  is the single form; `--check` stays clean. A bed is not a song (both filtered);
-  argv slugs call `require_publishable`. **Product = SONG clip** (`narration` only
-  for `trivia`; `story` = tool). `mv` has a rail (4K → media-938, publish in
-  `release.py`); `film` none.
+  is the single form; `--check` clean. A bed is not a song. **Product = SONG clip**
+  (`narration` only for `trivia`; `story` = tool). `mv` has a rail (4K → media-938);
+  `film` none.
 
 ## Genre = FUN ONLY — **five main lanes** (K 2026-11-21)
 **Active: pop / rock / rap / hiphop / alternative** (`main_genres`). Everything
@@ -31,55 +30,58 @@ password/OTP or a brand name. **K = final authority; AR = me.**
 never a gate.** Routes: trading 3.1 Pro, shopee 4 Neon, social 3.8 Flash, system
 3.1 Pro, creative 3.5 Flash, routine 3.8 Flash. Ledger `ops/analysis/`.
 Lyrics = AR's `lyrics/inbox/` (pinned).
-**Time to K = Thai 24h. A diagnosis with no method = "exhausted" forever.**
+**Time to K = Thai 24h. No method = "exhausted" forever.**
 
 ## What this project is (K's goal)
 "เราไม่ได้เป็นคนสร้างช่อง เราสร้าง ai openhands" — the deliverable is **the agent**.
-**Purpose (K 12-06): heal/encourage/relax — every song leaves the listener lighter.**
+**Purpose (K 12-06): heal/encourage/relax — leave the listener lighter.**
 Scope = **4 surfaces** (FB, TikTok, YT `@aerismusicth`, Shopee); Roblox **PARKED**;
-brand in `branding.py`. **Revenue gate = ch3**: 1,000 subs + 4,000 watch-h/12mo;
-clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
+brand in `branding.py`. **Revenue gate = ch3**: 1,000 subs + 4,000 watch-h/12mo; clips end with
+`release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 
 ## Sound + clip quality (K)
-**sfizz** not GM; `AX_REQUIRE_REAL_INSTRUMENTS=1` → fallback **raises**.
+**sfizz** not GM; `AX_REQUIRE_REAL_INSTRUMENTS=1` → fallback raises.
 **One FLOOR, every format: "ห้ามอัพขึ้นเด็ดขาด"** — `ops/clip_standard.py`
 (+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
-`ops/clip_lane.py --song <STEM> --query ... --seconds 58`** → `library/bank/`.
-QC is mechanical; Gemini preflight is input, not a gate (K 12-16).
-**Trimmed master → click** (fade 20 ms in/out; archive).
+`ops/clip_lane.py --song <STEM> --seconds 58`** → `library/bank/` (archive).
+QC is mechanical; Gemini preflight is input, not a gate (12-16).
+Master trimming + clicks → archive.
 
 ## Accounts: AR's OWN mail, never K's
 Flow/Gemini web = `aerismusic8`; **AiPASS GE = `farmmer.938`**. K taps the
 2FA/QR, then `login_vault.py save` **at once**. **Audit the live surface**; **a
 report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
-**A dead Google/Flow session is revivable, not K-only** (12-27):
-`ops/session_guard.py --check` → `--no-push` → `check_login.py`.
+**A dead Google/Flow session is revivable — never call it K-only** (12-27):
+`ops/session_guard.py --check` → `--no-push` → `check_login.py` for identity.
 
 
 ## Environment + platform risks
-- **Vault KV auth:** `OPENHANDS_API_KEY` as `X-Session-API-Key` (Bearer 401s).
-  `login_vault restore` needs `AX_VAULT_BOOTSTRAP` in the cmd env else 401. FB creds in vault (archive).
-- **Fresh pod: `scripts/bootstrap-pod.sh`**; MV links durable
-  (`ops/mv_page.py --all`).
+- **Vault KV auth:** `OPENHANDS_API_KEY` as `X-Session-API-Key` (Bearer 401s);
+  `login_vault restore` needs `AX_VAULT_BOOTSTRAP` named. FB creds in vault (archive).
+- **Fresh pod: `scripts/bootstrap-pod.sh`**; MV links durable (`ops/mv_page.py`).
 - **FB = Graph API only**. **Vault = truth**; a secret injects only if the
   command *names* it.
-- **Writes:** `$AX_GH_TOKEN` pushes (scopes `gist, read:org, repo` — verified
-  12-17, `6019fda..14234e0`). KV `gh-workflow-token` is **dead 401**. No
-  `workflow` scope → a `.github/workflows/` push is rejected; fix the script.
+- **Writes:** `$AX_GH_TOKEN` pushes (scopes `gist, read:org, repo`). KV
+  `gh-workflow-token` **dead 401**. No `workflow` scope → a `.github/workflows/`
+  push is rejected; fix the script.
 - **A `work/*` ledger must be un-ignored (`!…`) or a rail re-posts each tick.**
 - rc 4 + `UPLOAD_LIMIT_EXCEEDED` = daily cap = **retry**, not failure.
 - **Never decide on missing/stale data**; **`videos.list` ≤50 ids**.
+- **Watch-hours = `report.watch_hours()`**: YouTube **Analytics API** (28d, the
+  plain `youtube` scope works) — the desktop scrape is only a fallback (12-27).
+  That API also gives per-video AVD/AVP, traffic sources, devices.
 - **Bound every rail:** `timeout-minutes` + `cancel-in-progress: true`;
   `OPENHANDS_RISK_REGISTER.json` + `ops/risk_audit.py --strict`.
 - **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
   = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
 - **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
   deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
+- TikTok + Flow-2026-12 UI details → archive.
 
 ## Art + NEW work
 `shot_director.py` cuts **on the music**; **pick an un-clipped song**; the
 **release** is the catalogue.
-**Album:** `ops/album_gate.py` reads `music938-1/work/release-state.json`; #1 live.
+**Album gate:** `ops/album_gate.py` (archive).
 **NO REPEATS, EVER (K 2026-11-21) — content, not names.** `ops/no_repeat.py` gates
 every MV: audio SHA-256, lyric shingle ≥90%, picture SHA-1 vs `picture-ledger.json`;
 <8 unused → refuse (fill the library). One palette per MV from 8. Keep
@@ -90,10 +92,10 @@ every MV: audio SHA-256, lyric shingle ≥90%, picture SHA-1 vs `picture-ledger.
 band, `duration_verdict()` and the special-release registry are deleted; a clip of
 any length ships. Never reintroduce them. A `SOURCE: k-master` lyric is also
 exempt from the 18–45 line brief and from `provenance.is_bed`.
-**Vol.4: hold to 2026-12-15** or ≥5 new songs → `volume_series.deadline_decision()`;
-**overlap >0.8 = absolute veto**. New single ships ≤60 s at once. **A/B ends
-2026-12-18** (<20% gap = noise → round 2). **TikTok = pipeline test only**;
-`TT_POLICY_EMAIL` absent = browser; API needs it. Report recycling >3×/day.
+**Volumes:** one numbered long-form; **overlap with the previous >0.8 = veto**,
+and the tracklist lives in the *committed* state (12-27; full form → archive).
+New single ships ≤60 s at once. **TikTok = pipeline test only**; `TT_POLICY_EMAIL`
+absent = browser; API needs it. Report recycling >3×/day.
 **K 11-29: cut work that earns nothing.**
 
 ## Recovery

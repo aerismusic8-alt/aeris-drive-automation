@@ -6766,3 +6766,17 @@ exempt from the 18–45 line brief and from `provenance.is_bed`.
   `AGENTS.md` ("A dead Google session is revivable", 2026-12-27) and the
   2026-12-27 daily log: consent bar removal, the missing `Open in editor`, the
   disabled Send on an instruction-less extend.
+
+## Folded from the index 2026-12-27 (second pass, cap)
+
+- **Album:** `ops/album_gate.py` reads `music938-1/work/release-state.json`; #1 live.
+- **Trimmed master → click**: a trimmed master's first sample step is a click;
+  no limiter can cap it (-0.2 dBTP); fade 20 ms in/out at the render and in
+  `repair_audio`.
+- **Bank clip** (full form): `ops/clip_lane.py --song <STEM> --query ... --seconds 58`
+  → `library/bank/`.
+- **Volumes** (full form): `volume_series` = one numbered long-form; overlap with
+  the previous volume >0.8 = absolute veto; the tracklist lives in the *committed*
+  state (the render sidecar is never committed → the guard was blind until
+  12-27); the picker now leads with songs the last volume skipped. New single
+  ships ≤60 s at once. Vol.4 + A/B dates: 12-15 / 12-18, both past.
