@@ -96,15 +96,56 @@ def _click_visible(locator) -> None:
     raise RuntimeError("no visible target")
 
 
+def _drop_welcome_dialog(pg) -> None:
+    """Remove the first-run `<ucs-welcome-dialog>` overlay.
+
+    A profile that has not dismissed Gemini's welcome card renders it over the
+    page — and "New chat" brings it back — so Playwright refuses every click
+    with "intercepts pointer events" on the model button and the composer both.
+    Its own dismiss button sits inside the same overlay, so removing the node is
+    the reliable fix (the same shape as `flow_song._drop_consent_bar`). It is a
+    welcome card, not a consent record, so removing it changes no setting.
+
+    The node lives inside a shadow root, where `document.querySelectorAll`
+    cannot see it (it answered 0 while the overlay was still intercepting
+    clicks); Playwright's locator does pierce the shadow DOM, so it is used.
+    """
+    try:
+        found = pg.locator("ucs-welcome-dialog")
+        for i in range(found.count()):
+            found.nth(i).evaluate("e => e.remove()")
+    except Exception:  # noqa: BLE001 — no overlay is not a failure
+        pass
+
+
+def _click(pg, locator, timeout: int = 8000) -> None:
+    """Click, clearing the welcome overlay if it is in the way.
+
+    The overlay is re-rendered after "New chat", so one removal before the click
+    is not enough; `force` is the last resort because the event still lands on
+    the intended element.
+    """
+    for attempt in range(3):
+        _drop_welcome_dialog(pg)
+        try:
+            locator.click(timeout=timeout)
+            return
+        except Exception:  # noqa: BLE001
+            if attempt == 2:
+                locator.click(timeout=timeout, force=True)
+                return
+            pg.wait_for_timeout(700)
+
+
 def _select_model(pg, model: str) -> None:
     btn = pg.get_by_label("Choose model").first
-    btn.click()
+    _click(pg, btn)
     pg.wait_for_timeout(700)
     items = pg.get_by_role("menuitem")
     idx = model_index(model)
     if items.count() <= idx:
         raise RuntimeError(f"model menu has {items.count()} items, need index {idx}")
-    items.nth(idx).click()
+    _click(pg, items.nth(idx))
     pg.wait_for_timeout(900)
     pg.keyboard.press("Escape")
     pg.wait_for_timeout(300)
@@ -190,7 +231,7 @@ def main() -> int:
                 print(f"could not attach images: {exc}", file=sys.stderr)
                 return 4
         ed = pg.locator('[contenteditable="true"]').first
-        ed.click()
+        _click(pg, ed)
         ed.fill(PREFIX + task.strip() + SUFFIX)
         pg.wait_for_timeout(800)
         started = time.time()
