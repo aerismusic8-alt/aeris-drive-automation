@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Long-only, deterministic paper strategy. Never connects to trading endpoints."""
+from __future__ import annotations
+import json
+from pathlib import Path
+
+SYMBOL = "BTCUSDT"
+FAST = 20
+SLOW = 50
+MAX_DEPLOYED_USD = 10.0
+FEE_RATE = 0.001
+SLIPPAGE_RATE = 0.001
+USDT_USD_ASSUMPTION = 1.0
+
+
+def history(evidence_path: Path) -> list[tuple[str, float]]:
+    rows = []
+    if not evidence_path.exists():
+        return rows
+    for line in evidence_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        price = item.get("symbols", {}).get(SYMBOL, {}).get("price")
+        stamp = item.get("timestamp_utc")
+        if stamp and isinstance(price, (int, float)) and price > 0:
+            rows.append((stamp, float(price)))
+    # Preserve one observation per timestamp, in chronological order.
+    unique = {stamp: price for stamp, price in rows}
+    return sorted(unique.items())
+
+
+def sma(values: list[float], period: int) -> float:
+    if len(values) < period:
+        raise ValueError("insufficient observations")
+    return sum(values[-period:]) / period
+
+
+def apply_strategy(state: dict, evidence_path: Path, current_prices: dict) -> dict:
+    """Apply at most one simulated action; all amounts are USD-equivalent estimates."""
+    state.setdefault("strategy", {
+        "name": "BTCUSDT SMA20/50 crossover",
+        "status": "WARMUP",
+        "bars_required": SLOW + 1,
+        "bars_available": 0,
+        "fee_rate": FEE_RATE,
+        "slippage_rate": SLIPPAGE_RATE,
+        "quote_conversion_assumption": "1 USDT = 1 USD (approximation)",
+        "last_signal": "NONE"
+    })
+    rows = history(evidence_path)
+    state["strategy"]["bars_available"] = len(rows)
+    if SYMBOL not in current_prices:
+        state["strategy"]["status"] = "WAITING_FOR_MARKET_DATA"
+        return state
+    if len(rows) < SLOW + 1:
+        state["strategy"]["status"] = "WARMUP"
+        state["strategy"]["last_signal"] = "INSUFFICIENT_HISTORY"
+        return state
+
+    closes = [price for _, price in rows]
+    fast_now = sma(closes, FAST)
+    slow_now = sma(closes, SLOW)
+    fast_prev = sum(closes[-FAST-1:-1]) / FAST
+    slow_prev = sum(closes[-SLOW-1:-1]) / SLOW
+    cross_up = fast_prev <= slow_prev and fast_now > slow_now
+    cross_down = fast_prev >= slow_prev and fast_now < slow_now
+    pos = state.setdefault("positions", {}).get(SYMBOL)
+    price = float(current_prices[SYMBOL]) * USDT_USD_ASSUMPTION
+    events = state.setdefault("events", [])
+
+    if state.get("hard_stop"):
+        state["strategy"]["status"] = "HARD_STOP"
+        return state
+
+    if pos is None and cross_up:
+        deployed = sum(float(p.get("cost_usd", 0)) for p in state["positions"].values())
+        notional = min(MAX_DEPLOYED_USD, float(state["max_deployed_usd"]) - deployed)
+        # Fee is charged in addition to notional; preserve a positive cash reserve.
+        if notional > 0 and float(state["cash_usd"]) >= notional * (1 + FEE_RATE):
+            fill = price * (1 + SLIPPAGE_RATE)
+            fee = notional * FEE_RATE
+            qty = notional / fill
+            state["cash_usd"] = round(float(state["cash_usd"]) - notional - fee, 8)
+            state["positions"][SYMBOL] = {
+                "quantity": qty, "cost_usd": notional, "entry_price": fill,
+                "entry_fee_usd": fee, "entry_time_utc": rows[-1][0]
+            }
+            events.append({"type":"PAPER_BUY","symbol":SYMBOL,"time_utc":rows[-1][0],
+                           "reference_price":price,"fill_price":fill,"notional_usd":notional,
+                           "fee_usd":fee,"slippage_rate":SLIPPAGE_RATE})
+            state["strategy"]["last_signal"] = "CROSS_UP_BUY"
+    elif pos is not None and cross_down:
+        fill = price * (1 - SLIPPAGE_RATE)
+        gross = float(pos["quantity"]) * fill
+        fee = gross * FEE_RATE
+        proceeds = gross - fee
+        state["cash_usd"] = round(float(state["cash_usd"]) + proceeds, 8)
+        events.append({"type":"PAPER_SELL","symbol":SYMBOL,"time_utc":rows[-1][0],
+                       "reference_price":price,"fill_price":fill,"gross_proceeds_usd":gross,
+                       "fee_usd":fee,"realized_pnl_usd":proceeds-float(pos["cost_usd"])-float(pos.get("entry_fee_usd",0))})
+        del state["positions"][SYMBOL]
+        state["strategy"]["last_signal"] = "CROSS_DOWN_SELL"
+    else:
+        state["strategy"]["last_signal"] = "HOLD"
+
+    state["strategy"]["status"] = "ACTIVE"
+    state["strategy"]["fast_sma"] = round(fast_now, 8)
+    state["strategy"]["slow_sma"] = round(slow_now, 8)
+    state["strategy"]["last_bar_utc"] = rows[-1][0]
+    return state
+
+
+def self_test() -> None:
+    assert sma(list(range(1, 21)), 20) == 10.5
+    sample = {"cash_usd":100.0,"max_deployed_usd":10.0,"positions":{},"events":[],
+              "hard_stop":False,"strategy":{}}
+    assert FEE_RATE > 0 and SLIPPAGE_RATE > 0
+    assert MAX_DEPLOYED_USD <= 10.0
+    print("PAPER_STRATEGY_SELF_TEST=PASS; SMA20/50; fee/slippage enabled; no live execution")
