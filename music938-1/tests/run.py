@@ -1156,6 +1156,59 @@ def test_release_day_counter_survives_the_tick() -> None:
           "!music938-1/work/release-daily.json" in gi)
 
 
+def test_promo_refresh_skips_without_a_site_token() -> None:
+    """The release token cannot write the site repo, so do not try.
+
+    `site-aeris-music` is a different repository from this one, so the release
+    job's own token is refused there with `Resource not accessible by
+    integration`. Every green tick still printed that 403, which reads like a
+    broken rail. The refresh now runs only when a token that can write the site
+    exists — `AX_SITE_GH_TOKEN`, or AR's identity token on disk — and otherwise
+    says why in one line.
+    """
+    section("the promo refresh needs a site token")
+    import tempfile
+    import daily_release
+
+    marker = Path(tempfile.mkdtemp(prefix="promo-"))
+    probe = marker / "ran.txt"
+    with tempfile.TemporaryDirectory(prefix="promo-root-") as td:
+        ops = Path(td) / "ops"
+        ops.mkdir()
+        # A stand-in for ar_promo_site.py: records that it ran and with which token.
+        (ops / "ar_promo_site.py").write_text(
+            "import os,pathlib\n"
+            f"pathlib.Path({str(probe)!r}).write_text("
+            "os.environ.get('AX_SITE_GH_TOKEN') or 'none')\n")
+
+        old = {k: os.environ.get(k) for k in ("AX_SITE_GH_TOKEN", "AR_GH_TOKEN_FILE")}
+        try:
+            os.environ.pop("AX_SITE_GH_TOKEN", None)
+            os.environ["AR_GH_TOKEN_FILE"] = str(marker / "absent-token")
+            import io
+            from contextlib import redirect_stdout
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                daily_release.refresh_site(Path(td), "job-token")
+            check("no site token means the push is not attempted",
+                  not probe.exists())
+            check("the skip explains itself",
+                  "AX_SITE_GH_TOKEN" in buf.getvalue()
+                  and "skipped" in buf.getvalue(), buf.getvalue()[-120:])
+
+            os.environ["AX_SITE_GH_TOKEN"] = "site-token"
+            with redirect_stdout(io.StringIO()):
+                daily_release.refresh_site(Path(td), "job-token")
+            check("a site token runs the refresh and wins over the job token",
+                  probe.exists() and probe.read_text() == "site-token")
+        finally:
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+
 def test_the_mv_rail_leaves_publishing_to_the_release_rail() -> None:
     """One publisher per channel: the MV rail renders, the release rail ships.
 
@@ -13724,6 +13777,7 @@ def main() -> int:
     test_daily_release_saves_ledger_on_early_stop()
     test_daily_release_counts_the_rows_it_added()
     test_release_day_counter_survives_the_tick()
+    test_promo_refresh_skips_without_a_site_token()
     test_the_mv_rail_leaves_publishing_to_the_release_rail()
     test_no_mv_is_rendered_for_a_song_the_channel_has()
     test_short_full_promise_is_conditional()

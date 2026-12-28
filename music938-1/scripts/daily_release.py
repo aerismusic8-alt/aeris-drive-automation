@@ -256,11 +256,27 @@ def refresh_site(root: Path, tok: str) -> None:
 
     Best effort: the release already shipped, and a stale landing page is a much
     smaller problem than a failed batch, so a failure here is only reported.
+
+    The page lives in `site-aeris-music`, a *different* repository, so the
+    release job's own token is refused there with `Resource not accessible by
+    integration`. Attempting that push on every tick only adds a scary 403 to a
+    green run, so it is skipped unless a token that can write the site exists:
+    `AX_SITE_GH_TOKEN` in the environment, or AR's identity token on disk (the
+    path a pod run uses).
     """
     script = root / "ops" / "ar_promo_site.py"
     if not script.exists():
         return
+    site_tok = os.environ.get("AX_SITE_GH_TOKEN")
+    token_file = Path(os.environ.get(
+        "AR_GH_TOKEN_FILE", "/workspace/ax-tools/ar-identity/gh-token"))
+    if not site_tok and not token_file.exists():
+        print("promo site refresh skipped: no AX_SITE_GH_TOKEN and no "
+              f"{token_file} — the release token cannot write site-aeris-music")
+        return
     env = dict(os.environ, AX_GH_TOKEN=tok)
+    if site_tok:
+        env["AX_SITE_GH_TOKEN"] = site_tok
     try:
         rc = subprocess.call([sys.executable, str(script)], env=env, cwd=str(root), timeout=180)
         print(f"promo site refresh rc={rc}")

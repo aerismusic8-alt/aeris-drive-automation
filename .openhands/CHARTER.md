@@ -230,13 +230,20 @@ lever the competitor scan measured (actives ship 3.89/week; ours was 1.01).
 Ordered. Update it each session; it is the answer to "what next". Scope is the
 four jobs above — nothing else appears here.
 
-**State 2026-11-25 (measured, not remembered).** Publish hold lifted; compass
-72/72; catalogue 34 masters. The three rails that were red on 11-24 are fixed and
-the clip lane is green on a live dispatch (`45529926396`). The daily experiment
-loop had been answering `exhausted` for `retention` because the hypothesis library
-had no entry for it — now it does (see item 6). Next: the 05:40 UTC MV tick and the
-03:25 UTC bank-publish tick are the first unattended proof of the MV-rebase and
-bank-pattern fixes.
+**State 2026-12-28 04:35Z (measured, not remembered).** Publish hold lifted;
+compass 77/77; catalogue 77 masters (64 on-direction, 17 off-direction that must
+never publish). The planner returns 6 items for ch3 (short 90, songs 94/95/88/89),
+so the catalogue is **not** dry; `work/release-daily.json` still reads 2026-12-27
+2/2, so today owes a fresh batch. Both reds in the last 24 h are already recovered
+by green successors, not open defects: Daily Release 15:15Z exited 5 with 0
+uploads at a 1/2 counter (one song owed — documented), successor 23:40Z success;
+MV 22:48Z died on `95-ploi-hai-chai-dai-rong is not a song`, i.e. the dispatch ran
+before the lyric was on the remote tree, and successor 23:39Z rendered and put 2
+videos on media-938. `ops/mv_dispatch.py` now refuses that ordering. Login vault
+holds 170 cookies from 12-27T07:05Z for `aerismusic8@gmail.com` (revivable with
+`session_guard.py`; never a K-only blocker). Memory index was over its 6 KB cap
+and is folded back to 5,549 B (d44bf7f). Next unattended proofs: the 20:05Z
+release tick and the MV tick — each needs its lyric pushed to `origin/main` first.
 
 **Tracking (2026-11-09).** The canonical registry
 (`AKATH_CORE/CANONICAL_TASK_REGISTRY.json`) had drifted to 2026-09-19 and did not
