@@ -964,5 +964,32 @@
       "ok": false,
       "skipped": "tiktok cannot post (unaudited app or browser route)"
     }
+  },
+  "bank-song-72-luk-khuen-ma-fai-yang-mai-dap-bangkok-night.mp4": {
+    "youtube": {
+      "ok": false,
+      "skipped": "72-luk-khuen-ma-fai-yang-mai-dap#h1 is already on youtube, facebook (bank-song-72-luk-khuen-ma-fai-yang-mai-dap-factory-night.mp4 on youtube); a second upload of the same chorus is a repeat"
+    },
+    "facebook": {
+      "ok": false,
+      "skipped": "72-luk-khuen-ma-fai-yang-mai-dap#h1 is already on youtube, facebook (bank-song-72-luk-khuen-ma-fai-yang-mai-dap-factory-night.mp4 on youtube); a second upload of the same chorus is a repeat"
+    }
+  },
+  "bank-song-96-khop-khun-thi-yang-yu-bangkok-night.mp4": {
+    "youtube": {
+      "ok": true,
+      "id": "tHeWuVZEDUk",
+      "detail": [
+        "https://youtu.be/tHeWuVZEDUk"
+      ]
+    },
+    "facebook": {
+      "ok": true,
+      "id": "1819183092526164"
+    },
+    "tiktok": {
+      "ok": false,
+      "skipped": "tiktok cannot post (unaudited app or browser route)"
+    }
   }
 }
