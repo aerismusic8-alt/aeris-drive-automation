@@ -139,7 +139,7 @@ def run():
     s["deployed_principal_usd"]=round(sum(p["cost_usd"] for p in s["positions"].values()),8)
     s["hard_stop"]=s["loss_budget_used_usd"]>=s["max_loss_usd"]
     save(s)
-    update_registry(s, "RUNNING", "Snapshot collected and state marked; paper fills disabled")
+    update_registry(s, "RUNNING", f"Snapshot collected; strategy={s.get('strategy', {}).get('status', 'UNKNOWN')}; simulated_events={len(s.get('events', []))}")
     lines=["# AX Binance TH — Read-only / Paper", "",
       "**PAPER ONLY. No API key used. No private account endpoint. No live orders.**","",
       f"- Timestamp UTC: {s['last_updated']}",
@@ -158,7 +158,7 @@ def run():
     for sym,x in prices.items(): lines.append(f"- {sym}: {x['price']}")
     lines += ["","Strategy uses BTCUSDT 20/50 simple-moving-average crossovers, 0.10% fee per side and 0.10% slippage per side. It remains in warm-up until 51 distinct observations exist. USDT is treated as approximately USD for paper accounting; this is an explicit approximation. No live order endpoint exists in this code."]
     REPORT.write_text("\n".join(lines)+"\n",encoding="utf-8")
-    update_registry(s, "PASS", "Public snapshot and state/report write-back completed; no paper fills")
+    update_registry(s, "PASS", f"Public snapshot and state/report write-back completed; strategy={s.get('strategy', {}).get('status', 'UNKNOWN')}; simulated_events={len(s.get('events', []))}")
     print(json.dumps({"status":"PASS","mode":"PAPER_ONLY","symbols":{k:v["price"] for k,v in prices.items()},
       "snapshot_sha256":ev["sha256"],"nav_usd":s["nav_usd"],"report":str(REPORT)},ensure_ascii=False))
 
