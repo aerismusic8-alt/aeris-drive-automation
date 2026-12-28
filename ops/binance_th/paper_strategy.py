@@ -139,8 +139,8 @@ def self_test() -> None:
         path = Path(td) / "evidence.jsonl"
         # 50 flat bars followed by a higher close creates a deterministic bullish cross.
         bars = [100.0] * 50 + [101.0]
-        path.write_text("\\n".join(json.dumps({"timestamp_utc":f"2026-01-{i+1:02d}T00:00:00Z",
-            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(bars)) + "\\n", encoding="utf-8")
+        path.write_text("\n".join(json.dumps({"timestamp_utc":f"2026-01-{i+1:02d}T00:00:00Z",
+            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(bars)) + "\n", encoding="utf-8")
         state = {"initial_capital_usd":100.0,"cash_usd":100.0,"max_deployed_usd":10.0,
                  "max_loss_usd":10.0,"positions":{},"events":[],"hard_stop":False,"strategy":{}}
         apply_strategy(state, path, {SYMBOL:101.0})
@@ -150,8 +150,8 @@ def self_test() -> None:
         assert buy["fill_price"] > buy["reference_price"]
         # A bearish cross with a held position must close it and charge the exit fee.
         bars = [100.0] * 50 + [99.0]
-        path.write_text("\\n".join(json.dumps({"timestamp_utc":f"2026-02-{i+1:02d}T00:00:00Z",
-            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(bars)) + "\\n", encoding="utf-8")
+        path.write_text("\n".join(json.dumps({"timestamp_utc":f"2026-02-{i+1:02d}T00:00:00Z",
+            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(bars)) + "\n", encoding="utf-8")
         state["strategy"] = {}
         apply_strategy(state, path, {SYMBOL:99.0})
         assert not state["positions"] and state["events"][-1]["type"] == "PAPER_SELL"
