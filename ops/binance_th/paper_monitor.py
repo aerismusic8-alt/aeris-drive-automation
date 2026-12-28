@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state.json"
 REPORT = ROOT / "report.md"
 EVIDENCE = ROOT / "evidence.jsonl"
+REGISTRY = ROOT / "task_registry.json"
 START_USD = 100.0
 MAX_DEPLOYED_USD = 10.0
 MAX_LOSS_USD = 10.0
@@ -89,8 +90,35 @@ def snapshot():
     record(ev)
     return chosen, ev
 
+def update_registry(s, status, detail):
+    registry = {
+        "schema_version": 1,
+        "objective": "AX Investment Manager — Binance TH",
+        "mode": "PAPER_ONLY",
+        "capital_usd": START_USD,
+        "max_deployed_usd": MAX_DEPLOYED_USD,
+        "max_loss_usd": MAX_LOSS_USD,
+        "current_task": "PAPER_MARKET_MONITOR",
+        "status": status,
+        "last_execution_utc": utcnow(),
+        "last_snapshot_sha256": s.get("last_snapshot", {}).get("sha256"),
+        "last_nav_usd": s.get("nav_usd", START_USD),
+        "last_pnl_usd": s.get("net_pnl_usd", 0.0),
+        "completed_tasks": ["PUBLIC_MARKET_DATA_COLLECTION", "STATE_WRITE_BACK"],
+        "next_task": "VERIFY_SCHEDULE_AND_STATE_PERSISTENCE",
+        "strategy_status": "NOT_IMPLEMENTED",
+        "last_detail": detail
+    }
+    tmp = REGISTRY.with_suffix(".tmp")
+    tmp.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    tmp.replace(REGISTRY)
+
 def run():
     s=load()
+    if s.get("mode") != "PAPER_ONLY" or s.get("initial_capital_usd") != START_USD:
+        raise RuntimeError("Canonical state safety invariant failed")
+    if s.get("max_loss_usd") != MAX_LOSS_USD or s.get("max_deployed_usd") != MAX_DEPLOYED_USD:
+        raise RuntimeError("Risk limits differ from canonical configuration")
     prices, ev=snapshot()
     s["last_snapshot"]={"timestamp_utc":ev["timestamp_utc"],"source":ev["source"],
                         "sha256":ev["sha256"],"prices":{k:v["price"] for k,v in prices.items()}}
@@ -109,6 +137,7 @@ def run():
     s["deployed_principal_usd"]=round(sum(p["cost_usd"] for p in s["positions"].values()),8)
     s["hard_stop"]=s["loss_budget_used_usd"]>=s["max_loss_usd"]
     save(s)
+    update_registry(s, "RUNNING", "Snapshot collected and state marked; paper fills disabled")
     lines=["# AX Binance TH — Read-only / Paper", "",
       "**PAPER ONLY. No API key used. No private account endpoint. No live orders.**","",
       f"- Timestamp UTC: {s['last_updated']}",
@@ -124,6 +153,7 @@ def run():
     for sym,x in prices.items(): lines.append(f"- {sym}: {x['price']}")
     lines += ["","No simulated fills are generated in this data-connection phase. All returned symbols are recorded as public market data; quote currencies are not converted to USD and no USD-denominated P/L is inferred."]
     REPORT.write_text("\n".join(lines)+"\n",encoding="utf-8")
+    update_registry(s, "PASS", "Public snapshot and state/report write-back completed; no paper fills")
     print(json.dumps({"status":"PASS","mode":"PAPER_ONLY","symbols":{k:v["price"] for k,v in prices.items()},
       "snapshot_sha256":ev["sha256"],"nav_usd":s["nav_usd"],"report":str(REPORT)},ensure_ascii=False))
 
@@ -131,6 +161,7 @@ def self_test():
     assert START_USD==100.0 and MAX_DEPLOYED_USD==10.0 and MAX_LOSS_USD==10.0
     assert not any(k in globals() for k in ("place_order","withdraw","transfer"))
     assert BASE=="https://api.binance.th"
+    assert MAX_DEPLOYED_USD <= START_USD and MAX_LOSS_USD <= START_USD
     sample={"code":0,"msg":"success","timestamp":1,"data":[{"symbol":"BTC_THB","price":"100"}]}
     assert unwrap(sample)[0]["symbol"]=="BTC_THB"
     print("SELF_TEST=PASS; PAPER_ONLY; no trading functions")
