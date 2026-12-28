@@ -14,29 +14,8 @@ EVIDENCE = ROOT / "evidence.jsonl"
 START_USD = 100.0
 MAX_DEPLOYED_USD = 10.0
 MAX_LOSS_USD = 10.0
-SYMBOLS = ["BTC_THB", "ETH_THB", "USDT_THB"]
-
-def utcnow():
-    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-
-def get(path, params=None):
-    url = BASE + path
-    if params:
-        url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"Accept":"application/json","User-Agent":"AX-BinanceTH-Paper/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        raw = resp.read()
-        payload = json.loads(raw)
-        return url, payload, hashlib.sha256(raw).hexdigest(), dict(resp.headers)
-
-def unwrap(payload):
-    # Binance TH docs describe code=0 success envelope; some endpoints/examples
-    # also show direct objects/arrays. Accept either, fail closed on API errors.
-    if isinstance(payload, dict) and "code" in payload:
-        if payload.get("code") != 0:
-            raise RuntimeError(f"Binance TH API error: {payload.get('code')} {payload.get('msg')}")
-        return payload.get("data")
-    return payload
+# Discover symbols from Binance TH's own public response. Do not assume
+# Binance Global naming or any quote-currency availability.
 
 def record(ev):
     with EVIDENCE.open("a", encoding="utf-8") as f:
@@ -64,16 +43,23 @@ def snapshot():
         data = [data]
     if not isinstance(data, list) or not data:
         raise RuntimeError("Unexpected ticker payload shape")
-    by_symbol = {str(x.get("symbol","")).upper():x for x in data if isinstance(x,dict)}
     chosen = {}
-    for sym in SYMBOLS:
-        item = by_symbol.get(sym)
-        if item and item.get("price") is not None:
-            price = float(item["price"])
-            if price <= 0: raise RuntimeError(f"Invalid price for {sym}")
-            chosen[sym] = {"price":price,"raw":item}
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        sym = str(item.get("symbol", "")).upper()
+        raw_price = item.get("price")
+        if not sym or raw_price is None:
+            continue
+        try:
+            price = float(raw_price)
+        except (TypeError, ValueError):
+            continue
+        if price <= 0:
+            continue
+        chosen[sym] = {"price": price, "raw": item}
     if not chosen:
-        raise RuntimeError("No configured Binance TH symbols returned; do not assume global Binance symbol names.")
+        raise RuntimeError("Binance TH returned no valid symbol/price rows.")
     ev = {"timestamp_utc":utcnow(),"type":"PUBLIC_TICKER_SNAPSHOT","source":url,
           "sha256":digest,"symbols":chosen,"used_weight":{k:v for k,v in headers.items() if "USED-WEIGHT" in k.upper()}}
     record(ev)
@@ -112,7 +98,7 @@ def run():
       f"- Hard stop: {s['hard_stop']}","",
       "## Public market snapshot"]
     for sym,x in prices.items(): lines.append(f"- {sym}: {x['price']}")
-    lines += ["","No simulated fills are generated in this data-connection phase. Pair availability is discovered from Binance TH's own response, not inferred from Binance Global."]
+    lines += ["","No simulated fills are generated in this data-connection phase. All returned symbols are recorded as public market data; quote currencies are not converted to USD and no USD-denominated P/L is inferred."]
     REPORT.write_text("\n".join(lines)+"\n",encoding="utf-8")
     print(json.dumps({"status":"PASS","mode":"PAPER_ONLY","symbols":{k:v["price"] for k,v in prices.items()},
       "snapshot_sha256":ev["sha256"],"nav_usd":s["nav_usd"],"report":str(REPORT)},ensure_ascii=False))
