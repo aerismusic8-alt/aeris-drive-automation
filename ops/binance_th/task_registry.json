@@ -7,8 +7,8 @@
   "max_loss_usd": 10.0,
   "current_task": "PAPER_MARKET_MONITOR",
   "status": "PASS",
-  "last_execution_utc": "2026-12-28T19:12:09+00:00",
-  "last_snapshot_sha256": "e2152755463182684a82ec4430604cb075c3382597d474f05691bfb384f54acc",
+  "last_execution_utc": "2026-12-28T19:12:42+00:00",
+  "last_snapshot_sha256": "015e6b7af9045d77b05c9be47c0574a174d9e419e69297a78e0618b24351ecca",
   "last_nav_usd": 100.0,
   "last_pnl_usd": 0.0,
   "completed_tasks": [
@@ -17,5 +17,5 @@
   ],
   "next_task": "COLLECT_51_BARS_AND_VALIDATE_PAPER_SIGNALS",
   "strategy_status": "WARMUP",
-  "last_detail": "Public snapshot and state/report write-back completed; no paper fills"
+  "last_detail": "Public snapshot and state/report write-back completed; strategy=WARMUP; simulated_events=0"
 }
