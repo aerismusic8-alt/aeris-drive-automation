@@ -1,0 +1,31 @@
+name: AX Webull TH Adapter Safety Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/webull_th/**'
+      - '.github/workflows/ax-webull-th-paper.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ops/webull_th/**'
+      - '.github/workflows/ax-webull-th-paper.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  safety:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile adapter
+        run: python3 -m py_compile ops/webull_th/market_monitor.py
+      - name: Offline adapter safety tests
+        run: python3 ops/webull_th/market_monitor.py --self-test
