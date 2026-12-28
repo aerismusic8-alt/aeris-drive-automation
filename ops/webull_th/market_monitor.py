@@ -77,10 +77,16 @@ def load_client():
     try:
         from webull.core.client import ApiClient
         from webull.data.data_client import DataClient
+        from webull.core.common.api_type import QUOTES
     except ImportError as exc:
         raise RuntimeError(f"Install webull-openapi-python-sdk=={SDK_VERSION}: {exc}") from exc
 
     client = ApiClient(app_key, app_secret, REGION)
+    if environment == "uat":
+        # Webull TH UAT uses the documented regional API and quotes host.
+        uat_host = "th-api.uat.webullbroker.com"
+        client.add_endpoint(REGION, uat_host)
+        client.add_endpoint(REGION, uat_host, QUOTES)
     token_dir = os.environ.get("WEBULL_TOKEN_DIR", "").strip()
     if token_dir:
         client.set_token_dir(token_dir)
