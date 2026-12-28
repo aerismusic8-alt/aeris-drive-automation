@@ -678,6 +678,10 @@
     "facebook-page:short-karaoke-08-klap-ban-rao": {
       "at": "2026-12-27T21:11:45Z",
       "reason": "clip below the standard: no wasted black bars (tallest black band 6.8% of height (max 6%))"
+    },
+    "facebook-page:short-karaoke-11-sanya-chak-chai": {
+      "at": "2026-12-28T01:48:56Z",
+      "reason": "clip below the standard: no wasted black bars (tallest black band 6.4% of height (max 6%))"
     }
   }
 }
