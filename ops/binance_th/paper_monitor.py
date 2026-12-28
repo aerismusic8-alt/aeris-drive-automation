@@ -18,6 +18,20 @@ MAX_LOSS_USD = 10.0
 # Binance Global naming or any quote-currency availability.
 
 
+
+def utcnow():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+def get(path, params=None):
+    url = BASE + path
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"Accept":"application/json","User-Agent":"AX-BinanceTH-Paper/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        raw = resp.read()
+        payload = json.loads(raw)
+        return url, payload, hashlib.sha256(raw).hexdigest(), dict(resp.headers)
+
 def unwrap(payload):
     # Binance TH docs describe code=0 success envelope; some endpoints/examples
     # also show direct objects/arrays. Accept either, fail closed on API errors.
