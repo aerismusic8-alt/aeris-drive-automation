@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/ax-binance-th-paper.yml'
       - 'ops/binance_th/paper_monitor.py'
+      - 'ops/binance_th/paper_strategy.py'
       - 'ops/binance_th/task_registry.json'
   pull_request:
     branches: [main]
