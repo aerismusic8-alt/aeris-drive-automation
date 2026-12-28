@@ -5600,7 +5600,173 @@
      "sha1": "c002a7dea3db578e3b01035b6ab272632b94b6fd"
     }
    ]
+  },
+  "mv-96-khop-khun-thi-yang-yu": {
+   "built": "2026-12-28T15:20:20Z",
+   "count": 32,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/city/s032.jpg",
+     "sha1": "3bae21edf168b73e8b733900aabead8b72948519"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/city/s033.jpg",
+     "sha1": "dede8dc0a3d1ee7e616c057495e20d542d4f74e2"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/city/s034.jpg",
+     "sha1": "929177313eaa3d90752e74bae50b12e59390fa5f"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/city/s035.jpg",
+     "sha1": "92730b4367a96ae1f2ece11dbb6b76ec7dec38e4"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/city/s036.jpg",
+     "sha1": "c522a8d5a2aa7bdb786bc6dd30536a2fe70977c5"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/city/s041.jpg",
+     "sha1": "73921806280d266aff5aa14afbe73105ee1c8be7"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/city/s042.jpg",
+     "sha1": "8360d1ff737dec2f2d26a5cb0fba6559e9a37799"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/city/s043.jpg",
+     "sha1": "c7b98f2588a359cc690ce7b7ec2f9715c2e01af4"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/city/s044.jpg",
+     "sha1": "7164336cf55dfc8ed0087ff981bbb9ca0e1f4854"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/city/s045.jpg",
+     "sha1": "55a8248b0ed3e033dc2e1f67a82a5c4bca0fc5aa"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/city/s046.jpg",
+     "sha1": "4a88533c4bb8a0862f70277b30edcd9bee1d5e85"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/pictures/city/s047.jpg",
+     "sha1": "e0c9a69a99ab9314995d316ea50fe9a555f9236e"
+    },
+    {
+     "shot": 12,
+     "key": "music938-1/library/pictures/city/s048.jpg",
+     "sha1": "60f1819373202f581aa12dff85758c092222cce9"
+    },
+    {
+     "shot": 13,
+     "key": "music938-1/library/pictures/city/s049.jpg",
+     "sha1": "3825fc4934a67c9a1259e2db4e80286014c88eb9"
+    },
+    {
+     "shot": 14,
+     "key": "music938-1/library/pictures/city/s050.jpg",
+     "sha1": "8c452100e40320b12d4e24f0f5932c3c42f6cfb9"
+    },
+    {
+     "shot": 15,
+     "key": "music938-1/library/pictures/city/s021.jpg",
+     "sha1": "54409a9d48d9b44a798fd4beefc2f18fbaa7bb94"
+    },
+    {
+     "shot": 16,
+     "key": "music938-1/library/pictures/city/s024.jpg",
+     "sha1": "d270f32b77886f2dd1efa2d649b61e7cc60c35be"
+    },
+    {
+     "shot": 17,
+     "key": "music938-1/library/pictures/city/s025.jpg",
+     "sha1": "248198464ca2a130873408ecaf05c3c60831df32"
+    },
+    {
+     "shot": 18,
+     "key": "music938-1/library/pictures/city/s026.jpg",
+     "sha1": "88d12bdf77286f98f5d7c04e17fd256b257d95dc"
+    },
+    {
+     "shot": 19,
+     "key": "music938-1/library/pictures/city/s027.jpg",
+     "sha1": "cf1f81779528951e8d6669e36b815a22427da143"
+    },
+    {
+     "shot": 20,
+     "key": "music938-1/library/pictures/city/s028.jpg",
+     "sha1": "191c8e0fdce848e7d898251f9234ca25e129709d"
+    },
+    {
+     "shot": 21,
+     "key": "music938-1/library/pictures/city/s029.jpg",
+     "sha1": "3e8bea1cdc975c3bcf611e04325b4cca0426b8ba"
+    },
+    {
+     "shot": 22,
+     "key": "music938-1/library/pictures/city/s030.jpg",
+     "sha1": "838100f40ce5eddbf081d0532b08676ba404e3f6"
+    },
+    {
+     "shot": 23,
+     "key": "music938-1/library/pictures/city/s031.jpg",
+     "sha1": "6c95d34e55ca8e373d9e973c5e7f58618a46113e"
+    },
+    {
+     "shot": 24,
+     "key": "music938-1/library/pictures/city/s012.jpg",
+     "sha1": "9c114826d79a4662b66155b102a63695e201b5de"
+    },
+    {
+     "shot": 25,
+     "key": "music938-1/library/pictures/city/s015.jpg",
+     "sha1": "74e9bfaab23a4ee0eb7ab5a1bf1a68aaa69acc70"
+    },
+    {
+     "shot": 26,
+     "key": "music938-1/library/pictures/city/s022.jpg",
+     "sha1": "d5395dd85e0baaeef1edd03f681b9e5d8970f713"
+    },
+    {
+     "shot": 27,
+     "key": "music938-1/library/pictures/city/s023.jpg",
+     "sha1": "c5e84a62732cde11ecf894e064bbe77a8adc2a28"
+    },
+    {
+     "shot": 28,
+     "key": "music938-1/library/pictures/city/s000.jpg",
+     "sha1": "5de5855e1ceaa389d18c61ce844c867ba7cb5271"
+    },
+    {
+     "shot": 29,
+     "key": "music938-1/library/pictures/city/s002.jpg",
+     "sha1": "953067aedc18b6bb01b4079a20a3a86e52e1b817"
+    },
+    {
+     "shot": 30,
+     "key": "music938-1/library/pictures/city/s005.jpg",
+     "sha1": "997f4fd33165eb508bd221a05e6a1fa52ba2fa0b"
+    },
+    {
+     "shot": 31,
+     "key": "music938-1/library/pictures/city/s007.jpg",
+     "sha1": "8d7bb0a9a2a14d834df24d4ef87297fbac168aca"
+    }
+   ]
   }
  },
- "updated": "2026-12-28T00:32:09Z"
+ "updated": "2026-12-28T15:20:20Z"
 }
