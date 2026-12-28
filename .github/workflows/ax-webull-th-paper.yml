@@ -27,5 +27,9 @@ jobs:
           python-version: '3.12'
       - name: Compile adapter
         run: python3 -m py_compile ops/webull_th/market_monitor.py
+      - name: Install official Webull SDK
+        run: python3 -m pip install webull-openapi-python-sdk==3.0.4
+      - name: SDK import contract
+        run: python3 -c 'from webull.core.client import ApiClient; from webull.core.common.api_type import QUOTES; from webull.data.data_client import DataClient; assert QUOTES == "quotes-api"; print("WEBULL_SDK_IMPORT=PASS")'
       - name: Offline adapter safety tests
         run: python3 ops/webull_th/market_monitor.py --self-test
