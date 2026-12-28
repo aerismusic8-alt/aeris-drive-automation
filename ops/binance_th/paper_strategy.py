@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Long-only, deterministic paper strategy. Never connects to trading endpoints."""
 from __future__ import annotations
-import json
+import json, tempfile
 from pathlib import Path
 
 SYMBOL = "BTCUSDT"
@@ -69,8 +69,28 @@ def apply_strategy(state: dict, evidence_path: Path, current_prices: dict) -> di
     price = float(current_prices[SYMBOL]) * USDT_USD_ASSUMPTION
     events = state.setdefault("events", [])
 
-    if state.get("hard_stop"):
+    # Estimate liquidation NAV before any new action, including exit fee/slippage.
+    position_value = 0.0
+    if pos is not None:
+        position_value = float(pos["quantity"]) * price * (1 - SLIPPAGE_RATE) * (1 - FEE_RATE)
+    liquidation_nav = float(state["cash_usd"]) + position_value
+    loss_used = max(0.0, float(state.get("initial_capital_usd", 100.0)) - liquidation_nav)
+    if state.get("hard_stop") or loss_used >= float(state.get("max_loss_usd", 10.0)):
+        # Paper-only liquidation at the current snapshot; gaps can still exceed the
+        # threshold between observations, so this is a monitoring stop, not a guarantee.
+        if pos is not None:
+            fill = price * (1 - SLIPPAGE_RATE)
+            gross = float(pos["quantity"]) * fill
+            fee = gross * FEE_RATE
+            proceeds = gross - fee
+            state["cash_usd"] = round(float(state["cash_usd"]) + proceeds, 8)
+            events.append({"type":"PAPER_RISK_STOP_EXIT","symbol":SYMBOL,"time_utc":rows[-1][0],
+                           "reference_price":price,"fill_price":fill,"gross_proceeds_usd":gross,
+                           "fee_usd":fee,"realized_pnl_usd":proceeds-float(pos["cost_usd"])-float(pos.get("entry_fee_usd",0))})
+            del state["positions"][SYMBOL]
+        state["hard_stop"] = True
         state["strategy"]["status"] = "HARD_STOP"
+        state["strategy"]["last_signal"] = "MAX_LOSS_STOP"
         return state
 
     if pos is None and cross_up:
@@ -113,8 +133,34 @@ def apply_strategy(state: dict, evidence_path: Path, current_prices: dict) -> di
 
 def self_test() -> None:
     assert sma(list(range(1, 21)), 20) == 10.5
-    sample = {"cash_usd":100.0,"max_deployed_usd":10.0,"positions":{},"events":[],
-              "hard_stop":False,"strategy":{}}
-    assert FEE_RATE > 0 and SLIPPAGE_RATE > 0
+    assert FEE_RATE == 0.001 and SLIPPAGE_RATE == 0.001
     assert MAX_DEPLOYED_USD <= 10.0
-    print("PAPER_STRATEGY_SELF_TEST=PASS; SMA20/50; fee/slippage enabled; no live execution")
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "evidence.jsonl"
+        # 50 flat bars followed by a higher close creates a deterministic bullish cross.
+        bars = [100.0] * 50 + [101.0]
+        path.write_text("\\n".join(json.dumps({"timestamp_utc":f"2026-01-{i+1:02d}T00:00:00Z",
+            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(bars)) + "\\n", encoding="utf-8")
+        state = {"initial_capital_usd":100.0,"cash_usd":100.0,"max_deployed_usd":10.0,
+                 "max_loss_usd":10.0,"positions":{},"events":[],"hard_stop":False,"strategy":{}}
+        apply_strategy(state, path, {SYMBOL:101.0})
+        assert len(state["positions"]) == 1 and state["events"][-1]["type"] == "PAPER_BUY"
+        buy = state["events"][-1]
+        assert abs(buy["fee_usd"] - 0.01) < 1e-8
+        assert buy["fill_price"] > buy["reference_price"]
+        # A bearish cross with a held position must close it and charge the exit fee.
+        bars = [100.0] * 50 + [99.0]
+        path.write_text("\\n".join(json.dumps({"timestamp_utc":f"2026-02-{i+1:02d}T00:00:00Z",
+            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(bars)) + "\\n", encoding="utf-8")
+        state["strategy"] = {}
+        apply_strategy(state, path, {SYMBOL:99.0})
+        assert not state["positions"] and state["events"][-1]["type"] == "PAPER_SELL"
+        sell = state["events"][-1]
+        assert sell["fee_usd"] > 0 and sell["fill_price"] < sell["reference_price"]
+        # A pre-triggered loss stop must block any new position.
+        state["hard_stop"] = True
+        state["positions"] = {}
+        state["strategy"] = {}
+        apply_strategy(state, path, {SYMBOL:99.0})
+        assert not state["positions"] and state["strategy"]["status"] == "HARD_STOP"
+    print("PAPER_STRATEGY_SELF_TEST=PASS; BUY/SELL/fees/slippage/hard-stop; PAPER_ONLY")
