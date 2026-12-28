@@ -1509,6 +1509,26 @@
    "public": true,
    "thumb_ok": null,
    "playlist_ok": true
+  },
+  {
+   "slug": "94-chai-bok-hai-pai-to",
+   "kind": "song",
+   "variant": "",
+   "video_id": "9JR1Ni9Mcqk",
+   "at": "2026-12-28T18:58:49+00:00",
+   "public": true,
+   "thumb_ok": null,
+   "playlist_ok": true
+  },
+  {
+   "slug": "95-ploi-hai-chai-dai-rong",
+   "kind": "song",
+   "variant": "",
+   "video_id": "FB6LXZ-0Lhk",
+   "at": "2026-12-28T19:04:02+00:00",
+   "public": true,
+   "thumb_ok": null,
+   "playlist_ok": true
   }
  ],
  "playlists": {
