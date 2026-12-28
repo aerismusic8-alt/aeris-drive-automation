@@ -5,6 +5,7 @@ No API keys, no private endpoints, no live order capability.
 from __future__ import annotations
 import argparse, datetime as dt, hashlib, json, os, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
+from paper_strategy import apply_strategy, self_test as strategy_self_test
 
 BASE = "https://api.binance.th"
 ROOT = Path(__file__).resolve().parent
@@ -105,8 +106,8 @@ def update_registry(s, status, detail):
         "last_nav_usd": s.get("nav_usd", START_USD),
         "last_pnl_usd": s.get("net_pnl_usd", 0.0),
         "completed_tasks": ["PUBLIC_MARKET_DATA_COLLECTION", "STATE_WRITE_BACK"],
-        "next_task": "VERIFY_SCHEDULE_AND_STATE_PERSISTENCE",
-        "strategy_status": "NOT_IMPLEMENTED",
+        "next_task": "COLLECT_51_BARS_AND_VALIDATE_PAPER_SIGNALS",
+        "strategy_status": s.get("strategy", {}).get("status", "WARMUP"),
         "last_detail": detail
     }
     tmp = REGISTRY.with_suffix(".tmp")
@@ -123,8 +124,8 @@ def run():
     s["last_snapshot"]={"timestamp_utc":ev["timestamp_utc"],"source":ev["source"],
                         "sha256":ev["sha256"],"prices":{k:v["price"] for k,v in prices.items()}}
     s["last_updated"]=utcnow()
+    s = apply_strategy(s, EVIDENCE, {k:v["price"] for k,v in prices.items()})
     nav=s["cash_usd"]
-    # No positions are opened automatically in this first adapter release.
     for sym,pos in s["positions"].items():
         if sym not in prices:
             raise RuntimeError(f"Missing mark for held paper position {sym}; NAV NOT VERIFIED")
@@ -149,9 +150,12 @@ def run():
       f"- Deployed principal: ${s['deployed_principal_usd']:.2f} / ${s['max_deployed_usd']:.2f}",
       f"- Loss budget used: ${s['loss_budget_used_usd']:.4f} / ${s['max_loss_usd']:.2f}",
       f"- Hard stop: {s['hard_stop']}","",
+      f"- Strategy: {s.get('strategy', {}).get('name', 'BTCUSDT SMA20/50 crossover')} ({s.get('strategy', {}).get('status', 'WARMUP')})",
+      f"- Strategy bars: {s.get('strategy', {}).get('bars_available', 0)} / {s.get('strategy', {}).get('bars_required', 51)}",
+      f"- Simulated events: {len(s.get('events', []))}",
       "## Public market snapshot"]
     for sym,x in prices.items(): lines.append(f"- {sym}: {x['price']}")
-    lines += ["","No simulated fills are generated in this data-connection phase. All returned symbols are recorded as public market data; quote currencies are not converted to USD and no USD-denominated P/L is inferred."]
+    lines += ["","Strategy uses BTCUSDT 20/50 simple-moving-average crossovers, 0.10% fee per side and 0.10% slippage per side. It remains in warm-up until 51 distinct observations exist. USDT is treated as approximately USD for paper accounting; this is an explicit approximation. No live order endpoint exists in this code."]
     REPORT.write_text("\n".join(lines)+"\n",encoding="utf-8")
     update_registry(s, "PASS", "Public snapshot and state/report write-back completed; no paper fills")
     print(json.dumps({"status":"PASS","mode":"PAPER_ONLY","symbols":{k:v["price"] for k,v in prices.items()},
@@ -162,6 +166,7 @@ def self_test():
     assert not any(k in globals() for k in ("place_order","withdraw","transfer"))
     assert BASE=="https://api.binance.th"
     assert MAX_DEPLOYED_USD <= START_USD and MAX_LOSS_USD <= START_USD
+    strategy_self_test()
     sample={"code":0,"msg":"success","timestamp":1,"data":[{"symbol":"BTC_THB","price":"100"}]}
     assert unwrap(sample)[0]["symbol"]=="BTC_THB"
     print("SELF_TEST=PASS; PAPER_ONLY; no trading functions")
