@@ -345,3 +345,6 @@
 {"at": "2026-12-28T07:39:26+00:00", "event": "ordered", "gap": "refused:facebook-page-short-karaoke-08-klap-ban-rao"}
 {"at": "2026-12-28T07:39:26+00:00", "event": "ordered", "gap": "refused:facebook-page-short-karaoke-08-klap-ban-rao"}
 {"at": "2026-12-28T07:40:00+00:00", "event": "started", "gap": "refused:facebook-page-short-karaoke-08-klap-ban-rao", "start_task": "a19665769b984da18859a44e13716a32", "conversation": "c0c2145855f44a70b1fae20c5581dafc"}
+{"at": "2026-12-28T17:37:02+00:00", "event": "ordered", "gap": "refused:facebook-page-short-karaoke-11-sanya-chak-chai"}
+{"at": "2026-12-28T17:37:02+00:00", "event": "ordered", "gap": "refused:facebook-page-short-karaoke-11-sanya-chak-chai"}
+{"at": "2026-12-28T17:40:32+00:00", "event": "started", "gap": "refused:facebook-page-short-karaoke-11-sanya-chak-chai", "start_task": "07bbf8c40143457fad75416a1b8bf2ca", "conversation": null}
