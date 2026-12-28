@@ -151,8 +151,8 @@ def self_test() -> None:
         # A mark-to-market loss at/over the $10 budget must force paper liquidation.
         loss_state = json.loads(json.dumps(state))
         loss_bars = [100.0] * 50 + [0.1]
-        path.write_text("\\n".join(json.dumps({"timestamp_utc":f"2026-03-{i+1:02d}T00:00:00Z",
-            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(loss_bars)) + "\\n", encoding="utf-8")
+        path.write_text("\n".join(json.dumps({"timestamp_utc":f"2026-03-{i+1:02d}T00:00:00Z",
+            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(loss_bars)) + "\n", encoding="utf-8")
         apply_strategy(loss_state, path, {SYMBOL:0.1})
         assert loss_state["hard_stop"] is True
         assert not loss_state["positions"]
