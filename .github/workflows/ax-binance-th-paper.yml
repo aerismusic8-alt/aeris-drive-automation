@@ -1,6 +1,8 @@
 name: AX Binance TH Read-only Paper Monitor
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '*/15 * * * *'
