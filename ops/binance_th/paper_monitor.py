@@ -110,7 +110,7 @@ def update_registry(s, status, detail):
         "last_detail": detail
     }
     tmp = REGISTRY.with_suffix(".tmp")
-    tmp.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    tmp.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(REGISTRY)
 
 def run():
