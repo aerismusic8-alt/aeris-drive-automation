@@ -43,5 +43,23 @@ jobs:
           git add ops/binance_th/state.json ops/binance_th/report.md ops/binance_th/evidence.jsonl ops/binance_th/task_registry.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "data(binance-th): public market snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase origin main
-          git push
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              git reset --hard origin/main
+              python3 ops/binance_th/paper_monitor.py
+              git add ops/binance_th/state.json ops/binance_th/report.md ops/binance_th/evidence.jsonl ops/binance_th/task_registry.json
+              git commit -m "data(binance-th): regenerated snapshot after rebase conflict"
+            fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git reset --hard origin/main
+            python3 ops/binance_th/paper_monitor.py
+            git add ops/binance_th/state.json ops/binance_th/report.md ops/binance_th/evidence.jsonl ops/binance_th/task_registry.json
+            git commit -m "data(binance-th): retry snapshot after push race"
+            sleep $((attempt * 2))
+          done
+          echo "Write-back failed after five attempts" >&2
+          exit 1
