@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "objective": "AX Investment Manager — Webull TH isolated read-only market-data adapter",
+  "mode": "PAPER_ONLY",
+  "adapter": "WEBULL_TH",
+  "status": "BLOCKED",
+  "current_task": "OBTAIN_APPROVED_OPENAPI_CREDENTIALS_AND_VERIFY_MARKET_DATA_ENTITLEMENT",
+  "completed_tasks": [
+    "OFFICIAL_TH_REGION_ENDPOINTS_RESEARCH",
+    "REGIONAL_PRODUCT_SCOPE_RESEARCH",
+    "READ_ONLY_ADAPTER_SCAFFOLD",
+    "OFFLINE_SELF_TESTS"
+  ],
+  "next_task": "AUTHENTICATE_AND_COLLECT_FIRST_VERIFIED_US_EQUITY_SNAPSHOT",
+  "trading_enabled": false,
+  "account_data_enabled": false,
+  "binance_adapter_modified": false,
+  "cross_source_strategy_enabled": false,
+  "blocker": "Webull API application approval, credentials, and market-data entitlement have not been verified."
+}
