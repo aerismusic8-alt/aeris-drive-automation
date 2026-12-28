@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "objective": "AX Investment Manager — Binance TH",
+  "mode": "PAPER_ONLY",
+  "capital_usd": 100,
+  "max_deployed_usd": 10,
+  "max_loss_usd": 10,
+  "current_task": "VERIFY_SCHEDULE_AND_STATE_PERSISTENCE",
+  "status": "PENDING",
+  "completed_tasks": [
+    "PUBLIC_MARKET_DATA_COLLECTION"
+  ],
+  "next_task": "IMPLEMENT_PAPER_STRATEGY",
+  "strategy_status": "NOT_IMPLEMENTED",
+  "last_execution_utc": null,
+  "last_snapshot_sha256": null,
+  "last_nav_usd": 100,
+  "last_pnl_usd": 0,
+  "last_detail": "Durable registry initialized; awaiting verified execution."
+}
