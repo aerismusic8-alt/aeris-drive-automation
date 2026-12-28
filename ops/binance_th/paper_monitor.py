@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Binance TH public-market-data collector and strictly local paper ledger.
+Strategy regression gate: paper_strategy.self_test runs before every snapshot.
 No API keys, no private endpoints, no live order capability.
 """
 from __future__ import annotations
