@@ -1,6 +1,11 @@
 name: AX Binance TH Read-only Paper Monitor
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ax-binance-th-paper.yml'
+      - 'ops/binance_th/paper_monitor.py'
   pull_request:
     branches: [main]
   workflow_dispatch:
