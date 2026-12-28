@@ -17,6 +17,16 @@ MAX_LOSS_USD = 10.0
 # Discover symbols from Binance TH's own public response. Do not assume
 # Binance Global naming or any quote-currency availability.
 
+
+def unwrap(payload):
+    # Binance TH docs describe code=0 success envelope; some endpoints/examples
+    # also show direct objects/arrays. Accept either, fail closed on API errors.
+    if isinstance(payload, dict) and "code" in payload:
+        if payload.get("code") != 0:
+            raise RuntimeError(f"Binance TH API error: {payload.get('code')} {payload.get('msg')}")
+        return payload.get("data")
+    return payload
+
 def record(ev):
     with EVIDENCE.open("a", encoding="utf-8") as f:
         f.write(json.dumps(ev, ensure_ascii=False, sort_keys=True) + "\n")
