@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Long-only, deterministic paper strategy. Never connects to trading endpoints."""
 from __future__ import annotations
+import datetime as dt
 import json, tempfile
 from pathlib import Path
 
@@ -11,6 +12,8 @@ MAX_DEPLOYED_USD = 10.0
 FEE_RATE = 0.001
 SLIPPAGE_RATE = 0.001
 USDT_USD_ASSUMPTION = 1.0
+# Reject CI push bursts as strategy bars; allow small scheduler jitter.
+MIN_BAR_INTERVAL_SECONDS = 14 * 60
 
 
 def history(evidence_path: Path) -> list[tuple[str, float]]:
@@ -25,9 +28,23 @@ def history(evidence_path: Path) -> list[tuple[str, float]]:
         stamp = item.get("timestamp_utc")
         if stamp and isinstance(price, (int, float)) and price > 0:
             rows.append((stamp, float(price)))
-    # Preserve one observation per timestamp, in chronological order.
+    # Preserve one observation per timestamp, then enforce near-15-minute spacing.
+    # Push-triggered CI bursts must not accelerate strategy warm-up.
     unique = {stamp: price for stamp, price in rows}
-    return sorted(unique.items())
+    ordered = sorted(unique.items())
+    accepted: list[tuple[str, float]] = []
+    last_time: dt.datetime | None = None
+    for stamp, price in ordered:
+        try:
+            parsed = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            continue
+        if parsed.tzinfo is None:
+            continue
+        if last_time is None or (parsed - last_time).total_seconds() >= MIN_BAR_INTERVAL_SECONDS:
+            accepted.append((stamp, price))
+            last_time = parsed
+    return accepted
 
 
 def sma(values: list[float], period: int) -> float:
@@ -135,12 +152,30 @@ def self_test() -> None:
     assert sma(list(range(1, 21)), 20) == 10.5
     assert FEE_RATE == 0.001 and SLIPPAGE_RATE == 0.001
     assert MAX_DEPLOYED_USD <= 10.0
+    assert MIN_BAR_INTERVAL_SECONDS == 14 * 60
     with tempfile.TemporaryDirectory() as td:
         path = Path(td) / "evidence.jsonl"
-        # 50 flat bars followed by a higher close creates a deterministic bullish cross.
-        bars = [100.0] * 50 + [101.0]
-        path.write_text("\n".join(json.dumps({"timestamp_utc":f"2026-01-{i+1:02d}T00:00:00Z",
-            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(bars)) + "\n", encoding="utf-8")
+        base = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
+
+        def write_bars(prices: list[float], spacing_minutes: int) -> None:
+            records = []
+            for i, price in enumerate(prices):
+                stamp = (base + dt.timedelta(minutes=i * spacing_minutes)).isoformat()
+                records.append(json.dumps({"timestamp_utc": stamp,
+                    "symbols": {SYMBOL: {"price": price}}}))
+            path.write_text("\n".join(records) + "\n", encoding="utf-8")
+
+        # A burst of 51 snapshots one minute apart must not satisfy warm-up.
+        write_bars([100.0] * 50 + [101.0], 1)
+        burst_state = {"initial_capital_usd":100.0,"cash_usd":100.0,"max_deployed_usd":10.0,
+                       "max_loss_usd":10.0,"positions":{},"events":[],"hard_stop":False,"strategy":{}}
+        apply_strategy(burst_state, path, {SYMBOL:101.0})
+        assert burst_state["strategy"]["bars_available"] < SLOW + 1
+        assert burst_state["strategy"]["status"] == "WARMUP"
+        assert not burst_state["positions"]
+
+        # 51 correctly spaced observations create a deterministic bullish crossover.
+        write_bars([100.0] * 50 + [101.0], 15)
         state = {"initial_capital_usd":100.0,"cash_usd":100.0,"max_deployed_usd":10.0,
                  "max_loss_usd":10.0,"positions":{},"events":[],"hard_stop":False,"strategy":{}}
         apply_strategy(state, path, {SYMBOL:101.0})
@@ -148,29 +183,27 @@ def self_test() -> None:
         buy = state["events"][-1]
         assert abs(buy["fee_usd"] - 0.01) < 1e-8
         assert buy["fill_price"] > buy["reference_price"]
+
         # A mark-to-market loss at/over the $10 budget must force paper liquidation.
         loss_state = json.loads(json.dumps(state))
-        loss_bars = [100.0] * 50 + [0.1]
-        path.write_text("\n".join(json.dumps({"timestamp_utc":f"2026-03-{i+1:02d}T00:00:00Z",
-            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(loss_bars)) + "\n", encoding="utf-8")
+        write_bars([100.0] * 50 + [0.1], 15)
         apply_strategy(loss_state, path, {SYMBOL:0.1})
         assert loss_state["hard_stop"] is True
         assert not loss_state["positions"]
         assert loss_state["events"][-1]["type"] == "PAPER_RISK_STOP_EXIT"
+
         # A bearish cross with a held position must close it and charge the exit fee.
-        # A bearish cross with a held position must close it and charge the exit fee.
-        bars = [100.0] * 50 + [99.0]
-        path.write_text("\n".join(json.dumps({"timestamp_utc":f"2026-02-{i+1:02d}T00:00:00Z",
-            "symbols":{SYMBOL:{"price":p}}}) for i,p in enumerate(bars)) + "\n", encoding="utf-8")
+        write_bars([100.0] * 50 + [99.0], 15)
         state["strategy"] = {}
         apply_strategy(state, path, {SYMBOL:99.0})
         assert not state["positions"] and state["events"][-1]["type"] == "PAPER_SELL"
         sell = state["events"][-1]
         assert sell["fee_usd"] > 0 and sell["fill_price"] < sell["reference_price"]
+
         # A pre-triggered loss stop must block any new position.
         state["hard_stop"] = True
         state["positions"] = {}
         state["strategy"] = {}
         apply_strategy(state, path, {SYMBOL:99.0})
         assert not state["positions"] and state["strategy"]["status"] == "HARD_STOP"
-    print("PAPER_STRATEGY_SELF_TEST=PASS; BUY/SELL/fees/slippage/hard-stop; PAPER_ONLY")
+    print("PAPER_STRATEGY_SELF_TEST=PASS; interval guard; BUY/SELL/fees/slippage/hard-stop; PAPER_ONLY")
