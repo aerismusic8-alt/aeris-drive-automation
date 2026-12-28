@@ -160557,6 +160557,23 @@
 "at": "2026-12-28T06:53:11+00:00",
 "uses": 0,
 "shard": "bank-0066.tar"
+},
+{
+"id": "st-009666",
+"file": "img/st-009666.webp",
+"title": "Animal tracks in snow on Sulphur Mountain, Banff, March 2011.jpg",
+"query": "snow mountain",
+"licence": "CC BY-SA 4.0",
+"origin": "Wikimedia Commons",
+"credit": "Matt01273",
+"source": "https://commons.wikimedia.org/wiki/File:Animal_tracks_in_snow_on_Sulphur_Mountain,_Banff,_March_2011.jpg",
+"w": 3840,
+"h": 2880,
+"bytes": 667058,
+"sha": "c11fd4611816a06bdc39",
+"at": "2026-12-28T19:09:24+00:00",
+"uses": 0,
+"shard": "bank-0067.tar"
 }
 ],
 "shards": [
@@ -166992,6 +167009,16 @@
 "st-009664",
 "st-009665"
 ]
+},
+{
+"name": "bank-0067.tar",
+"url": "https://github.com/aerismusic8-alt/aeris-drive-automation/releases/download/media-938/bank-0067.tar",
+"images": 1,
+"bytes": 675840,
+"at": "2026-12-28T20:39:12+00:00",
+"ids": [
+"st-009666"
+]
 }
 ],
 "cursors": {
@@ -167409,9 +167436,9 @@
 "kathoey cabaret": "2026-12-25",
 "river rapid": "2026-12-28",
 "mountain fog": "2026-12-22",
-"snow mountain": "2026-12-21",
+"snow mountain": "2026-12-28",
 "glacier": "2026-12-22",
-"cave light": "2026-12-21",
+"cave light": "2026-12-28",
 "cliff edge": "2026-12-28",
 "lotus pond": "2026-12-23",
 "country road": "2026-12-22",
@@ -167447,7 +167474,7 @@
 "thai gym": "2026-12-28",
 "neon light": "2026-12-28",
 "rain umbrella": "2026-12-28",
-"storm cloud": "2026-12-21",
+"storm cloud": "2026-12-28",
 "lightning storm": "2026-12-28",
 "skyline night": "2026-12-28",
 "city lights": "2026-12-28",
@@ -167469,7 +167496,7 @@
 "parking garage": "2026-12-28",
 "subway station": "2026-12-28",
 "platform night": "2026-12-28",
-"cargo ship": "2026-12-21",
+"cargo ship": "2026-12-28",
 "solar panel": "2026-12-28",
 "banana leaf": "2026-12-28",
 "rock texture": "2026-12-28",
@@ -167477,7 +167504,7 @@
 "underwater light": "2026-12-21",
 "forest path": "2026-12-28",
 "volcano": "2026-12-28",
-"car rain": "2026-12-21",
+"car rain": "2026-12-28",
 "muay thai": "2026-12-28",
 "portrait light": "2026-12-28",
 "portrait shadow": "2026-12-28",
@@ -167512,7 +167539,7 @@
 "wind turbine": "2026-12-28",
 "rice terrace": "2026-12-28",
 "swimming pool": "2026-12-28",
-"boat race": "2026-12-21",
+"boat race": "2026-12-28",
 "thailand rice field countryside": "2026-12-22",
 "motorcycle rider helmet road": "2026-12-22",
 "bangkok night": "2026-12-22",
