@@ -1,0 +1,36 @@
+name: AX Binance TH Read-only Paper Monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ax-binance-th-paper
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Safety and logic test
+        run: python3 ops/binance_th/paper_monitor.py --self-test
+      - name: Fetch Binance TH public prices and write evidence
+        run: python3 ops/binance_th/paper_monitor.py
+      - name: Commit evidence and paper state
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/binance_th/state.json ops/binance_th/report.md ops/binance_th/evidence.jsonl
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(binance-th): public market snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
