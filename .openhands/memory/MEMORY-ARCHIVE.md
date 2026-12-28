@@ -6794,3 +6794,29 @@ exempt from the 18–45 line brief and from `provenance.is_bed`.
   token is scoped to its own repo), instead of dying with a raw 403.
 - The promo page was stale from before song 92; refreshed 2026-12-28 00:03Z
   (commit 550c327841) with the newest 9 uploads.
+
+## 2026-12-28 — index compaction (moved out of MEMORY.md, kept here)
+An uncommitted edit had inflated `MEMORY.md` to 6,626 B against the 6,144 B cap,
+so the top of the card (Rule #1) was being truncated out of every prompt. The
+verbose forms of these lines now live here; the card keeps a pointer.
+
+- Gemini preflight routes (full): trading → 3.1 Pro, shopee → 4 Neon, social →
+  3.8 Flash, system → 3.1 Pro, creative → 3.5 Flash, routine → 3.8 Flash. The
+  matrix behind them is `docs/model-matrix/2026-12-16/REPORT.md`; the ledger is
+  `ops/analysis/preflight-ledger.jsonl` (metadata only — never the prompt, answer
+  or credentials).
+- Accounts: keep AiPASS/vertexai cookies warm; K taps the 2FA/QR then
+  `login_vault.py save` at once.
+- Sound: master trimming + click removal detail → the song-master section above.
+- Environment: watch-hours via the YouTube Analytics API also gives per-video
+  AVD/AVP, traffic sources and device splits; the desktop scrape is only a
+  fallback (12-27).
+- `ops/HOLD.md` decides whether rails run; K's posting stop (2026-11-20) =
+  `ops/PUBLISH-HOLD` → `hold_gate.active()`.
+- Art: `shot_director.py` cuts on the music; pick an un-clipped song; the release
+  is the catalogue; `ops/album_gate.py` reads
+  `music938-1/work/release-state.json` (album #1 live).
+- Standing orders: the volume picker now leads with songs the last volume
+  skipped; Vol.4 + A/B dates 12-15 / 12-18, both past. Flow 2026-12 UI details
+  (consent bar, no "Open in editor") → the Flow UI section above.
+- Keep `music938-1/tests/run.py` green — it pins every one of these rules.

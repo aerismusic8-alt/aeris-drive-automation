@@ -9,25 +9,25 @@ apps (K's Chromium), open APIs, self-hosted tooling. **AR never types a password
 a channel without K's approval. **K 12-16: no K pre-review — gates decide.**
 
 ## 🧭 THE COMPASS — the one direction for NEW work
-`ops/compass.py` is the single answer to *which lane may produce what, at which
-standard, into which folder*. **Read it before touching a clip lane; add a row
-before adding a rail.** Row shape in archive; it **fails closed**.
-- **`compass.songs(lane)` is the only way a lane lists songs**; `is_publishable`
-  is the single form; argv slugs call `require_publishable`. **Product = SONG
-  clip** (`narration` only for `trivia`). `mv` has a rail; `film` none.
+`ops/compass.py`: which lane may produce what, at which standard, into which folder.
+**Read it before touching a clip lane; add a row before adding a rail.** Fails closed.
+- **`compass.songs(lane)` is the only way a lane lists songs**; `is_publishable` is
+  the single form; `--check` stays clean. A bed is not a song (both filtered); argv
+  slugs call `require_publishable`. **Product = SONG clip** (`narration` only for
+  `trivia`; `story` = tool). `mv` has a rail (4K → media-938, publish in
+  `release.py`); `film` none.
 
 ## Genre = FUN ONLY — **five main lanes** (K 2026-11-21)
-**Active: pop / rock / rap / hiphop / alternative.** Everything else PARKED =
+**Active: pop / rock / rap / hiphop / alternative** (`main_genres`). Else PARKED =
 ห้ามอัพ. **ทุกเพลงต้องมีท่อนฮุกติดหู. `lyrics-original/` — never publish.**
-`genres.publishable()` fails closed at **every** publish path; `--list-songs`
-stdout stays pure (a log line piped to `shuf` killed the lane).
+`genres.publishable()` fails closed at **every** publish path; `--list-songs` stdout
+stays pure (a log line piped to `shuf` killed the lane).
 
 ## Roles and method
 **K 2026-11-30: ห้ามถาม K อีก** — decide, execute, report; ask only for a
 password/OTP or a brand name. **K = final authority; AR = me.**
-**Gemini preflight (K 12-16): every task, routed (`ops/gemini_models.py`);
-input, never a gate.** Routes + ledger → archive. Lyrics = AR's
-`lyrics/inbox/` (pinned).
+**Gemini preflight (K 12-16): every task, routed; input, never a gate.** Routes +
+ledger → `ops/gemini_models.py`, `ops/analysis/`. Lyrics = AR's `lyrics/inbox/`.
 **Time to K = Thai 24h. A diagnosis with no method = "exhausted" forever.**
 
 ## What this project is (K's goal)
@@ -40,62 +40,48 @@ clips end with `release.FOLLOW_ASK` + `FOLLOW_PROMISE`.
 ## Sound + clip quality (K)
 **sfizz** not GM; `AX_REQUIRE_REAL_INSTRUMENTS=1` → fallback **raises**.
 **One FLOOR, every format: "ห้ามอัพขึ้นเด็ดขาด"** — `ops/clip_standard.py`
-(+`thumb_standard.py`) gates **every** upload, no override. QC is mechanical;
-Gemini preflight is input, not a gate (K 12-16). Bank clip, master trimming,
-clicks → archive.
+(+`thumb_standard.py`) gates **every** upload, no override. **Bank clip =
+`ops/clip_lane.py --song <STEM> --seconds 58`**. QC is mechanical.
 
 ## Accounts: AR's OWN mail, never K's
-Flow/Gemini web = `aerismusic8`; **AiPASS GE = `farmmer.938`**. K taps the
-2FA/QR, then `login_vault.py save` **at once**. **Audit the live surface; a
-report counts artifacts, not inputs.**
-**A dead Google/Flow session is revivable — never call it K-only** (12-27):
-`ops/session_guard.py --check` → `--no-push` → `check_login.py` for identity.
-
+Flow/Gemini web = `aerismusic8`; **AiPASS GE = `farmmer.938`**. K taps the 2FA/QR,
+then `login_vault.py save` **at once**. **Audit the live surface**; **a report counts
+artifacts, not inputs**. **A dead Google/Flow session is revivable — never call it
+K-only** (12-27): `ops/session_guard.py --check` → `--no-push` → `check_login.py`.
 
 ## Environment + platform risks
 - **Vault KV auth:** `OPENHANDS_API_KEY` as `X-Session-API-Key` (Bearer 401s);
-  `login_vault restore` needs `AX_VAULT_BOOTSTRAP` named in the cmd. FB creds →
-  archive. **Fresh pod: `scripts/bootstrap-pod.sh`** (deps + `.pth`); MV links
-  durable (`ops/mv_page.py --all`).
-- **FB = Graph API only**. **Vault = truth**; a secret injects only if the
-  command *names* it.
-- **Writes:** `$AX_GH_TOKEN` pushes (scopes `gist, read:org, repo` — verified
-  12-17, `6019fda..14234e0`). KV `gh-workflow-token` is **dead 401**. No
-  `workflow` scope → a `.github/workflows/` push is rejected; fix the script.
+  `login_vault restore` needs `AX_VAULT_BOOTSTRAP` named in the cmd env.
+- **Fresh pod: `scripts/bootstrap-pod.sh`**; MV links durable (`ops/mv_page.py --all`).
+- **FB = Graph API only**. **Vault = truth**; a secret injects only if named.
+- **Writes:** `$AX_GH_TOKEN` pushes (verified 12-17). KV `gh-workflow-token` **dead
+  401**. No `workflow` scope → a `.github/workflows/` push is rejected; fix the script.
 - **A `work/*` ledger must be un-ignored (`!…`) or a rail re-posts each tick.**
 - rc 4 + `UPLOAD_LIMIT_EXCEEDED` = daily cap = **retry**, not failure.
 - **Never decide on missing/stale data**; **`videos.list` ≤50 ids**.
-- **Watch-hours = YouTube Analytics API** (`estimatedMinutesWatched`, plain
-  `youtube` scope works; verified 12-28). It also gives AVD/AVP, traffic sources
-  and per-video rows; `impressions`/CTR are **not** in it (Studio only).
-- **Bound every rail:** `timeout-minutes` + `cancel-in-progress: true`; risk
-  register + `ops/risk_audit.py --strict`.
-- **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
-  = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
+- **Watch-hours = `report.watch_hours()`**: YouTube **Analytics API** (28d); the
+  desktop scrape is only a fallback (12-27).
+- **Bound every rail:** `timeout-minutes` + `cancel-in-progress: true`;
+  `OPENHANDS_RISK_REGISTER.json` + `ops/risk_audit.py --strict`.
+- **`ops/HOLD.md` decides whether rails run**; K's posting stop = `ops/PUBLISH-HOLD`.
 - **TikTok**: app unaudited → `init` 403, `post_video` None.
-- **`ops/mv_dispatch.py`** preflights an MV dispatch (lyric on `origin/main`,
-  master, compass, no live run — `cancel-in-progress` kills one).
-- **Every upload lands in its playlist** — `upload_compilation.py` adds the
-  Volume to รวมเพลงยาว (12-28: Vol.26-28 shipped unplaylisted).
-- **Flow 2026-12 UI details:** archive (`MEMORY-ARCHIVE.md` → Flow UI).
+- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`; deps in
+  `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
 
 ## Art + NEW work
-`shot_director.py` cuts **on the music**; **pick an un-clipped song**; the
-**release** is the catalogue. **Album:** `ops/album_gate.py` reads
-`release-state.json`.
+**Pick an un-clipped song**; the **release** is the catalogue. **Album:**
+`ops/album_gate.py` reads `music938-1/work/release-state.json`; #1 live.
 **NO REPEATS, EVER (K 2026-11-21) — content, not names.** `ops/no_repeat.py` gates
 every MV: audio SHA-256, lyric shingle ≥90%, picture SHA-1 vs `picture-ledger.json`;
-<8 unused → refuse (fill the library). One palette per MV from 8. Keep
-`music938-1/tests/run.py` green.
+<8 unused → refuse (fill the library). One palette per MV from 8.
 
 ## Standing orders (K, 2026-11-26) — never re-ask
-**Clip length is FREE (K 2026-11-29): "กฏเรื่องคลิปลบทิ้งไปเลย"** — the 90–600 s
-band, `duration_verdict()` and the special-release registry are deleted; a clip of
-any length ships. Never reintroduce them. A `SOURCE: k-master` lyric is also
-exempt from the 18–45 line brief and from `provenance.is_bed`.
-**Volumes:** one numbered long-form; **overlap >0.8 with the previous = veto**,
-tracklist in the *committed* state. New single ships ≤60 s. **TikTok = pipeline
-test only**. Report recycling >3×/day. Detail → archive.
+**Clip length is FREE (K 2026-11-29): "กฏเรื่องคลิปลบทิ้งไปเลย"** — any length ships;
+never reintroduce the band. A `SOURCE: k-master` lyric is exempt from the 18–45 line
+brief and from `provenance.is_bed`.
+**Volumes:** one numbered long-form; **overlap with the previous volume >0.8 = veto**;
+the tracklist lives in the *committed* state. New single ≤60 s. **TikTok = pipeline
+test only**; `TT_POLICY_EMAIL` absent = browser. Report recycling >3×/day.
 **K 11-29: cut work that earns nothing.**
 
 ## Recovery
