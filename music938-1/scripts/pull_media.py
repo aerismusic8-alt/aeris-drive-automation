@@ -81,7 +81,10 @@ def group_of(name: str) -> str | None:
         return "musicvideo"
     if name.startswith("cover-") and name.endswith(".jpg"):
         return "covers"
-    if name.startswith("thumb-") and name.endswith(".png"):
+    # A detailed poster is 4 MB as PNG, over the upload cap, so `make_short`
+    # writes the same frame as a JPEG sibling; release.py prefers it, so a
+    # fresh pod must pull it back or the upload meets the oversized PNG.
+    if name.startswith("thumb-") and name.endswith((".png", ".jpg")):
         return "thumbs"
     return None
 

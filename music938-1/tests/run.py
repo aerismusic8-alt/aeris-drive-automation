@@ -9748,6 +9748,49 @@ def test_thumb_standard_is_a_floor() -> None:
           {n: ok for n, ok, _ in ts.check(square)}.get("16:9 or 9:16") is False)
 
 
+def test_short_poster_clears_the_upload_cap() -> None:
+    """A render must not leave a poster the upload refuses (2026-12-28).
+
+    A detailed 1080x1920 picture poster is 4 MB as PNG, over the floor's 2 MB
+    cap, so the karaoke Short 08 was refused for a thumbnail as well as for its
+    black band. `thumb_for` now writes the same frame as a JPEG sibling, which
+    `release.py` already prefers when the PNG is oversized.
+    """
+    section("short poster clears the upload cap")
+    import importlib.util
+    import tempfile
+    from PIL import Image
+
+    import make_short
+
+    d = Path(tempfile.mkdtemp())
+    png = d / "thumb-short-karaoke-xx.png"
+    rng = np.random.default_rng(7)
+    Image.fromarray(rng.integers(0, 256, (1920, 1080, 3), dtype=np.uint8)).save(png)
+    check("the sample poster is over the cap", png.stat().st_size > 2_000_000,
+          f"{png.stat().st_size} bytes")
+
+    jpg = make_short._jpeg_sibling(png)
+    cap = 2_000_000
+    check("an oversized poster gets a JPEG sibling", jpg is not None and jpg.exists())
+    check("the sibling is under the upload cap",
+          jpg is not None and jpg.stat().st_size <= cap,
+          f"{jpg.stat().st_size if jpg else 0} bytes")
+
+    spec = importlib.util.spec_from_file_location(
+        "thumb_standard", Path(make_short.__file__).resolve().parents[2] / "ops"
+        / "thumb_standard.py")
+    ts = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ts)
+    rows = {n: ok for n, ok, _ in ts.check(str(jpg))}
+    check("the floor accepts the sibling's size", rows.get("under 2 MB") is True)
+
+    small = d / "thumb-small.png"
+    Image.new("RGB", (1080, 1920), (90, 60, 40)).save(small)
+    check("a poster already under the cap gets no sibling",
+          make_short._jpeg_sibling(small) is None)
+
+
 def test_bank_thumb_comes_from_a_frame_that_passes_the_floor() -> None:
     """The bank thumbnail is a chosen frame, not a fixed timestamp.
 
@@ -13663,6 +13706,7 @@ def main() -> int:
     test_song_analysis()
     test_thumb_contrast()
     test_thumb_standard_is_a_floor()
+    test_short_poster_clears_the_upload_cap()
     test_bank_thumb_comes_from_a_frame_that_passes_the_floor()
     test_a_blank_picture_can_never_ship()
     test_no_repeat_gate()

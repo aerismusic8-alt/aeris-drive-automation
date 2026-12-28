@@ -6820,3 +6820,17 @@ verbose forms of these lines now live here; the card keeps a pointer.
   skipped; Vol.4 + A/B dates 12-15 / 12-18, both past. Flow 2026-12 UI details
   (consent bar, no "Open in editor") → the Flow UI section above.
 - Keep `music938-1/tests/run.py` green — it pins every one of these rules.
+
+## Compass detail (folded from the index 2026-12-28)
+- Row shape: `lane -> script, out dir, name pattern, profile, publish path`.
+  `is_publishable` is the single form of "may this song ship"; `--check` stays
+  clean. A bed is not a song (both filtered out); argv slugs call
+  `require_publishable`, so a slug handed in by hand clears the same gate as a
+  list. `narration` is only for `trivia`; `story` is a tool, not a product.
+- `mv` has a rail (4K renders → media-938, published by `release.py`); `film`
+  has none.
+- Volumes (folded 2026-12-28): the guard reads the *committed* tracklist — the
+  render sidecar is never committed, so it was blind until 12-27; the picker now
+  leads with songs the last volume skipped. TikTok: `TT_POLICY_EMAIL` absent ⇒
+  use the browser; the API needs it. Report recycling >3×/day. Vol.4 + A/B dates
+  12-15 / 12-18, both past.

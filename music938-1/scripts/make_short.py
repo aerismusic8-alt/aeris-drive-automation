@@ -706,7 +706,33 @@ def thumb_for(short: Path, cover: Path):
     best.replace(dest)
     for _, p in picks[1:]:
         p.unlink(missing_ok=True)
+    _jpeg_sibling(dest)
     return dest
+
+
+def _jpeg_sibling(dest: Path) -> Path | None:
+    """Write `thumb-<stem>.jpg` when the PNG is over the upload cap.
+
+    The floor's 2 MB cap is YouTube's, and a detailed picture poster is 4 MB as
+    PNG — an upload refuses it, so the same frame is written beside it as JPEG.
+    `release.py` already prefers that sibling when the PNG is oversized, so the
+    poster the render leaves on disk is one the channel can actually take.
+    """
+    sys.path.insert(0, str(ROOT.parent / "ops"))
+    import thumb_standard  # noqa: PLC0415  only needed for the cap
+
+    cap = thumb_standard.FLOOR["max_bytes"]
+    if dest.stat().st_size <= cap:
+        return None
+    from PIL import Image  # noqa: PLC0415
+
+    jpg = dest.with_suffix(".jpg")
+    im = Image.open(dest).convert("RGB")
+    for quality in (90, 85, 80, 70):
+        im.save(jpg, "JPEG", quality=quality, optimize=True)
+        if jpg.stat().st_size <= cap:
+            break
+    return jpg
 
 
 def _sample_times(short: Path) -> list[float]:
