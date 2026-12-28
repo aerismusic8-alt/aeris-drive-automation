@@ -1,9 +1,9 @@
 {
- "wake": "2026-12-27T23:33:26+00:00",
+ "wake": "2026-12-28T07:39:26+00:00",
  "gap": "refused:facebook-page-short-karaoke-08-klap-ban-rao",
  "status": "open",
  "evidence": "facebook-page:short-karaoke-08-klap-ban-rao: clip below the standard: no wasted black bars (tallest black band 6.8% of height (max 6%))",
- "seen": 2,
+ "seen": 4,
  "attempts": 0,
  "acceptance": "render the refused clip again with the current code and run `python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
  "rules": [
