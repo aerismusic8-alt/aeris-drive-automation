@@ -364,8 +364,8 @@ def vertical_art(slug: str, count: int = 12) -> list[Path]:
     hours without printing a line (measured 2026-11-19: the first request never
     returned). Twelve local stills cost about ten seconds.
 
-    A failure here is not fatal — the caller falls back to the letterbox chain —
-    but it is the difference between a 4/10 clip and a passing one.
+    A failure here is not fatal to the song — the Short is refused with the cure
+    — but it is the difference between a 4/10 clip and a passing one.
     """
     # A song-specific folder wins over the shared scene library: the bridge in
     # "สะพานแห่งความไว้ใจ" has to be on screen, not a random street.
@@ -551,32 +551,22 @@ def _fullbleed_chain(shots: list[tuple[Path, float, float, int, str]],
     return ";".join(parts)
 
 
-def _letterbox_chain(cover: Path, clip_seconds: float, ass: Path,
-                     hook: int = 1) -> str:
-    """The original blurred-bars treatment, kept as the fallback.
+def require_art(slug: str, arts) -> None:
+    """Refuse a render with no 9:16 art instead of falling back to blurred bars.
 
-    It is used only when no 9:16 art could be generated, because it measures 29%
-    art / 56% black band and fails the review gate.
+    The old fallback put a landscape cover over blurred bars and measured 29%
+    art / 56% black band, so `clip_standard` refuses that shape on every channel.
+    Two such clips (karaoke 08 and 11) still reached the Facebook queue and were
+    refused three times before anyone read why (2026-12-28). Rendering an asset
+    no gate will publish is waste, so the render stops here with the cure.
     """
-    cw = int(W * 0.94)
-    cy = int(H * 0.05)
-    scrim = int(H * 0.44)
-    span = max(1.0, clip_seconds * FPS)
-    rate = (ZOOM_MAX - ZOOM_MIN) / span
-    d = 1 if hook % 2 else -1
-    dx, dy = 26 * d, 14 * d
-    return (
-        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-        f"gblur=sigma=26,eq=brightness=-0.12:saturation=1.05[bg];"
-        f"[0:v]scale={cw}:-1[fg];"
-        f"[bg][fg]overlay=(W-w)/2:{cy}[base];"
-        f"[base]drawbox=x=0:y={scrim}:w={W}:h={H - scrim}:"
-        f"color=black@0.42:t=fill[scrimd];"
-        f"[scrimd]zoompan=z='min({ZOOM_MIN}+{rate:.8f}*on,{ZOOM_MAX})':d=1:"
-        f"x='iw/2-(iw/zoom/2)+{dx}*(on/{span:.0f}-0.5)':"
-        f"y='ih/2-(ih/zoom/2)+{dy}*(on/{span:.0f}-0.5)':s={W}x{H}:fps={FPS}[zp];"
-        f"[zp]{ass_filter(ass)}[v]"
-    )
+    if arts:
+        return
+    raise SystemExit(
+        f"no 9:16 art for {slug}: the blurred-bar fallback measures 29% art / 56% "
+        f"black band and every channel's clip floor refuses it. Put >= {MIN_SHOTS} "
+        f"vertical stills in {VERT / slug}/ (ops/clip_art.py can draw them) and "
+        "re-run.")
 
 
 def render(slug: str, *, mix: str = "song", out_dir: Path | None = None,
@@ -636,8 +626,8 @@ def render(slug: str, *, mix: str = "song", out_dir: Path | None = None,
     # the blurred-bars treatment only if none could be made. The ass filter is
     # per-hook, so the chain is assembled inside the loop.
     arts = vertical_art(slug)
-    if arts:
-        print(f"  art: {len(arts)} vertical still(s)", file=sys.stderr)
+    require_art(slug, arts)
+    print(f"  art: {len(arts)} vertical still(s)", file=sys.stderr)
 
     written: list[Path] = []
     for i, (start, length) in enumerate(windows, 1):
@@ -647,17 +637,12 @@ def render(slug: str, *, mix: str = "song", out_dir: Path | None = None,
                                       captions=captions, hook=i, timed=timed),
                             encoding="utf-8")
         out = out_dir / f"short-{mix}{suffix}-{slug}.mp4"
-        if arts:
-            shots = _shots(arts, i)
-            scrim = _scrim_png()
-            inputs = [x for s in shots for x in ("-loop", "1", "-i", str(s[0]))]
-            inputs += ["-loop", "1", "-i", str(scrim)]
-            graph = _fullbleed_chain(shots, length, ass_path)
-            audio_idx = len(shots) + 1
-        else:
-            inputs = ["-loop", "1", "-i", str(cover)]
-            graph = _letterbox_chain(cover, length, ass_path, i)
-            audio_idx = 1
+        shots = _shots(arts, i)
+        scrim = _scrim_png()
+        inputs = [x for s in shots for x in ("-loop", "1", "-i", str(s[0]))]
+        inputs += ["-loop", "1", "-i", str(scrim)]
+        graph = _fullbleed_chain(shots, length, ass_path)
+        audio_idx = len(shots) + 1
         args = [*inputs,
                 "-ss", f"{start:.3f}", "-i", str(audio),
                 "-filter_complex", graph

@@ -3266,6 +3266,35 @@ def test_shorts() -> None:
           and make_karaoke.load_timing_blocks("01-khon-di-thi-chak-pai") == [])
 
 
+def test_short_refuses_a_render_without_vertical_art() -> None:
+    """No 9:16 art means no Short, not a blurred-bar Short.
+
+    `make_short` used to fall back to a landscape cover over blurred bars when it
+    could not get vertical stills. That shape measures 29% art / 56% black band,
+    so `clip_standard` refuses it on every channel — yet two of them
+    (`short-karaoke-08`, `-11`) sat in the Facebook queue and were refused three
+    times before anyone read the reason (2026-12-28, measured bar_frac 6.8% and
+    6.4% against the 6% ceiling). A render no gate will publish is waste, so the
+    render now stops with the cure in the message.
+    """
+    section("a short needs 9:16 art")
+    import make_short
+
+    try:
+        make_short.require_art("08-klap-ban-rao", [])
+    except SystemExit as exc:
+        msg = str(exc)
+    else:
+        msg = ""
+    check("no vertical art refuses the render", "no 9:16 art" in msg, msg[:120])
+    check("the refusal names the cure",
+          "library/vertical" in msg and "clip_art" in msg, msg[:160])
+    make_short.require_art("x", [Path("a.jpg")] * make_short.MIN_SHOTS)
+    check("art present renders as before", True)
+    src = (ROOT / "scripts" / "make_short.py").read_text(encoding="utf-8")
+    check("the blurred-bar fallback is gone", "_letterbox_chain" not in src)
+
+
 def test_motion_lane() -> None:
     section("motion lane (free image-to-video)")
     # K, 2026-11-13: "ภาพวีดีโอ การเคลื่อนไหว ให้คะแนน -10/10" and "หาโปรแกรมมา
@@ -13601,6 +13630,7 @@ def main() -> int:
     test_normalize_floor()
     test_level_ordering()
     test_shorts()
+    test_short_refuses_a_render_without_vertical_art()
     test_motion_lane()
     test_music_video()
     test_film_video()
