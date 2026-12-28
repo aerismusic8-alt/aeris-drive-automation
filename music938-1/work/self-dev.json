@@ -742,8 +742,18 @@
    "status": "open",
    "evidence": "facebook-page:short-karaoke-08-klap-ban-rao: clip below the standard: no wasted black bars (tallest black band 6.8% of height (max 6%))",
    "first_seen": "2026-12-27T21:28:00+00:00",
-   "last_seen": "2026-12-27T23:33:25+00:00",
-   "seen": 2,
+   "last_seen": "2026-12-28T02:11:08+00:00",
+   "seen": 3,
+   "reopened": 0,
+   "attempts": []
+  },
+  "refused:facebook-page-short-karaoke-11-sanya-chak-chai": {
+   "id": "refused:facebook-page-short-karaoke-11-sanya-chak-chai",
+   "status": "open",
+   "evidence": "facebook-page:short-karaoke-11-sanya-chak-chai: clip below the standard: no wasted black bars (tallest black band 6.4% of height (max 6%))",
+   "first_seen": "2026-12-28T02:11:08+00:00",
+   "last_seen": "2026-12-28T02:11:08+00:00",
+   "seen": 1,
    "reopened": 0,
    "attempts": []
   }
