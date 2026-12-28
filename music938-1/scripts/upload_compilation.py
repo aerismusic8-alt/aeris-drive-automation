@@ -71,6 +71,27 @@ def wait_for_render(mp4: Path, poll: int = 30, max_min: int = 90) -> bool:
     return True
 
 
+def _add_to_compilation_playlist(video_id: str | None, ch: str) -> bool | None:
+    """Put the finished Volume in "รวมเพลงยาว" — the chain autoplay follows.
+
+    The title is read from `fill_playlists.BUCKETS` so the Thai string has one
+    home. Returns None when there is no video id to place.
+    """
+    if not video_id:
+        return None
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import fill_playlists
+        import release
+        title = next(b[1] for b in fill_playlists.BUCKETS if b[0] == "compilation")
+        ok = release.add_to_named_playlist(video_id, title, ch)
+        print(f"playlist {title}: {'added' if ok else 'not added'}")
+        return ok
+    except Exception as e:  # noqa: BLE001 - the upload already succeeded
+        print(f"playlist step skipped: {e}", file=sys.stderr)
+        return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--watch", action="store_true", help="wait for the render first")
@@ -187,6 +208,9 @@ def main() -> int:
             "already_live": True,
         }, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"already live: {args.stem} — recorded in {state.name}, nothing uploaded")
+        # A video that is live but outside the playlist is the same defect the
+        # fresh-upload path just fixed, so repair it here too.
+        _add_to_compilation_playlist(hit.group(1) if hit else None, args.ch)
         return 0
     if proc.returncode != 0:
         return proc.returncode
@@ -199,6 +223,7 @@ def main() -> int:
         "minutes": round(dur / 60, 1),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print("recorded", state.name)
+    _add_to_compilation_playlist(m.group(1) if m else None, args.ch)
     if args.series_volume is not None:
         # Advance the series only after the upload really succeeded, so a failed
         # upload cannot burn a volume number.

@@ -6780,3 +6780,17 @@ exempt from the 18–45 line brief and from `provenance.is_bed`.
   state (the render sidecar is never committed → the guard was blind until
   12-27); the picker now leads with songs the last volume skipped. New single
   ships ≤60 s at once. Vol.4 + A/B dates: 12-15 / 12-18, both past.
+
+## 2026-12-28 — playlist + dispatch guards (detail moved out of the index)
+- `upload_compilation.py` now calls `release.add_to_named_playlist` after a
+  successful upload (and on the already-live path); the title comes from
+  `fill_playlists.BUCKETS` so the Thai string has one home. Measured before the
+  fix: 11 missing rows across 4 playlists, incl. Vol.26/27/28 and one Short.
+- `ops/mv_dispatch.py` refuses a dispatch when the lyric is not on `origin/main`,
+  the lyric is only local, the master is missing, the compass refuses, or an
+  `ax-music-mv` run is in flight (that workflow cancels in-progress work).
+- `ops/ar_promo_site.py` reads `AX_SITE_GH_TOKEN` first and returns 4 with the
+  remedy when the job token cannot write `site-aeris-music` (it cannot: a job
+  token is scoped to its own repo), instead of dying with a raw 403.
+- The promo page was stale from before song 92; refreshed 2026-12-28 00:03Z
+  (commit 550c327841) with the newest 9 uploads.

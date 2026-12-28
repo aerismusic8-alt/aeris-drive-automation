@@ -765,6 +765,47 @@ def playlist_for(kind: str) -> tuple[str, str]:
             "ห้องเพลงของเรา · ค่ายเพลง AI")
 
 
+def playlist_id_by_title(ch: str, title: str) -> str | None:
+    """The id of an existing playlist with this exact title, or None.
+
+    A compilation is uploaded by `upload_compilation.py`, which never called
+    `ensure_playlist` — so every long-form Volume went live outside
+    "รวมเพลงยาว" and only a desktop-only batch (`fill_playlists.py`) could put it
+    back. That batch last ran before Vol.26, so the watch-hour engine's own
+    chain (autoplay next volume) was broken for three volumes (2026-12-28).
+    Lookup is by title so this reuses the playlist the channel already has
+    instead of creating a second one.
+    """
+    sys.path.insert(0, str(OPS))
+    import urllib.parse  # noqa: PLC0415
+    import urllib.request  # noqa: PLC0415
+    import yt_auth  # noqa: PLC0415
+
+    tok = yt_auth.access_token(ch)
+    q = urllib.parse.urlencode({"part": "snippet", "mine": "true", "maxResults": 50})
+    req = urllib.request.Request(
+        f"https://www.googleapis.com/youtube/v3/playlists?{q}",
+        headers={"Authorization": f"Bearer {tok}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            items = json.loads(r.read()).get("items", [])
+    except Exception as exc:  # noqa: BLE001 - a lookup miss must not lose the upload
+        print(f"playlist lookup failed: {exc}", file=sys.stderr)
+        return None
+    for it in items:
+        if (it.get("snippet") or {}).get("title", "").strip() == title.strip():
+            return it["id"]
+    return None
+
+
+def add_to_named_playlist(video_id: str, title: str, ch: str) -> bool:
+    """Put a video in the playlist with this title, creating it only if absent."""
+    pid = playlist_id_by_title(ch, title)
+    if not pid:
+        return False
+    return add_to_playlist(pid, video_id, ch)
+
+
 def ensure_playlist(state: dict, kind: str, ch: str) -> str | None:
     """Create the playlist once and remember its id in the state file."""
     title, desc = playlist_for(kind)

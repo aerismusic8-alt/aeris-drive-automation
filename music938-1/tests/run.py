@@ -4722,6 +4722,105 @@ def test_mv_rail_renders_the_product() -> None:
                   for r in cp.LANES.values()))
 
 
+def test_mv_dispatch_preflights_the_remote_tree() -> None:
+    """A dispatch must be refused before the runner is spent, not after.
+
+    2026-12-27, run 52183519296: `ax-music-mv.yml` was dispatched for songs 94
+    and 95 while lyric 95 was still only local. The workflow checks the *remote*
+    tree, so 94 rendered for 43 minutes and the step then exited 1 on
+    `95-ploi-hai-chai-dai-rong is not a song` — and because the render step
+    failed, the push step never ran and mv-94 died with the runner. A second
+    dispatch during a live render is the other half: the workflow carries
+    `cancel-in-progress: true`, so it kills 20-40 minutes of work silently.
+
+    `ops/mv_dispatch.py` answers both in a second. Its `problems()` is pure so
+    every refusal can be pinned here without a network call.
+    """
+    section("an MV dispatch is preflighted, not discovered late")
+    sys.path.insert(0, str(ROOT.parent / "ops"))
+    import mv_dispatch
+
+    good = dict(on_ref=True, unpushed=False, has_master=True,
+                publishable=(True, "pop"), in_flight=False)
+    check("a fully prepared slug is allowed", mv_dispatch.problems("95-x", **good) == [])
+
+    for name, kwargs, needle in [
+        ("a lyric missing from the ref", {"on_ref": False}, "not on origin/main"),
+        ("a lyric that only exists locally", {"unpushed": True}, "commit and push it first"),
+        ("a song with no master", {"has_master": False}, "no master song-95-x.mp3"),
+        ("a parked genre", {"publishable": (False, "genre parked")}, "compass refuses"),
+        ("a render already running", {"in_flight": True}, "cancel-in-progress"),
+    ]:
+        bad = mv_dispatch.problems("95-x", **{**good, **kwargs})
+        check(f"{name} is refused", any(needle in b for b in bad), str(bad))
+
+    # The workflow's own reason must be in the message, or the next wake
+    # re-derives why a 43-minute render was thrown away.
+    refused = mv_dispatch.problems("95-x", **{**good, "on_ref": False})
+    check("the refusal quotes the tree the workflow reads",
+          "music938-1/lyrics/95-x.txt" in refused[0], refused[0])
+
+    # The disk-only master reason is answered by the release, because a fresh pod
+    # legitimately has no master on disk and the rail pulls it from media-938.
+    real = mv_dispatch.has_master
+    try:
+        mv_dispatch.has_master = lambda slug: True
+        ok, why = mv_dispatch.publishable("95-ploi-hai-chai-dai-rong")
+        check("a release-only master does not read as unpublishable",
+              ok or not why.startswith("no master on disk"), why)
+    finally:
+        mv_dispatch.has_master = real
+
+
+def test_a_compilation_lands_in_the_long_playlist() -> None:
+    """The watch-hour engine must not ship outside its own playlist.
+
+    Every long-form Volume is the channel's watch-time product (28d: 233 h, and
+    `RELATED_VIDEO` is the top traffic source). Autoplay only chains them
+    through "รวมเพลงยาว — ฟังเพลินเป็นชั่วโมง", and `upload_compilation.py` never
+    added its upload to it — only `fill_playlists.py` did, and that runs from the
+    desktop orchestrator (`desk_daily.py`), which was not running. Measured
+    2026-12-28: Vol.26, Vol.27 and Vol.28 were live and in no playlist at all,
+    plus one Short. 11 rows were missing across 4 playlists.
+    """
+    section("a compilation lands in the long playlist")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    sys.path.insert(0, str(ROOT.parent / "ops"))
+    import fill_playlists
+    import release
+    import upload_compilation
+
+    title = next(b[1] for b in fill_playlists.BUCKETS if b[0] == "compilation")
+    check("the long playlist has one name", "รวมเพลงยาว" in title, title)
+
+    # The uploader must call the playlist step on the path that just uploaded.
+    src = (ROOT / "scripts" / "upload_compilation.py").read_text(encoding="utf-8")
+    after_record = src.split('print("recorded", state.name)')[1].split("if args.series_volume")[0]
+    check("a fresh upload is placed in the playlist", "_add_to_compilation_playlist" in after_record)
+    check("an already-live video is repaired too",
+          src.count("_add_to_compilation_playlist(") >= 3)
+
+    # Reuse the existing playlist instead of creating a second one, and put the
+    # video in it.
+    calls = []
+    real_lookup, real_add = release.playlist_id_by_title, release.add_to_playlist
+    try:
+        release.playlist_id_by_title = lambda ch, t: "PLQyOtKueeTgs" if t == title else None
+        release.add_to_playlist = lambda pid, vid, ch: calls.append((pid, vid, ch)) or True
+        check("a volume is added to the existing playlist",
+              release.add_to_named_playlist("VOL28", title, "ch3") is True and calls == [("PLQyOtKueeTgs", "VOL28", "ch3")],
+              str(calls))
+        release.playlist_id_by_title = lambda ch, t: None
+        check("a missing playlist is reported, not invented",
+              release.add_to_named_playlist("VOL28", title, "ch3") is False)
+    finally:
+        release.playlist_id_by_title, release.add_to_playlist = real_lookup, real_add
+
+    # And the uploader reads that same title rather than a second copy of it.
+    check("the uploader shares the bucket title, not a copy",
+          "fill_playlists.BUCKETS" in (ROOT / "scripts" / "upload_compilation.py").read_text(encoding="utf-8"))
+
+
 def test_mv_plan_is_data_not_logs() -> None:
     """The MV rail's song plan must be data; a log line on stdout became a "song".
 
@@ -13473,6 +13572,8 @@ def main() -> int:
     test_trading_webui_is_the_window_and_the_hands()
     test_mv_renders_4k()
     test_mv_rail_renders_the_product()
+    test_mv_dispatch_preflights_the_remote_tree()
+    test_a_compilation_lands_in_the_long_playlist()
     test_mv_plan_is_data_not_logs()
     test_genre_gate_blocks_parked_lanes()
     test_arrangement_no_repeat()

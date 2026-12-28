@@ -364,6 +364,10 @@ def gh(method: str, path: str, token: str, body=None):
         return e.code, json.loads(e.read().decode() or "{}")
 
 
+class Unpublishable(Exception):
+    """The page rendered, but this token cannot write the site repository."""
+
+
 def push(repo: str, html: str, token: str) -> str:
     st, cur = gh("GET", f"/repos/{repo}/contents/index.html", token)
     sha = cur.get("sha") if st == 200 else None
@@ -373,14 +377,26 @@ def push(repo: str, html: str, token: str) -> str:
         body["sha"] = sha
     st, d = gh("PUT", f"/repos/{repo}/contents/index.html", token, body)
     if st not in (200, 201):
+        # The site lives in its own repository, so a job's own GITHUB_TOKEN —
+        # scoped to the repository the workflow runs in — is refused here with
+        # `Resource not accessible by integration`. That is a wiring fault, not
+        # a render fault, and it silently froze the page for weeks (2026-12-28:
+        # the live page still listed nine videos from before song 92).
+        if st == 403 and "not accessible by integration" in json.dumps(d):
+            raise Unpublishable(
+                f"{repo} is another repository: set AX_SITE_GH_TOKEN to a token with "
+                f"contents:write on it (the job's own GITHUB_TOKEN cannot write it)")
         raise SystemExit(f"push failed: {st} {d}")
     return d["commit"]["sha"][:10]
 
 
 def gh_token() -> str:
-    v = os.environ.get("AX_GH_TOKEN") or os.environ.get("GH_TOKEN")
-    if v:
-        return v
+    # A dedicated token for the site repository wins: the release rail's own
+    # AX_GH_TOKEN is the job token, which is correct for this repository only.
+    for name in ("AX_SITE_GH_TOKEN", "AX_GH_TOKEN", "GH_TOKEN"):
+        v = os.environ.get(name)
+        if v:
+            return v
     return GH_TOKEN_FILE.read_text().strip()
 
 
@@ -404,7 +420,14 @@ def main(argv=None) -> int:
     print(f"rendered {len(videos)} videos -> {args.out}")
     if args.dry_run:
         return 0
-    sha = push(args.repo, html, gh_token())
+    try:
+        sha = push(args.repo, html, gh_token())
+    except Unpublishable as exc:
+        # Exit 4, not 1: the page is rendered and correct, only the wiring to the
+        # site repository is missing. The rail prints the rc, so a stale page is
+        # visible in the log instead of looking like a clean refresh.
+        print(f"rendered but not published: {exc}", file=sys.stderr)
+        return 4
     print(f"pushed {sha} to {args.repo}")
     print(f"https://{args.repo.split('/')[0]}.github.io/{args.repo.split('/')[1]}/")
     return 0
