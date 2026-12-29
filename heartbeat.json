@@ -1,7 +1,7 @@
 {
   "worker": "DESKTOP-RGK6JKB",
-  "at": "2026-12-29T15:13:32Z",
-  "status": "NO_JOB",
-  "uptime_s": 23660,
+  "at": "2026-12-29T15:22:07Z",
+  "status": "READ_FAILED=URLError: <urlopen error [WinError 10055] An operation on a socket could not be performed because the system lacked sufficient buffer space or because a queue was full>",
+  "uptime_s": 24175,
   "branch": "ax-pc1"
 }
