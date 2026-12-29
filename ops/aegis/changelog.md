@@ -11,3 +11,4 @@ rollback decision. `python3 ops/aegis.py log "..."` appends.
   lyrics 96, hold lifted -> ok. The gap this cycle names: today's two songs are
   not released.
 - 2026-12-29T08:44:42Z cycle closed: PC1 both channels verified (worker 4.3 min, admin 0.5 min), issue #81 closed, standard pinned by 15 checks. Next cycle objective: release_today 0/2 -> 2/2, which needs a SUNG master (the 02:53Z rail exited 5 with 'plan: 0 pending'; the three candidates were offline beds). Route: bootstrap.py -> session_guard.py -> flow_song.py -> remaster_songs -> publish_media, all free.
+- 2026-12-29T08:59:07Z capability: session-1 spawn (WTSQueryUserToken) + screen capture on PC1, so the console session can be inspected and driven from the channel. Traps found: screenshots on a public branch had to be removed by recreating it; unauthenticated contents calls (60/h/IP) had silently stopped the self-update.

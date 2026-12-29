@@ -25,3 +25,4 @@ bottom; `python3 ops/aegis.py lesson "..."` appends.
 - 2026-12-29 An unknown measurement is not a failure. Reporting `None` as a
   breach makes a token-less CI run red for a reason that has nothing to do with
   the code.
+- 2026-12-29T08:59:07Z A public repo is a broadcast channel: any artifact the agent writes there is published. Screenshots go to a throwaway branch and are deleted in the same cycle.

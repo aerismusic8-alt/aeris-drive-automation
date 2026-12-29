@@ -758,6 +758,37 @@ protocol on its own branch:
 - `ops/pc1_agent/install-admin-task.ps1` is the single elevated action, for a
   machine where the task does not exist yet.
 
+### Looking at the screen (and why it must not stay in the repo)
+
+A SYSTEM task lives in session 0 and **cannot see the console session**: windows
+come back empty, `MainWindowTitle` is blank and `tasklist /v` prints `N/A`
+(measured). `ops/pc1_agent/session1.ps1` borrows the console session's token
+(`WTSQueryUserToken`, SYSTEM holds SeTcbPrivilege) and starts a script there;
+`ops/pc1_agent/windows-capture.ps1` then lists the titled windows and photographs
+the virtual screen. Name `powershell.exe` **in full** as both `lpApplicationName`
+and the first command-line token, or the call fails with "The system cannot find
+the path specified".
+
+**This repository is public**, and the channel's `job.json` / `result.json` are
+readable by anyone. So:
+
+- a screenshot goes to a **throwaway branch** (`ax-shot-<id>`), is read, and the
+  branch is deleted in the same cycle — never to `main`, never to
+  `ax-pc1-admin` (its history keeps the blob; on 2026-12-29 the branch had to be
+  recreated to drop one).
+- never put a credential in a job command or in what it prints: the output is
+  committed. The token stays in `C:\AX-Runtime\pc1-agent\config.json`.
+- treat any capture as if K's screen were on the internet, because for a minute
+  it is.
+
+### Every API download from PC1 must authenticate
+
+An unauthenticated `contents` call allows **60 requests an hour per IP**, and
+`AX-PC1-Admin` runs every two minutes — 30 an hour by itself. The self-update
+therefore stopped silently after two hours, which looked exactly like "the file
+did not update" (2026-12-29). `admin-once.ps1` and `run-worker.ps1` send the
+token from `config.json`; a new script that reads from the API must do the same.
+
 Three taps that cost real time on 2026-12-29:
 
 - **A job must never match its own process.** The admin worker runs as
