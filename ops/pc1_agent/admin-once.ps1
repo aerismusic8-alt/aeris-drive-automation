@@ -40,11 +40,19 @@ if (-not (Test-Path $cfg)) {
 # Refresh worker.py on every tick, so a fix in the repo reaches this machine
 # without anyone logging in. A file that does not parse is not installed.
 $new = Join-Path $root 'worker.py.new'
+# The token in config.json is required here, not optional: an unauthenticated
+# contents call allows 60 requests an hour per IP and this task runs every two
+# minutes, so the self-update would stop working within two hours — silently,
+# exactly when a fix is waiting (measured 2026-12-29).
+$apiHdr = @{ Accept = 'application/vnd.github.raw' }
+try {
+    $tok = (Get-Content (Join-Path $root 'config.json') -Raw | ConvertFrom-Json).token
+    if ($tok) { $apiHdr['Authorization'] = "Bearer $tok" } else { Say 'TOKEN=missing (downloads may be rate limited)' }
+} catch { Say 'TOKEN=unreadable (downloads may be rate limited)' }
 try {
     # The API endpoint, not raw: raw caches for about five minutes, so a tick
     # right after a push installed the previous worker and the fix looked absent.
-    Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile $new `
-        -Headers @{ Accept = 'application/vnd.github.raw' } -Uri `
+    Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile $new -Headers $apiHdr -Uri `
         'https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/worker.py?ref=main'
     & $py -c "import ast,sys;ast.parse(open(sys.argv[1],encoding='utf-8').read())" $new 2>$null
     if ($LASTEXITCODE -eq 0) {
@@ -62,7 +70,7 @@ try {
 try {
     $selfNew = Join-Path $root 'admin-once.new.ps1'
     Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile $selfNew `
-        -Headers @{ Accept = 'application/vnd.github.raw' } -Uri `
+        -Headers $apiHdr -Uri `
         'https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/admin-once.ps1?ref=main'
     $tokens = $null; $errors = $null
     [void][System.Management.Automation.Language.Parser]::ParseFile($selfNew, [ref]$tokens, [ref]$errors)

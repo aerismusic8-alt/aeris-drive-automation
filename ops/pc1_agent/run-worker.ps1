@@ -30,8 +30,11 @@ try {
     # minutes, so a worker restarted right after a push ran the code it had
     # before the push (measured 2026-12-29).
     $new = "$root\worker.py.new"
-    Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile $new `
-        -Headers @{ Accept = 'application/vnd.github.raw' } `
+    # Authenticated: the unauthenticated contents call allows 60 requests an
+    # hour per IP, which a polling machine exhausts (2026-12-29).
+    $hdr = @{ Accept = 'application/vnd.github.raw' }
+    try { $hdr['Authorization'] = 'Bearer ' + (Get-Content "$root\config.json" -Raw | ConvertFrom-Json).token } catch { }
+    Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile $new -Headers $hdr `
         -Uri 'https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/worker.py?ref=main'
     & $py -c "import ast,sys;ast.parse(open(sys.argv[1],encoding='utf-8').read())" $new 2>$null
     if ($LASTEXITCODE -eq 0) { Move-Item -Force $new "$root\worker.py" }
