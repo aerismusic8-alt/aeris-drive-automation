@@ -8603,6 +8603,45 @@ def test_self_dev_status_survives_a_gap_with_no_id() -> None:
         self_dev.LEDGER = real
 
 
+def test_brain_clears_a_stale_auth_alert() -> None:
+    """A recovered API key must close the 401 issue it filed, not leave it red.
+
+    `_escalate_auth` files one GitHub issue on a 401 and nothing ever closed it,
+    so issue #80 (2026-12-05) stayed open long after the key worked again (a
+    later wake started session d9eed089...). `start()` now calls
+    `_clear_auth_alert()` on success. Pin the marker logic without touching the
+    network: the no-marker path must be a clean no-op, and the marker round-trips.
+    """
+    section("brain: a recovered key clears the stale 401 issue")
+    import tempfile  # noqa: PLC0415
+    import brain  # noqa: PLC0415
+
+    src = (ROOT.parent / "ops" / "brain.py").read_text()
+    check("start() clears the alert after a successful wake",
+          "_clear_auth_alert()\n    return started" in src)
+
+    real = brain.ORDER
+    tmp = Path(tempfile.mkdtemp()) / "brain-order.json"
+    brain.ORDER = tmp
+    try:
+        # No ORDER file at all: nothing to clear, must not raise.
+        check("no order file -> no alert number", brain.recorded_auth_alert() is None)
+        check("no order file -> _clear_auth_alert is a safe no-op",
+              brain._clear_auth_alert() is None)
+        # An order with no auth_alert marker: still nothing to clear.
+        tmp.write_text(json.dumps({"gap": "board-dark"}), encoding="utf-8")
+        check("no marker -> no alert number", brain.recorded_auth_alert() is None)
+        # A recorded alert round-trips, and _forget removes it.
+        tmp.write_text(json.dumps({"gap": "x", "auth_alert": {"number": 80}}),
+                       encoding="utf-8")
+        check("a recorded marker is returned", brain.recorded_auth_alert() == 80)
+        brain._forget_auth_alert()
+        check("_forget_auth_alert drops the marker",
+              brain.recorded_auth_alert() is None)
+    finally:
+        brain.ORDER = real
+
+
 def test_fb_relogin() -> None:
     """A dead Facebook browser session must be revivable in one command.
 
@@ -13783,6 +13822,7 @@ def main() -> int:
     test_vault_authenticates_the_way_the_kv_endpoint_accepts()
     test_self_dev_does_not_forget_a_hand_recorded_gap()
     test_self_dev_status_survives_a_gap_with_no_id()
+    test_brain_clears_a_stale_auth_alert()
     test_fb_relogin()
     test_session_guard()
     test_api_only_surface_is_never_browser_driven()

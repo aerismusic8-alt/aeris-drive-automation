@@ -263,6 +263,63 @@ def _escalate_auth(detail: str) -> None:
             print(f"::warning::{title} — could not file: HTTP {exc.code}")
 
 
+def recorded_auth_alert() -> int | None:
+    """The open 401 issue number this brain filed, or None. Reads ORDER only."""
+    try:
+        alert = json.loads(ORDER.read_text(encoding="utf-8")).get("auth_alert") or {}
+    except BaseException:
+        return None
+    number = alert.get("number")
+    return number if isinstance(number, int) else None
+
+
+def _forget_auth_alert() -> None:
+    try:
+        order = json.loads(ORDER.read_text(encoding="utf-8"))
+    except BaseException:
+        return
+    if order.pop("auth_alert", None) is not None:
+        ORDER.write_text(json.dumps(order, ensure_ascii=False, indent=1) + "\n")
+
+
+def _clear_auth_alert() -> None:
+    """A wake that started proves the key works: close the stale 401 issue.
+
+    `_escalate_auth` files one issue on a 401 and nothing ever closed it, so a
+    recovered key left a red issue open forever (issue #80, 2026-12-05). Mirror
+    the PC1-health pattern: on a successful start, close the alert this brain
+    filed and drop the marker. Never raises — a cleanup failure must not fail a
+    wake that already succeeded.
+    """
+    number = recorded_auth_alert()
+    if number is None:
+        return
+    token = os.environ.get("AX_GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not token:
+        return
+    headers = {"Authorization": f"Bearer {token}",
+               "Accept": "application/vnd.github+json",
+               "Content-Type": "application/json"}
+    base = f"https://api.github.com/repos/{REPO}/issues/{number}"
+    try:
+        with urllib.request.urlopen(
+                urllib.request.Request(base, headers=headers), timeout=30) as resp:
+            if json.loads(resp.read() or b"{}").get("state") != "open":
+                _forget_auth_alert()
+                return
+        note = json.dumps({"body": "Resolved: a wake started a session, so the key "
+                                   "is valid again. Closing automatically."}).encode()
+        urllib.request.urlopen(urllib.request.Request(
+            f"{base}/comments", data=note, method="POST", headers=headers), timeout=30)
+        urllib.request.urlopen(urllib.request.Request(
+            base, data=json.dumps({"state": "closed"}).encode(), method="PATCH",
+            headers=headers), timeout=30)
+        _forget_auth_alert()
+        print(f"auth alert #{number} cleared — the key is valid again")
+    except BaseException as exc:
+        print(f"::warning::could not clear auth alert #{number}: {exc}")
+
+
 def start(order: dict, prompt: str | None = None) -> dict:
     key = os.environ.get("OPENHANDS_CLOUD_API_KEY") or os.environ.get("OPENHANDS_API_KEY")
     if not key:
@@ -314,6 +371,7 @@ def start(order: dict, prompt: str | None = None) -> dict:
                              "start_task": started.get("id"),
                              "conversation": started.get("app_conversation_id")},
                             ensure_ascii=False) + "\n")
+    _clear_auth_alert()
     return started
 
 
