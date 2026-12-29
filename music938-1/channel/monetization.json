@@ -1,6 +1,6 @@
 {
   "_comment": "Single place for every outbound link the channel uses. A link that is empty is omitted from the video descriptions, so the block degrades cleanly until K fills the affiliate id in.",
-  "youtube": "https://www.youtube.com/@aerismusicth",
+  "youtube": "https://www.youtube.com/@ourroommusic",
   "shopee_affiliate": "https://s.shopee.co.th/6AmI5S81dn",
   "shopee_shop": "",
   "shopee_links": {
@@ -11,7 +11,7 @@
   "_shopee_links_comment": "Per-surface Custom Links minted 2026-11-03 from the affiliate dashboard (account navintas) with ops/shopee_mint.py. Target: a music-lifestyle product search (หูฟังบลูทูธ / Bluetooth headphones) so a viewer who taps lands on something buyable, not the generic homepage that gave 0 clicks. Each carries its surface in Sub_id1 (utm_content=youtube|tiktok|facebook, verified on the 301). Re-mint with `python3 ops/shopee_mint.py --target <url> --write`.",
   "facebook": "https://www.facebook.com/profile.php?id=61595890900382",
   "tiktok": "https://www.tiktok.com/@aeris.music4",
-  "playlist_all": "https://www.youtube.com/@aerismusicth/playlists",
+  "playlist_all": "https://www.youtube.com/@ourroommusic/playlists",
   "playlist_longmixes": "https://www.youtube.com/playlist?list=PLQyOtKueeTgs",
   "commission": {
     "price_thb": 990,

@@ -7429,10 +7429,13 @@ def test_crosspost_pace_and_captions() -> None:
 
     # Cross-promotion: the four surfaces are one audience split across apps, so
     # each caption names the other two by handle. A URL would read as spam.
+    # The handle in the cross-promo is the YouTube channel's, and it changed on
+    # 2026-12-29 (`@aerismusicth` serves nothing; `@ourroommusic` is live), so the
+    # caption must name the live one.
     check("facebook caption cross-promotes YouTube + TikTok",
-          "@aerismusicth" in fb_cap and "@aeris.music4" in fb_cap)
+          "@ourroommusic" in fb_cap and "@aeris.music4" in fb_cap, fb_cap[-80:])
     check("tiktok caption cross-promotes YouTube + Facebook",
-          "@aerismusicth" in tt_cap and "ห้องเพลงของเรา" in tt_cap)
+          "@ourroommusic" in tt_cap and "ห้องเพลงของเรา" in tt_cap, tt_cap[-80:])
 
     # `refresh_captions` must rewrite only what has not gone out, and leave a
     # posted item's caption alone — the queue is a committed artifact and a
@@ -7459,7 +7462,7 @@ def test_crosspost_pace_and_captions() -> None:
             check("refresh keeps the posted caption",
                   by_id["facebook-page:posted"]["caption"] == "already out")
             check("refresh adds the cross-promo to the pending one",
-                  "@aerismusicth" in by_id["facebook-page:pending"]["caption"])
+                  "@ourroommusic" in by_id["facebook-page:pending"]["caption"])
             check("refresh is idempotent", crosspost.refresh_captions() == 0)
     finally:
         crosspost.QUEUE = real_q
@@ -12737,6 +12740,63 @@ def test_poster_meets_the_floor() -> None:
           all((not covers.settle_poster(f)) or covers.poster_ok(f) for f in fixtures))
 
 
+def test_ourroom_metadata() -> None:
+    """The description of `@ourroommusic` may not leak, repeat or guess a genre.
+
+    K's audit (2026-12-29) found three leaks a viewer sees before anything else:
+    the subscribe link pointed at `@aerismusicth` (a handle that no longer
+    exists), the same Shopee and Facebook URLs appeared twice, and every upload
+    carried every genre's hashtag. `metadata_guard` runs in `release.describe`,
+    so a bad description cannot reach the channel; these checks prove it fails.
+    """
+    print("channel metadata (one live handle, one link each, this song's genre)")
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "scripts"))
+    import metadata_guard as mg  # noqa: E402
+    import release  # noqa: E402
+    import volume_series as vs  # noqa: E402
+
+    slug = "83-fan-yai-nai-mueang-yai"
+    for kind in ("song", "karaoke", "short"):
+        variant = f"{slug}-h1-v1" if kind == "short" else ""
+        title, desc, _tags = release.describe(slug, kind, variant)
+        check(f"{kind}: no retired handle in the description",
+              "@aerismusicth" not in desc, "found @aerismusicth")
+        check(f"{kind}: the live channel is named",
+              "ourroommusic" in desc, "no @ourroommusic")
+        urls = mg._urls(desc)
+        check(f"{kind}: every URL appears once",
+              len(urls) == len(set(urls)), f"{len(urls) - len(set(urls))} repeated")
+        check(f"{kind}: the hashtag count is in range",
+              3 <= len(mg._hashtags(desc)) <= 6, str(mg._hashtags(desc)))
+        check(f"{kind}: the metadata gate passes", not mg.problems(title, desc, kind),
+              str(mg.problems(title, desc, kind))[:120])
+
+    # Negative controls: the gate must refuse each of the three leaks.
+    good_title, good_desc, _ = release.describe(slug, "song")
+    check("the gate refuses a retired handle",
+          any("retired handle" in p for p in
+              mg.problems(good_title, good_desc + "\n@aerismusicth", "song")))
+    check("the gate refuses a repeated URL",
+          any("URL repeated" in p for p in mg.problems(
+              good_title, good_desc + "\nhttps://s.shopee.co.th/8pn3G4alfI", "song")))
+    check("the gate refuses a compilation with no chapters",
+          any("00:00" in p for p in mg.problems("mix", "#ห้องเพลงของเรา #เพลงไทย #เพลงใหม่",
+                                                "compilation")))
+    check("the gate refuses a 90-character compilation title",
+          any("compilation title" in p for p in mg.problems(
+              "ก" * 90, "#ห้องเพลงของเรา #เพลงไทย #เพลงใหม่\n00:00 a", "compilation")))
+
+    for v in (26, 27, 28, 29):
+        t = vs.volume_title(v)
+        check(f"Vol.{v} title is a situation, inside 75 characters",
+              len(t) <= 75 and any(base.split(" ")[0] in t for base in vs.SITUATIONS), t)
+    comp = vs.volume_description([slug, "82-saeng-si-thi-yang-tam-ha"], 27)
+    check("a compilation description carries 00:00 chapters", "00:00" in comp)
+    check("a compilation description names no retired handle",
+          "@aerismusicth" not in comp)
+
+
 def test_mv_reuse_is_judged_by_content() -> None:
     """A repeated picture is a repeated *image*, never a repeated filename.
 
@@ -14485,6 +14545,7 @@ def main() -> int:
     test_automation_budget()
     test_operating_standard()
     test_poster_meets_the_floor()
+    test_ourroom_metadata()
     test_mv_reuse_is_judged_by_content()
     test_media_store_chain()
     test_browser_uses_durable_chromium()

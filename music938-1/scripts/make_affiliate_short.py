@@ -28,6 +28,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from branding import CHANNEL_URL
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_karaoke import FONT, OUTLINE, ass_filter  # noqa: E402
@@ -119,7 +121,7 @@ def caption(product: dict, platform: str = "tiktok") -> str:
         return (f"{head}\n{bullets}\n"
                 f"🛒 ดูราคา/สั่งซื้อ 👉 {url}\n{short_line}"
                 f"⚠️ {DISCLOSURE}\n"
-                f"🎬 เพลงประกอบจาก ห้องเพลงของเรา · YouTube @aerismusicth\n"
+                f"🎬 เพลงประกอบจาก ห้องเพลงของเรา · YouTube {CHANNEL_URL}\n"
                 f"{stag} #หูฟังบลูทูธ #Shopee #ห้องเพลงของเรา")
     if platform == "youtube":
         return (f"{head}\n{bullets}\n"

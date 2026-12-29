@@ -141,18 +141,30 @@ def pick_volume(volume: int, target_minutes: float = TARGET_MINUTES) -> list[str
     return chosen
 
 
-def volume_title(volume: int) -> str:
-    """The series title: emoji + tagline + "Vol.N | " + the winners' promise.
+# The four situations a viewer actually opens a long mix for. A numbered title
+# ("Vol.26 | รวมเพลงใหม่ ฟังยาว") says nothing about *when* to listen, so the mix
+# competed with every other "เพลงเพราะๆ" upload; a situation title answers the
+# question the viewer typed (K, 2026-12-29: ขับรถ / ทำงาน / ก่อนนอน / วันหยุด).
+SITUATIONS: tuple[str, ...] = (
+    "รวมเพลงป็อปไทยฟังสบาย ขับรถทางไกล ฟังยาวเพลินๆ",
+    "เปิดฟังตอนทำงาน | รวมเพลงไทยจังหวะนุ่มๆ ฟังเพลินทั้งวัน",
+    "รวมเพลงปลอบใจคนเหนื่อย ฟังยาวก่อนนอน",
+    "รวมเพลงไทยฟังชิลๆ วันหยุด เปิดคลอสบายๆ ได้ทั้งวัน",
+)
+TITLE_MAX = 75
 
-    The scan's winning volumes lead exactly this way. `(เลือกเพลงฟังได้)` is the
-    single strongest signal in the wider dataset (37 winner titles, 0 loser
-    titles) and the description carries the chapters that make it true, so it is
-    appended when the 100-char budget allows and dropped when it does not.
+
+def volume_title(volume: int) -> str:
+    """A situation title, rotated per volume, inside YouTube's 75-char budget.
+
+    The number stays in the filename and the sidecar (`volume-0NN`), not in the
+    title: it told a new viewer nothing and made every upload look like the same
+    one. `remaster_title` keeps its number, because there honesty matters more
+    than search.
     """
-    title = f"🎵 {VOLUME_TAGLINE} Vol.{volume} | {VOLUME_PROMISE}"
-    if len(title) + len(" (เลือกเพลงฟังได้)") <= 100:
-        title += " (เลือกเพลงฟังได้)"
-    return title[:100]
+    base = SITUATIONS[volume % len(SITUATIONS)]
+    title = f"{base} | ห้องเพลงของเรา"
+    return title[:TITLE_MAX]
 
 
 def volume_description(slugs: list[str], volume: int,
@@ -179,8 +191,7 @@ def volume_description(slugs: list[str], volume: int,
         f"🎧 ฟังเพลิน ๆ ได้ทั้งวัน ไม่ต้องกดเปลี่ยน\n"
         f"▶️ ตอนถัดไป: Vol.{nxt} กำลังจะมา — กดติดตามไว้ก่อน\n"
         f"✨ ห้องเพลงของเรา — ค่ายเพลง AI\n\n"
-        f"#เพลงไทย #รวมเพลงไทย #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก "
-        f"#ค่ายเพลงAI #AIMusic #ห้องเพลงของเรา #เพลงฟังสบาย #ฟังยาว\n"
+        f"#ห้องเพลงของเรา #เพลงไทย #รวมเพลงไทย #เพลงฟังสบาย #ฟังยาว\n"
     )
 
 

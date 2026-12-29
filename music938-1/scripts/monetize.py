@@ -96,11 +96,22 @@ def cta(surface: str = "youtube") -> str:
     if yt:
         sub = yt if "sub_confirmation" in yt else yt + "?sub_confirmation=1"
         lines.append(f"🔔 กดติดตามช่อง (Subscribe) 👉 {sub}")
-    if page:
-        lines.append(f"❤️ กดติดตามเพจ Facebook 👉 {page}")
-    if shopee:
-        lines.append(f"🛒 ของน่าซื้อ 👉 {shopee}")
+    # The Page and the product link are not repeated here: `block()` carries both
+    # at the foot of the description, and one URL twice is what K flagged. This
+    # line stays the subscribe ask, which is the 1,000-sub gate.
+    # The product link is not repeated here: `block()` carries it at the foot of
+    # every description, and two copies of the same URL read as spam (K,
+    # 2026-12-29: "ลบลิงก์ซ้ำซ้อน"). One link, one place.
     return "\n".join(lines)
+
+
+def subscribe_line() -> str:
+    """The subscribe ask alone, for a description that builds its own footer."""
+    yt = config().get("youtube", "")
+    if not yt:
+        return ""
+    sub = yt if "sub_confirmation" in yt else yt + "?sub_confirmation=1"
+    return f"🔔 กดติดตามช่อง (Subscribe) 👉 {sub}"
 
 
 _S_SHOPEE = re.compile(r"https://s\.shopee\.co\.th/\w+")
@@ -189,6 +200,9 @@ def commission_block() -> str:
     # customer to a Page that does not exist.
     from branding import NAME
 
+    # The Page URL is already in `block()`, so the offer keeps only the words:
+    # the same link twice is what K flagged, and the ask still names the Page.
+    text = re.sub(r"https?://\S+", "", text).rstrip(" 👉·—-")
     return "\n\n" + text.replace("{brand}", NAME)
 
 
@@ -206,8 +220,9 @@ def block(kind: str = "song") -> str:
         lines.append("🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร):")
         lines.append(shopee)
 
-    socials = [x for x in (_link("Facebook", c.get("facebook", "")),
-                           _link("TikTok", c.get("tiktok", "")),
+    # Facebook is left out of this line: the "กดถูกใจเพจ" CTA below carries the
+    # same URL, and a description with one URL twice is what K flagged.
+    socials = [x for x in (_link("TikTok", c.get("tiktok", "")),
                            _link("YouTube", c.get("youtube", ""))) if x]
     # A dedicated "like the Page" CTA above the generic handles: the Page is the
     # one surface that needs followers (4 at 2026-12-25, ~0 reach), and a plain

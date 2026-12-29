@@ -1,7 +1,7 @@
 """The channel's brand identity, in one place.
 
 K set the channel's live display name to **ห้องเพลงของเรา** (YouTube shows it
-on `@aerismusicth`; the handle did not change). The name is Thai, so every mark
+on `@ourroommusic`, which the handle follows). The name is Thai, so every mark
 that draws it must use the bundled Thai font — the Latin wordmark font renders it
 as tofu.
 
@@ -24,14 +24,20 @@ DESCRIPTION = (
     "และเพลงให้กำลังใจ เนื้อร้องและทำนองใหม่ สร้างด้วย AI"
 )
 
-# The YouTube handle did not change with the name.
-HANDLE = "@aerismusicth"
+# The handle DID change with the name. Measured 2026-12-29: `@aerismusicth`
+# served nothing while `@ourroommusic` served ห้องเพลงของเรา, so every subscribe
+# line built from the old handle sent the tap to a dead page — the one action the
+# 1,000-sub gate needs. Verified from the public channel page, not from a doc.
+HANDLE = "@ourroommusic"
 CHANNEL_URL = f"https://www.youtube.com/{HANDLE}"
 
-# Hashtags carry the brand. The retired #AERISMusic and #NEOVINCI are dropped;
-# the handle tag stays so the two are not confused for different channels.
+# Hashtags carry the brand. The retired #AERISMusic and #NEOVINCI are dropped.
+# The blanket genre tags (#เพลงป็อป #เพลงแดนซ์ #เพลงร็อก) are gone too: they were
+# pasted on every upload whether the song was a ballad or a rap, which tells
+# YouTube the channel has no genre at all. A song's own genre tags are added by
+# `genres.hashtags_for` at the call site, so the line describes this song.
 HASHTAG = f"#{NAME}"
-HASHTAGS = f"{HASHTAG} #เพลงไทย #ศิลปินไทย #เพลงใหม่ #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก"
+HASHTAGS = f"{HASHTAG} #เพลงไทย #ศิลปินไทย #เพลงใหม่"
 
 # The honest AI-label line every description carries (K, 2026-11-04: say it
 # plainly). The songs and the vocals are AI-generated; the copy must not claim

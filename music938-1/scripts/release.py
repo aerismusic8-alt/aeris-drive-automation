@@ -37,7 +37,7 @@ from pathlib import Path
 import genres
 import media_store
 import monetize
-from branding import HASHTAGS, LABEL, FOLLOW_ASK, FOLLOW_PROMISE
+from branding import HASHTAG, HASHTAGS, LABEL, FOLLOW_ASK, FOLLOW_PROMISE
 
 ROOT = Path(__file__).resolve().parent.parent
 OPS = ROOT.parent / "ops"
@@ -638,6 +638,21 @@ def describe_affiliate(card: dict) -> tuple[str, str, list[str]]:
     return title[:100], desc[:4900], tags[:30]
 
 
+def desc_hashtags(slug: str, short: bool = False) -> str:
+    """The description's hashtag line: this song's genre, not every genre.
+
+    The blanket `#เพลงป็อป #เพลงแดนซ์ #เพลงร็อก` tail told YouTube the channel
+    had no genre at all (K, 2026-12-29). The brand tag leads, two generic music
+    tags follow, and the song's own genre adds up to two more, so the line stays
+    inside 3-6 tags (`metadata_guard.HASHTAG_RANGE`).
+    """
+    genre_tags = [t for t in genres.hashtags_for(slug) if t.startswith("#")]
+    line = [HASHTAG] + HASHTAGS.split()[1:3] + genre_tags[:2]
+    if short:
+        line.append("#Shorts")
+    return " ".join(dict.fromkeys(line))
+
+
 def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[str]]:
     """Return (title, description, tags) for one release.
 
@@ -689,7 +704,7 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
             f"{LABEL}\n"
             f"{CTA}\n"
             f"{full_line}\n\n"
-            f"{HASHTAGS} #Shorts"
+            f"{desc_hashtags(slug, short=True)}"
         )
     elif kind == "karaoke":
         title = f"{title_th} (คาราโอเกะ) ร้องตามได้"
@@ -700,7 +715,7 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
             f"{CTA}\n\n"
             f"🎵 เพลงที่ {int(n)} ในชุดเพลงไทยของ ห้องเพลงของเรา\n"
             f"🎧 ฟังเวอร์ชันเต็ม (มีเสียงร้อง) ได้ในช่อง\n\n"
-            f"{HASHTAGS}"
+            f"{desc_hashtags(slug)}"
         )
     else:
         # A song with a real music video is labelled as one: the whole reason the
@@ -722,7 +737,7 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
             f"{CTA}\n\n"
             f"เพลงที่ {int(n)} ในชุดเพลงไทยของ ห้องเพลงของเรา — เนื้อร้องและทำนองใหม่\n\n"
             f"🎧 ฟังเพลิน ฟังได้ทุกวัน\n\n"
-            f"{HASHTAGS}"
+            f"{desc_hashtags(slug)}"
         )
     # The lyric is the only large searchable body a song upload has, and search
     # was the one discovery surface still at 0%. Append it for the long-form song
@@ -743,6 +758,8 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
     # product link below the fold.
     if kind in ("song", "compilation"):
         desc = desc.rstrip() + monetize.commission_block()
+    import metadata_guard  # noqa: PLC0415 - the floor lives beside the writer
+    metadata_guard.assert_ok(title[:100], desc[:4900], kind)
     return title[:100], desc[:4900], tags[:30]
 
 
