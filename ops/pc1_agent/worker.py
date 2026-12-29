@@ -30,6 +30,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -75,6 +76,74 @@ class Repo:
         self._req(f"{API}/repos/{self.repo}/contents/{path}", "PUT", body)
 
 
+def _run_with_deadline(argv: list[str], timeout: float) -> tuple[int, str, str]:
+    """Run argv with its output in files, and never wait on a handle.
+
+    On Windows `subprocess.run(capture_output=True, timeout=...)` kills the child
+    on expiry and then calls `communicate()` again, which reads the pipes to the
+    end (CPython does that only on Windows; POSIX just waits). A PowerShell
+    command that started something of its own — `schtasks /Run`, `Start-Process`,
+    a background job — leaves a grandchild holding those pipes, so that read
+    never returns. That is the shape of the 2026-12-18 hang: the loop kept its
+    lock, stopped writing its log, and the watchdog reported `worker=alive` for
+    ten days because a hung process holds its lock too.
+
+    Files cannot be held that way, so the deadline is real: the child is killed
+    and we move on, whatever it left behind.
+    """
+    started = time.time()
+    stem = os.path.join(tempfile.gettempdir(), f"ax-pc1-run-{os.getpid()}-{time.time_ns()}")
+    out_f, err_f = stem + ".out", stem + ".err"
+    rc = 1
+    try:
+        with open(out_f, "wb") as fo, open(err_f, "wb") as fe:
+            proc = subprocess.Popen(argv, stdout=fo, stderr=fe, stdin=subprocess.DEVNULL)
+            try:
+                rc = proc.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                try:
+                    proc.wait(10)
+                except subprocess.TimeoutExpired:
+                    pass
+                rc = 124
+    finally:
+        pass
+    out, err = "", ""
+    for path, sink in ((out_f, "out"), (err_f, "err")):
+        try:
+            with open(path, "rb") as fh:
+                text = fh.read().decode("utf-8", "replace")
+            if sink == "out":
+                out = text
+            else:
+                err = text
+            os.remove(path)
+        except OSError:
+            pass
+    return rc, out, err
+
+
+def _run_bounded(fn, seconds: float) -> tuple[bool, object]:
+    """Call fn in a daemon thread and give up after `seconds`.
+
+    A hung call is not a dead process: the watchdog can only see a lock, so the
+    worker has to notice its own hang. The caller exits the process on False and
+    the scheduled task brings a fresh one back.
+    """
+    box: list[object] = []
+
+    def run() -> None:
+        box.append(fn())
+
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(seconds)
+    if t.is_alive():
+        return False, None
+    return True, (box[0] if box else None)
+
+
 def run_command(cmd: str, timeout: float) -> dict:
     """Run one PowerShell command and bring its text back intact.
 
@@ -91,21 +160,16 @@ def run_command(cmd: str, timeout: float) -> dict:
     )
     out, err = "", ""
     try:
-        proc = subprocess.run(
-            [SHELL, "-NoProfile", "-NonInteractive", "-Command", script],
-            capture_output=True, timeout=timeout,
-        )
-        err = proc.stderr.decode("utf-8", "replace")
-        rc = proc.returncode
+        rc, raw_out, err = _run_with_deadline(
+            [SHELL, "-NoProfile", "-NonInteractive", "-Command", script], timeout)
+        if rc == 124:
+            err = f"TIMEOUT after {timeout}s"
         if os.path.exists(tmp):
             with open(tmp, "rb") as fh:
                 out = fh.read().decode("utf-8", "replace")
             os.remove(tmp)
         else:
-            out = proc.stdout.decode("utf-8", "replace")
-    except subprocess.TimeoutExpired as exc:
-        out = (exc.stdout or b"").decode("utf-8", "replace")
-        err, rc = f"TIMEOUT after {timeout}s", 124
+            out = raw_out
     except Exception as exc:  # noqa: BLE001 - a broken shell must not kill the loop
         out, err, rc = "", f"{type(exc).__name__}: {exc}", 1
     return {"rc": rc, "out": out[-20000:], "err": err[-8000:],
@@ -212,7 +276,16 @@ def main() -> int:
     ensure_tasks()
     started, last_beat = time.time(), [0.0]
     while True:
-        status = handle_once(repo, name, args.timeout)
+        # A job may hang in a way the command timeout cannot see (a grandchild
+        # holding a handle, a wedged shell). The watchdog only sees the lock, so
+        # a hung loop looked alive for ten days; here the loop notices instead.
+        ok, status = _run_bounded(
+            lambda: handle_once(repo, name, args.timeout), args.timeout + 120)
+        if not ok:
+            print(f"{time.strftime('%H:%M:%S')} HUNG for {args.timeout + 120}s — exiting "
+                  f"so the watchdog starts a fresh worker", flush=True)
+            sys.stdout.flush()
+            os._exit(3)
         print(f"{time.strftime('%H:%M:%S')} {status}", flush=True)
         beat(repo, name, status, started, last_beat)
         if args.once:

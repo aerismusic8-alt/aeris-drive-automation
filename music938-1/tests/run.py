@@ -12626,6 +12626,53 @@ def test_automation_budget() -> None:
               seen["files"] == {"pc1": 1, "actions": 1}, str(seen["files"]))
 
 
+def test_pc1_worker_cannot_hang() -> None:
+    """The PC1 worker must be unable to hang, not just able to time out.
+
+    Measured 2026-12-29: the worker's log stopped at 18:05 local on 2026-12-18 and
+    its heartbeat at 11:02Z, yet the watchdog logged `worker=alive` every five
+    minutes for ten days — it can only see the lock the process holds, and a hung
+    process holds it too. Two things made a hang possible: on Windows
+    `subprocess.run(capture_output=True, timeout=...)` kills the child and then
+    reads its pipes to the end, so a grandchild that inherited them blocks it
+    forever; and nothing in the loop noticed. This pins the mechanism (files, not
+    pipes — the Windows-only behaviour cannot be reproduced on Linux) and the
+    deadline, not the hang itself.
+    """
+    section("pc1 worker (a hung loop must notice itself)")
+    import importlib.util  # noqa: E402
+    import time as _time  # noqa: E402
+
+    spec = importlib.util.spec_from_file_location(
+        "pc1_worker", ROOT.parent / "ops" / "pc1_agent" / "worker.py")
+    w = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(w)
+
+    t0 = _time.time()
+    rc, out, err = w._run_with_deadline(
+        ["sh", "-c", "(sleep 30; echo late) & echo started; wait"], 1.5)
+    took = _time.time() - t0
+    check("the deadline holds even when a child left work behind",
+          rc == 124 and took < 12, f"rc={rc} took={took:.1f}s")
+    check("the output written before the deadline is kept", "started" in out, out[:80])
+
+    # And the loop-level bound, for a hang the command timeout cannot see.
+    ok, value = w._run_bounded(lambda: 7, 2.0)
+    check("a call that finishes is returned", ok and value == 7, f"{ok} {value}")
+    t0 = _time.time()
+    ok, _ = w._run_bounded(lambda: _time.sleep(30), 0.5)
+    check("a call that hangs is given up on", ok is False and _time.time() - t0 < 5)
+
+    # The loop must act on that: exit non-zero so the scheduled task restarts it.
+    src = (ROOT.parent / "ops" / "pc1_agent" / "worker.py").read_text(encoding="utf-8")
+    check("the loop exits when a job hangs", "os._exit(3)" in src and "HUNG" in src)
+    import inspect  # noqa: E402
+    body = inspect.getsource(w._run_with_deadline).split('"""')[-1]
+    check("output goes to files, never to a pipe the child could hold",
+          "stdout=fo" in body and "capture_output" not in body
+          and "subprocess.run(" not in body, body[:200])
+
+
 def test_watchdog() -> None:
     """The watchdog must heal an auto-paused automation and alert a person.
 
@@ -14018,6 +14065,7 @@ def main() -> int:
     test_paused_lanes_never_ask_k()
     test_memory_guard()
     test_automation_budget()
+    test_pc1_worker_cannot_hang()
     test_a_bed_never_reaches_a_clip()
     test_clip_lane_is_its_own_job()
     test_bank_publish_is_not_red_for_what_a_channel_refuses()
