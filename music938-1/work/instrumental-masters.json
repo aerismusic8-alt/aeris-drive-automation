@@ -9,8 +9,7 @@
   "66-wan-di-thi-dai-choe",
   "67-wan-di-thi-dai-choe-v67",
   "68-wan-di-thi-dai-choe-v68",
-  "69-wan-di-thi-dai-choe-v69",
-  "82-saeng-si-thi-yang-tam-ha"
+  "69-wan-di-thi-dai-choe-v69"
  ],
  "unproven": [
   "58-jep-jon-pho-laeo",
@@ -22,5 +21,9 @@
   "64-mum-thi-mai-mi-khrai-mong-hen",
   "65-aep-rak-thi-sa-taen"
  ],
- "note": "82 added 2026-12-20 by measurement, not by guess: ops/vocal_gate.twin_correlation on the master vs its karaoke = 0.998 (> 0.90), and the two files are the same bytes, so the master is the karaoke. The produce lane ran keyless (--no-flow), so no vocal was ever synthesised."
+ "note": "82 added 2026-12-20 by measurement, not by guess: ops/vocal_gate.twin_correlation on the master vs its karaoke = 0.998 (> 0.90), and the two files are the same bytes, so the master is the karaoke. The produce lane ran keyless (--no-flow), so no vocal was ever synthesised.",
+ "cleared": [
+  "82-saeng-si-thi-yang-tam-ha"
+ ],
+ "cleared_note": "82 and 83 re-rendered from Flow Music on 2026-12-29 and measured with a voice (twin r 0.832 / 0.817, max 0.9), so the record was removed"
 }
