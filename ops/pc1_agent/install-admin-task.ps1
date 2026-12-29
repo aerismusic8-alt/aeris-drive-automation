@@ -29,10 +29,17 @@ if (-not (Test-Path (Join-Path $root 'config.json'))) {
 }
 
 $action = "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$root\admin-once.ps1`""
-schtasks.exe /Create /TN 'AX-PC1-Admin' /TR $action /SC MINUTE /MO 2 /RU SYSTEM /RL HIGHEST /F | Out-Null
-Say 'task AX-PC1-Admin registered (SYSTEM, highest, every 2 min)'
+# Do not swallow this: the person running it gets one shot and will not be at the
+# machine to read admin.log later.
+$created = schtasks.exe /Create /TN 'AX-PC1-Admin' /TR $action /SC MINUTE /MO 2 /RU SYSTEM /RL HIGHEST /F 2>&1
+Say ("CREATE: " + ($created -join ' | '))
+if ($LASTEXITCODE -ne 0) {
+    Write-Host 'RESULT=CREATE_FAILED — not elevated? (schtasks /Create needs an administrator)'
+    exit 5
+}
 
-schtasks.exe /Run /TN 'AX-PC1-Admin' | Out-Null
+$started = schtasks.exe /Run /TN 'AX-PC1-Admin' 2>&1
+Say ("RUN: " + ($started -join ' | '))
 Start-Sleep -Seconds 45
 
 Write-Host '--- schtasks ---'
