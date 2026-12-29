@@ -12626,6 +12626,64 @@ def test_automation_budget() -> None:
               seen["files"] == {"pc1": 1, "actions": 1}, str(seen["files"]))
 
 
+def test_operating_standard() -> None:
+    """The cycle is only a standard if a loosened floor fails a test.
+
+    `ops/aegis.py` keeps the four phases and the three memory files. What it
+    cannot do by itself is stop a future session from raising a floor until a
+    red run turns green, so that is pinned here: the floors may tighten, never
+    loosen, and `state.json` may never disagree with them.
+    """
+    print("operating standard (preflight -> act -> verify -> evolve)")
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "ops"))
+    import aegis  # noqa: E402
+
+    for key in ("goal", "north_star", "enabling_kpi", "tools", "cadence"):
+        check(f"the mission names {key}", bool(aegis.MISSION.get(key)),
+              str(aegis.MISSION.get(key))[:40])
+
+    # Documented ceilings. A tightening (smaller) is welcome; a loosening is not.
+    check("the worker floor is not loosened", aegis.FLOORS["pc1_worker_age_min"] <= 15,
+          aegis.FLOORS["pc1_worker_age_min"])
+    check("the admin floor is not loosened", aegis.FLOORS["pc1_admin_age_min"] <= 8,
+          aegis.FLOORS["pc1_admin_age_min"])
+
+    fresh = {name: 0.0 for name in aegis.FLOORS}
+    check("a fresh channel is not a breach", aegis.check(fresh) == [], aegis.check(fresh))
+    stale = {name: 99.0 for name in aegis.FLOORS}
+    check("a stale channel is a breach", len(aegis.check(stale)) == len(aegis.FLOORS),
+          aegis.check(stale))
+    unknown = {name: None for name in aegis.FLOORS}
+    check("an unknown age is not a breach", aegis.check(unknown) == [],
+          "unknown must never be reported as failure")
+
+    state = aegis.sync()
+    check("sync writes the mission, the floors and the version",
+          all(k in state for k in ("mission", "floors", "version", "kpis", "breaches")),
+          sorted(state))
+    on_disk = json.loads(aegis.STATE.read_text(encoding="utf-8"))
+    check("state.json agrees with the code's floors", on_disk["floors"] == aegis.FLOORS,
+          on_disk.get("floors"))
+    check("state.json records the version it measured", on_disk["version"] != "unknown",
+          on_disk["version"])
+
+    # Rollback: a state from another version is kept, not overwritten in place.
+    prev = aegis.HOME / "state.v_prev.json"
+    if prev.exists():
+        prev.unlink()
+    aegis.STATE.write_text(json.dumps({"version": "v_prev-test", "kpis": {},
+                                       "mission": aegis.MISSION,
+                                       "floors": aegis.FLOORS, "breaches": [],
+                                       "at": "2000-01-01T00:00:00Z"}), encoding="utf-8")
+    aegis.sync()
+    check("the previous state is kept for rollback", prev.exists())
+    check("the rollback snapshot is the older version",
+          prev.exists() and json.loads(prev.read_text(encoding="utf-8"))["version"] == "v_prev-test")
+    check("lessons and changelog exist to be appended to",
+          aegis.LESSONS.exists() and aegis.CHANGELOG.exists())
+
+
 def test_pc1_worker_cannot_hang() -> None:
     """The PC1 worker must be unable to hang, not just able to time out.
 
@@ -14098,6 +14156,7 @@ def main() -> int:
     test_paused_lanes_never_ask_k()
     test_memory_guard()
     test_automation_budget()
+    test_operating_standard()
     test_pc1_worker_cannot_hang()
     test_a_bed_never_reaches_a_clip()
     test_clip_lane_is_its_own_job()

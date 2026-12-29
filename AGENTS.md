@@ -2,6 +2,32 @@
 
 Repository-specific notes for agents working in this repo.
 
+## The cycle is enforced, not remembered (2026-12-29)
+
+K's standing standard: $0 always, every cycle moves a measurable number, no
+destructive change without a snapshot, and never retry a failing method more than
+twice before changing approach. It is kept by `ops/aegis.py` rather than by good
+intentions:
+
+```bash
+python3 ops/aegis.py show     # the one line a cold session should read first
+python3 ops/aegis.py sync     # refresh ops/aegis/state.json from the artifacts
+python3 ops/aegis.py check    # exit 1 when a floor is breached
+python3 ops/aegis.py lesson "..." / log "..."
+```
+
+- `ops/aegis/state.json` is **generated**, never hand-edited: mission, version,
+  KPI baselines, quota trackers, and the breaches measured on this commit. The
+  previous version is kept as `state.v_prev.json`, so a revert has a snapshot.
+- `ops/aegis/lessons_learned.md` and `ops/aegis/changelog.md` are append-only and
+  hold what today cost (the four stacked PC1 faults and their cures).
+- Floors live in `FLOORS` in `ops/aegis.py` and are pinned by
+  `music938-1/tests/run.py::test_operating_standard`: a floor may tighten, never
+  loosen, and an unknown measurement (`None`, e.g. no token) is **not** a breach.
+- North Star: verified published assets per day, then views and revenue. The
+  enabling KPI is PC1 alive — a stale worker heartbeat is a breach, not a
+  background detail.
+
 ## Account playbook (read first)
 
 `.agents/skills/ax-account/` is the consolidated playbook for the whole account
