@@ -217,9 +217,13 @@ def ensure_tasks() -> None:
         # Both calls are bounded and pipe-free: a wedged Task Scheduler service
         # made `schtasks /Query` hang, and this ran before the loop, so the worker
         # sat here without ever writing a heartbeat (2026-12-29).
-        have = _run_with_deadline(
-            ["schtasks.exe", "/Query", "/TN", "AX-PC1-Worker-SYS"], 30)[0] == 0
-        if have:
+        def exists(name: str) -> bool:
+            return _run_with_deadline(["schtasks.exe", "/Query", "/TN", name], 30)[0] == 0
+
+        # The admin channel repairs itself on the same start: the worker runs as
+        # SYSTEM here, so it can register a SYSTEM task when the person who
+        # installed it is no longer at the machine.
+        if exists("AX-PC1-Worker-SYS") and exists("AX-PC1-Admin"):
             return
         script = os.path.join(root, "install-system-tasks.ps1")
         if not os.path.exists(script):

@@ -54,6 +54,20 @@ Make 'AX-PC1-Awake-SYS' 'keepawake.ps1' 'ONSTART' $null
 Make 'AX-PC1-Watchdog' 'watchdog.ps1' 'MINUTE' @('/MO', '5')
 # 4. a logon net for an interactive session (harmless: the lock allows one loop)
 Make 'AX-PC1-Agent' 'run-worker.ps1' 'ONLOGON' $null -NoSystem
+# 5. the admin channel: what NETWORK SERVICE cannot do (end a SYSTEM task, kill a
+# hung worker, reboot). One job per tick on branch ax-pc1-admin, no lock.
+if (-not (Test-Path "$Root\admin-once.ps1")) {
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile "$Root\admin-once.ps1" -Uri `
+            'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/admin-once.ps1'
+    } catch { Say ("  admin-once.ps1 : DOWNLOAD_FAILED {0}" -f $_.Exception.Message) }
+}
+if (Test-Path "$Root\admin-once.ps1") {
+    Make 'AX-PC1-Admin' 'admin-once.ps1' 'MINUTE' @('/MO', '2')
+} else {
+    Say '  AX-PC1-Admin : skipped (admin-once.ps1 missing)'
+}
 
 Say '=== START NOW ==='
 & schtasks.exe /Run /TN 'AX-PC1-Worker-SYS' 2>&1 | ForEach-Object { Say "  $_" }
