@@ -13643,6 +13643,113 @@ def test_genart_is_original_reproducible_print_art() -> None:
         check("the rail does not depend on a hand-made secret",
               "secrets.GITHUB_TOKEN" in text)
 
+    # 9. The pixels must always have somewhere to go. Art shards used to ride
+    # `media-938` beside the song masters; that release reached GitHub's 1000
+    # ceiling on 2026-12-29, so the next upload answered 422 `file_count limited
+    # to 1000 assets per release` and the daily rail went red (run 52535455702).
+    # Art has its own release family now, and a release that fills up is stepped
+    # over instead of becoming a failed run.
+    shard_body = src.split("def shard(", 1)[1].split("\ndef ", 1)[0]
+    check("the shard writer leaves the song release alone",
+          "media-938" not in shard_body)
+    check("the art release family is its own tag", genart.SHARD_RELEASE != "media-938")
+
+    def fake_transport(state):
+        def call(path, method="GET", body=None, ctype="application/json"):
+            if method == "GET":
+                return 200, state["releases"]
+            tag = json.loads(body)["tag_name"]
+            state["releases"].append({"id": state["next_id"], "tag_name": tag, "assets": []})
+            state["next_id"] += 1
+            return 201, {"id": state["next_id"] - 1}
+        return call
+
+    full = [{}] * genart.ASSET_CEILING
+    state = {"next_id": 100, "releases": [
+        {"id": 1, "tag_name": "media-938", "assets": [{}] * 5},
+        {"id": 2, "tag_name": genart.SHARD_RELEASE, "assets": full},
+    ]}
+    got = genart.pick_release(fake_transport(state), "https://api", "o/r",
+                              log=lambda *_: None)
+    check("a full art release is stepped over, not used",
+          got["tag"] == f"{genart.SHARD_RELEASE}-b", got and got["tag"])
+
+    state["releases"].append(
+        {"id": 3, "tag_name": f"{genart.SHARD_RELEASE}-b", "assets": full})
+    got = genart.pick_release(fake_transport(state), "https://api", "o/r",
+                              log=lambda *_: None)
+    check("the next release is created when the family runs out",
+          got["tag"] == f"{genart.SHARD_RELEASE}-c", got and got["tag"])
+
+    # 9b. And the writer itself must survive the 422 mid-run: it moves to the
+    # next release and records which one holds the pixels, so `pull` can find
+    # them without knowing the tag.
+    import io as _io
+    import urllib.error
+    import urllib.request
+    real_open = urllib.request.urlopen
+    seen: list[tuple[str, str]] = []
+    # The listing says there is one slot left, so the writer picks it and only
+    # meets the ceiling when the upload lands — the case that went red.
+    rels = [{"id": 7, "tag_name": genart.SHARD_RELEASE,
+             "assets": [{}] * (genart.ASSET_CEILING - 1)}]
+
+    class _Resp:
+        status = 200
+
+        def __init__(self, body):
+            self._b = json.dumps(body).encode()
+
+        def read(self):
+            return self._b
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=None):
+        url = req.get_full_url()
+        seen.append((req.get_method(), url))
+        if "releases?per_page" in url:
+            return _Resp(rels)
+        if url.endswith("/releases"):
+            tag = json.loads(req.data.decode())["tag_name"]
+            rels.append({"id": 8, "tag_name": tag, "assets": []})
+            return _Resp({"id": 8})
+        if "/assets?name=" in url:
+            if "/releases/7/" in url:
+                raise urllib.error.HTTPError(url, 422, "Unprocessable", {}, _io.BytesIO(
+                    b'{"errors":[{"field":"file_count","message":'
+                    b'"file_count limited to 1000 assets per release"}]}'))
+            return _Resp({"browser_download_url": "https://example.invalid/" + url.rsplit("=", 1)[1]})
+        return _Resp({})
+
+    saved: dict = {}
+    with _tf.TemporaryDirectory() as td:
+        tdp = Path(td)
+        (tdp / "a").mkdir()
+        (tdp / "a" / "one.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 64)
+        (tdp / "manifest.json").write_text(json.dumps({"works": [
+            {"id": "one", "png": "a/one.png", "bytes": 72, "sha": "0" * 16,
+             "algo": "warp", "palette": "ash", "seed": 1}],
+            "shards": []}), encoding="utf-8")
+        genart.ART = tdp
+        urllib.request.urlopen = fake_urlopen
+        try:
+            rc = genart.shard("tok", log=lambda *_: None)
+            saved = json.loads((tdp / "manifest.json").read_text())
+        finally:
+            urllib.request.urlopen = real_open
+            genart.ART = real_art
+    sh = (saved.get("shards") or [{}])[-1]
+    check("a full release mid-run is stepped over, not failed", rc == 0, f"rc={rc}")
+    check("the shard records which release holds its pixels",
+          sh.get("release") == f"{genart.SHARD_RELEASE}-b", sh.get("release"))
+    check("the refused tar was retried on the overflow release",
+          sum(1 for m, u in seen if "/assets?name=" in u) == 2, seen)
+
 
 def test_peak_window() -> None:
     """Posts only go out in the Thai evening, and the gate can be lifted.

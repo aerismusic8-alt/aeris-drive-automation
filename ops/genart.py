@@ -55,6 +55,15 @@ ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / "music938-1" / "library" / "art"
 MANIFEST = ART / "manifest.json"
 
+# Where the shard tars live. Art pixels used to ride `media-938` beside the song
+# masters; that release reached GitHub's 1000-asset ceiling on 2026-12-29 and the
+# next upload answered 422 `file_count limited to 1000 assets per release`, which
+# turned the art rail red every day. Art has its own release family now
+# (`art-938`, `art-938-b`, ...) and the writer walks it, so a release that fills
+# up costs one skipped tag instead of a failed run.
+SHARD_RELEASE = "art-938"
+ASSET_CEILING = 1000
+
 # Curated palettes. A series is coherent because its colours come from one of
 # these, not from a random draw — that is the difference between a collection
 # and a pile of images.
@@ -514,8 +523,53 @@ def make(algo: str, size: str, palette: str, seed: int, series: str,
 
 
 
+def _release_tag(n: int) -> str:
+    """`art-938`, then `art-938-b`, `art-938-c`, ... for the overflow ones."""
+    return SHARD_RELEASE if n == 0 else f"{SHARD_RELEASE}-{chr(ord('a') + n)}"
+
+
+def pick_release(call, api: str, repo: str, skip=(), log=print) -> dict | None:
+    """The art release that still accepts one more asset, creating it if needed.
+
+    `call(path, method, body, ctype)` is the caller's GitHub transport. `skip`
+    names tags this run already saw refuse a file, so a release that filled up
+    between the listing and the upload is stepped over rather than retried.
+    """
+    st, rels = call(f"{api}/repos/{repo}/releases?per_page=100")
+    if st != 200:
+        log(f"  FAIL: release list {st}")
+        return None
+    have = {r["tag_name"]: (r["id"], len(r.get("assets", []))) for r in rels}
+    for n in range(26):
+        tag = _release_tag(n)
+        if tag in skip:
+            continue
+        if tag in have:
+            rid, count = have[tag]
+            if count < ASSET_CEILING:
+                return {"tag": tag, "id": rid, "assets": count}
+            continue
+        st, made = call(
+            f"{api}/repos/{repo}/releases", "POST",
+            json.dumps({
+                "tag_name": tag,
+                "name": f"Art pixels — {tag}",
+                "target_commitish": "main",
+                "body": "Shard tars holding the PNG/SVG pixels of "
+                        "music938-1/library/art/. `manifest.json` in git names the "
+                        "shard, and each shard names its release.",
+            }).encode())
+        if st not in (200, 201):
+            log(f"  FAIL: create {tag}: {st} {made}")
+            return None
+        log(f"  made release {tag}")
+        return {"tag": tag, "id": made["id"], "assets": 0}
+    log("  FAIL: no art release has room left")
+    return None
+
+
 def shard(tok: str, dry_run: bool = False, log=print) -> int:
-    """Pack local works into a tar, upload to media-938, delete the local copy.
+    """Pack local works into a tar, upload to the art release, delete the copy.
 
     A 4096 px PNG is 10-20 MB, so 1,000 works is ~15 GB — more than this pod
     holds. The manifest is committed; the pixels ride the release, exactly like
@@ -573,17 +627,31 @@ def shard(tok: str, dry_run: bool = False, log=print) -> int:
         except urllib.error.HTTPError as e:
             return e.code, {"error": e.read().decode()[:300]}
 
-    st, rel = call(f"{api}/repos/{repo}/releases/tags/media-938")
-    if st != 200:
-        log(f"  FAIL: release lookup {st}")
+    target = pick_release(call, api, repo, log=log)
+    if not target:
         return 1
-    st, res = call(f"https://uploads.github.com/repos/{repo}/releases/{rel['id']}"
-                   f"/assets?name={name}", "POST", data, "application/octet-stream")
-    if st not in (200, 201):
+    skipped = set()
+    for _ in range(4):
+        st, res = call(f"https://uploads.github.com/repos/{repo}/releases/{target['id']}"
+                       f"/assets?name={name}", "POST", data, "application/octet-stream")
+        if st in (200, 201):
+            break
+        if st == 422 and "file_count" in str(res):
+            # The ceiling is per release, so the next one in the family takes it.
+            log(f"  {target['tag']} is full — stepping to the next art release")
+            skipped.add(target["tag"])
+            target = pick_release(call, api, repo, skip=skipped, log=log)
+            if not target:
+                return 1
+            continue
         log(f"  FAIL {name}: {st} {res}")
+        return 1
+    else:
+        log(f"  FAIL {name}: no art release accepted it")
         return 1
     doc.setdefault("shards", []).append({
         "name": name, "url": res.get("browser_download_url", ""),
+        "release": target["tag"],
         "works": len(local), "bytes": len(data), "at": _now()})
     for w in local:
         w["shard"] = name
