@@ -764,13 +764,27 @@
   },
   "refused:facebook-page-short-karaoke-11-sanya-chak-chai": {
    "id": "refused:facebook-page-short-karaoke-11-sanya-chak-chai",
-   "status": "open",
+   "status": "verified",
    "evidence": "facebook-page:short-karaoke-11-sanya-chak-chai: clip below the standard: no wasted black bars (tallest black band 6.4% of height (max 6%))",
    "first_seen": "2026-12-28T02:11:08+00:00",
    "last_seen": "2026-12-29T07:51:25+00:00",
    "seen": 8,
    "reopened": 0,
-   "attempts": []
+   "attempts": [
+    {
+     "at": "2026-12-29T08:02:37+00:00",
+     "change": "re-rendered short-karaoke-11 with the current make_short: the refused file came from the old landscape-cover/blurred-bar fallback (bottom band reads black at 6.4%). Fetched 18 real scene frames from the scenes-938 release into library/scenes/{pop,rock,alternative}, so vertical_art takes the full-bleed scene path (scale=increase+crop) instead of bars; require_art now refuses a render with no 9:16 art. Replaced the broken asset on the media-938 release so a fresh pod pulls the fixed clip.",
+     "metric": "before=6.4% tallest black band (FAIL 15/16) after=0.0% (PASS 16/16), picture band std 27.0 -> 33.3, motion median 0.065 -> 0.824",
+     "verify": "python3 ops/clip_standard.py music938-1/library/shorts/short-karaoke-11-sanya-chak-chai.mp4",
+     "verify_rc": 0,
+     "verify_tail": [
+      "PASS — 16/16 rules"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-29T08:02:37+00:00",
+   "metric": "before=6.4% tallest black band (FAIL 15/16) after=0.0% (PASS 16/16), picture band std 27.0 -> 33.3, motion median 0.065 -> 0.824",
+   "change": "re-rendered short-karaoke-11 with the current make_short: the refused file came from the old landscape-cover/blurred-bar fallback (bottom band reads black at 6.4%). Fetched 18 real scene frames from the scenes-938 release into library/scenes/{pop,rock,alternative}, so vertical_art takes the full-bleed scene path (scale=increase+crop) instead of bars; require_art now refuses a render with no 9:16 art. Replaced the broken asset on the media-938 release so a fresh pod pulls the fixed clip."
   }
  },
  "closed": [
@@ -978,6 +992,12 @@
    "at": "2026-12-28T07:57:26+00:00",
    "metric": "before=6.8% tallest black band (FAIL 15/16) after=0.0% (PASS 16/16), picture band std 28.2 -> 44.2",
    "change": "re-rendered the karaoke Short with 9:16 art: the refused file was built from the landscape-cover/blurred-bar fallback, whose bottom band reads black (6.8%). Staged 6 real 4K Wikimedia photos as library/scenes/nature/*.png, so make_short.vertical_art takes the scene path (real picture, edge tone) instead of the blurred fallback; make_short.require_art now refuses a render with no 9:16 art."
+  },
+  {
+   "id": "refused:facebook-page-short-karaoke-11-sanya-chak-chai",
+   "at": "2026-12-29T08:02:37+00:00",
+   "metric": "before=6.4% tallest black band (FAIL 15/16) after=0.0% (PASS 16/16), picture band std 27.0 -> 33.3, motion median 0.065 -> 0.824",
+   "change": "re-rendered short-karaoke-11 with the current make_short: the refused file came from the old landscape-cover/blurred-bar fallback (bottom band reads black at 6.4%). Fetched 18 real scene frames from the scenes-938 release into library/scenes/{pop,rock,alternative}, so vertical_art takes the full-bleed scene path (scale=increase+crop) instead of bars; require_art now refuses a render with no 9:16 art. Replaced the broken asset on the media-938 release so a fresh pod pulls the fixed clip."
   }
  ]
 }
