@@ -6834,3 +6834,13 @@ verbose forms of these lines now live here; the card keeps a pointer.
   leads with songs the last volume skipped. TikTok: `TT_POLICY_EMAIL` absent ⇒
   use the browser; the API needs it. Report recycling >3×/day. Vol.4 + A/B dates
   12-15 / 12-18, both past.
+
+## Moved out of the index 2026-12-28 (automation budget work)
+
+Full forms of the two lines compressed to make room for the sandbox-budget pointer:
+
+- **Watch-hours = `report.watch_hours()`**: YouTube **Analytics API** (28 days; the
+  plain `youtube` scope works) — the desktop scrape is only a fallback (12-27).
+  That API also gives per-video AVD/AVP, traffic sources and devices.
+- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`; the
+  deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).

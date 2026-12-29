@@ -12476,6 +12476,139 @@ def test_memory_guard() -> None:
 
 
 
+def test_automation_budget() -> None:
+    """Every automation must fit under the limit it spends from.
+
+    Three separate hard limits exist and only one was ever measured: the platform
+    allows 20 sandboxes a day (2026-11-02: three automations came back
+    `SKIPPED — daily_sandbox_limit`), each brain wake is a sandbox, and the
+    YouTube pool is 10,000 units a day. `ops/automation_budget.py` is the reader
+    that adds them up; this pins its arithmetic, its refusal, and the fact that
+    the brain and the reader agree on the wake ceiling — a drifted budget is a
+    budget that stops enforcing.
+    """
+    section("automation budget (every automation inside its limit)")
+    sys.path.insert(0, str(ROOT.parent / "ops"))
+    import automation_budget as ab  # noqa: E402
+    import brain  # noqa: E402
+
+    # Cron -> runs/day. A wrong count here is a wrong budget everywhere, so each
+    # shape the account actually uses is pinned.
+    check("hourly is 24 a day", ab.runs_per_day("0 * * * *") == 24)
+    check("every 6 h is 4 a day", ab.runs_per_day("0 */6 * * *") == 4)
+    check("every 30 min is 48 a day", ab.runs_per_day("*/30 * * * *") == 48)
+    check("three fixed hours is 3 a day", ab.runs_per_day("30 8,14,20 * * *") == 3)
+    check("a weekly job is a seventh of a day",
+          abs(ab.runs_per_day("0 3 * * 1") - 1 / 7) < 0.01,
+          str(ab.runs_per_day("0 3 * * 1")))
+    check("a yearly job is nearly free",
+          ab.runs_per_day("0 0 1 1 *") < 0.05)
+
+    # The two numbers that must never drift apart.
+    check("the brain and the reader agree on the wake ceiling",
+          brain.WAKE_BUDGET == ab.WAKE_BUDGET)
+    check("the wake ceiling leaves room under the sandbox cap",
+          ab.WAKE_BUDGET < ab.SANDBOX_CAP)
+
+    # A schedule that fits, and one that does not: 21 daily automations cannot
+    # also start 8 wakes inside a 20-sandbox day, and the audit must say so.
+    real = ab.automations
+    try:
+        ab.automations = lambda offline=False: (
+            [{"name": f"a{i}", "enabled": True, "cron": "0 7 * * *"} for i in range(3)],
+            "test")
+        ok_doc = ab.audit(offline=True)
+        check("3 daily automations plus the wakes fit under 20",
+              ok_doc["sandbox_ok"] and ok_doc["sandbox_projected"] == 3 + ab.WAKE_BUDGET)
+        ab.automations = lambda offline=False: (
+            [{"name": f"a{i}", "enabled": True, "cron": "0 * * * *"} for i in range(21)],
+            "test")
+        over = ab.audit(offline=True)
+        check("21 hourly automations are over the cap",
+              not over["sandbox_ok"] and not over["ok"])
+        ab.automations = lambda offline=False: (
+            [{"name": "on", "enabled": True, "cron": "0 * * * *"},
+             {"name": "off", "enabled": False, "cron": "0 * * * *"}], "test")
+        mixed = ab.audit(offline=True)
+        check("an automation that is off costs no sandbox",
+              mixed["automations_enabled"] == 1
+              and mixed["sandbox_projected"] == 24 + ab.WAKE_BUDGET,
+              str(mixed["sandbox_projected"]))
+        # A cron the reader cannot parse must fail the report, not be skipped.
+        ab.automations = lambda offline=False: (
+            [{"name": "bad", "enabled": True, "cron": "not a cron"}], "test")
+        check("an unparseable cron is an error, not a zero",
+              ab.audit(offline=True)["cron_errors"] != [])
+    finally:
+        ab.automations = real
+
+    # The refusal itself: today's wakes are counted from the log the brain writes.
+    import tempfile  # noqa: E402
+    from datetime import datetime, timezone  # noqa: E402
+    import json as _json  # noqa: E402
+    today = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as fh:
+        for _ in range(ab.WAKE_BUDGET):
+            fh.write(_json.dumps({"at": today, "event": "started", "gap": "x"}) + "\n")
+        log = fh.name
+    try:
+        check("wakes today are counted from the log",
+              brain.wakes_today(log) == ab.WAKE_BUDGET)
+        check("the brain refuses a wake past its budget", brain.budget_spent(ab.WAKE_BUDGET, log))
+        check("the brain still allows a wake under its budget",
+              not brain.budget_spent(ab.WAKE_BUDGET + 1, log))
+    finally:
+        import os as _os  # noqa: E402
+        _os.unlink(log)
+
+    # And the live system: the committed schedule must be inside the cap, read
+    # offline so the suite never needs a platform token.
+    live = ab.audit(offline=True)
+    check("the account's own schedule is within limits", live["ok"],
+          f"projected {live['sandbox_projected']} > {live['sandbox_cap']} "
+          f"({live['automations_source']})")
+    check("the brief prints the budget", "budget" in
+          (ROOT.parent / "ops" / "brief.py").read_text(encoding="utf-8"))
+
+    # The Actions side: a job with no `timeout-minutes` inherits GitHub's 360
+    # minutes, which on the single self-hosted runner starves every rail behind
+    # it. The reader must see the bound, and --fix must write it in the right
+    # place (under the job header) and be idempotent.
+    rows = ab.rails()
+    check("the reader sees every workflow", len(rows) >= 40, str(len(rows)))
+    check("it counts the jobs that are on a schedule",
+          sum(1 for r in rows if r["scheduled"]) >= 20)
+    import tempfile  # noqa: E402
+    import textwrap  # noqa: E402
+    with tempfile.TemporaryDirectory() as tmp:
+        wf = Path(tmp) / "demo.yml"
+        wf.write_text(textwrap.dedent("""\
+            name: demo
+            on:
+              schedule:
+                - cron: '0 7 * * *'
+            jobs:
+              one:
+                runs-on: ubuntu-latest
+                steps:
+                  - run: echo hi
+              two:
+                runs-on: ubuntu-latest
+                timeout-minutes: 12
+                steps:
+                  - run: echo hi
+            """), encoding="utf-8")
+        before = ab.rails(Path(tmp))
+        check("an unbounded job is named, a bounded one is not",
+              before[0]["unbounded"] == ["one"], str(before[0]["unbounded"]))
+        changed = ab.bound_rails(20, Path(tmp))
+        after = wf.read_text(encoding="utf-8")
+        check("--fix writes the bound into the job header",
+              changed == ["demo.yml"] and "    timeout-minutes: 20" in after
+              and after.count("timeout-minutes:") == 2, after)
+        check("--fix is idempotent", ab.bound_rails(20, Path(tmp)) == [])
+
+
 def test_watchdog() -> None:
     """The watchdog must heal an auto-paused automation and alert a person.
 
@@ -13867,6 +14000,7 @@ def main() -> int:
     test_fb_page_spends_its_slots_on_video()
     test_paused_lanes_never_ask_k()
     test_memory_guard()
+    test_automation_budget()
     test_a_bed_never_reaches_a_clip()
     test_clip_lane_is_its_own_job()
     test_bank_publish_is_not_red_for_what_a_channel_refuses()

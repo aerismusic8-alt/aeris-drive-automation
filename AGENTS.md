@@ -617,6 +617,37 @@ for pure Linux jobs — the Luau test workflow uses it.
 
 Do not commit binaries; `tools/` is gitignored on purpose.
 
+### Every automation stays inside its limit
+
+Three different hard limits are spent by the automations, and only the YouTube
+one used to be measured. `ops/automation_budget.py` is the reader that adds them
+up and exits non-zero when the schedule no longer fits:
+
+```bash
+python3 ops/automation_budget.py           # the whole picture, exit 1 when over
+python3 ops/automation_budget.py --json    # machine-readable
+python3 ops/automation_budget.py --offline # cached automations + local logs
+```
+
+- **20 sandboxes a day** (platform). Every OpenHands automation run *and* every
+  `ops/brain.py` wake starts one; past 20 the platform answers
+  `SKIPPED — daily_sandbox_limit`, which looks like a bug and is not.
+  `ops/brain.py` therefore refuses past `WAKE_BUDGET` (8) wakes a day on **both**
+  paths — the hourly watch had no daily ceiling at all before 2026-12-28.
+- **10,000 units a day** for the YouTube Data API, shared by the whole Cloud
+  project; `ops/yt_quota.py` is the ledger and every upload path reserves first.
+- **360 minutes per job** is GitHub's default when a workflow omits
+  `timeout-minutes`. On PC1 that holds the only self-hosted runner for six hours,
+  so every rail behind it queues. `--fix` writes the bound into each job header
+  and is idempotent, but **the push needs the `workflow` scope** — `$AX_GH_TOKEN`
+  has `gist, read:org, repo` only, so a `.github/workflows/` push is rejected.
+  Run `--fix`, then push with PC1's classic token (or K's).
+
+`ops/brief.py` prints the sandbox line every session, so a session sees the budget
+before it decides to add another rail. `test_automation_budget` pins the cron
+arithmetic, the refusal, and the fact that the brain and the reader agree on the
+wake ceiling.
+
 ## The cloud desktop (login-only web apps)
 
 Some tools here have no API and are behind a Google login the agent must never type:

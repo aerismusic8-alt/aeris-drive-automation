@@ -36,6 +36,13 @@ LOG = ROOT / "music938-1" / "work" / "brain-log.jsonl"
 WATCH_STATE = ROOT / "music938-1" / "work" / "watchdog-state.json"
 LEASE = ROOT / "music938-1" / "work" / "brain-lease.json"
 LEASE_TTL_MIN = 90
+# Every wake starts a sandbox, and the platform allows 20 sandboxes a day across
+# everything — automations, wakes and K's own conversations. The hourly watch had
+# no daily ceiling, so a bad day could ask for 24 conversations and the last ones
+# came back `SKIPPED — daily_sandbox_limit`, which reads like a bug and is not.
+# 8 is the ceiling for the whole day on both paths; `ops/automation_budget.py`
+# proves that ceiling plus the enabled automations still fits under 20.
+WAKE_BUDGET = 8
 # an unresolved finding escalates once, then waits: a silence that lasts six
 # hours must not start six conversations
 COOLDOWN = {0: 6.0, 1: 12.0, 2: 24.0}
@@ -465,6 +472,36 @@ def last_wake_age_hours() -> float:
     return (datetime.now(timezone.utc) - then).total_seconds() / 3600
 
 
+def wakes_today(log: Path | None = None) -> int:
+    """Sandboxes this brain already started today (UTC), from its own log."""
+    p = Path(log) if log else LOG
+    if not p.exists():
+        return 0
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    n = 0
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if row.get("event") == "started" and str(row.get("at", ""))[:10] == day:
+            n += 1
+    return n
+
+
+def budget_spent(budget: int, log: Path | None = None) -> bool:
+    """True when today's wakes have reached `budget` — refuse, do not ask again."""
+    spent = wakes_today(log)
+    if spent >= budget:
+        print(f"skipped: {spent} wake(s) already today (budget {budget}) — every wake "
+              "is a sandbox and the platform allows 20 a day across automations, "
+              "wakes and K's conversations; the next wake gets the rest")
+        return True
+    return False
+
+
 def show_log() -> int:
     if not LOG.exists():
         print("no wakes yet")
@@ -491,6 +528,8 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="decide but do not start")
     ap.add_argument("--min-gap-hours", type=float, default=4.0,
                     help="refuse to wake if the last wake was this recent")
+    ap.add_argument("--max-per-day", type=int, default=WAKE_BUDGET,
+                    help="refuse to wake past this many wakes today (a sandbox each)")
     a = ap.parse_args()
     if a.log:
         return show_log()
@@ -516,6 +555,8 @@ def main() -> int:
         write_order(order)
         if a.dry_run:
             print("dry run — not starting a conversation")
+            return 0
+        if budget_spent(a.max_per_day):
             return 0
         started = start(order, watch_prompt(order))
         take_lease(order["gap"], started.get("app_conversation_id") or started.get("id"))
@@ -561,6 +602,8 @@ def main() -> int:
         if age < a.min_gap_hours:
             print(f"skipped: last wake {age:.1f}h ago (min {a.min_gap_hours:.0f}h) — "
                   "a wake that fires before the last one finished is thrash")
+            return 0
+        if budget_spent(a.max_per_day):
             return 0
         started = start(order)
         take_lease(order["gap"], started.get("app_conversation_id") or started.get("id"))

@@ -65,16 +65,16 @@ report counts artifacts, not inputs**. Keep AiPASS/vertexai cookies warm.
 - **A `work/*` ledger must be un-ignored (`!…`) or a rail re-posts each tick.**
 - rc 4 + `UPLOAD_LIMIT_EXCEEDED` = daily cap = **retry**, not failure.
 - **Never decide on missing/stale data**; **`videos.list` ≤50 ids**.
-- **Watch-hours = `report.watch_hours()`**: YouTube **Analytics API** (28d, the
-  plain `youtube` scope works) — the desktop scrape is only a fallback (12-27).
-  That API also gives per-video AVD/AVP, traffic sources, devices.
+- **Watch-hours = `report.watch_hours()`**: YouTube **Analytics API** (28d, plain
+  `youtube` scope); the desktop scrape is a fallback only (12-27). Detail → archive.
 - **Bound every rail:** `timeout-minutes` + `cancel-in-progress: true`;
   `OPENHANDS_RISK_REGISTER.json` + `ops/risk_audit.py --strict`.
+  **`ops/automation_budget.py` counts sandboxes:** 20/day cap, brain wakes ≤ 8,
+  yt pool 10k, a job with no timeout = 360 min.
 - **`ops/HOLD.md` decides whether rails run**; K's posting stop (2026-11-20)
   = `ops/PUBLISH-HOLD` → `hold_gate.active()`.
 - **TikTok**: app unaudited → `init` 403, `post_video` None.
-- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`;
-  deps live in `/workspace/ax-tools/pylibs` (needs `PYTHONPATH`).
+- **Recycles wipe apt + site-packages**: re-run `scripts/bootstrap-pod.sh`.
 - **Flow 2026-12 UI details:** archive (`MEMORY-ARCHIVE.md` → Flow UI).
 
 ## Art + NEW work

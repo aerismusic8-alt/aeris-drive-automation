@@ -267,3 +267,9 @@ music938-1/library/aiart/*.jpg
 !music938-1/work/watchdog-state.json
 !music938-1/work/brain-lease.json
 !music938-1/work/instrumental-masters.json
+# The automation list as last read from the platform, with the day it was read.
+# ops/automation_budget.py and the briefs budget line need it offline: a
+# fresh pod that cannot list automations must still know how many sandboxes the
+# schedule costs, and the file prints its own timestamp so a stale number is
+# visible instead of being trusted.
+!music938-1/work/automations.json

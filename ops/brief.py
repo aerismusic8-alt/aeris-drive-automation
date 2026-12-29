@@ -124,6 +124,27 @@ def board_state() -> str:
     return f"{age_h:.1f}h old, {state} — {verdict}"
 
 
+def budget_state() -> str:
+    """Automations and wakes against the platform's 20-sandbox day.
+
+    Local facts only — the automation list comes from the cache
+    `ops/automation_budget.py` writes when it does reach the API, so the source
+    is printed with the number. A budget read off a missing cache is not a
+    budget, and this line must not pretend otherwise.
+    """
+    try:
+        sys.path.insert(0, str(ROOT / "ops"))
+        import automation_budget as ab  # noqa: PLC0415  local module
+        doc = ab.audit(offline=True)
+    except Exception as exc:  # noqa: BLE001  the brief must never die on one line
+        return f"unknown ({exc.__class__.__name__}: {exc})"
+    verdict = "within limits" if doc["ok"] else "OVER — run ops/automation_budget.py"
+    return (f"{doc['sandbox_projected']}/{doc['sandbox_cap']} sandboxes/day, "
+            f"{doc['automations_enabled']} automation(s) on, wakes "
+            f"{doc['wakes_today']}/{doc['wake_budget']} — {verdict} "
+            f"(automations: {doc['automations_source']})")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -138,6 +159,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"compass     : {compass_state()}")
     print(f"login vault : {vault_state()}")
     print(f"watchdog    : {board_state()}")
+    print(f"budget      : {budget_state()}")
     print("catalogue   :")
     for line in catalogue(a.full):
         print(f"  {line}")
