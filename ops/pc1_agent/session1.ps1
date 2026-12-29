@@ -51,8 +51,13 @@ $si.cb = [Runtime.InteropServices.Marshal]::SizeOf($si)
 $si.lpDesktop = 'winsta0\default'
 $pi = [AxS1.Api+PROCESS_INFORMATION]::new()
 
-$cmdline = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $Script + '"'
-$ok = [AxS1.Api]::CreateProcessAsUser($token, $null, $cmdline, [IntPtr]::Zero, [IntPtr]::Zero,
+# The executable is named in full, twice. With a null lpApplicationName the
+# lookup happens against the child's environment and the call fails with
+# "The system cannot find the path specified" (measured 2026-12-29).
+$exe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$cmdline = '"' + $exe + '" -NoProfile -ExecutionPolicy Bypass -File "' + $Script + '"'
+Write-Host "EXE=$exe EXISTS=$(Test-Path $exe) CWD=$(Split-Path $Script) CWD_EXISTS=$(Test-Path (Split-Path $Script))"
+$ok = [AxS1.Api]::CreateProcessAsUser($token, $exe, $cmdline, [IntPtr]::Zero, [IntPtr]::Zero,
     $false, 0x08000000, [IntPtr]::Zero, (Split-Path $Script), [ref]$si, [ref]$pi)
 if (-not $ok) {
     Write-Host ('RESULT=SPAWN_FAILED {0}' -f ([ComponentModel.Win32Exception]::new(
