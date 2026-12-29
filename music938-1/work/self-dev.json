@@ -406,12 +406,12 @@
   },
   "red:ax-music-daily-release-actions-fallback": {
    "id": "red:ax-music-daily-release-actions-fallback",
-   "status": "verified",
-   "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-27T15:15:01Z)",
+   "status": "reopened",
+   "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-29T02:52:42Z)",
    "first_seen": "2026-12-17T00:10:03+00:00",
-   "last_seen": "2026-12-27T21:28:00+00:00",
-   "seen": 47,
-   "reopened": 0,
+   "last_seen": "2026-12-29T03:43:30+00:00",
+   "seen": 48,
+   "reopened": 1,
    "attempts": [
     {
      "at": "2026-12-18T22:04:57+00:00",
@@ -431,7 +431,8 @@
    "cleared_at": "2026-12-17T05:57:29+00:00",
    "verified_at": "2026-12-27T22:56:27+00:00",
    "metric": "before=run 52128559680 exit 5 'release produced 0 uploads', day counter 1/2 after=run 52183420003 success, 1 upload, day counter 2/2",
-   "change": "Cause read from the run log, not memory: run 52128559680 planned 0 at 14:05Z because the day counter was 1/2 (song 92 shipped 08:10Z) and nothing else was rendered, so daily_release.py returned 5 — K's 2026-12-01 cadence of two new songs a day, unsatisfied by production, not a planner bug. Produced the missing supply through the free Flow route: song 93 (ยิ้มให้ตัวเองก่อน, pop) 240.9s and song 94 (ใจบอกให้ไปต่อ, alternative) 261.3s, plus song 95 (ปล่อยให้ใจได้ร้อง, rock) 210.2s for the next day; each lint-passed by ai_lyrics, provenance=flow, vocal_gate has_voice=True, remastered into the -16..-12 LUFS / <=-1.0 dBTP band and published (master+karaoke+clipmeta) to media-938. Rendered mv-93 (run 52179497144 success) and dispatched ax-music-mv for 94+95 (52183519296). Release run 52183420003 shipped it: plan 1 pending -> release 1/1 song 93 -> https://youtu.be/rA-vXBXNZXY, clip floor 16/16, daily counter 2/2."
+   "change": "Cause read from the run log, not memory: run 52128559680 planned 0 at 14:05Z because the day counter was 1/2 (song 92 shipped 08:10Z) and nothing else was rendered, so daily_release.py returned 5 — K's 2026-12-01 cadence of two new songs a day, unsatisfied by production, not a planner bug. Produced the missing supply through the free Flow route: song 93 (ยิ้มให้ตัวเองก่อน, pop) 240.9s and song 94 (ใจบอกให้ไปต่อ, alternative) 261.3s, plus song 95 (ปล่อยให้ใจได้ร้อง, rock) 210.2s for the next day; each lint-passed by ai_lyrics, provenance=flow, vocal_gate has_voice=True, remastered into the -16..-12 LUFS / <=-1.0 dBTP band and published (master+karaoke+clipmeta) to media-938. Rendered mv-93 (run 52179497144 success) and dispatched ax-music-mv for 94+95 (52183519296). Release run 52183420003 shipped it: plan 1 pending -> release 1/1 song 93 -> https://youtu.be/rA-vXBXNZXY, clip floor 16/16, daily counter 2/2.",
+   "reopened_at": "2026-12-29T03:43:30+00:00"
   },
   "thumb:short-song-h2-29-takorn-kong-fa-over-2mb": {
    "id": "thumb:short-song-h2-29-takorn-kong-fa-over-2mb",
@@ -766,8 +767,8 @@
    "status": "open",
    "evidence": "facebook-page:short-karaoke-11-sanya-chak-chai: clip below the standard: no wasted black bars (tallest black band 6.4% of height (max 6%))",
    "first_seen": "2026-12-28T02:11:08+00:00",
-   "last_seen": "2026-12-28T23:42:33+00:00",
-   "seen": 6,
+   "last_seen": "2026-12-29T03:43:30+00:00",
+   "seen": 7,
    "reopened": 0,
    "attempts": []
   }
