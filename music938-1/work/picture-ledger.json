@@ -5766,7 +5766,118 @@
      "sha1": "8d7bb0a9a2a14d834df24d4ef87297fbac168aca"
     }
    ]
+  },
+  "mv-83-fan-yai-nai-mueang-yai": {
+   "built": "2026-12-29T10:08:17Z",
+   "count": 21,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/pictures/horror/s001.jpg",
+     "sha1": "9b0d6b08468741e2c347b13311390817a4936e5c"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/horror/s010.jpg",
+     "sha1": "6bc4a0af65b1ff1d6f5e0df47e8e72edea4fcf31"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/horror/s011.jpg",
+     "sha1": "a453b7fd4285152b97246bbdcc3e516f34a374c4"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/horror/s012.jpg",
+     "sha1": "a9bad898056cdaf0c6afb5ffc5094419db9b04f5"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/horror/s013.jpg",
+     "sha1": "68c06665f7c5c6c1b0ccba054d21228e4c2831c1"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/horror/s014.jpg",
+     "sha1": "c20b37f168873df39f36c96c99c311bcf1530c75"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/horror/s015.jpg",
+     "sha1": "d2fb54fb9920e3a6a5e646277eee72f495cf5144"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/horror/s016.jpg",
+     "sha1": "c10d525c616379f2ebc8c87b7c2f8f68db7a645d"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/horror/s017.jpg",
+     "sha1": "8ccec4f181e7582ef97b10646b7ffe85e4cc7b5d"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/horror/s018.jpg",
+     "sha1": "9b67ca816019a0e494f1875009b311a6843920ac"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/horror/s019.jpg",
+     "sha1": "68bb826dfd21ec142b896dd47eec71043ce4f84c"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/covers/cover-83-fan-yai-nai-mueang-yai.jpg",
+     "sha1": "b8169c778c685550dc5c5f4feca11fde560af4cc"
+    },
+    {
+     "shot": 12,
+     "key": "music938-1/library/pictures/horror/s000.jpg",
+     "sha1": "7c50e5a9a9c5271cdc44ac3b2254079bcb0261ca"
+    },
+    {
+     "shot": 13,
+     "key": "music938-1/library/pictures/horror/s002.jpg",
+     "sha1": "140ecea8d443453865e0654f0f1309374a5f669c"
+    },
+    {
+     "shot": 14,
+     "key": "music938-1/library/pictures/horror/s003.jpg",
+     "sha1": "653d15a537ce67412223be56382a3a9a5cdf0937"
+    },
+    {
+     "shot": 15,
+     "key": "music938-1/library/pictures/horror/s004.jpg",
+     "sha1": "913c1ccbaf80111300b999ed02ea5b4e94db41c0"
+    },
+    {
+     "shot": 16,
+     "key": "music938-1/library/pictures/horror/s005.jpg",
+     "sha1": "7ee3dd1b0c2a8033c1cbae16a021f515695a19a0"
+    },
+    {
+     "shot": 17,
+     "key": "music938-1/library/pictures/horror/s006.jpg",
+     "sha1": "b29bab73222b01d400aa8bc7ead71a3370b10a4d"
+    },
+    {
+     "shot": 18,
+     "key": "music938-1/library/pictures/horror/s007.jpg",
+     "sha1": "684a332ace5479bdbba294527417694f571a1ce8"
+    },
+    {
+     "shot": 19,
+     "key": "music938-1/library/pictures/horror/s008.jpg",
+     "sha1": "ce80afa9b48ab91450856719d3263618e514d969"
+    },
+    {
+     "shot": 20,
+     "key": "music938-1/library/pictures/horror/s009.jpg",
+     "sha1": "0567e4c50d4addff3246b7bafc6b3781164ba292"
+    }
+   ]
   }
  },
- "updated": "2026-12-28T15:20:20Z"
+ "updated": "2026-12-29T10:08:17Z"
 }
