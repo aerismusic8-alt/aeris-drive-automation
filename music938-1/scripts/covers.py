@@ -257,6 +257,49 @@ def header_of(slug: str) -> dict[str, str]:
     return out
 
 
+POSTER = (1920, 1080)  # 16:9: the shape YouTube renders and the thumb floor accepts
+
+
+def _floor():
+    import sys as _sys
+    root = Path(__file__).resolve().parents[2]
+    if str(root / "ops") not in _sys.path:
+        _sys.path.insert(0, str(root / "ops"))
+    import thumb_standard  # noqa: PLC0415 - measured on the file, never guessed
+    return thumb_standard
+
+
+def poster_ok(path: Path | str) -> bool:
+    """True when `path` passes every rule in `ops/thumb_standard.py`."""
+    try:
+        return all(ok for _name, ok, _detail in _floor().check(str(path)))
+    except Exception:  # noqa: BLE001 - an unmeasurable file never passes
+        return False
+
+
+def settle_poster(path: Path, size: tuple[int, int] = POSTER) -> bool:
+    """Re-shape `path` to `size` and darken it until the thumbnail floor passes.
+
+    Model artwork arrives at whatever shape and brightness the vendor chose, and
+    `yt_publish` refuses it only after the rail has spent its setup. 2026-12-29:
+    the release copy of cover-82 failed the aspect rule (the refusal named only
+    "16:9 or 9:16"), while the local 1376x768 copy of the same song failed the
+    flood-fill cap at 69.31% bright against 45. Both are cured here — the shape
+    by an exact 16:9 fit, the brightness by stepping down until the floor passes.
+    Returns True when the file on disk now passes; False leaves the caller to
+    fall back to the drawn cover.
+    """
+    from PIL import ImageEnhance, ImageOps
+    img = ImageOps.fit(Image.open(path).convert("RGB"), size,
+                       method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+    for factor in (1.0, 0.9, 0.8, 0.7, 0.6, 0.5):
+        out = img if factor == 1.0 else ImageEnhance.Brightness(img).enhance(factor)
+        out.save(path, "JPEG", quality=92, optimize=True)
+        if poster_ok(path):
+            return True
+    return False
+
+
 def write_cover(slug: str, dest: Path | None = None) -> Path:
     """Draw and save `cover-<slug>.jpg` from the lyric header; return its path.
 
@@ -266,11 +309,12 @@ def write_cover(slug: str, dest: Path | None = None) -> Path:
     """
     hdr = header_of(slug)
     png = make_cover(slug, hdr.get("TITLE", slug), hdr.get("SUBTITLE", ""),
-                     hdr.get("MOOD", "calm"))
+                     hdr.get("MOOD", "calm"), size=POSTER)
     dest = dest or png.with_suffix(".jpg")
     dest.parent.mkdir(parents=True, exist_ok=True)
     Image.open(png).convert("RGB").save(dest, "JPEG", quality=92, optimize=True)
     png.unlink()
+    settle_poster(dest)
     return dest
 
 

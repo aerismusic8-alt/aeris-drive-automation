@@ -19,6 +19,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import media_store
+
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "library"
 REPO = "aerismusic8-alt/aeris-drive-automation"
@@ -131,19 +133,29 @@ def _get(url: str, tok: str | None, *, accept: str, timeout: int,
 
 
 def assets(tok: str | None) -> list[dict]:
-    out: list[dict] = []
-    page = 1
-    rid = json.loads(_get(f"{API}/repos/{REPO}/releases/tags/media-938", tok,
-                          accept="application/vnd.github+json", timeout=60))["id"]
-    while True:
-        batch = json.loads(_get(
-            f"{API}/repos/{REPO}/releases/{rid}/assets?per_page=100&page={page}",
-            tok, accept="application/vnd.github+json", timeout=60))
-        out.extend(batch)
-        if len(batch) < 100:
-            break
-        page += 1
-    return out
+    """Every asset in the media store chain, first tag winning on a name clash.
+
+    The store spills into `media-938-b`, `-c`, ... once a release holds 1000
+    assets; a reader that only knows the first tag reports those files missing.
+    """
+    releases = json.loads(_get(f"{API}/repos/{REPO}/releases?per_page=100", tok,
+                               accept="application/vnd.github+json", timeout=60))
+    by_tag = {r["tag_name"]: r["id"] for r in releases}
+    listings: list[tuple[str, list[dict]]] = []
+    for tag in media_store.discover(list(by_tag)):
+        rid = by_tag[tag]
+        rows: list[dict] = []
+        page = 1
+        while True:
+            batch = json.loads(_get(
+                f"{API}/repos/{REPO}/releases/{rid}/assets?per_page=100&page={page}",
+                tok, accept="application/vnd.github+json", timeout=60))
+            rows.extend(batch)
+            if len(batch) < 100:
+                break
+            page += 1
+        listings.append((tag, rows))
+    return list(media_store.merge(listings).values())
 
 
 _ASSET_INDEX: dict[str, dict] | None = None

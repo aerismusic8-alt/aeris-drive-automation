@@ -342,7 +342,7 @@ def build(lyric_path: Path, *, force: bool = False, seed: int | None = None) -> 
     cover = None
     try:
         import covers
-        cover = covers.make_cover(slug, title, subtitle, mood)
+        cover = covers.write_cover(slug)
     except Exception as exc:  # a cover is nice-to-have, never a build blocker
         print(f"cover failed: {exc}", file=sys.stderr)
 

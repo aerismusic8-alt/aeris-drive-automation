@@ -464,13 +464,23 @@ Two facts that decide whether a release can ship at all:
 - **Thumbnails are tracked in git** (`music938-1/library/thumbs/*.jpg`, 57 files).
   A new Short's poster therefore reaches the runner by **committing** it, not by
   uploading it. On 2026-12-29 two Shorts went red because their thumbs were still
-  uncommitted at dispatch, `release.py` fell back to `cover-<slug>.jpg`, and that
-  cover (1376x768) failed the thumbnail floor on both aspect and
-  "title is not a flood fill". `yt_publish` refuses a below-floor poster, so the
-  rail stopped. The Short's own 1080x1920 poster passes 12/12.
+  uncommitted at dispatch and `release.py` fell back to `cover-<slug>.jpg`.
+  Two different files were involved: the **release copy** failed the aspect rule
+  (the refusal named only "16:9 or 9:16"), and the **local 1376x768 copy** failed
+  the flood-fill cap at 69.31% bright against 45. Also worth knowing: 1376x768
+  sits *inside* the 2% aspect tolerance (ratio 1.7917), so the shape was not what
+  refused it there — always read the rule name in the message, not the shape.
 
-So the order is: render the Short, **commit its thumb**, push, then dispatch. If a
-song's only poster is a failing cover, fix the poster — never the floor.
+`covers.settle_poster()` is the cure for both: it fits the poster to an exact
+16:9 (1920x1080) and steps the brightness down until
+`ops/thumb_standard.py` passes, returning False when the artwork cannot pass so
+the caller uses the drawn cover. `flow_song._cover`, `covers.write_cover` and
+`make_song` all go through it, and `release.py` measures the fallback poster
+*before* the batch spends anything, naming the file that fixes it.
+
+So the order is: render the Short, **commit its thumb**, push, then dispatch. A
+poster is settled and measured at the writer — never at the channel, and never by
+loosening the floor.
 
 **The art lane moved its pixels out (2026-12-29).** `ops/genart.py shard` used to
 upload its shard tars to that same `media-938` release, so at the ceiling the art

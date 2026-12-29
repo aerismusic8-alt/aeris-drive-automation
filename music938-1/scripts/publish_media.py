@@ -24,6 +24,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import media_store
+
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "library"
 REPO = "aerismusic8-alt/aeris-drive-automation"
@@ -101,19 +103,35 @@ def api(path: str, tok: str, method="GET", data=None, raw=None, ctype="applicati
         return e.code, {"error": e.read().decode()[:300]}
 
 
-def release_id(tag: str, tok: str) -> int:
-    st, rel = api(f"/repos/{REPO}/releases/tags/{tag}", tok)
-    if st != 200:
-        st, rel = api(f"/repos/{REPO}/releases", tok, "POST", {
-            "tag_name": tag,
-            "name": "ห้องเพลงของเรา — media (song/karaoke/cover masters)",
-            "body": "Durable media store for music938-1. Gitignored build output "
-                    "lives here so a fresh pod can pull it.",
-            "draft": False, "prerelease": False,
-        })
-        if st not in (200, 201):
-            raise SystemExit(f"cannot create release {tag}: {st} {rel}")
+def _create_release(tag: str, tok: str) -> int:
+    st, rel = api(f"/repos/{REPO}/releases", tok, "POST", {
+        "tag_name": tag,
+        "name": "ห้องเพลงของเรา — media (song/karaoke/cover masters)",
+        "body": "Durable media store for music938-1. Gitignored build output "
+                "lives here so a fresh pod can pull it.",
+        "draft": False, "prerelease": False,
+    })
+    if st not in (200, 201):
+        raise SystemExit(f"cannot create release {tag}: {st} {rel}")
     return rel["id"]
+
+
+def release_id(tag: str, tok: str) -> int:
+    """Resolve the release to write into, spilling when a tag is at its cap.
+
+    GitHub allows 1000 assets per release and `media-938` reached it on
+    2026-12-29, so a new file had nowhere to go. The writer now walks the chain
+    (`media-938`, `-b`, `-c`, ...) and takes the first tag with room.
+    """
+    for t in media_store.chain(tag):
+        st, rel = api(f"/repos/{REPO}/releases/tags/{t}", tok)
+        if st != 200:
+            return _create_release(t, tok)
+        if len(existing_assets(rel["id"], tok)) < media_store.LIMIT:
+            return rel["id"]
+    if tag not in media_store.CHAIN:
+        return _create_release(tag, tok)
+    return _create_release(media_store.spill(media_store.chain(tag)), tok)
 
 
 def existing_assets(rid: int, tok: str) -> dict[str, int]:
@@ -168,22 +186,31 @@ def main() -> int:
     # name -> asset id, so a re-render can replace the asset in place. GitHub
     # answers 422 `already_exists` on a second upload of the same name, so the
     # old asset has to be deleted first or the fix never reaches a fresh pod.
+    # The whole chain, not just the target release: a name that already lives in
+    # `media-938` must be skipped, not copied into the spill (57 posters were
+    # duplicated on 2026-12-29 before this check). The id is kept so a re-render
+    # replaces the asset where it actually is.
     ids: dict[str, int] = {}
-    page = 1
-    while True:
-        st, assets = api(f"/repos/{REPO}/releases/{rid}/assets?per_page=100&page={page}", tok)
-        if st != 200 or not assets:
-            break
-        for a in assets:
-            ids[a["name"]] = a["id"]
-        if len(assets) < 100:
-            break
-        page += 1
+    for tag in media_store.discover([r["tag_name"] for r in
+                                     (api(f"/repos/{REPO}/releases?per_page=100", tok)[1] or [])]):
+        st, rel = api(f"/repos/{REPO}/releases/tags/{tag}", tok)
+        if st != 200:
+            continue
+        page = 1
+        while True:
+            st, assets = api(f"/repos/{REPO}/releases/{rel['id']}/assets?per_page=100&page={page}", tok)
+            if st != 200 or not assets:
+                break
+            for a in assets:
+                ids.setdefault(a["name"], a["id"])
+            if len(assets) < 100:
+                break
+            page += 1
 
     up = skip = 0
     for f in files:
         size = f.stat().st_size
-        if have.get(f.name) == size:
+        if have.get(f.name) == size or f.name in ids:
             skip += 1
             continue
         if f.name in ids:

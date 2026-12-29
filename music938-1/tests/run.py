@@ -12684,6 +12684,97 @@ def test_operating_standard() -> None:
           aegis.LESSONS.exists() and aegis.CHANGELOG.exists())
 
 
+def test_poster_meets_the_floor() -> None:
+    """A poster is normalised and measured at the writer, never at the channel.
+
+    On 2026-12-29 two Shorts went red at `yt_publish` because the fallback cover
+    was 1376x768 (ratio 1.7917, neither 16:9 nor 9:16) and 69% bright against a
+    45% flood-fill cap. `covers.settle_poster` re-shapes model artwork to 16:9 and
+    darkens it until `ops/thumb_standard.py` passes — and refuses an image that
+    cannot pass, so the drawn cover is used instead of shipping a flood fill.
+    """
+    print("poster (shape and brightness are settled before the channel sees them)")
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "scripts"))
+    import tempfile
+    import covers  # noqa: E402
+    from PIL import Image, ImageEnhance  # noqa: E402
+
+    tmp = Path(tempfile.mkdtemp())
+
+    white = tmp / "cover-white.jpg"
+    Image.new("RGB", (1376, 768), (250, 250, 250)).save(white)
+    check("a flood-fill image is refused, not shipped",
+          covers.settle_poster(white) is False, "settle_poster returned True")
+
+    drawn = covers.write_cover("82-saeng-si-thi-yang-tam-ha", tmp / "cover-82.jpg")
+    size = Image.open(drawn).size
+    check("the drawn cover is 16:9", size == (1920, 1080), size)
+    check("the drawn cover passes every thumbnail rule", covers.poster_ok(drawn))
+
+    import release  # noqa: E402
+
+    square = tmp / "cover-square.jpg"
+    Image.open(drawn).resize((1280, 1280), Image.Resampling.LANCZOS).save(square)
+    check("a square poster is below the floor (the 2026-12-29 refusal)",
+          not covers.poster_ok(square))
+    check("release sees the square poster as bad", release._poster_ok(square) is False)
+    check("a square poster is fitted to 16:9 and passes",
+          covers.settle_poster(square) is True and Image.open(square).size == (1920, 1080),
+          Image.open(square).size)
+    check("release accepts it once settled", release._poster_ok(square) is True)
+
+    burned = tmp / "cover-burned.jpg"
+    ImageEnhance.Brightness(Image.open(drawn)).enhance(2.0).save(burned)
+    check("a burned-out poster is below the floor", not covers.poster_ok(burned))
+    # Darkening cannot recover ink that the exposure destroyed, so the honest
+    # answer is "refused" — the caller then uses the drawn cover. What must never
+    # happen is a True report for a file that still fails.
+    check("a burned-out poster is refused, not reported good",
+          covers.settle_poster(burned) is False and not covers.poster_ok(burned))
+    fixtures = [tmp / "cover-white.jpg", burned, drawn, square]
+    check("a pass report always matches the file on disk",
+          all((not covers.settle_poster(f)) or covers.poster_ok(f) for f in fixtures))
+
+
+def test_media_store_chain() -> None:
+    """`media-938` is full, so the store spills — and every reader must see it.
+
+    GitHub allows 1000 assets per release and `media-938` reached it on
+    2026-12-29. A file written to the spill tag is invisible to a reader that
+    only knows the first tag, which reads as "the master is missing" and turns
+    the rail red for a file that exists. These checks are pure: no network.
+    """
+    print("media store (a spill tag is written and read, never guessed)")
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "scripts"))
+    import media_store  # noqa: E402
+
+    check("the chain starts at the base release",
+          media_store.chain()[0] == "media-938", media_store.chain())
+    check("a full base spills to -b",
+          media_store.pick({"media-938": 1000}) == "media-938-b")
+    check("a base with room is preferred over a spill",
+          media_store.pick({"media-938": 999, "media-938-b": 0}) == "media-938")
+    check("a full -c spills past the fixed chain",
+          media_store.spill(("media-938", "media-938-b", "media-938-c")) == "media-938-d")
+
+    found = media_store.discover(["other-tag", "media-938-c", "media-938", "media-938-b"])
+    check("readers discover every spill, base first",
+          found == ["media-938", "media-938-b", "media-938-c"], found)
+
+    merged = media_store.merge([
+        ("media-938", [{"name": "old.mp3", "id": 1}]),
+        ("media-938-b", [{"name": "new.mp4", "id": 2}, {"name": "old.mp3", "id": 3}]),
+    ])
+    check("a file that exists only in the spill is found", "new.mp4" in merged, list(merged))
+    check("the base copy wins a name clash, not the spill",
+          merged["old.mp3"]["id"] == 1 and merged["old.mp3"]["_tag"] == "media-938",
+          merged["old.mp3"])
+    check("the tag travels with each record",
+          merged["new.mp4"]["_tag"] == "media-938-b", merged["new.mp4"])
+
+
 def test_browser_uses_durable_chromium() -> None:
     """Playwright must find the browser on /workspace, not in $HOME.
 
@@ -14355,6 +14446,8 @@ def main() -> int:
     test_memory_guard()
     test_automation_budget()
     test_operating_standard()
+    test_poster_meets_the_floor()
+    test_media_store_chain()
     test_browser_uses_durable_chromium()
     test_vocal_gate_merge()
     test_pc1_worker_cannot_hang()

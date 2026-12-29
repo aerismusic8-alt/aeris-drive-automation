@@ -35,6 +35,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import genres
+import media_store
 import monetize
 from branding import HASHTAGS, LABEL, FOLLOW_ASK, FOLLOW_PROMISE
 
@@ -1079,6 +1080,17 @@ def _gh_headers(accept: str = "application/vnd.github+json") -> dict:
     return h
 
 
+def _poster_ok(path) -> bool:
+    """True when `path` passes ops/thumb_standard.py; unmeasurable counts as ok."""
+    if str(OPS) not in sys.path:
+        sys.path.insert(0, str(OPS))
+    try:
+        import thumb_standard  # noqa: PLC0415 - the floor lives in ops
+        return all(ok for _name, ok, _detail in thumb_standard.check(str(path)))
+    except Exception:  # noqa: BLE001 - a measurement error must not block a release
+        return True
+
+
 def _media_assets() -> dict:
     """Name -> (download URL, size, asset id) for the media release.
 
@@ -1094,20 +1106,24 @@ def _media_assets() -> dict:
         return _ASSET_CACHE
     import urllib.request
     hdrs = _gh_headers()
-    base = f"https://api.github.com/repos/{MEDIA_REPO}/releases/tags/{MEDIA_RELEASE}"
-    with urllib.request.urlopen(urllib.request.Request(base, headers=hdrs), timeout=60) as r:
-        rid = json.load(r)["id"]
-    out: dict = {}
-    page = 1
-    while True:
-        url = f"https://api.github.com/repos/{MEDIA_REPO}/releases/{rid}/assets?per_page=100&page={page}"
-        with urllib.request.urlopen(urllib.request.Request(url, headers=hdrs), timeout=60) as r:
-            batch = json.load(r)
-        for a in batch:
-            out[a["name"]] = (a["browser_download_url"], a["size"], a["id"])
-        if len(batch) < 100:
-            break
-        page += 1
+    listing = f"https://api.github.com/repos/{MEDIA_REPO}/releases?per_page=100"
+    with urllib.request.urlopen(urllib.request.Request(listing, headers=hdrs), timeout=60) as r:
+        by_tag = {rel["tag_name"]: rel["id"] for rel in json.load(r)}
+    listings: list[tuple[str, list[dict]]] = []
+    for tag in media_store.discover(list(by_tag)):
+        rid = by_tag[tag]
+        rows: list[dict] = []
+        page = 1
+        while True:
+            url = f"https://api.github.com/repos/{MEDIA_REPO}/releases/{rid}/assets?per_page=100&page={page}"
+            with urllib.request.urlopen(urllib.request.Request(url, headers=hdrs), timeout=60) as r:
+                rows.extend(json.load(r))
+            if len(rows) < page * 100:
+                break
+            page += 1
+        listings.append((tag, rows))
+    out = {name: (rec["browser_download_url"], rec["size"], rec["id"])
+           for name, rec in media_store.merge(listings).items()}
     _ASSET_CACHE = out
     return out
 
@@ -1205,6 +1221,15 @@ def release_one(item: dict, args) -> int:
         thumb = COVERS / f"cover-{slug}.jpg"
         if not thumb.exists():
             thumb = fetch_media(thumb)
+
+    # `yt_publish` refuses a poster below the floor, but by then the whole batch
+    # has set up and the earlier uploads are already on the channel. Measure the
+    # fallback here and name the file that fixes it.
+    if thumb.exists() and not _poster_ok(thumb):
+        print(f"{kind} {slug}: no poster meets the thumbnail floor "
+              f"({thumb.name}); commit library/thumbs/thumb-{kind}-{slug}.jpg "
+              f"or rebuild the cover with covers.settle_poster", file=sys.stderr)
+        return 2
 
     cmd = [sys.executable, str(OPS / "yt_publish.py"), "--ch", args.ch,
            "--video", str(video), "--title", title,

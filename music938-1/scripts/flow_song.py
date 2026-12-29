@@ -539,15 +539,19 @@ def _cover(page, clip, dest: Path) -> bool:
     promise that placeholder and never write it, so songs 84 and 85 reached the
     release with no cover at all and only the suite noticed (2026-12-22).
     """
+    import covers  # noqa: PLC0415 — PIL is needed only on this path
+
     url = clip.get("image_url")
     if url:
         try:
             dest.write_bytes(page.request.get(url).body())
-            return True
+            if covers.settle_poster(dest):
+                return True
+            print(f"[warn] artwork for {dest.name} cannot meet the poster floor "
+                  f"(shape/brightness); using the drawn cover", file=sys.stderr)
         except Exception:
             pass
     try:
-        import covers  # noqa: PLC0415 — PIL is needed only on this fallback
         covers.write_cover(dest.stem.removeprefix("cover-"), dest)
         return dest.exists()
     except Exception as exc:  # noqa: BLE001 — artwork must never kill a render
