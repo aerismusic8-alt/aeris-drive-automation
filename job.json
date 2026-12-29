@@ -1,6 +1,7 @@
 {
- "id": "cleanup-2",
- "state": "pending",
- "at": "2026-12-29T09:03:36Z",
- "cmd": "\"=== DUPES (not created by install-system-tasks.ps1) ===\"; foreach ($n in @(\"AX-PC1-Watchdog-SYS\",\"AX-PC1-Awake\")) { try { Unregister-ScheduledTask -TaskName $n -TaskPath \"\\\" -Confirm:$false -ErrorAction Stop; \"deleted \" + $n } catch { \"skip \" + $n + \" :: \" + $_.Exception.Message } }; \"=== TASKS NOW ===\"; Get-ScheduledTask | Where-Object { $_.TaskName -like \"AX-PC1*\" } | ForEach-Object { \"{0,-30} {1}\" -f $_.TaskName,$_.State }; \"=== WORKER STILL ALIVE ===\"; (Get-Content C:\\AX-Runtime\\pc1-agent\\worker.log -Tail 3); \"=== RAM ===\"; $os=Get-CimInstance Win32_OperatingSystem; \"free_mb=\" + [int]($os.FreePhysicalMemory/1024)"
+  "id": "cleanup-2",
+  "state": "done",
+  "at": "2026-12-29T09:03:36Z",
+  "cmd": "\"=== DUPES (not created by install-system-tasks.ps1) ===\"; foreach ($n in @(\"AX-PC1-Watchdog-SYS\",\"AX-PC1-Awake\")) { try { Unregister-ScheduledTask -TaskName $n -TaskPath \"\\\" -Confirm:$false -ErrorAction Stop; \"deleted \" + $n } catch { \"skip \" + $n + \" :: \" + $_.Exception.Message } }; \"=== TASKS NOW ===\"; Get-ScheduledTask | Where-Object { $_.TaskName -like \"AX-PC1*\" } | ForEach-Object { \"{0,-30} {1}\" -f $_.TaskName,$_.State }; \"=== WORKER STILL ALIVE ===\"; (Get-Content C:\\AX-Runtime\\pc1-agent\\worker.log -Tail 3); \"=== RAM ===\"; $os=Get-CimInstance Win32_OperatingSystem; \"free_mb=\" + [int]($os.FreePhysicalMemory/1024)",
+  "doneAt": "2026-12-29T09:05:05Z"
 }
