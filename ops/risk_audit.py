@@ -43,6 +43,11 @@ SCAN_DIRS = ["ops", "aeris938-2/scripts", "aeris938-1/scripts",
 # and has a fallback, so they are not a hard dependency to declare.
 OPTIONAL_IMPORTS = {
     "piper",  # retired TTS engine; tts.py guards it and falls back
+    # Paper-only broker adapter, never imported by a rail. Its own workflow
+    # (.github/workflows/ax-webull-th-paper.yml) installs webull-openapi-python-sdk
+    # ==3.0.4 and runs --self-test; market_monitor.py guards the import with a
+    # clear RuntimeError, so it is not a hard dependency of the rest of AR.
+    "webull",
 }
 
 
