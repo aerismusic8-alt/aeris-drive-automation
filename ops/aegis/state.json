@@ -11,17 +11,16 @@
     ],
     "cadence": "silent, with a digest on a milestone or an expiring credential"
   },
-  "version": "4b84d3f",
-  "at": "2026-12-29T08:44:42Z",
+  "version": "d093ba7",
+  "at": "2026-12-29T09:05:48Z",
   "kpis": {
-    "pc1_worker_age_min": 5.5,
-    "pc1_admin_age_min": 1.6,
+    "pc1_worker_age_min": 6.5,
+    "pc1_admin_age_min": 0.5,
     "release_today": 0,
     "release_date": "2026-12-28",
     "release_target": 2,
     "lyrics": 96,
-    "publish_hold": "lifted",
-    "compass": "77/77 compass checks pass"
+    "publish_hold": "lifted"
   },
   "floors": {
     "pc1_worker_age_min": 15,
