@@ -1034,7 +1034,8 @@
       "at": "2026-12-29T20:54:02+00:00",
       "metric": "before=RISK-DEPS open at commit 7bb7af9 (run 52548007353, --strict exit 1), after=12 risks / 0 unproven / exit 0 at HEAD, and the exemption is now enforced instead of asserted",
       "change": "RISK-DEPS flagged webull imported by ops/webull_th/market_monitor.py. The exemption (OPTIONAL_IMPORTS) was already in place from 99d76839, but it rested on a comment. ops/risk_audit.py now verifies it: _unguarded_optional() refuses an exempt package that is imported at module level (function-local or try-guarded is allowed), so the exemption cannot cover the fresh-pod ModuleNotFoundError RISK-DEPS exists to catch. Pinned by five checks in test_risk_audit; proven by a probe file that turned the audit red and was removed.",
-      "verified": "python3 ops/risk_audit.py --strict -> exit 0; probe ops/_scratch_probe.py ('import webull') -> RISK-DEPS OPEN exit 1, removed -> green. Adapter imports and --self-test passes with the SDK absent, so the exemption is factually sound."
+      "verified": "python3 ops/risk_audit.py --strict -> exit 0; probe ops/_scratch_probe.py ('import webull') -> RISK-DEPS OPEN exit 1, removed -> green. Adapter imports and --self-test passes with the SDK absent, so the exemption is factually sound.",
+      "verify": "dispatched run 52611820712 at 6e2c44dc (2026-12-29T20:54:52Z) -> success; log line '[PASS] medium RISK-DEPS all third-party imports declared' and '12 risks; 0 unproven; 0 high unproven'; python3 ops/watchdog.py -> 'green — nothing dead, nothing silent'"
     }
   ]
 }
