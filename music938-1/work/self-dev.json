@@ -409,8 +409,8 @@
    "status": "reopened",
    "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-29T02:52:42Z)",
    "first_seen": "2026-12-17T00:10:03+00:00",
-   "last_seen": "2026-12-29T03:43:30+00:00",
-   "seen": 48,
+   "last_seen": "2026-12-29T07:51:25+00:00",
+   "seen": 49,
    "reopened": 1,
    "attempts": [
     {
@@ -767,8 +767,8 @@
    "status": "open",
    "evidence": "facebook-page:short-karaoke-11-sanya-chak-chai: clip below the standard: no wasted black bars (tallest black band 6.4% of height (max 6%))",
    "first_seen": "2026-12-28T02:11:08+00:00",
-   "last_seen": "2026-12-29T03:43:30+00:00",
-   "seen": 7,
+   "last_seen": "2026-12-29T07:51:25+00:00",
+   "seen": 8,
    "reopened": 0,
    "attempts": []
   }

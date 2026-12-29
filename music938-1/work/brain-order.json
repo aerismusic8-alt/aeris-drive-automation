@@ -1,9 +1,9 @@
 {
- "wake": "2026-12-28T23:42:34+00:00",
+ "wake": "2026-12-29T07:51:25+00:00",
  "gap": "refused:facebook-page-short-karaoke-11-sanya-chak-chai",
  "status": "open",
  "evidence": "facebook-page:short-karaoke-11-sanya-chak-chai: clip below the standard: no wasted black bars (tallest black band 6.4% of height (max 6%))",
- "seen": 6,
+ "seen": 8,
  "attempts": 0,
  "acceptance": "render the refused clip again with the current code and run `python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
  "rules": [
