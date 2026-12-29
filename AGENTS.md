@@ -700,6 +700,61 @@ off (one-way), an IT allow rule for the uv cache path, or run the canvas under
 **WSL2**, where the Windows policy does not apply. Our rails are unaffected —
 they run PowerShell and the toolcache python, not uv shims.
 
+## PC1 has two channels, and the second one is SYSTEM (2026-12-29)
+
+The worker (`run-worker.ps1` -> `worker.py`, branch `ax-pc1`) runs as
+`NETWORK SERVICE`: it can read, download and write files and nothing else. It
+cannot end a SYSTEM task, kill a process it does not own, or reboot. That is why
+the 2026-12-18 hang needed a person at the keyboard, and why PC1 sat dead for ten
+days (issue #81).
+
+The second channel closes that gap. Task `AX-PC1-Admin` (SYSTEM, highest, every
+two minutes) runs `ops/pc1_agent/admin-once.ps1`, which speaks the worker's own
+protocol on its own branch:
+
+```bash
+# queue one job (it runs within two minutes, as SYSTEM)
+#   branch ax-pc1-admin: job.json {"id": "...", "state": "pending", "cmd": "..."}
+# read the answer
+#   branch ax-pc1-admin: result.json {"id", "rc", "out", "err", "seconds"}
+```
+
+- One job per tick and **no lock**: the scheduler serialises the runs, so a hung
+  job blocks only its own tick, never the channel.
+- `config-admin.json` is derived from `config.json` on first run (same token,
+  branch `ax-pc1-admin`), so no new credential is placed on the machine.
+- `ensure_tasks()` requires `AX-PC1-Admin` as well as the worker task, so a
+  reboot restores both channels with nobody present. `admin-once.ps1` also
+  refreshes `worker.py` every tick, refusing a download that does not parse.
+- `ops/pc1_agent/rescue.ps1` is the one-shot boot repair (runner first, then
+  tasks, then start, then evidence). Every `schtasks` call in it is bounded and
+  writes to a file, so the script itself cannot hang.
+- `ops/pc1_agent/install-admin-task.ps1` is the single elevated action, for a
+  machine where the task does not exist yet.
+
+Three taps that cost real time on 2026-12-29:
+
+- **A job must never match its own process.** The admin worker runs as
+  `worker.py --config config-admin.json --once`, so a filter like
+  `CommandLine -like '*worker.py*'` selects the job *itself*: it killed its own
+  process, wrote no result, and the pending job re-ran every two minutes
+  (`RC=-1` in admin.log). Exclude `--once`, or target the task with
+  `schtasks /End` instead of by process name.
+- **`raw.githubusercontent.com` caches for about five minutes.** A file pushed a
+  minute ago can still download as the old one, and the failure looks like a
+  broken script. For a fresh file use
+  `https://api.github.com/repos/OWNER/REPO/contents/<path>?ref=main` with
+  `Accept: application/vnd.github.raw` (iwr needs `-Headers`).
+- **`Do` is a reserved word.** `function Do(...)` does not parse — the whole file
+  fails before running one line. Also: `schtasks` can hang for minutes, so bound
+  it (`cmd.exe /c ... > file`, then `WaitForExit(ms)`, never a pipe).
+
+The Task Scheduler service itself wedged that day: `schtasks /Create` hung even
+elevated and `Restart-Service Schedule` answered "Cannot open Schedule service".
+Only a reboot cleared it. The watchdog cannot see this because it reads liveness
+from the lock the hung process still holds — so watch the heartbeat timestamp,
+not `watchdog.log`.
+
 ## The cloud desktop (login-only web apps)
 
 Some tools here have no API and are behind a Google login the agent must never type:

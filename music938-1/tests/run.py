@@ -12681,6 +12681,30 @@ def test_pc1_worker_cannot_hang() -> None:
     check("the worker speaks before it repairs anything",
           src.index('beat(repo, name, "STARTING"') < src.index("_run_bounded(ensure_tasks"))
 
+    # A calm status must not be throttled behind a stale one: STARTING sat on the
+    # branch for ten minutes while the loop was already answering NO_JOB.
+    class FakeRepo:
+        branch = "test"
+
+        def __init__(self) -> None:
+            self.puts: list = []
+
+        def get(self, path):  # noqa: ANN001
+            return None, None
+
+        def put(self, path, payload, sha, msg):  # noqa: ANN001
+            self.puts.append(payload)
+
+    fake, last = FakeRepo(), [_time.time()]
+    w._last_status[0] = None
+    w.beat(fake, "n", "STARTING", _time.time(), last)
+    w.beat(fake, "n", "NO_JOB", _time.time(), last)
+    w.beat(fake, "n", "NO_JOB", _time.time(), last)
+    check("a status change reaches the branch at once", len(fake.puts) == 2,
+          [p["status"] for p in fake.puts])
+    check("the same calm status is still throttled", len(fake.puts) == 2,
+          [p["status"] for p in fake.puts])
+
 
 def test_watchdog() -> None:
     """The watchdog must heal an auto-paused automation and alert a person.

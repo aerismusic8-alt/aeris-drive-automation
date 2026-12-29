@@ -239,6 +239,7 @@ def ensure_tasks() -> None:
 
 
 BEAT_EVERY = 600.0  # a heartbeat commit every 10 min; errors beat at once
+_last_status = [None]  # what the branch already says, so a change is not throttled
 
 
 def _iso() -> str:
@@ -255,9 +256,14 @@ def beat(repo: Repo, name: str, status: str, started: float, last: list[float]) 
     """
     now = time.time()
     urgent = not status.startswith("NO_JOB")
-    if not urgent and now - last[0] < BEAT_EVERY:
+    # A change is news even when it is calm: STARTING used to sit on the branch
+    # for ten minutes while the loop was already answering NO_JOB, so an outside
+    # reader could not tell "just starting" from "running fine".
+    changed = status != _last_status[0]
+    if not (urgent or changed) and now - last[0] < BEAT_EVERY:
         return
     last[0] = now
+    _last_status[0] = status
     payload = {"worker": name, "at": _iso(), "status": status[:400],
                "uptime_s": int(now - started), "branch": repo.branch}
     try:
