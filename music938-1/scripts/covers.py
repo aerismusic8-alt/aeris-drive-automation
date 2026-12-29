@@ -241,6 +241,85 @@ def make_thumbnail(slug: str, title: str, mood: str, *, kind: str = "song",
     return out
 
 
+# The four situations a long mix is opened for (K, 2026-12-29). A compilation
+# cover leads with *when* the viewer listens, on a tone that reads as that mood
+# at thumbnail size. The tone must differ per situation or the grid looks like
+# one video posted four times.
+COMPILATION_MOODS: tuple[tuple[str, str, float, float], ...] = (
+    # (key, 3-4 word Thai headline, warm hue A, warm hue B)
+    ("driving", "ขับรถทางไกล", 28, 8),      # sunset amber -> ember
+    ("work", "ทำงานทั้งวัน", 42, 196),       # warm gold -> calm teal
+    ("sleep", "ฟังก่อนนอน", 300, 264),      # warm plum -> indigo
+    ("holiday", "วันหยุดพักผ่อน", 96, 46),  # warm leaf -> gold
+)
+
+# YouTube stamps the duration on a thumbnail's bottom-right; a 220x100 px corner
+# must stay clear or the text collides with it.
+SAFE_ZONE = (220, 100)
+COMPILATION_BADGE = "ฟังยาวไม่มีสะดุด"
+
+
+def make_compilation_cover(situation: int = 0, *,
+                           size: tuple[int, int] = (1280, 720)) -> Path:
+    """A 1280x720 compilation cover for one of the four situations.
+
+    Warm atmosphere on the right, a dark gradient on the left for the headline,
+    a top-left "ฟังยาวไม่มีสะดุด" badge, and the bottom-right 220x100 px left
+    empty for YouTube's duration stamp. Deterministic: the same situation always
+    draws the same image.
+    """
+    key, label, h1, h2 = COMPILATION_MOODS[situation % len(COMPILATION_MOODS)]
+    w, h = size
+    rng = random.Random(f"comp-{key}")
+
+    panel_w = int(w * 0.62)
+    panel = _gradient((panel_w, h), _hsv_rgb(h1, 0.62, 0.74),
+                      _hsv_rgb(h2, 0.58, 0.40)).convert("RGBA")
+    _blobs(panel, rng, h1, n=6)
+    _highlight(panel, panel_w * 0.55, h * 0.38, panel_w * 0.6, 0.72)
+
+    img = Image.new("RGBA", size, (10, 9, 14, 255))
+    img.paste(panel, (w - panel_w, 0))
+
+    # Darken the left so the headline sits on near-black and the warm panel
+    # stays bright on the right.
+    shade = Image.new("RGBA", size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    span = int(w * 0.66)
+    for x in range(span):
+        a = int(238 * (1 - x / span))
+        sd.line([(x, 0), (x, h)], fill=(8, 7, 12, a))
+    img.alpha_composite(shade)
+
+    draw = ImageDraw.Draw(img)
+    badge_font = _font(THAI_FONT, int(h * 0.050), bold=True)
+    pad = int(h * 0.028)
+    bw = draw.textlength(COMPILATION_BADGE, font=badge_font)
+    bx, by = int(w * 0.045), int(h * 0.065)
+    draw.rounded_rectangle([bx, by, bx + bw + pad * 2, by + int(h * 0.105)],
+                           radius=int(h * 0.028), fill=(255, 201, 94, 238))
+    draw.text((bx + pad, by + int(h * 0.022)), COMPILATION_BADGE,
+              font=badge_font, fill=(28, 18, 8, 255))
+
+    head_font = _font(THAI_FONT, int(h * 0.155), bold=True)
+    lines = _wrap(draw, label, head_font, int(w * 0.50))
+    lh = int(h * 0.185)
+    y = int(h * 0.36)
+    for ln in lines[:3]:
+        draw.text((int(w * 0.045) + 3, y + 3), ln, font=head_font, fill=(0, 0, 0, 170))
+        draw.text((int(w * 0.045), y), ln, font=head_font, fill=(255, 255, 255, 255))
+        y += lh
+
+    mark_font = _font(LATIN_FONT, int(h * 0.045))
+    draw.text((int(w * 0.045), int(h * 0.86)), HANDLE, font=mark_font,
+              fill=(255, 255, 255, 170))
+
+    out = LIBRARY / "thumbs" / f"compilation-{key}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(out, "PNG", optimize=True)
+    return out
+
+
 def header_of(slug: str) -> dict[str, str]:
     """The TITLE/SUBTITLE/MOOD lines at the top of a song's lyric file."""
     path = Path(__file__).resolve().parent.parent / "lyrics" / f"{slug}.txt"
@@ -323,8 +402,18 @@ def main() -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--only", default="", help="comma-separated slugs")
+    ap.add_argument("--compilation", default="",
+                    help="'all' or a situation index 0-3: draw compilation covers")
     args = ap.parse_args()
     only = {s.strip() for s in args.only.split(",") if s.strip()}
+
+    if args.compilation:
+        picks = range(len(COMPILATION_MOODS)) if args.compilation == "all" \
+            else [int(args.compilation)]
+        for i in picks:
+            p = make_compilation_cover(i)
+            print(f"  {COMPILATION_MOODS[i % len(COMPILATION_MOODS)][0]}: {p}")
+        return 0
 
     lyrics = Path(__file__).resolve().parent.parent / "lyrics"
     made = 0

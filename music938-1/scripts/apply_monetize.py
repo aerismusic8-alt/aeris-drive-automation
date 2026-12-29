@@ -17,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -25,6 +26,7 @@ sys.path.insert(0, str(ROOT.parent / "ops"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import monetize  # noqa: E402
+import metadata_guard  # noqa: E402
 import yt_auth  # noqa: E402
 
 CHANNEL = "ch3"
@@ -121,6 +123,26 @@ def _arg_int(name: str, default: int = 0) -> int:
     return default
 
 
+def _view_count(item: dict) -> int:
+    try:
+        return int((item.get("statistics") or {}).get("viewCount", 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def _kind(item: dict) -> str:
+    """The metadata_guard kind: compilation, song or short.
+
+    Only a clear `รวมเพลง` title is called a compilation. Misclassifying a song
+    as one would make the guard demand `00:00` chapters and block a valid upload;
+    the other direction merely skips the chapter check, so err toward song/short.
+    """
+    title = item["snippet"]["title"]
+    if _is_longform(item):
+        return "compilation" if "รวมเพลง" in title else "song"
+    return "short"
+
+
 def _is_longform(item: dict) -> bool:
     """True for a song or a compilation, False for a Short.
 
@@ -150,8 +172,89 @@ def _lyric_for_title(title: str) -> str:
     return block if best else ""
 
 
+_URL_RE = re.compile(r"https?://[^\s)>\]]+")
+_TAG_RE = re.compile(r"#[^\s#]+")
+RETIRED_HANDLE = "@aerismusicth"
+LIVE_HANDLE = "@ourroommusic"
+
+
+def _repair_description(desc: str) -> str:
+    """Clean a legacy description in place so it clears the metadata floor.
+
+    The pre-2026-12 uploads carry the old scaffold twice: a dead @aerismusicth
+    subscribe, the same Shopee and Facebook URLs repeated, and two hashtag lines
+    (10-15 tags). Appending the current footer cannot fix that — it leaves the
+    dead handle and the duplicates — so `--repair` rebuilds the scaffolding
+    deterministically:
+
+    - re-point the retired handle at the live channel (keeps the subscribe ask),
+    - drop exact duplicate lines and repeated URLs (keep the first),
+    - cap hashtags to the floor's maximum (keep the first N, in order),
+    - drop a section header left with nothing under it, and dangling "👉".
+
+    It only removes repetition and dead links; the body (chapters, lyric, hook)
+    is never rewritten, so a live video cannot lose its content.
+    """
+    desc = desc.replace(RETIRED_HANDLE, LIVE_HANDLE)
+    lines = desc.splitlines()
+
+    seen: set[str] = set()
+    deduped: list[str] = []
+    for ln in lines:
+        key = ln.strip()
+        if key and key in seen:
+            continue
+        if key:
+            seen.add(key)
+        deduped.append(ln)
+
+    seen_urls: set[str] = set()
+
+    def _one_url(m: re.Match) -> str:
+        u = m.group(0)
+        if u in seen_urls:
+            return ""
+        seen_urls.add(u)
+        return u
+
+    deduped = [_URL_RE.sub(_one_url, ln) for ln in deduped]
+
+    tag_cap = metadata_guard.HASHTAG_RANGE[1]
+    seen_tags: set[str] = set()
+
+    def _cap_tag(m: re.Match) -> str:
+        t = m.group(0)
+        if t in seen_tags or len(seen_tags) >= tag_cap:
+            return ""
+        seen_tags.add(t)
+        return t
+
+    deduped = [_TAG_RE.sub(_cap_tag, ln).rstrip() for ln in deduped]
+
+    out: list[str] = []
+    for i, ln in enumerate(deduped):
+        if ln.strip().endswith(":") and (i + 1 >= len(deduped) or not deduped[i + 1].strip()):
+            continue
+        out.append(ln)
+
+    txt = "\n".join(out)
+    txt = re.sub(r"Facebook:\s*·\s*", "", txt)
+    txt = re.sub(r"(?m)👉\s*$", "", txt)
+    txt = re.sub(r"[ \t]+\n", "\n", txt)
+    return re.sub(r"\n{3,}", "\n\n", txt).strip()
+
+
+def _gate(title: str, desc: str, kind: str, repair: bool) -> list[str]:
+    """The floor to enforce. A repair rewrites only the description, so it is
+    judged on the description; the normal path judges the whole snippet."""
+    if repair:
+        return metadata_guard.description_problems(desc, kind)
+    return metadata_guard.problems(title, desc, kind)
+
+
 def main() -> int:
     apply = "--apply" in sys.argv
+    repair = "--repair" in sys.argv
     # Cap how many videos this run rewrites. A write costs ~50 quota units, so
     # on a day the release already spent the 10,000 the backfill must stop rather
     # than turn every remaining PUT into a 403. `--limit` bounds the work,
@@ -171,22 +274,41 @@ def main() -> int:
     if not block.strip():
         raise SystemExit("no monetization links configured — nothing to add")
 
-    changed = skipped = writes = 0
+    changed = skipped = writes = blocked = 0
+    # Gather every upload before touching any: `--top` ranks by views across the
+    # whole channel, which an inline per-page loop cannot do (it would only see
+    # one page of 50 at a time).
+    items: list[dict] = []
     for i in range(0, len(ids), 50):
+        _, v = yt_auth._request(
+            "https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id="
+            + ",".join(ids[i:i + 50]),
+            headers={"Authorization": f"Bearer {token}"})
+        items += v.get("items", [])
+
+    top = _arg_int("--top", 0)
+    if top:
+        items.sort(key=_view_count, reverse=True)
+        items = items[:top]
+        print(f"top {top} by views:")
+        for it in items:
+            print(f"  {_view_count(it):>7}  {it['id']}  {it['snippet']['title'][:50]}")
+
+    for it in items:
         if limit and changed >= limit:
             break
-        batch = ids[i:i + 50]
-        _, v = yt_auth._request(
-            "https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=" + ",".join(batch),
-            headers={"Authorization": f"Bearer {token}"})
-        for it in v["items"]:
-            if limit and changed >= limit:
-                break
-            sn = it["snippet"]
-            desc = sn.get("description", "")
-            # Long-form uploads get the paid offer; Shorts do not (their
-            # description is barely read and a pitch there reads as spam).
-            longform = _is_longform(it)
+        sn = it["snippet"]
+        desc = sn.get("description", "")
+        # Long-form uploads get the paid offer; Shorts do not (their
+        # description is barely read and a pitch there reads as spam).
+        longform = _is_longform(it)
+        if repair:
+            # A legacy description is cleaned in place; the footer is only
+            # appended when the affiliate link is genuinely absent.
+            new = _repair_description(desc)
+            if link and link not in new:
+                new = (new.rstrip() + "\n" + block)[:MAX_DESC]
+        else:
             # `refresh` re-points an old homepage link at the current product
             # link and lifts the CTA above the fold; `link in desc` alone would
             # skip those videos even though they carry the wrong link.
@@ -206,39 +328,54 @@ def main() -> int:
                 ly = _lyric_for_title(sn["title"])
                 if ly:
                     new = (new.rstrip() + f"\n\n📝 เนื้อเพลง\n\n{ly}")[:MAX_DESC]
-            if new == desc:
-                skipped += 1
-                continue
-            print(f"  + {it['id']}  {sn['title'][:48]}")
-            changed += 1
-            if not apply:
-                continue
-            if write_budget and writes >= write_budget:
-                print("    (write budget reached — re-run for the rest)")
-                continue
-            backup.setdefault(it["id"], {"description": desc})
-            sn["description"] = new
-            code, resp = yt_auth._request(
-                "https://www.googleapis.com/youtube/v3/videos?part=snippet",
-                data=json.dumps({"id": it["id"], "snippet": sn},
-                                ensure_ascii=False).encode("utf-8"),
-                headers={"Authorization": f"Bearer {token}",
-                         "Content-Type": "application/json; charset=UTF-8"},
-                method="PUT")
-            if code != 200:
-                print(f"    FAILED {code}: {str(resp)[:160]}")
-                if code == 403:
-                    print("    quota exhausted — stopping")
-                    break
-            else:
-                writes += 1
+        if new == desc:
+            skipped += 1
+            continue
+        # K (2026-12-29): nothing ships below the metadata floor. Guard the new
+        # description before any write; a video that cannot pass is left as-is
+        # and reported, never pushed with a broken description.
+        kind = _kind(it)
+        bad = _gate(sn["title"][:100], new[:MAX_DESC], kind, repair)
+        if bad:
+            print(f"  x {it['id']}  guard refused: {'; '.join(bad)}")
+            blocked += 1
+            continue
+        print(f"  + {it['id']}  {sn['title'][:48]}")
+        changed += 1
+        if not apply:
+            continue
+        if write_budget and writes >= write_budget:
+            print("    (write budget reached — re-run for the rest)")
+            continue
+        backup.setdefault(it["id"], {"description": desc})
+        sn["description"] = new
+        code, resp = yt_auth._request(
+            "https://www.googleapis.com/youtube/v3/videos?part=snippet",
+            data=json.dumps({"id": it["id"], "snippet": sn},
+                            ensure_ascii=False).encode("utf-8"),
+            headers={"Authorization": f"Bearer {token}",
+                     "Content-Type": "application/json; charset=UTF-8"},
+            method="PUT")
+        if code != 200:
+            print(f"    FAILED {code}: {str(resp)[:160]}")
+            if code == 403:
+                print("    quota exhausted — stopping")
+                break
+        else:
+            writes += 1
 
     if apply:
         BACKUP.parent.mkdir(parents=True, exist_ok=True)
         BACKUP.write_text(json.dumps(backup, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"backup -> {BACKUP} ({len(backup)} entries)")
     print(f"{changed} to update, {skipped} already carry the link"
+          + (f", {blocked} refused by metadata_guard" if blocked else "")
           + ("" if apply else "  (dry run — pass --apply)"))
+
+    # `--top` is a video-only slice; leaving the playlists alone keeps a ranked
+    # run from touching a surface it did not rank.
+    if top:
+        return 0
 
     print("playlists:")
     pl = patch_playlists(token, link, block, apply)

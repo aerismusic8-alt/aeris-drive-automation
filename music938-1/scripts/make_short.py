@@ -44,6 +44,11 @@ W, H = 1080, 1920
 MIN_PICTURE_STD = 4.0
 FPS = 30
 MAX_SECONDS = 58.0        # under the 60s Shorts ceiling, with margin
+# A hook Short is the chorus alone, 20-30 s, so it finishes before the scroll
+# and hands the viewer to the long compilation (K, 2026-12-29). `--hook` caps the
+# window here; the default stays the fuller 58 s cut.
+HOOK_MAX_SECONDS = 30.0
+HOOK_MIN_SECONDS = 20.0
 HOOK_PAD = 0.6            # a beat of lead-in so the hook does not start on frame 0
 ZOOM_MIN = 1.10           # zoom at frame 0; headroom for the pan without edges
 ZOOM_MAX = 1.26           # the cover zoom ramp: ZOOM_MIN -> ZOOM_MAX across the clip
@@ -763,17 +768,23 @@ def _picture_score(png: Path) -> float:
 
 
 def main() -> int:
+    global MAX_SECONDS
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("slug", nargs="?")
     ap.add_argument("--all", action="store_true", help="every song on disk")
     ap.add_argument("--mix", default="song", choices=["song", "karaoke"])
     ap.add_argument("--hooks", action="store_true",
                     help="one Short per chorus, not just the first")
+    ap.add_argument("--hook", action="store_true",
+                    help="a 20-30s hook cut that hands off to the long compilation")
     ap.add_argument("--captions", action="store_true",
                     help="burn the estimated lyric sweep (retired: it drifts)")
     ap.add_argument("--skip-existing", action="store_true",
                     help="do not re-render a Short that is already on disk")
     args = ap.parse_args()
+
+    if args.hook:
+        MAX_SECONDS = HOOK_MAX_SECONDS
 
     if args.all:
         # `ops/compass.py` decides which songs a lane may render; globbing

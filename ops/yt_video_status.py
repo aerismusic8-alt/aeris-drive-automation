@@ -102,13 +102,59 @@ def cmd_restore(args):
             time.sleep(0.4)
 
 
+def cmd_privacy(args):
+    """Move named videos to one privacy status, keeping the other flags intact.
+
+    K's rule (2026-12-29): an off-theme clip is pulled with `unlisted`, never
+    deleted. `videos.update` replaces the whole status part, so send the complete
+    object (`wanted_status`) and only override `privacyStatus`; otherwise the PUT
+    resets `embeddable`/`publicStatsViewable` to false, the exact bug this tool
+    exists to repair.
+    """
+    if not args.ids:
+        raise SystemExit("privacy needs --ids")
+    tok = yt_auth.access_token(args.ch[0])
+    status, items = yt_auth.get_videos(tok, args.ids, part="snippet,status")
+    if status != 200:
+        yt_auth.raise_for("videos", status, {"error": {"message": "list failed"}})
+    by = {it["id"]: it for it in items}
+    for vid in args.ids:
+        v = by.get(vid)
+        if not v:
+            print(f"   {vid}  not on {args.ch[0]} — skipped")
+            continue
+        old = v["status"].get("privacyStatus")
+        if old == args.status:
+            print(f"   {vid}  already {old}")
+            continue
+        st = wanted_status(v)
+        st["privacyStatus"] = args.status
+        # A scheduled premiere is moot once a live video is pulled; leaving
+        # publishAt set makes the API reject the unlisted transition.
+        st.pop("publishAt", None)
+        if args.dry_run:
+            print(f"   would set {vid} {old} -> {args.status}")
+            continue
+        code, body = yt_auth.api_request(
+            "videos", tok, {"id": vid, "status": st}, part="status")
+        got = body.get("status", {}) if isinstance(body, dict) else {}
+        ok = got.get("privacyStatus") == args.status
+        print(f"   {vid}  {old} -> {got.get('privacyStatus')} "
+              f"emb={got.get('embeddable')} stats={got.get('publicStatsViewable')} "
+              f"{'OK' if ok else 'CHECK'} {v['snippet']['title'][:40]}")
+        time.sleep(0.4)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["audit", "restore"])
+    ap.add_argument("cmd", choices=["audit", "restore", "privacy"])
     ap.add_argument("--ch", nargs="*", default=list(yt_auth.CHANNELS))
+    ap.add_argument("--ids", nargs="*", default=[])
+    ap.add_argument("--status", choices=["public", "unlisted", "private"],
+                    default="unlisted")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    (cmd_audit if a.cmd == "audit" else cmd_restore)(a)
+    {"audit": cmd_audit, "restore": cmd_restore, "privacy": cmd_privacy}[a.cmd](a)
 
 
 if __name__ == "__main__":

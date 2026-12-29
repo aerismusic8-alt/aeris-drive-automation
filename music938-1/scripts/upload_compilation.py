@@ -103,6 +103,8 @@ def main() -> int:
                     help="on success, advance volume_series past this volume")
     ap.add_argument("--thumb", default=None,
                     help="thumbnail png (default: thumb-compilation.png)")
+    ap.add_argument("--situation", type=int, default=None,
+                    help="0-3: draw a situation compilation cover instead of --thumb")
     args = ap.parse_args()
 
     mp4, txt, title_file = _paths(args.stem)
@@ -186,7 +188,15 @@ def main() -> int:
         print(f"no {songs_file.name}: the genre gate cannot check the tracks",
               file=sys.stderr)
         return 4
-    thumb = Path(args.thumb) if args.thumb else THUMB
+    situation = args.situation
+    if situation is None and args.series_volume is not None:
+        import covers  # noqa: PLC0415
+        situation = args.series_volume % len(covers.COMPILATION_MOODS)
+    if situation is not None:
+        import covers  # noqa: PLC0415
+        thumb = covers.make_compilation_cover(situation)
+    else:
+        thumb = Path(args.thumb) if args.thumb else THUMB
     if thumb.exists():
         cmd += ["--thumb", str(thumb)]
     print(" ".join(cmd))

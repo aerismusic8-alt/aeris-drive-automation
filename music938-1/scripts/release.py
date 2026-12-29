@@ -156,18 +156,19 @@ def song_title(title_th: str, tagline: str, mood: str) -> str:
 
 
 def mv_title(title_th: str, tagline: str, mood: str) -> str:
-    """`<song> — มิวสิควีดีโอ <search intent>`, the MV-marked twin of song_title.
+    """`<emotion/situation> | <song>`, emotion first (K, 2026-12-29).
 
-    The marker tells a viewer there is something to watch, which is the point of
-    the MV rail; the search intent is kept because discovery is what a title is
-    for. When both do not fit YouTube's ~60-char truncation the marker yields and
-    the title falls back to the plain song title — the description still carries
-    the `🎬 มิวสิควีดีโอ` note, so the fact is never lost.
+    A single-song MV at 0 views sold the *song* first, so a viewer scrolling a
+    feed of song names had no reason to stop. Leading with the moment — the same
+    intent tail a searcher types ("เพลงเศร้าอกหัก ฟังตอนดึก") — answers "is this
+    for me?" before the title. When the pair runs past YouTube's ~60-char
+    truncation it falls back to the plain song title, so nothing is cut.
     """
     intent = TITLE_INTENT.get(mood, "")
-    marked = f"{title_th} — มิวสิควีดีโอ {intent}" if intent else ""
-    if marked and len(marked) <= 60:
-        return marked
+    if intent:
+        lead = f"{intent} | {title_th}"
+        if len(lead) <= 60:
+            return lead
     return song_title(title_th, tagline, mood)
 
 
@@ -265,6 +266,21 @@ def lyric_block(slug: str) -> str:
 
 def all_slugs() -> list[str]:
     return sorted(f.stem for f in LYRICS.glob("*.txt"))
+
+
+def slug_for_title(title: str) -> str:
+    """The slug whose lyric TITLE prefixes `title`, longest match, or "".
+
+    An upload's title is `<TITLE> — <tail>` or `<tail> | <TITLE>`, so match the
+    song title as a substring and take the longest one: "รักที่มากกว่า" and
+    "รักที่" are different songs and the shorter would shadow the longer.
+    """
+    best, slug = "", ""
+    for s in all_slugs():
+        t = parse_lyrics(s).get("TITLE", "")
+        if t and t in title and len(t) > len(best):
+            best, slug = t, s
+    return slug
 
 
 def _release_asset_names() -> set:

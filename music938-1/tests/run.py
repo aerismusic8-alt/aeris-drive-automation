@@ -12797,6 +12797,137 @@ def test_ourroom_metadata() -> None:
           "@aerismusicth" not in comp)
 
 
+def test_apply_monetize_repairs_a_legacy_description() -> None:
+    """A backfill cleans the old scaffold, and the guard judges only what it writes.
+
+    The pre-2026-12 uploads carry the dead @aerismusicth subscribe, the same
+    Shopee/Facebook URL twice, and two hashtag lines. Appending the footer cannot
+    fix that, so `--repair` cleans it deterministically. These checks prove the
+    cleaner removes every leak, keeps the body (chapters), and that a long legacy
+    compilation title does not block a description-only repair.
+    """
+    print("apply_monetize repair (clean the scaffold, keep the body, pass the floor)")
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "scripts"))
+    _sys.path.insert(0, str(ROOT.parent / "ops"))
+    import apply_monetize as am  # noqa: E402
+    import metadata_guard as mg  # noqa: E402
+
+    legacy = (
+        "🎵 Vol.4 — รวม 21 เพลงไทย ต่อเนื่อง\n\n"
+        "🔔 กดติดตามช่อง (Subscribe) 👉 https://www.youtube.com/@aerismusicth?sub_confirmation=1\n"
+        "❤️ กดติดตามเพจ Facebook 👉 https://www.facebook.com/profile.php?id=1\n"
+        "🛒 ของน่าซื้อ 👉 https://s.shopee.co.th/8pn3G4alfI\n\n"
+        "⏱️ รายการเพลง\n00:00 01. คนที่ยังไหว\n02:57 02. คืนนี้\n\n"
+        "#เพลงไทย #รวมเพลงไทย #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก #ค่ายเพลงAI #AIMusic #ฟังยาว\n\n"
+        "🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร):\nhttps://s.shopee.co.th/8pn3G4alfI\n\n"
+        "📱 ติดตาม ห้องเพลงของเรา:\nFacebook: https://www.facebook.com/profile.php?id=1\n\n"
+        "#เพลงไทย #รวมเพลงไทย #เพลงป็อป #เพลงแดนซ์ #เพลงร็อก #ค่ายเพลงAI #AIMusic #ฟังยาว\n"
+    )
+    fixed = am._repair_description(legacy)
+    check("the dead handle is re-pointed, never left",
+          "@aerismusicth" not in fixed and "@ourroommusic" in fixed, fixed[:80])
+    urls = mg._urls(fixed)
+    check("no URL survives twice", len(urls) == len(set(urls)), str(urls))
+    tags = mg._hashtags(fixed)
+    check("the hashtags are capped into the floor's range",
+          3 <= len(tags) <= 6, str(tags))
+    check("the chapter body is kept", "00:00 01. คนที่ยังไหว" in fixed)
+    check("a repaired description clears the description floor",
+          mg.description_problems(fixed, "compilation") == [],
+          str(mg.description_problems(fixed, "compilation")))
+
+    # The description floor must not smuggle in a title rename: a clean
+    # description under a legacy 90-char compilation title still passes.
+    long_title = "🎵 เพลงเพราะๆ ฟังสบาย Vol.4 | รวมเพลงใหม่ ฟังยาว ไม่มีสะดุด เปิดฟังทั้งวัน (เลือกเพลงฟังได้)"
+    check("a legacy long title does not block the description floor",
+          mg.description_problems(fixed, "compilation") == []
+          and len(long_title) > mg.COMPILATION_TITLE_MAX)
+    check("the full gate still refuses that long title",
+          any("compilation title" in p for p in mg.problems(long_title, fixed, "compilation")))
+
+    # Ranking and kind are what `--top` and the guard branch on.
+    items = [{"id": "a", "statistics": {"viewCount": "5"}},
+             {"id": "b", "statistics": {"viewCount": "50"}},
+             {"id": "c", "statistics": {}}]
+    items.sort(key=am._view_count, reverse=True)
+    check("top-N ranks by views, missing counts last",
+          [i["id"] for i in items] == ["b", "a", "c"], str([i["id"] for i in items]))
+    check("a compilation is recognised by its title, a Short by its length",
+          am._kind({"snippet": {"title": "🎵 ... รวมเพลงใหม่"},
+                    "contentDetails": {"duration": "PT1H"}}) == "compilation"
+          and am._kind({"snippet": {"title": "เดินคนเดียว"},
+                        "contentDetails": {"duration": "PT41S"}}) == "short")
+
+
+def test_watchhour_axes() -> None:
+    """The four levers K (2026-12-29) set to move watch-hours, pinned.
+
+    Situation covers, emotion-first MV titles, a Short that links the volume
+    carrying its song, and a 20-30 s hook cap. Each is a pure function, so the
+    test reads the artifact rather than trusting the intent.
+    """
+    print("watch-hour axes (situation covers, emotion-first MV, per-song link, hook cap)")
+    import json as _json
+    import tempfile
+    import release  # noqa: E402
+    import covers  # noqa: E402
+    import bank_publish  # noqa: E402
+    import make_short  # noqa: E402
+    import yt_crosslink  # noqa: E402
+    from PIL import Image  # noqa: E402
+
+    # An MV title leads with the moment, the song second.
+    intent = release.TITLE_INTENT["sad"]
+    t = release.mv_title("คนที่ยังไหว", "เพลงเศร้า", "sad")
+    check("mv title leads with the moment", t.startswith(intent) and "|" in t
+          and "คนที่ยังไหว" in t, t)
+    check("mv title stays inside the truncation", len(t) <= 60, str(len(t)))
+
+    # Four situation covers: 1280x720, four distinct tones, clear safe zone.
+    paths = [covers.make_compilation_cover(i) for i in range(len(covers.COMPILATION_MOODS))]
+    tones, size_ok, safe_ok = [], True, True
+    for p in paths:
+        im = Image.open(p).convert("RGB")
+        w, h = im.size
+        size_ok &= (w, h) == (1280, 720)
+        tones.append(im.crop((int(w * 0.70), 0, w, h)).resize((1, 1)).getpixel((0, 0)))
+        sz = im.crop((w - covers.SAFE_ZONE[0], h - covers.SAFE_ZONE[1], w, h))
+        white = sum(1 for r, g, b in sz.getdata() if r > 235 and g > 235 and b > 235)
+        safe_ok &= white == 0
+    check("compilation cover is 1280x720", size_ok)
+    check("four situations draw four distinct tones", len(set(tones)) == 4, str(tones))
+    check("the bottom-right safe zone stays clear", safe_ok)
+
+    # A Short links the newest volume that carries its song.
+    with tempfile.TemporaryDirectory() as td:
+        st = Path(td) / "vol.json"
+        st.write_text(_json.dumps({"volumes": {"1": {"video_id": "AAA"},
+                                               "2": {"video_id": "BBB"},
+                                               "3": {"video_id": "CCC"}}}))
+        tracks = {"1": ["a", "b"], "2": ["c", "song-x"], "3": ["d", "song-x"]}
+        hit = bank_publish.compilation_for_slug("song-x", st, tracks)
+        check("a song links to the newest volume that carries it", hit == (3, "CCC"), str(hit))
+        check("long_form_line names that volume",
+              "Vol.3" in bank_publish.long_form_line(st, slug="song-x"))
+        check("an unknown song falls back to the newest volume",
+              "Vol.3" in bank_publish.long_form_line(st, slug="nope"))
+        check("no state means no dead line",
+              bank_publish.long_form_line(Path(td) / "e.json") == "")
+        check("a resolver line is what plan dedupes on",
+              yt_crosslink.plan(
+                  [{"snippet": {"title": "x", "description": "has LINE"},
+                    "statistics": {"viewCount": "9"},
+                    "status": {"privacyStatus": "public"}}],
+                  "GENERIC", 5, resolver=lambda title: "LINE") == [])
+
+    # The hook cap is 20-30 s and does not move the default fuller cut.
+    check("hook cap is 20-30s",
+          20.0 <= make_short.HOOK_MIN_SECONDS and make_short.HOOK_MAX_SECONDS <= 30.0)
+    check("the default cut is still the fuller one",
+          make_short.MAX_SECONDS > make_short.HOOK_MAX_SECONDS)
+
+
 def test_mv_reuse_is_judged_by_content() -> None:
     """A repeated picture is a repeated *image*, never a repeated filename.
 
@@ -14546,6 +14677,8 @@ def main() -> int:
     test_operating_standard()
     test_poster_meets_the_floor()
     test_ourroom_metadata()
+    test_apply_monetize_repairs_a_legacy_description()
+    test_watchhour_axes()
     test_mv_reuse_is_judged_by_content()
     test_media_store_chain()
     test_browser_uses_durable_chromium()

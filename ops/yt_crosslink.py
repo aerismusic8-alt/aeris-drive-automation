@@ -41,7 +41,26 @@ def short_enough(item: dict, max_seconds: int) -> bool:
     return yt_audit.iso_duration(item.get("contentDetails", {}).get("duration", "")) <= max_seconds
 
 
-def plan(items: list[dict], line: str, top: int) -> list[dict]:
+def line_for_title(title: str, fallback: str = "") -> str:
+    """The line pointing at the compilation that carries this clip's song.
+
+    A Short for "คนที่ยังไหว" should send a viewer to the hour that opens with
+    it, not the newest volume (K, 2026-12-29). Falls back to `fallback` (the
+    newest-volume line) when the song is not in any known tracklist.
+    """
+    try:
+        import bank_publish  # noqa: PLC0415
+        import release  # noqa: PLC0415
+        slug = release.slug_for_title(title)
+        if slug:
+            return bank_publish.long_form_line(slug=slug) or fallback
+    except Exception:  # noqa: BLE001 - a missing sidecar never blocks the link
+        pass
+    return fallback
+
+
+def plan(items: list[dict], line: str, top: int,
+         resolver=None) -> list[dict]:
     """Pick the most-viewed public clips that do not yet carry the link."""
     picked = []
     for it in sorted(items, key=lambda i: int(i.get("statistics", {}).get("viewCount", 0)),
@@ -49,7 +68,8 @@ def plan(items: list[dict], line: str, top: int) -> list[dict]:
         if it.get("status", {}).get("privacyStatus") != "public":
             continue
         desc = it.get("snippet", {}).get("description", "")
-        if line and line in desc:
+        want = resolver(it.get("snippet", {}).get("title", "")) if resolver else line
+        if want and want in desc:
             continue
         picked.append(it)
         if len(picked) >= top:
@@ -105,7 +125,11 @@ def main(argv: list[str] | None = None) -> int:
     if st != 200:
         raise SystemExit(f"videos.list {st}")
     clips = [i for i in items if short_enough(i, a.max_seconds)]
-    todo = plan(clips, line, a.top)
+
+    def resolver(title: str) -> str:
+        return line_for_title(title, line)
+
+    todo = plan(clips, line, a.top, resolver=resolver)
     print(f"{len(items)} uploads, {len(clips)} clips <= {a.max_seconds}s, "
           f"{len(todo)} to link")
     for it in todo:
@@ -117,10 +141,11 @@ def main(argv: list[str] | None = None) -> int:
 
     done, failed = [], []
     for it in todo:
-        st, body = update(tok, it, line)
+        ln = resolver(it["snippet"]["title"])
+        st, body = update(tok, it, ln)
         ok = st == 200
         (done if ok else failed).append({
-            "id": it["id"], "title": it["snippet"]["title"], "status": st,
+            "id": it["id"], "title": it["snippet"]["title"], "status": st, "line": ln,
             **({} if ok else {"error": str(body)[:200]}),
         })
         print(f"  {'ok  ' if ok else 'FAIL'} {it['id']} {it['snippet']['title'][:50]}")

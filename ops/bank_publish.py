@@ -161,24 +161,60 @@ def clip_tags(clip: Path, kind: str = "short") -> list[str]:
     return release.describe(slug, kind)[2] if slug else []
 
 
-def long_form_line(state: Path | None = None) -> str:
-    """A pointer from a clip to the newest long-form volume, or "".
+def _volumes_state(state: Path | None = None) -> dict:
+    path = state or VOLUMES
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _tracklist(volume: int) -> list[str]:
+    p = ROOT / "music938-1" / "library" / "compilations" / f"volume-{int(volume):03d}.songs"
+    try:
+        return [ln.strip() for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    except OSError:
+        return []
+
+
+def compilation_for_slug(slug: str, state: Path | None = None,
+                         tracks: dict | None = None) -> tuple[int, str] | None:
+    """`(volume, video_id)` of the newest volume carrying `slug`, or None.
+
+    A Short should point at the *compilation that contains its song*, not the
+    newest volume: a viewer who liked "คนที่ยังไหว" wants the hour that starts
+    with it. `tracks` lets a caller pass tracklists it already read; the default
+    reads the committed `volume-00N.songs` sidecars and skips any that are gone.
+    """
+    vols = _volumes_state(state).get("volumes") or {}
+    for k in sorted(vols, key=lambda k: int(k), reverse=True):
+        tl = tracks[k] if tracks is not None and k in tracks else _tracklist(k)
+        if tl and slug in tl:
+            vid = (vols[k] or {}).get("video_id")
+            if vid:
+                return int(k), vid
+    return None
+
+
+def long_form_line(state: Path | None = None, slug: str = "") -> str:
+    """A pointer from a clip to a long-form volume, or "".
 
     Clips and the volume series were publishing into separate worlds: a viewer
     who liked a 58-second clip had no route to the hour of music behind it. Only
     YouTube descriptions can carry a clickable link, so the line is added there
-    and nowhere else.
+    and nowhere else. With `slug`, it points at the compilation that carries that
+    song (K, 2026-12-29); without it, at the newest volume.
     """
-    path = state or VOLUMES
-    try:
-        s = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return ""
-    vols = s.get("volumes") or {}
+    vols = _volumes_state(state).get("volumes") or {}
     if not vols:
         return ""
-    n = max(vols, key=lambda k: int(k))
-    vid = (vols[n] or {}).get("video_id")
+    hit = compilation_for_slug(slug, state) if slug else None
+    if hit:
+        n, vid = hit
+    else:
+        n = max(vols, key=lambda k: int(k))
+        vid = (vols[n] or {}).get("video_id")
+        n = int(n)
     if not vid:
         return ""
     return f"🎧 ฟังเวอร์ชันยาวทั้งชุด — Vol.{n}: https://youtu.be/{vid}"
