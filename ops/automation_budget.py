@@ -301,6 +301,28 @@ def bound_rails(minutes: int = 30, workflow_dir: Path | None = None) -> list[str
     return changed
 
 
+def planes(workflow_dir: Path | None = None) -> dict:
+    """Which machine runs each rail, because that is what decides its limit.
+
+    A public repository's `ubuntu-latest` minutes are free and unlimited, the
+    self-hosted runner is K's own machine, and only OpenHands Cloud has the
+    20-sandbox cap. So "is this rail limited?" is answered by its plane, not by
+    its schedule.
+    """
+    d = workflow_dir or (ROOT / ".github" / "workflows")
+    out: dict[str, int] = {}
+    scheduled: dict[str, int] = {}
+    for p in sorted(Path(d).glob("*.yml")):
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        # A comment that mentions self-hosted is not a runner; only `runs-on` is.
+        where = "pc1" if re.search(r"^\s*runs-on:.*self-hosted", text, re.M) else "actions"
+        out[where] = out.get(where, 0) + 1
+        if "schedule:" in text:
+            scheduled[where] = scheduled.get(where, 0) + 1
+    return {"files": out, "scheduled": scheduled,
+            "free_unlimited": "actions (public repo) and pc1 (own machine)"}
+
+
 def audit(offline: bool = False, live: bool = False,
           log_path: Path | None = None) -> dict:
     autos, source = automations(offline)
@@ -345,6 +367,7 @@ def audit(offline: bool = False, live: bool = False,
     }
     doc["quota_ok"] = doc["quota"].get("used", 0) <= doc["quota"].get("pool", YT_POOL)
     doc["rails_ok"] = not unbounded
+    doc["planes"] = planes()
     if live:
         doc["github"] = github_state()
     doc["ok"] = bool(doc["sandbox_ok"] and doc["quota_ok"] and not bad)
@@ -376,6 +399,12 @@ def report(doc: dict) -> int:
         print(f"github api               : {g.get('remaining', '?')} / {g.get('limit', '?')} left"
               if "error" not in g else f"github api               : unknown ({g['error']})")
     r = doc["rails"]
+    pl = doc["planes"]
+    print(f"planes                   : {pl['files'].get('actions', 0)} rail(s) on "
+          f"GitHub Actions ({pl['scheduled'].get('actions', 0)} scheduled), "
+          f"{pl['files'].get('pc1', 0)} on PC1 ({pl['scheduled'].get('pc1', 0)} scheduled)")
+    print("                           Actions minutes on a public repo and PC1 cost "
+          "nothing per run; only the cloud sandboxes above are capped")
     print(f"actions rails            : {r['files']} workflow(s), {r['scheduled']} on a "
           f"schedule, {r['jobs']} job(s), {r['unbounded_jobs']} with no "
           f"timeout-minutes (GitHub's default is 360 min)")

@@ -12608,6 +12608,23 @@ def test_automation_budget() -> None:
               and after.count("timeout-minutes:") == 2, after)
         check("--fix is idempotent", ab.bound_rails(20, Path(tmp)) == [])
 
+    # Which machine runs a rail decides its limit: a public repo's ubuntu
+    # minutes and PC1's own runner are free per run, and only the cloud
+    # sandboxes are capped. A comment that mentions self-hosted is not a runner.
+    pl = ab.planes()
+    check("the reader counts the free planes", pl["files"].get("actions", 0) >= 30
+          and pl["files"].get("pc1", 0) >= 5, str(pl["files"]))
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "on-pc1.yml").write_text(
+            "name: a\njobs:\n  one:\n    runs-on: [self-hosted, Windows, X64]\n",
+            encoding="utf-8")
+        (Path(tmp) / "mentions.yml").write_text(
+            "name: b\n# this used to run on the self-hosted box\njobs:\n"
+            "  one:\n    runs-on: ubuntu-latest\n", encoding="utf-8")
+        seen = ab.planes(Path(tmp))
+        check("a self-hosted rail is counted as PC1, a comment is not",
+              seen["files"] == {"pc1": 1, "actions": 1}, str(seen["files"]))
+
 
 def test_watchdog() -> None:
     """The watchdog must heal an auto-paused automation and alert a person.

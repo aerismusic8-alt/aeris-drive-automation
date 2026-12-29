@@ -619,6 +619,16 @@ Do not commit binaries; `tools/` is gitignored on purpose.
 
 ### Every automation stays inside its limit
 
+**Which machine runs a rail decides its limit.** A public repository's
+`ubuntu-latest` minutes are free and unlimited, and PC1's own runner costs
+nothing per run; only OpenHands Cloud is capped (20 sandboxes a day). So the
+answer to "can we do more?" is a plane question, not a budget one:
+`python3 ops/automation_budget.py` prints the split (`planes:` line) and
+`docs/limits.md` maps every limit, including the ones no architecture removes
+(the shared 10,000-unit YouTube pool, per-channel upload caps, 5,000 GitHub API
+requests an hour). Keep deterministic work on a cron and agentic work on the
+cloud plane; do not buy capacity.
+
 Three different hard limits are spent by the automations, and only the YouTube
 one used to be measured. `ops/automation_budget.py` is the reader that adds them
 up and exits non-zero when the schedule no longer fits:
