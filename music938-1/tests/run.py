@@ -12684,6 +12684,49 @@ def test_operating_standard() -> None:
           aegis.LESSONS.exists() and aegis.CHANGELOG.exists())
 
 
+def test_browser_uses_durable_chromium() -> None:
+    """Playwright must find the browser on /workspace, not in $HOME.
+
+    `$HOME` is wiped on every recycle while `/workspace` survives, so a browser
+    cached in `~/.cache` is a 131 MB re-download per pod (measured 2026-12-29).
+    `browser.claim_browsers_path` moves the default onto the durable path — but an
+    explicit setting must win, and a path that does not exist must never be
+    invented, because Playwright would then fail with "executable doesn't exist"
+    instead of falling back to a cache that works.
+    """
+    print("browser (the durable chromium path is the default, never a guess)")
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT.parent / "aeris938-1" / "scripts"))
+    import tempfile
+    import browser  # noqa: E402
+    import os
+
+    here = Path(tempfile.mkdtemp())
+    other = Path(tempfile.mkdtemp())
+    original = os.environ.pop("PLAYWRIGHT_BROWSERS_PATH", None)
+    try:
+        check("an unset variable takes the durable path",
+              browser.claim_browsers_path(here) == str(here) and
+              os.environ.get("PLAYWRIGHT_BROWSERS_PATH") == str(here),
+              os.environ.get("PLAYWRIGHT_BROWSERS_PATH"))
+
+        os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(other)
+        check("an explicit value is not overwritten",
+              browser.claim_browsers_path(here) == str(other) and
+              os.environ.get("PLAYWRIGHT_BROWSERS_PATH") == str(other),
+              os.environ.get("PLAYWRIGHT_BROWSERS_PATH"))
+
+        del os.environ["PLAYWRIGHT_BROWSERS_PATH"]
+        check("a missing directory is never claimed",
+              browser.claim_browsers_path(here / "nope") is None and
+              "PLAYWRIGHT_BROWSERS_PATH" not in os.environ,
+              os.environ.get("PLAYWRIGHT_BROWSERS_PATH"))
+    finally:
+        os.environ.pop("PLAYWRIGHT_BROWSERS_PATH", None)
+        if original is not None:
+            os.environ["PLAYWRIGHT_BROWSERS_PATH"] = original
+
+
 def test_vocal_gate_merge() -> None:
     """A quarantine rewrite must not delete what this machine cannot measure.
 
@@ -14205,6 +14248,7 @@ def main() -> int:
     test_memory_guard()
     test_automation_budget()
     test_operating_standard()
+    test_browser_uses_durable_chromium()
     test_vocal_gate_merge()
     test_pc1_worker_cannot_hang()
     test_a_bed_never_reaches_a_clip()

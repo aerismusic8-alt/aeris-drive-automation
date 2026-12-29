@@ -16,6 +16,28 @@ from pathlib import Path
 CDP_DEFAULT = os.environ.get("AERIS_CDP", "http://127.0.0.1:9222")
 NOVNC_PORT = os.environ.get("AERIS_NOVNC_PORT", "12000")
 STATE_DIR = Path(os.environ.get("AERIS_STATE_DIR", "/workspace/ax-tools/aeris938-state"))
+PW_BROWSERS = Path(os.environ.get("AERIS_PW_BROWSERS", "/workspace/ax-tools/pw-browsers"))
+
+
+def claim_browsers_path(path: "Path | None" = None) -> "str | None":
+    """Point Playwright at the durable browser cache when nothing chose one.
+
+    `bootstrap-pod.sh` exports PLAYWRIGHT_BROWSERS_PATH in its own shell only, so
+    a script started any other way fell back to `~/.cache` and re-downloaded
+    131 MB after every recycle (measured 2026-12-29). The package resolves the
+    variable when it launches a browser, so setting it here, before any launch,
+    is enough. An explicit value always wins.
+    """
+    if os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
+        return os.environ["PLAYWRIGHT_BROWSERS_PATH"]
+    candidate = path or PW_BROWSERS
+    if not candidate.is_dir():
+        return None
+    os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(candidate)
+    return str(candidate)
+
+
+claim_browsers_path()
 
 
 class LoginRequired(RuntimeError):
