@@ -1,5 +1,6 @@
 {
   "id": "check-20261218-110503",
   "cmd": "$ErrorActionPreference='Continue'; $names='HD-Player','BlueStacksServices','MuMuNxMain','MuMuPlayer','tsonline','TSOnline'; $procs=Get-Process | Where-Object { $names -contains $_.ProcessName -or $_.ProcessName -match 'BlueStacks|MuMu|HD-Player' } | Select-Object Name,Id,Responding,CPU,WorkingSet,MainWindowTitle,StartTime; $adbCandidates=@('C:\\Program Files\\BlueStacks_nxt\\HD-Adb.exe','C:\\Program Files\\BlueStacks_nxt\\adb.exe','C:\\Program Files\\BlueStacks\\HD-Adb.exe','C:\\Program Files\\BlueStacks\\adb.exe'); $adb=$adbCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1; $devices=if($adb){(& $adb devices) -join \"`n\"}else{'ADB_NOT_FOUND'}; $out=[ordered]@{at=(Get-Date).ToString('o'); procs=$procs; adb=$adb; devices=$devices}; $out | ConvertTo-Json -Depth 6 | Write-Output",
-  "state": "pending"
+  "state": "done",
+  "doneAt": "2026-12-29T08:27:11Z"
 }
