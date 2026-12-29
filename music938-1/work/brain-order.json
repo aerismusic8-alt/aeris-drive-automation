@@ -1,11 +1,11 @@
 {
- "wake": "2026-12-29T07:51:25+00:00",
- "gap": "refused:facebook-page-short-karaoke-11-sanya-chak-chai",
- "status": "open",
- "evidence": "facebook-page:short-karaoke-11-sanya-chak-chai: clip below the standard: no wasted black bars (tallest black band 6.4% of height (max 6%))",
- "seen": 8,
- "attempts": 0,
- "acceptance": "render the refused clip again with the current code and run `python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
+ "wake": "2026-12-29T09:28:32+00:00",
+ "gap": "red:ax-music-daily-release-actions-fallback",
+ "status": "reopened",
+ "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-29T02:52:42Z)",
+ "seen": 50,
+ "attempts": 2,
+ "acceptance": "re-run whatever produced the evidence and show the new output; a gap does not close on an opinion",
  "rules": [
   "free only — no paid API, no credits",
   "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
