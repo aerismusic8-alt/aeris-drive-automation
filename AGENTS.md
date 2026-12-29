@@ -451,6 +451,27 @@ crossfade fixes are real), but it is no longer a format to produce. The trivia
 lane (`ops/trivia_reel.py`) is a separate factual format K named explicitly and
 is unaffected.
 
+## `media-938` is full, and a poster travels by commit (2026-12-29)
+
+Two facts that decide whether a release can ship at all:
+
+- **The media release is at GitHub's ceiling.** `media-938` holds **1000** assets
+  and a new upload answers `422 file_count limited to 1000 assets per release`.
+  Replacing an existing name still works (`publish_media` deletes then re-adds),
+  so a corrected file can ship — a **new** song, Short or MV cannot until an
+  overflow release (e.g. `media-938-b`) is read and written by
+  `publish_media.py`, `pull_media.py` and `release.py` together.
+- **Thumbnails are tracked in git** (`music938-1/library/thumbs/*.jpg`, 57 files).
+  A new Short's poster therefore reaches the runner by **committing** it, not by
+  uploading it. On 2026-12-29 two Shorts went red because their thumbs were still
+  uncommitted at dispatch, `release.py` fell back to `cover-<slug>.jpg`, and that
+  cover (1376x768) failed the thumbnail floor on both aspect and
+  "title is not a flood fill". `yt_publish` refuses a below-floor poster, so the
+  rail stopped. The Short's own 1080x1920 poster passes 12/12.
+
+So the order is: render the Short, **commit its thumb**, push, then dispatch. If a
+song's only poster is a failing cover, fix the poster — never the floor.
+
 ## The daily release rail goes red when the catalogue is dry (2026-12-22)
 
 `AX Music Daily Release (Actions fallback)` uploads the day's batch to ch3 and
