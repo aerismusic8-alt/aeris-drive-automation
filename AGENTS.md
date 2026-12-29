@@ -472,6 +472,15 @@ Two facts that decide whether a release can ship at all:
 So the order is: render the Short, **commit its thumb**, push, then dispatch. If a
 song's only poster is a failing cover, fix the poster — never the floor.
 
+**The art lane moved its pixels out (2026-12-29).** `ops/genart.py shard` used to
+upload its shard tars to that same `media-938` release, so at the ceiling the art
+rail died with the identical 422 (run 52535455702) and could never record a work
+again. Art now writes its own release family — `art-938`, then `art-938-b`,
+`art-938-c` — chosen by `pick_release()`, which creates the next member when the
+last is full; a member that fills *during* an upload is stepped over, and each
+`shards[]` row records the `release` that holds it. The song lane's ceiling is
+still open and needs `media-938-b` wired into the three music tools below.
+
 ## The daily release rail goes red when the catalogue is dry (2026-12-22)
 
 `AX Music Daily Release (Actions fallback)` uploads the day's batch to ch3 and

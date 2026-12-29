@@ -785,6 +785,30 @@
    "verified_at": "2026-12-29T08:02:37+00:00",
    "metric": "before=6.4% tallest black band (FAIL 15/16) after=0.0% (PASS 16/16), picture band std 27.0 -> 33.3, motion median 0.065 -> 0.824",
    "change": "re-rendered short-karaoke-11 with the current make_short: the refused file came from the old landscape-cover/blurred-bar fallback (bottom band reads black at 6.4%). Fetched 18 real scene frames from the scenes-938 release into library/scenes/{pop,rock,alternative}, so vertical_art takes the full-bleed scene path (scale=increase+crop) instead of bars; require_art now refuses a render with no 9:16 art. Replaced the broken asset on the media-938 release so a fresh pod pulls the fixed clip."
+  },
+  "rail-fail:ax-genart": {
+   "id": "rail-fail:ax-genart",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-29T14:07:22+00:00",
+   "last_seen": "2026-12-29T14:07:22+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-29T14:07:24+00:00",
+     "change": "art shard tars moved off media-938 (at GitHub's 1000-asset ceiling) into a dedicated release family art-938/art-938-b/...; pick_release() walks it and creates the next member, shard() steps to the next member on a 422 file_count, and each shard row records its release",
+     "metric": "before=422 file_count on every shard upload (run 52535455702), after=genart-0039.tar uploaded to art-938 (60.7 MB, 328 works / 39 shards recorded)",
+     "verify": "python3 ops/watchdog.py",
+     "verify_rc": 0,
+     "verify_tail": [
+      "2026-12-29T14:07:24+00:00  green — nothing dead, nothing silent (silence read: newest publish 2026-12-29T10:20:17+00:00 via live (rss))"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-29T14:07:24+00:00",
+   "metric": "before=422 file_count on every shard upload (run 52535455702), after=genart-0039.tar uploaded to art-938 (60.7 MB, 328 works / 39 shards recorded)",
+   "change": "art shard tars moved off media-938 (at GitHub's 1000-asset ceiling) into a dedicated release family art-938/art-938-b/...; pick_release() walks it and creates the next member, shard() steps to the next member on a 422 file_count, and each shard row records its release"
   }
  },
  "closed": [
@@ -998,6 +1022,12 @@
    "at": "2026-12-29T08:02:37+00:00",
    "metric": "before=6.4% tallest black band (FAIL 15/16) after=0.0% (PASS 16/16), picture band std 27.0 -> 33.3, motion median 0.065 -> 0.824",
    "change": "re-rendered short-karaoke-11 with the current make_short: the refused file came from the old landscape-cover/blurred-bar fallback (bottom band reads black at 6.4%). Fetched 18 real scene frames from the scenes-938 release into library/scenes/{pop,rock,alternative}, so vertical_art takes the full-bleed scene path (scale=increase+crop) instead of bars; require_art now refuses a render with no 9:16 art. Replaced the broken asset on the media-938 release so a fresh pod pulls the fixed clip."
+  },
+  {
+   "id": "rail-fail:ax-genart",
+   "at": "2026-12-29T14:07:24+00:00",
+   "metric": "before=422 file_count on every shard upload (run 52535455702), after=genart-0039.tar uploaded to art-938 (60.7 MB, 328 works / 39 shards recorded)",
+   "change": "art shard tars moved off media-938 (at GitHub's 1000-asset ceiling) into a dedicated release family art-938/art-938-b/...; pick_release() walks it and creates the next member, shard() steps to the next member on a 422 file_count, and each shard row records its release"
   }
  ]
 }
