@@ -11,11 +11,11 @@
     ],
     "cadence": "silent, with a digest on a milestone or an expiring credential"
   },
-  "version": "123c209",
-  "at": "2026-12-29T16:36:10Z",
+  "version": "9bb2bff",
+  "at": "2026-12-29T16:36:15Z",
   "kpis": {
-    "pc1_worker_age_min": 2.9,
-    "pc1_admin_age_min": 1.1,
+    "pc1_worker_age_min": 3.0,
+    "pc1_admin_age_min": 1.2,
     "release_today": 2,
     "release_date": "2026-12-29",
     "release_target": 2,
