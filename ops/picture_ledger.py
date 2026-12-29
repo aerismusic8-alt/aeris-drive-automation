@@ -83,6 +83,22 @@ def uses(doc: dict | None = None) -> dict[str, list[str]]:
     return out
 
 
+def uses_sha1(doc: dict | None = None) -> dict[str, list[str]]:
+    """picture content hash -> the MVs that used it.
+
+    The rule is judged by content, never by name (K, 2026-11-21), so a report of
+    "reused" must read the hash. Comparing paths called mv-83 a repeat of mv-06
+    on 2026-12-29 when the two shared nine *filenames* and zero bytes.
+    """
+    doc = doc or load()
+    out: dict[str, list[str]] = {}
+    for mv, rec in doc["mvs"].items():
+        for pic in rec.get("pictures", []):
+            if pic.get("sha1"):
+                out.setdefault(pic["sha1"], []).append(mv)
+    return out
+
+
 def rank(paths: list[Path], doc: dict | None = None) -> list[Path]:
     """Unused pictures first, then least-used; original order breaks ties."""
     doc = doc or load()

@@ -12737,6 +12737,44 @@ def test_poster_meets_the_floor() -> None:
           all((not covers.settle_poster(f)) or covers.poster_ok(f) for f in fixtures))
 
 
+def test_mv_reuse_is_judged_by_content() -> None:
+    """A repeated picture is a repeated *image*, never a repeated filename.
+
+    K: "การเปลี่ยนชื่อมาลอกก็ไม่ได้" — so the check must read the hash. On
+    2026-12-29 mv-83 was reported as reusing nine pictures from mv-06 when the
+    ledger showed nine shared filenames and **zero** shared sha1s: the library
+    had regenerated `horror/s001.jpg` and the path-based check saw a repeat.
+    """
+    print("mv reuse (content decides, a filename never does)")
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT.parent / "ops"))
+    import picture_ledger  # noqa: E402
+
+    same_path = {"mvs": {
+        "mv-a": {"pictures": [{"key": "library/pictures/horror/s001.jpg", "sha1": "aaa"}]},
+        "mv-b": {"pictures": [{"key": "library/pictures/horror/s001.jpg", "sha1": "bbb"}]},
+    }}
+    used = picture_ledger.uses_sha1(same_path)
+    check("a reused filename with new bytes is not a repeat",
+          used == {"aaa": ["mv-a"], "bbb": ["mv-b"]}, used)
+
+    same_bytes = {"mvs": {
+        "mv-a": {"pictures": [{"key": "library/pictures/horror/s001.jpg", "sha1": "ccc"}]},
+        "mv-b": {"pictures": [{"key": "library/pictures/horror/renamed.jpg", "sha1": "ccc"}]},
+    }}
+    check("a renamed copy of the same bytes is a repeat",
+          picture_ledger.uses_sha1(same_bytes).get("ccc") == ["mv-a", "mv-b"],
+          picture_ledger.uses_sha1(same_bytes))
+
+    live = picture_ledger.load()
+    used = picture_ledger.uses_sha1(live)
+    mv83 = live["mvs"].get("mv-83-fan-yai-nai-mueang-yai", {}).get("pictures", [])
+    shared = [p for p in mv83 if any(m != "mv-83-fan-yai-nai-mueang-yai"
+                                     for m in used.get(p.get("sha1"), []))]
+    check("mv-83 shares no picture content with any other MV",
+          mv83 and not shared, f"{len(shared)} shared of {len(mv83)}")
+
+
 def test_media_store_chain() -> None:
     """`media-938` is full, so the store spills — and every reader must see it.
 
@@ -14447,6 +14485,7 @@ def main() -> int:
     test_automation_budget()
     test_operating_standard()
     test_poster_meets_the_floor()
+    test_mv_reuse_is_judged_by_content()
     test_media_store_chain()
     test_browser_uses_durable_chromium()
     test_vocal_gate_merge()

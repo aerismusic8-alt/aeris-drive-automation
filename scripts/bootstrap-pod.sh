@@ -33,12 +33,26 @@ if [ "$CHECK_ONLY" = 0 ]; then
   fi
   # A .pth in site-packages makes every `python3` find the durable libs with no
   # PYTHONPATH export, so an unattended rail cannot miss them.
-  SITE=$(python3 -c 'import site; print(site.getsitepackages()[0])')
-  if ! echo "$PYLIBS" > "$SITE/ax-pylibs.pth" 2>/dev/null; then
-    SITE=$(python3 -m site --user-site); mkdir -p "$SITE"
-    echo "$PYLIBS" > "$SITE/ax-pylibs.pth"
+  # site-packages is root-owned on this image (the first attempt at this pod
+  # failed with Permission denied), so the pointer falls back to user-site,
+  # which Python does read (ENABLE_USER_SITE=True) but which lives in $HOME and
+  # is therefore rewritten per pod. Judge the result by importing, not by the
+  # file existing: a .pth in a directory Python never reads looks identical.
+  PTH=""
+  for SITE in $(python3 -c 'import site; print(" ".join(site.getsitepackages()))') \
+              "$(python3 -m site --user-site)"; do
+    mkdir -p "$SITE" 2>/dev/null || continue
+    [ -w "$SITE" ] || continue
+    if echo "$PYLIBS" > "$SITE/ax-pylibs.pth" 2>/dev/null; then
+      PTH="$SITE/ax-pylibs.pth"; break
+    fi
+  done
+  if env -u PYTHONPATH python3 -c "import numpy" 2>/dev/null; then
+    echo "[bootstrap] pth -> ${PTH:-already importable without one}"
+  else
+    echo "[bootstrap][warn] durable libs are not importable without PYTHONPATH"
+    echo "[bootstrap][warn] fix: export PYTHONPATH=$PYLIBS"
   fi
-  echo "[bootstrap] pth -> $SITE/ax-pylibs.pth"
 
   # The `playwright` package is not the browser. `browser.connect()` launches its
   # own headless Chromium when no desktop is up, and without the binary it dies at
@@ -158,6 +172,11 @@ if [ -f "$DESKTOP" ]; then
     echo "[bootstrap] cloud desktop (Xvfb/Chromium/CDP + saved login):"
     python3 "$DESKTOP" || true
   fi
+fi
+if env -u PYTHONPATH python3 -c "import numpy" 2>/dev/null; then
+  echo "[bootstrap] python libs: importable without PYTHONPATH"
+else
+  echo "[bootstrap] python libs: NOT importable without PYTHONPATH ($PYLIBS)"
 fi
 echo
 echo "[bootstrap] done."
