@@ -18,7 +18,7 @@ function Step([string]$m) { Write-Host ''; Write-Host "=== $m ===" }
 
 # Bounded command: output goes to a file, so a grandchild that inherited the
 # handle cannot block the read the way it blocks a pipe.
-function Do([string]$cmdline, [int]$sec = 60) {
+function Run-Limited([string]$cmdline, [int]$sec = 60) {
     $tmp = [IO.Path]::GetTempFileName()
     $p = Start-Process -FilePath 'cmd.exe' -WindowStyle Hidden -PassThru `
         -ArgumentList ('/c ' + $cmdline + ' > "' + $tmp + '" 2>&1')
@@ -63,7 +63,7 @@ if ($svc.Count -eq 0) {
 
 # --- 2. the scheduled tasks ------------------------------------------------
 Step 'TASKS_BEFORE'
-$q = Do 'schtasks /Query /FO CSV /NH' 90
+$q = Run-Limited 'schtasks /Query /FO CSV /NH' 90
 Say "QUERY_RC=$($q.rc)"
 $names = @('AX-PC1-Worker-SYS', 'AX-PC1-Watchdog', 'AX-PC1-Awake-SYS', 'AX-PC1-Admin')
 foreach ($n in $names) {
@@ -106,7 +106,7 @@ try {
 } catch { Say "WORKER_PY=download failed: $($_.Exception.Message)" }
 
 foreach ($n in @('AX-PC1-Worker-SYS', 'AX-PC1-Admin')) {
-    $r = Do ('schtasks /Run /TN ' + $n) 45
+    $r = Run-Limited ('schtasks /Run /TN ' + $n) 45
     Say ("RUN {0} rc={1} {2}" -f $n, $r.rc, ($r.out -split "`r?`n" | Select-Object -First 2) -join ' / ')
 }
 Start-Sleep -Seconds 20
