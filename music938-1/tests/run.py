@@ -13643,6 +13643,23 @@ def test_risk_audit() -> None:
     # The deps check must actually find third-party imports, or it is vacuous.
     check("the deps check sees real third-party imports",
           len(risk_audit._third_party_imports()) >= 8)
+    # An OPTIONAL_IMPORTS exemption removes a package from requirements.txt, so it
+    # must be earned: the code may only load it lazily or inside a guarded try. A
+    # module-level import of an exempt package is the exact fresh-pod failure the
+    # check exists to catch, so it has to be refused.
+    check("a module-level optional import is refused",
+          risk_audit._unguarded_optional("import webull\n") == ["webull"])
+    check("a class-body optional import is refused",
+          risk_audit._unguarded_optional("class A:\n    import webull\n") == ["webull"])
+    check("a function-local optional import is accepted",
+          risk_audit._unguarded_optional("def f():\n    import webull\n") == [])
+    check("a try-guarded optional import is accepted",
+          risk_audit._unguarded_optional(
+              "try:\n    import webull\nexcept ImportError:\n    raise RuntimeError('x')\n"
+          ) == [])
+    check("no exempt package is loaded at module level in the tree",
+          risk_audit._optional_imports_unguarded() == {},
+          str(risk_audit._optional_imports_unguarded()))
     check("requirements.txt exists and declares packages",
           (ROOT.parent / "requirements.txt").exists()
           and "numpy" in (ROOT.parent / "requirements.txt").read_text())

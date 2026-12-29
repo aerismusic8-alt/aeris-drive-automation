@@ -39,14 +39,17 @@ DIST = {
 SCAN_DIRS = ["ops", "aeris938-2/scripts", "aeris938-1/scripts",
              "music938-1/scripts", "scripts", "tools"]
 
-# Imports that are deliberately optional: the code guards them in a try/except
-# and has a fallback, so they are not a hard dependency to declare.
+# Imports that are deliberately optional: the code never loads them at module
+# level, so a pod without the package still imports every module. The exemption
+# is *enforced* by `_unguarded_optional` below — a module-level import of one of
+# these names fails the check — so it can never cover a real fresh-pod failure.
 OPTIONAL_IMPORTS = {
-    "piper",  # retired TTS engine; tts.py guards it and falls back
+    "piper",  # retired TTS engine; tts.py imports it inside a function and falls back
     # Paper-only broker adapter, never imported by a rail. Its own workflow
     # (.github/workflows/ax-webull-th-paper.yml) installs webull-openapi-python-sdk
-    # ==3.0.4 and runs --self-test; market_monitor.py guards the import with a
-    # clear RuntimeError, so it is not a hard dependency of the rest of AR.
+    # ==3.0.4 and runs --self-test; market_monitor.py imports the SDK inside a
+    # try/except that raises a clear RuntimeError. Declaring it here rather than in
+    # requirements.txt keeps grpcio/protobuf/paho-mqtt out of every other rail.
     "webull",
 }
 
@@ -99,6 +102,67 @@ def _third_party_imports() -> dict[str, str]:
                     top = n.module.split(".")[0]
                     if top not in std and top not in local and top not in OPTIONAL_IMPORTS:
                         found.setdefault(top, str(p.relative_to(ROOT)))
+    return found
+
+
+def _unguarded_optional(source: str, names: set[str] | None = None) -> list[str]:
+    """OPTIONAL_IMPORTS names this source loads at module level, unguarded.
+
+    RISK-DEPS exists because a pod recycle wipes every pip package, so a module
+    that imports an undeclared package at load time dies on a fresh pod. An
+    exemption from requirements.txt is only honest when the import cannot fire at
+    load time: inside a function (lazy, callers guard it) or inside a try/except
+    (the module still imports). A bare module-level import of an exempt package
+    would be exactly the failure the check is meant to catch.
+    """
+    names = OPTIONAL_IMPORTS if names is None else names
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return []
+    bad: list[str] = []
+
+    def tops(node: ast.AST) -> list[str]:
+        if isinstance(node, ast.Import):
+            return [a.name.split(".")[0] for a in node.names]
+        if isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            return [node.module.split(".")[0]]
+        return []
+
+    def visit(node: ast.AST, in_func: bool, in_try: bool) -> None:
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            for top in tops(node):
+                if top in names and not (in_func or in_try) and top not in bad:
+                    bad.append(top)
+            return
+        in_func = in_func or isinstance(
+            node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda))
+        if isinstance(node, ast.Try):
+            for stmt in node.body:
+                visit(stmt, in_func, True)
+            for part in (node.handlers, node.orelse, node.finalbody):
+                for stmt in part:
+                    visit(stmt, in_func, in_try)
+            return
+        for child in ast.iter_child_nodes(node):
+            visit(child, in_func, in_try)
+
+    visit(tree, False, False)
+    return sorted(bad)
+
+
+def _optional_imports_unguarded() -> dict[str, str]:
+    """optional-import name -> one file that loads it at module level."""
+    found: dict[str, str] = {}
+    for d in SCAN_DIRS:
+        base = ROOT / d
+        if not base.exists():
+            continue
+        for p in base.rglob("*.py"):
+            if "__pycache__" in p.parts:
+                continue
+            for name in _unguarded_optional(_read(p)):
+                found.setdefault(name, str(p.relative_to(ROOT)))
     return found
 
 
@@ -170,8 +234,17 @@ def chk_deps_declared() -> tuple[bool, str]:
         if not any(d == dist or d.startswith(dist + "=") or d.startswith(dist + " ")
                    or d.startswith(dist + ">") for d in declared):
             missing.append(f"{imp} ({where})")
-    return not missing, ("all third-party imports declared" if not missing
-                         else "undeclared: " + ", ".join(missing[:6]))
+    # An exemption is only valid while the code keeps the import off the module
+    # load path, so the audit verifies that instead of trusting the comment.
+    unguarded = _optional_imports_unguarded()
+    problems = []
+    if missing:
+        problems.append("undeclared: " + ", ".join(missing[:6]))
+    if unguarded:
+        problems.append("optional but loaded at module level: "
+                        + ", ".join(f"{k} ({v})" for k, v in sorted(unguarded.items())[:6]))
+    return not problems, ("all third-party imports declared" if not problems
+                          else "; ".join(problems))
 
 
 def chk_api_first() -> tuple[bool, str]:
