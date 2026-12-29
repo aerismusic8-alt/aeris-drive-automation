@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-29T12:38:36.940065+00:00",
-  "board_gap_h": 8.92,
+  "checked_at": "2026-12-29T20:49:02.400792+00:00",
+  "board_gap_h": 8.17,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2026-12-29T12:38:25Z",
+      "last_at": "2026-12-29T20:48:46Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2026-12-29T12:38:25Z"
+      "last_scheduled_at": "2026-12-29T20:48:46Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-29T10:12:42Z",
+      "last_at": "2026-12-29T18:24:21Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-29T10:12:42Z"
+      "last_scheduled_at": "2026-12-29T18:24:21Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,20 +26,20 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2026-12-29T10:18:31Z",
+      "last_at": "2026-12-29T16:24:51Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-29T02:52:42Z"
+      "last_scheduled_at": "2026-12-29T16:24:51Z"
     },
     "AX Music Daily Dashboard": {
-      "last_at": "2026-12-29T03:06:57Z",
+      "last_at": "2026-12-29T16:40:57Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2026-12-29T03:06:57Z"
+      "last_scheduled_at": "2026-12-29T16:40:57Z"
     },
     "AX Music Repairs": {
       "pending": 0,
@@ -47,19 +47,11 @@
     }
   },
   "red_last_24h": [
+    "AX Risk Audit @ 2026-12-29T15:04:13Z",
+    "AX Generative Art (งานศิลป์คำนวณ) @ 2026-12-29T13:55:18Z",
     "AX Music Daily Release (Actions fallback) @ 2026-12-29T10:15:06Z",
     "AX Music MV (มิวสิควีดีโอ 4K) @ 2026-12-29T09:25:31Z",
-    "AX Music Daily Release (Actions fallback) @ 2026-12-29T02:52:42Z",
-    "AX Binance TH Read-only Paper Monitor @ 2026-12-28T18:54:38Z",
-    "AX Binance TH Read-only Paper Monitor @ 2026-12-28T18:54:19Z",
-    "AX Binance TH Read-only Paper Monitor @ 2026-12-28T18:51:52Z",
-    "AX Binance TH Read-only Paper Monitor @ 2026-12-28T18:50:39Z",
-    "AX Binance TH Read-only Paper Monitor @ 2026-12-28T18:50:32Z",
-    "AX Binance TH Read-only Paper Monitor @ 2026-12-28T18:38:27Z",
-    "AX Binance TH Read-only Paper Monitor @ 2026-12-28T18:38:16Z",
-    "AX Binance TH Read-only Paper Monitor @ 2026-12-28T18:37:45Z",
-    "AX Binance TH Read-only Paper Monitor @ 2026-12-28T18:37:17Z",
-    "AX Binance TH Read-only Paper Monitor @ 2026-12-28T18:35:14Z"
+    "AX Music Daily Release (Actions fallback) @ 2026-12-29T02:52:42Z"
   ],
   "alerts": [],
   "ok": true
