@@ -14,6 +14,7 @@ set -u
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 PYLIBS=/workspace/ax-tools/pylibs
 BIN=/workspace/ax-tools/bin
+PW_BROWSERS=/workspace/ax-tools/pw-browsers
 CHECK_ONLY=0
 [ "${1:-}" = "--check" ] && CHECK_ONLY=1
 
@@ -38,6 +39,21 @@ if [ "$CHECK_ONLY" = 0 ]; then
     echo "$PYLIBS" > "$SITE/ax-pylibs.pth"
   fi
   echo "[bootstrap] pth -> $SITE/ax-pylibs.pth"
+
+  # The `playwright` package is not the browser. `browser.connect()` launches its
+  # own headless Chromium when no desktop is up, and without the binary it dies at
+  # the first step — which is why 2026-12-29 needed a hand-installed chromium
+  # before Flow could be driven. The binaries live on /workspace so a recycle does
+  # not re-download ~130 MB, and the install is a no-op once they are there.
+  export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$PW_BROWSERS}"
+  if python3 -c "import playwright" 2>/dev/null; then
+    mkdir -p "$PLAYWRIGHT_BROWSERS_PATH"
+    echo "[bootstrap] chromium -> $PLAYWRIGHT_BROWSERS_PATH"
+    python3 -m playwright install chromium 2>&1 | tail -2 \
+      || echo "[bootstrap][warn] chromium install failed; only the desktop route will work"
+  else
+    echo "[bootstrap][warn] playwright package missing; skipped the chromium install"
+  fi
 fi
 
 # --- system tools (apt; a recycle keeps /usr, so usually a no-op) ---

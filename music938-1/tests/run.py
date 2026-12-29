@@ -12684,6 +12684,54 @@ def test_operating_standard() -> None:
           aegis.LESSONS.exists() and aegis.CHANGELOG.exists())
 
 
+def test_vocal_gate_merge() -> None:
+    """A quarantine rewrite must not delete what this machine cannot measure.
+
+    `scan()` only sees the masters pulled onto this pod. On 2026-12-29 the writer
+    rebuilt the ledger from a 6-file scan and dropped 8 of 9 known instrumentals;
+    the next one pulled back from the media release would have shipped under a
+    song title. The merge is the fix, and this pins it.
+    """
+    print("vocal gate (a rewrite keeps records whose file is absent)")
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "ops"))
+    import vocal_gate  # noqa: E402
+    import tempfile
+
+    here = Path(tempfile.mkdtemp()) / "instrumental-masters.json"
+    here.write_text(json.dumps({"slugs": ["absent-a", "absent-b"],
+                                "unproven": ["unproven-x"],
+                                "cleared": ["old-cleared"],
+                                "cleared_note": "kept"}), encoding="utf-8")
+    original = vocal_gate.QUARANTINE
+    vocal_gate.QUARANTINE = here
+    try:
+        measured = [{"path": "/x/song-today-slug.mp3", "has_voice": True,
+                     "twin_r": 0.5, "basis": "ok"}]
+        kept = vocal_gate.write_quarantine(measured)
+        check("a rewrite keeps a record whose file is absent",
+              kept == ["absent-a", "absent-b"], kept)
+        doc = json.loads(here.read_text(encoding="utf-8"))
+        check("the unproven list is carried forward too",
+              doc.get("unproven") == ["unproven-x"], doc.get("unproven"))
+        check("the cleared history survives a rewrite",
+              doc.get("cleared") == ["old-cleared"] and doc.get("cleared_note") == "kept",
+              {k: doc.get(k) for k in ("cleared", "cleared_note")})
+
+        pruned = vocal_gate.write_quarantine(measured, prune_missing=True)
+        check("--prune-missing still drops them when asked", pruned == [], pruned)
+
+        here.write_text(json.dumps({"slugs": ["absent-a"],
+                                    "unproven": [], "cleared": []}), encoding="utf-8")
+        bed = [{"path": "/x/song-bed-slug.mp3", "has_voice": False,
+                "twin_r": 0.998, "basis": "instrumental"}]
+        after = vocal_gate.write_quarantine(bed)
+        check("a measured bed is still quarantined", "bed-slug" in after, after)
+        check("a measured song is not", "today-slug" not in after, after)
+    finally:
+        vocal_gate.QUARANTINE = original
+
+
 def test_pc1_worker_cannot_hang() -> None:
     """The PC1 worker must be unable to hang, not just able to time out.
 
@@ -14157,6 +14205,7 @@ def main() -> int:
     test_memory_guard()
     test_automation_budget()
     test_operating_standard()
+    test_vocal_gate_merge()
     test_pc1_worker_cannot_hang()
     test_a_bed_never_reaches_a_clip()
     test_clip_lane_is_its_own_job()

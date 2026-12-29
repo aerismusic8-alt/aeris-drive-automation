@@ -162,26 +162,48 @@ def scan() -> list[dict]:
     return [measure(p) for p in sorted(SONGS.glob("song-*.mp3"))]
 
 
-def write_quarantine(rows: list[dict]) -> list[str]:
+def write_quarantine(rows: list[dict], prune_missing: bool = False) -> list[str]:
     """Write the proven-instrumental slugs, and list the unproven ones separately.
 
     A master with a twin that matches is *proven* instrumental: the file on disk
     is the karaoke. A master with neither a twin nor a manifest record is only
     *unproven*, and quarantining it on a guess would shrink the catalogue for no
     reason — it goes in `unproven` for a re-render, which then writes the evidence.
+
+    **A record whose file is not on disk is kept.** `scan()` can only measure what
+    this machine has pulled, and a pod that has not fetched the media release has
+    none of the older masters; rewriting from the scan alone deleted 8 of 9 known
+    instrumentals on 2026-12-29, which would have let a bed ship under a song
+    title the moment one was pulled back. Pass `prune_missing=True` to drop them
+    deliberately.
     """
+    measured = {Path(r["path"]).stem[len("song-"):] for r in rows}
     proven = [r for r in rows if not r["has_voice"] and r["twin_r"] is not None]
     unproven = [r for r in rows if not r["has_voice"] and r["twin_r"] is None]
     slugs = [Path(r["path"]).stem[len("song-"):] for r in proven]
+    unproven_slugs = [Path(r["path"]).stem[len("song-"):] for r in unproven]
+
+    previous = _ledger()
+    if not prune_missing:
+        for stale in previous.get("slugs") or []:
+            if stale not in measured and stale not in slugs:
+                slugs.append(stale)
+        for stale in previous.get("unproven") or []:
+            if stale not in measured and stale not in unproven_slugs:
+                unproven_slugs.append(stale)
+
+    data = {"why": "no voice measured (ops/vocal_gate.py) — re-render before it may "
+                   "appear in a compilation or a post",
+            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "slugs": sorted(slugs),
+            "unproven": sorted(unproven_slugs)}
+    for carry in ("cleared", "cleared_note"):
+        if carry in previous:
+            data[carry] = previous[carry]
     QUARANTINE.parent.mkdir(parents=True, exist_ok=True)
-    QUARANTINE.write_text(json.dumps(
-        {"why": "no voice measured (ops/vocal_gate.py) — re-render before it may "
-                "appear in a compilation or a post",
-         "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-         "slugs": slugs,
-         "unproven": [Path(r["path"]).stem[len("song-"):] for r in unproven]},
-        ensure_ascii=False, indent=1), encoding="utf-8")
-    return slugs
+    QUARANTINE.write_text(json.dumps(data, ensure_ascii=False, indent=1),
+                          encoding="utf-8")
+    return data["slugs"]
 
 
 def quarantined() -> set[str]:
@@ -235,14 +257,30 @@ def mark(slugs, why: str) -> set[str]:
 def unmark(slugs) -> set[str]:
     """Forget slugs after a render that did produce a vocal (a Flow take).
 
-    A slug that is re-rendered with a voice must leave the ledger, or the compass
-    hides a real song for good.
+    A slug that is re-rendered with a voice must leave the ledger and the produce
+    queue's bed list, or the compass hides a real song for good and `quarantined()`
+    keeps refusing it. Both records are cleared here so a re-render needs one
+    command, not a hand edit of two JSON files (2026-12-29: it was a hand edit).
     """
     data = _ledger()
-    keep = set(data.get("slugs") or []) - set(slugs)
+    gone = set(slugs)
+    keep = set(data.get("slugs") or []) - gone
     data["slugs"] = sorted(keep)
+    data["unproven"] = sorted(set(data.get("unproven") or []) - gone)
     data["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    data.setdefault("cleared", [])
+    data["cleared"] = sorted(set(data["cleared"]) | gone)
     _save_ledger(data)
+    try:
+        queue = json.loads(PRODUCE_QUEUE.read_text(encoding="utf-8"))
+        beds = queue.get("beds") or []
+        left = [b for b in beds if b not in gone]
+        if left != beds:
+            queue["beds"] = left
+            PRODUCE_QUEUE.write_text(json.dumps(queue, ensure_ascii=False, indent=1),
+                                     encoding="utf-8")
+    except (OSError, ValueError):
+        pass
     return keep
 
 
@@ -253,7 +291,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scan", action="store_true", help="every master in library/songs")
     ap.add_argument("--quarantine", action="store_true",
                     help="with --scan: write work/instrumental-masters.json")
+    ap.add_argument("--prune-missing", action="store_true",
+                    help="with --quarantine: also drop records whose file is not on disk")
     ap.add_argument("--assert", dest="must_have_voice", action="store_true")
+    ap.add_argument("--unmark", nargs="+", metavar="SLUG",
+                    help="clear slugs from the ledger and the produce queue's beds "
+                         "after a re-render that produced a vocal")
     args = ap.parse_args(argv)
 
     if args.scan:
@@ -264,8 +307,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {mark} {Path(r['path']).name[:44]:44s} {r['basis']}")
         print(f"{len(rows) - len(bad)}/{len(rows)} carry a voice")
         if args.quarantine:
-            slugs = write_quarantine(rows)
+            slugs = write_quarantine(rows, prune_missing=args.prune_missing)
             print(f"quarantined {len(slugs)}: {', '.join(slugs) or '-'}")
+        return 0
+
+    if args.unmark:
+        left = unmark(args.unmark)
+        print(f"unmarked {len(args.unmark)}; ledger now {len(left)} slug(s)")
         return 0
 
     if not args.files:

@@ -26,3 +26,5 @@ bottom; `python3 ops/aegis.py lesson "..."` appends.
   breach makes a token-less CI run red for a reason that has nothing to do with
   the code.
 - 2026-12-29T08:59:07Z A public repo is a broadcast channel: any artifact the agent writes there is published. Screenshots go to a throwaway branch and are deleted in the same cycle.
+- 2026-12-29T09:45:33Z Never dispatch two ax-music-mv runs concurrently: the workflow's concurrency group cancels the older one silently (measured 2026-12-29 — run 52490807069 cancelled at 09:25:28Z by 52490815642). Dispatch one, wait for 'completed', then the next.
+- 2026-12-29T09:45:33Z A workflow reads the REMOTE tree, so push state fixes and confirm GitHub HEAD == local HEAD before dispatching. Run 52490815642 went red with 'genre gate refuses 83: no voice measured' at 09:28 because the ledger fix reached main at 09:26:30Z, 20 minutes after the dispatch that needed it.

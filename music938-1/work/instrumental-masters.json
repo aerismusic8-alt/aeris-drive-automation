@@ -1,6 +1,6 @@
 {
  "why": "no voice measured (ops/vocal_gate.py) — re-render before it may appear in a compilation or a post",
- "at": "2026-12-22T23:58:42Z",
+ "at": "2026-12-29T09:44:38Z",
  "slugs": [
   "57-khuen-ni-mai-tong-khit-arai-v57",
   "58-khuen-ni-mai-tong-khit-arai-v58",
@@ -12,6 +12,9 @@
   "69-wan-di-thi-dai-choe-v69"
  ],
  "unproven": [
+  "07-huachai-si-thao",
+  "52-phuean-kan-talot-pai",
+  "53-mai-mi-wan-yom",
   "58-jep-jon-pho-laeo",
   "59-khon-thi-yang-wai",
   "60-khon-thi-thoe-mai-lueak",
@@ -21,9 +24,9 @@
   "64-mum-thi-mai-mi-khrai-mong-hen",
   "65-aep-rak-thi-sa-taen"
  ],
- "note": "82 added 2026-12-20 by measurement, not by guess: ops/vocal_gate.twin_correlation on the master vs its karaoke = 0.998 (> 0.90), and the two files are the same bytes, so the master is the karaoke. The produce lane ran keyless (--no-flow), so no vocal was ever synthesised.",
  "cleared": [
-  "82-saeng-si-thi-yang-tam-ha"
+  "82-saeng-si-thi-yang-tam-ha",
+  "83-fan-yai-nai-mueang-yai"
  ],
  "cleared_note": "82 and 83 re-rendered from Flow Music on 2026-12-29 and measured with a voice (twin r 0.832 / 0.817, max 0.9), so the record was removed"
 }
