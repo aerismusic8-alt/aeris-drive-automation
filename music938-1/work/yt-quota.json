@@ -887,16 +887,21 @@
    ]
   },
   "2026-12-29": {
-   "units": 50,
+   "units": 100,
    "calls": {
-    "channels.update": 1
+    "channels.update": 2
    },
-   "updated": "2026-12-29T10:16:13+00:00",
+   "updated": "2026-12-29T10:19:11+00:00",
    "reserves": [
     {
      "purpose": "release 2 item(s)",
      "units": 200,
      "at": "2026-12-29T10:16:13+00:00"
+    },
+    {
+     "purpose": "release 2 item(s)",
+     "units": 200,
+     "at": "2026-12-29T10:19:11+00:00"
     }
    ]
   }
