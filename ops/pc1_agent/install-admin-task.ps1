@@ -20,6 +20,19 @@ $raw = 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation
 New-Item -ItemType Directory -Force -Path $root | Out-Null
 function Say([string]$line) { Write-Host $line }
 
+# Say it out loud: a non-elevated prompt looks identical, and the only symptom of
+# running the installer in one is a schtasks call that hangs or is refused
+# (2026-12-29: "Cannot open Schedule service on computer '.'").
+$isAdmin = ([Security.Principal.WindowsPrincipal] `
+    [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
+    [Security.Principal.WindowsBuiltInRole]::Administrator)
+Say "ADMIN=$isAdmin"
+if (-not $isAdmin) {
+    Write-Host 'RESULT=NOT_ELEVATED — close this window, open PowerShell with'
+    Write-Host '  right-click > Run as administrator, and run this script again.'
+    exit 6
+}
+
 Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -OutFile (Join-Path $root 'admin-once.ps1') -Uri "$raw/admin-once.ps1"
 Say 'admin-once.ps1 downloaded'
 
