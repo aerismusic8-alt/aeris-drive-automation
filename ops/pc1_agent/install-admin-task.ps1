@@ -15,7 +15,10 @@ $ErrorActionPreference = 'Stop'
 $root = 'C:\AX-Runtime\pc1-agent'
 $log = Join-Path $root 'admin.log'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$raw = 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent'
+# The API endpoint, not raw.githubusercontent: raw caches for about five minutes,
+# and this script is run within minutes of a push (that cache cost a re-run on
+# 2026-12-29).
+$api = 'https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent'
 
 New-Item -ItemType Directory -Force -Path $root | Out-Null
 function Say([string]$line) { Write-Host $line }
@@ -33,7 +36,8 @@ if (-not $isAdmin) {
     exit 6
 }
 
-Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -OutFile (Join-Path $root 'admin-once.ps1') -Uri "$raw/admin-once.ps1"
+Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -OutFile (Join-Path $root 'admin-once.ps1') `
+    -Headers @{ Accept = 'application/vnd.github.raw' } -Uri "$api/admin-once.ps1?ref=main"
 Say 'admin-once.ps1 downloaded'
 
 if (-not (Test-Path (Join-Path $root 'config.json'))) {

@@ -26,9 +26,13 @@ schtasks.exe /Create /TN AX-PC1-Watchdog /TR "powershell.exe -NoProfile -WindowS
 # The worker on disk is a download, not a checkout, so a fix in the repo could
 # never reach this machine. Pull it at every start, but only if it parses.
 try {
-    $raw = 'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/worker.py'
+    # Through the API, not raw.githubusercontent: raw caches for about five
+    # minutes, so a worker restarted right after a push ran the code it had
+    # before the push (measured 2026-12-29).
     $new = "$root\worker.py.new"
-    Invoke-WebRequest -UseBasicParsing -Uri $raw -OutFile $new -TimeoutSec 30
+    Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile $new `
+        -Headers @{ Accept = 'application/vnd.github.raw' } `
+        -Uri 'https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/worker.py?ref=main'
     & $py -c "import ast,sys;ast.parse(open(sys.argv[1],encoding='utf-8').read())" $new 2>$null
     if ($LASTEXITCODE -eq 0) { Move-Item -Force $new "$root\worker.py" }
 } catch { }

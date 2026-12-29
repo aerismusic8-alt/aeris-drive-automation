@@ -80,8 +80,9 @@ if ($needInstall -and $q.rc -ne 124) {
     if (-not (Test-Path $script)) {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         try {
-            Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -OutFile $script -Uri `
-                'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/install-system-tasks.ps1'
+            Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -OutFile $script `
+                -Headers @{ Accept = 'application/vnd.github.raw' } -Uri `
+                'https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/install-system-tasks.ps1?ref=main'
         } catch { Say "INSTALLER_DOWNLOAD_FAILED=$($_.Exception.Message)" }
     }
     if (Test-Path $script) {
@@ -96,8 +97,9 @@ Step 'START'
 $worker = Join-Path $Root 'worker.py'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 try {
-    Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -OutFile "$worker.new" -Uri `
-        'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/worker.py'
+    Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -OutFile "$worker.new" `
+        -Headers @{ Accept = 'application/vnd.github.raw' } -Uri `
+        'https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/worker.py?ref=main'
     $py = 'C:\Python314\python.exe'
     if (-not (Test-Path $py)) { $py = (Get-Command python.exe -ErrorAction SilentlyContinue).Source }
     & $py -c "import ast,sys;ast.parse(open(sys.argv[1],encoding='utf-8').read())" "$worker.new" 2>$null

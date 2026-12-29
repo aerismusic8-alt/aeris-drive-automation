@@ -59,8 +59,9 @@ Make 'AX-PC1-Agent' 'run-worker.ps1' 'ONLOGON' $null -NoSystem
 if (-not (Test-Path "$Root\admin-once.ps1")) {
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-        Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile "$Root\admin-once.ps1" -Uri `
-            'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/admin-once.ps1'
+        Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile "$Root\admin-once.ps1" `
+            -Headers @{ Accept = 'application/vnd.github.raw' } -Uri `
+            'https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/admin-once.ps1?ref=main'
     } catch { Say ("  admin-once.ps1 : DOWNLOAD_FAILED {0}" -f $_.Exception.Message) }
 }
 if (Test-Path "$Root\admin-once.ps1") {

@@ -41,8 +41,11 @@ if (-not (Test-Path $cfg)) {
 # without anyone logging in. A file that does not parse is not installed.
 $new = Join-Path $root 'worker.py.new'
 try {
-    Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile $new -Uri `
-        'https://raw.githubusercontent.com/aerismusic8-alt/aeris-drive-automation/main/ops/pc1_agent/worker.py'
+    # The API endpoint, not raw: raw caches for about five minutes, so a tick
+    # right after a push installed the previous worker and the fix looked absent.
+    Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile $new `
+        -Headers @{ Accept = 'application/vnd.github.raw' } -Uri `
+        'https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/worker.py?ref=main'
     & $py -c "import ast,sys;ast.parse(open(sys.argv[1],encoding='utf-8').read())" $new 2>$null
     if ($LASTEXITCODE -eq 0) {
         Move-Item -Force $new (Join-Path $root 'worker.py')
@@ -51,6 +54,30 @@ try {
     }
 } catch {
     Say ("WORKER_UPDATE=FAILED {0}" -f $_.Exception.Message)
+}
+
+# Refresh ourselves for the next tick. Without this the only way to fix this
+# script is a person at the machine, and the person is not there. Replacing the
+# file is safe while it runs; the new copy takes effect on the following tick.
+try {
+    $selfNew = Join-Path $root 'admin-once.new.ps1'
+    Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -OutFile $selfNew `
+        -Headers @{ Accept = 'application/vnd.github.raw' } -Uri `
+        'https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/contents/ops/pc1_agent/admin-once.ps1?ref=main'
+    $tokens = $null; $errors = $null
+    [void][System.Management.Automation.Language.Parser]::ParseFile($selfNew, [ref]$tokens, [ref]$errors)
+    if ($errors.Count -eq 0) {
+        if ((Get-Content $selfNew -Raw) -ne (Get-Content $PSCommandPath -Raw)) {
+            Copy-Item -Force $selfNew $PSCommandPath
+            Say 'SELF=UPDATED (next tick uses it)'
+        }
+        Remove-Item $selfNew -Force -ErrorAction SilentlyContinue
+    } else {
+        Say ('SELF=REJECTED ({0} parse errors)' -f $errors.Count)
+        Remove-Item $selfNew -Force -ErrorAction SilentlyContinue
+    }
+} catch {
+    Say ("SELF=NOT_REFRESHED {0}" -f $_.Exception.Message)
 }
 
 Say 'RUN'
