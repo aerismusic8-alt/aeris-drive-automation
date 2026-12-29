@@ -1529,6 +1529,26 @@
    "public": true,
    "thumb_ok": null,
    "playlist_ok": true
+  },
+  {
+   "slug": "82-saeng-si-thi-yang-tam-ha",
+   "kind": "short",
+   "variant": "short-song-82-saeng-si-thi-yang-tam-ha",
+   "video_id": "E-SngVgIQ30",
+   "at": "2026-12-29T10:19:46+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
+  },
+  {
+   "slug": "83-fan-yai-nai-mueang-yai",
+   "kind": "short",
+   "variant": "short-song-83-fan-yai-nai-mueang-yai",
+   "video_id": "87Have6pENs",
+   "at": "2026-12-29T10:20:18+00:00",
+   "public": true,
+   "thumb_ok": true,
+   "playlist_ok": true
   }
  ],
  "playlists": {
