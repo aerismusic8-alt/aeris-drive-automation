@@ -12671,6 +12671,15 @@ def test_pc1_worker_cannot_hang() -> None:
     check("output goes to files, never to a pipe the child could hold",
           "stdout=fo" in body and "capture_output" not in body
           and "subprocess.run(" not in body, body[:200])
+    # Startup is where the second hang lived: `ensure_tasks` ran `schtasks /Query`
+    # with no timeout and no pipe-free capture, before the loop and before any
+    # heartbeat, so a wedged Task Scheduler service looked exactly like no worker.
+    startup = inspect.getsource(w.ensure_tasks).split('"""')[-1]
+    check("task repair is bounded too",
+          "capture_output" not in startup and "subprocess.run(" not in startup,
+          startup[:200])
+    check("the worker speaks before it repairs anything",
+          src.index('beat(repo, name, "STARTING"') < src.index("_run_bounded(ensure_tasks"))
 
 
 def test_watchdog() -> None:

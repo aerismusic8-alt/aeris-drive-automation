@@ -214,8 +214,11 @@ def ensure_tasks() -> None:
         return
     root = os.path.dirname(os.path.abspath(__file__))
     try:
-        have = subprocess.run(["schtasks.exe", "/Query", "/TN", "AX-PC1-Worker-SYS"],
-                              capture_output=True).returncode == 0
+        # Both calls are bounded and pipe-free: a wedged Task Scheduler service
+        # made `schtasks /Query` hang, and this ran before the loop, so the worker
+        # sat here without ever writing a heartbeat (2026-12-29).
+        have = _run_with_deadline(
+            ["schtasks.exe", "/Query", "/TN", "AX-PC1-Worker-SYS"], 30)[0] == 0
         if have:
             return
         script = os.path.join(root, "install-system-tasks.ps1")
@@ -225,8 +228,8 @@ def ensure_tasks() -> None:
             url = ("https://raw.githubusercontent.com/aerismusic8-alt/"
                    "aeris-drive-automation/main/ops/pc1_agent/install-system-tasks.ps1")
             urllib.request.urlretrieve(url, script)
-        subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
-                        "-File", script], capture_output=True, timeout=120)
+        _run_with_deadline(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                            "-File", script], 120)
     except Exception:  # noqa: BLE001 - a missing task is degraded, not fatal
         pass
 
@@ -273,8 +276,14 @@ def main() -> int:
     repo = Repo(cfg["repo"], cfg.get("branch", "ax-pc1"), cfg["token"])
     name = cfg.get("name") or socket.gethostname()
 
-    ensure_tasks()
     started, last_beat = time.time(), [0.0]
+    # Say we are up before doing anything that could stall: from outside, a
+    # worker that never speaks is indistinguishable from one that is not running.
+    beat(repo, name, "STARTING", started, last_beat)
+    ok, _ = _run_bounded(ensure_tasks, 180)
+    if not ok:
+        print(f"{time.strftime('%H:%M:%S')} ensure_tasks did not finish — carrying on",
+              flush=True)
     while True:
         # A job may hang in a way the command timeout cannot see (a grandchild
         # holding a handle, a wedged shell). The watchdog only sees the lock, so
