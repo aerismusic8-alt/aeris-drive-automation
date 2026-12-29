@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T03:08:43+00:00",
+ "at": "2026-12-29T03:23:13+00:00",
  "findings": [
   {
    "key": "rails:failed:AX Music Daily Release (Actions fallback)",
@@ -10,8 +10,7 @@
  ],
  "green": false,
  "silence": {
-  "newest": "2026-12-29T02:53:17+00:00",
-  "source": "live (rss)",
-  "age_hours": 0.3
+  "newest": null,
+  "source": "rss: HTTPError: HTTP Error 503: Service Unavailable; page: watch FB6LXZ-0Lhk: HTTPError; watch tHeWuVZEDUk: HTTPError; data API: no YouTube credentials in this sandbox"
  }
 }
