@@ -648,6 +648,48 @@ before it decides to add another rail. `test_automation_budget` pins the cron
 arithmetic, the refusal, and the fact that the brain and the reader agree on the
 wake ceiling.
 
+### PC1: the runner is not elevated, and Windows blocks unsigned launchers
+
+Two facts measured 2026-12-29 that decide what a PC1 job can and cannot do.
+
+**A self-hosted job cannot repair the worker.** `ax-pc1-heal.yml` runs
+`schtasks /Run` on `AX-PC1-Worker-SYS`, and every one of those calls answered
+`ERROR: Access is denied` (run 50282514854, 2026-12-18T11:07Z — the job still
+reported success, because the steps are `continue-on-error: true`). The runner
+`PC1-AERIS` runs as a user; the tasks are system tasks. So the heal rail can
+*report* a dead worker but never revive one: reviving needs K at an **elevated**
+prompt. `ops/pc1_agent/ctl.py health` now prints the exact commands instead of
+only `STALE`, because the issue body quotes that output and the hint it used to
+carry named a task (`AX-PC1-Agent`) that does not exist — the real ones are
+`AX-PC1-Worker-SYS` and `AX-PC1-Watchdog`.
+
+**Agent Canvas cannot run natively on PC1 while Application Control is on.**
+`npx @openhands/agent-canvas` installs `openhands-agent-server` with `uvx` and
+then spawns the `agent-server` console script, which uv writes as an unsigned
+`.exe` in its cache; Windows blocks it:
+
+```
+[agent-server] Failed to spawn: agent-server
+[agent-server] cause: An Application Control policy has blocked this file. (os error 4551)
+```
+
+The automation service starts (18001) and the static UI and ingress come up
+(3001, 8000), so the page loads and every `/api` call fails against the dead
+18000 — it reads as a broken canvas, not as a policy block. The package is pure
+Python (`openhands_agent_server-1.73.1-py3-none-any.whl`, console script
+`agent-server = openhands.agent_server.__main__:main`), so the block is on the
+launcher, not on our code. Read the policy that fired:
+
+```powershell
+Get-WinEvent -LogName 'Microsoft-Windows-CodeIntegrity/Operational' -MaxEvents 50 |
+  Where-Object { $_.Id -in 3076, 3077 } | Format-List TimeCreated, Id, Message
+```
+
+`3077` names the blocked file and the policy. Fixes, in order: Smart App Control
+off (one-way), an IT allow rule for the uv cache path, or run the canvas under
+**WSL2**, where the Windows policy does not apply. Our rails are unaffected —
+they run PowerShell and the toolcache python, not uv shims.
+
 ## The cloud desktop (login-only web apps)
 
 Some tools here have no API and are behind a Google login the agent must never type:

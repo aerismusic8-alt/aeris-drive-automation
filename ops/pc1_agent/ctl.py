@@ -136,6 +136,14 @@ def cmd_health(repo: Repo) -> int:
     print(json.dumps(hb, indent=2, ensure_ascii=False))
     if age > 1500:
         print(f"STALE {int(age / 60)} min — the worker is not running")
+        print("recovery, in an ELEVATED PowerShell on PC1 (the GitHub runner is not "
+              "elevated, so it cannot do this itself — measured 2026-12-18, run "
+              "50282514854: `schtasks` answered Access is denied):")
+        print("  schtasks /Run /TN AX-PC1-Worker-SYS")
+        print("  schtasks /Run /TN AX-PC1-Watchdog")
+        print("if the tasks are gone, reinstall them first:")
+        print("  powershell -NoProfile -ExecutionPolicy Bypass "
+              "-File C:\\AX-Runtime\\pc1-agent\\install-system-tasks.ps1")
         return 1
     print(f"alive {int(age)}s ago")
     return 0
