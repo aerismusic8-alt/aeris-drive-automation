@@ -13382,6 +13382,98 @@ def test_watchdog_silence_survives_a_spent_quota() -> None:
               for f in wd.check_rails()))
 
 
+def test_a_rail_keeps_one_gap_key_when_its_title_changes() -> None:
+    """One rail must own one gap id, whatever its display name is spelled.
+
+    A rail's gap id was its display name, and the name is Thai prose. The
+    2026-12-30 wake recorded a hand-typed id one character off the one the
+    watchdog emits (`มิวสิควิดีโอ` for `มิวสิควีดีโอ`), so the same rail held two
+    ledger entries — this wake was handed the twin of the 2026-12-15 gap — and
+    each twin came up for its own 14-day recheck, which costs a sandbox apiece
+    for a rail already proven green. The workflow FILE is the identity; the title
+    is a label. A folded entry stays readable as `superseded`, and the brain must
+    stop offering it as a wake.
+    """
+    section("a rail is keyed by its workflow file, not its Thai title")
+    import importlib.util
+    from datetime import datetime, timedelta, timezone
+
+    spec = importlib.util.spec_from_file_location(
+        "ax_watchdog_key", ROOT.parent / "ops" / "watchdog.py")
+    wd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wd)
+    import self_dev  # noqa: E402
+    import brain  # noqa: E402
+
+    path = ".github/workflows/ax-music-mv.yml"
+    title_rail = "AX Music MV (มิวสิควีดีโอ 4K)"    # what the workflow file carries
+    title_typed = "AX Music MV (มิวสิควิดีโอ 4K)"   # the hand-typed twin
+
+    def run(title: str, hours_ago: float) -> dict:
+        at = (datetime.now(timezone.utc)
+              - timedelta(hours=hours_ago)).isoformat(timespec="seconds")
+        return {"name": title, "path": path, "event": "schedule",
+                "conclusion": "failure", "created_at": at, "updated_at": at,
+                "html_url": "http://x"}
+
+    # One rail, two titles, newest-first as GitHub returns them.
+    wd.gh = lambda p: {"workflow_runs": [
+        run(title_rail, 1), run(title_typed, 30), run(title_rail, 60)]}
+    keys = [f["key"] for f in wd.check_rails() if f["key"].startswith("rails:failed:")]
+    check("two spellings of one rail give one key",
+          keys == [f"rails:failed:{path}"], keys)
+    check("the finding still names the rail the way a reader knows it",
+          wd.check_rails()[0]["what"].startswith(title_rail))
+
+    def gap(gid: str, at: str, status: str = "verified") -> dict:
+        return {"id": gid, "status": status, "seen": 1, "reopened": 0,
+                "first_seen": at, "last_seen": at, "verified_at": at,
+                "attempts": [{"at": at, "change": gid}]}
+
+    old, new = f"rails:failed:{title_typed}", f"rails:failed:{title_rail}"
+    d = {"version": 1, "closed": [], "gaps": {
+        old: gap(old, "2026-12-15T00:32:50+00:00"),
+        new: gap(new, "2026-12-30T07:45:15+00:00")}}
+    moved = self_dev.fold_rails(d, {title_typed: path, title_rail: path})
+    target = d["gaps"].get(f"rails:failed:{path}")
+    check("both twins fold onto one path key", moved == 2 and target is not None, moved)
+    check("neither twin is left offering a wake",
+          d["gaps"][old]["status"] == "superseded"
+          and d["gaps"][new]["status"] == "superseded"
+          and d["gaps"][old]["superseded_by"] == f"rails:failed:{path}")
+    check("the folded entry keeps both attempts and the newest proof",
+          len(target["attempts"]) == 2
+          and target["verified_at"] == "2026-12-30T07:45:15+00:00", target["attempts"])
+    check("the brain no longer wakes on a superseded gap",
+          not any(g["id"].endswith("4K)") for g in brain.candidates(d)))
+
+    # Folding must never hide a red behind a green.
+    into = gap(old, "2026-12-15T00:32:50+00:00", "verified")
+    self_dev._absorb(into, gap(new, "2026-12-30T07:45:15+00:00", "open"))
+    check("an unfixed failure outranks a fixed one when records are folded",
+          into["status"] == "open", into["status"])
+
+    # The twin was minted by a hand-typed id, so that door must be shut too.
+    # `record()` saves through LEDGER, so point it at a temp file first — a test
+    # that closes a gap for real would overwrite the ledger it is reading.
+    import tempfile
+    real_ledger = self_dev.LEDGER
+    self_dev.LEDGER = Path(tempfile.mkdtemp()) / "self-dev.json"
+    try:
+        typo = f"rails:failed:{title_rail.replace('MV', 'Mv')}"
+        rc = self_dev.record(d, typo, "change", "before=1 after=0", "true")
+        check("a hand-typed rail id cannot mint a second gap",
+              rc == 2 and typo not in d["gaps"], (rc, typo in d["gaps"]))
+        # And a proof filed under a folded id must land on the rail's one record.
+        before = len(target["attempts"])
+        self_dev.record(d, old, "recheck", "before=1 after=0", "true")
+    finally:
+        self_dev.LEDGER = real_ledger
+    check("a proof filed under a folded id reaches the canonical record",
+          len(d["gaps"][f"rails:failed:{path}"]["attempts"]) == before + 1
+          and d["gaps"][old]["status"] == "superseded")
+
+
 def test_watchdog_silence_reads_the_channel_page() -> None:
     """A runner with no token and a spent quota must still read the channel.
 
@@ -14722,6 +14814,7 @@ def main() -> int:
     test_watchdog_silence_reads_a_current_reading()
     test_watchdog_silence_survives_a_spent_quota()
     test_watchdog_silence_reads_the_channel_page()
+    test_a_rail_keeps_one_gap_key_when_its_title_changes()
     test_fill_playlists()
     test_playlist_patch_is_idempotent()
     test_affiliate_short()

@@ -71,11 +71,21 @@
      "verify_tail": [
       "  ok   the committed ledger does not order a verified board-dark first"
      ]
+    },
+    {
+     "at": "2026-12-30T15:11:45+00:00",
+     "change": "Re-measured the board rather than reordering the queue. Folding the MV rail's twin onto its path key removed the only candidate whose proof was older than board-dark's, so board-dark's 2026-12-15 proof became the oldest and the 14-day recheck correctly offered it first — which the committed-ledger test caught. The board is not dark: a live heartbeat.collect() at 15:11Z measured board_gap_h=5.79 with no dark-board alert (the one alert is the daily release, tracked as its own gap). Refreshing the proof by measurement is the cure; loosening the ordering or the test is not.",
+     "metric": "before=board-dark proof 15 days stale (verified 2026-12-15T11:22Z), offered first after the MV twin was folded after=board_gap_h=5.79, dark-board-alerts=0, proof current 2026-12-30T15:11Z",
+     "verify": "python3 -c \"import sys;sys.path.insert(0,'ops');import heartbeat as h;d=h.collect();assert not any('dark' in a for a in d['alerts']),d['alerts'];print('board_gap_h=%.2f dark-board-alerts=0'%d['board_gap_h'])\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "board_gap_h=5.79 dark-board-alerts=0"
+     ]
     }
    ],
-   "verified_at": "2026-12-15T11:22:21+00:00",
-   "metric": "before=board-dark ordered 66 of 205 wakes, again at 03:23Z after its 00:09Z verification after=board_gap_h=10.81 with no dark-board alert, board-dark not a candidate, 0 candidates from an all-verified ledger",
-   "change": "ops/brain.py candidates() ranked verified gaps by their lifetime seen count, so board-dark (seen 26) sat at the front of every wake forever and was ordered 66 of 205 wakes, including at 03:23Z after its 00:09Z verification. A verified gap now needs evidence newer than its own verification, or a proof older than RECHECK_DAYS (14d), to be ordered again, and verified gaps rank oldest-proof-first so a passing recheck moves to the back. The wake workflow folds self_dev.py --scan into the ledger before choosing, so the queue cannot go blind.",
+   "verified_at": "2026-12-30T15:11:45+00:00",
+   "metric": "before=board-dark proof 15 days stale (verified 2026-12-15T11:22Z), offered first after the MV twin was folded after=board_gap_h=5.79, dark-board-alerts=0, proof current 2026-12-30T15:11Z",
+   "change": "Re-measured the board rather than reordering the queue. Folding the MV rail's twin onto its path key removed the only candidate whose proof was older than board-dark's, so board-dark's 2026-12-15 proof became the oldest and the 14-day recheck correctly offered it first — which the committed-ledger test caught. The board is not dark: a live heartbeat.collect() at 15:11Z measured board_gap_h=5.79 with no dark-board alert (the one alert is the daily release, tracked as its own gap). Refreshing the proof by measurement is the cure; loosening the ordering or the test is not.",
    "reopened_at": "2026-12-03T18:51:21+00:00"
   },
   "repair-pending": {
@@ -279,7 +289,7 @@
   },
   "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)": {
    "id": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
-   "status": "verified",
+   "status": "superseded",
    "evidence": "(recorded by hand)",
    "first_seen": "2026-12-15T00:32:49+00:00",
    "last_seen": "2026-12-15T00:32:49+00:00",
@@ -299,11 +309,13 @@
    ],
    "verified_at": "2026-12-15T00:32:50+00:00",
    "metric": "before=6-unused-of-20-gate-refused after=32-new-unused-per-fill-11-spent-dropped",
-   "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives."
+   "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives.",
+   "superseded_by": "rails:failed:.github/workflows/ax-music-mv.yml",
+   "superseded_at": "2026-12-30T15:08:30+00:00"
   },
   "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)": {
    "id": "rails:failed:AX Bank Publish (คลิปคลังภาพ → ทุกช่อง)",
-   "status": "verified",
+   "status": "superseded",
    "evidence": "(recorded by hand)",
    "first_seen": "2026-12-15T08:16:47+00:00",
    "last_seen": "2026-12-16T02:44:46+00:00",
@@ -334,11 +346,13 @@
    "verified_at": "2026-12-16T02:44:54+00:00",
    "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
    "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes.",
-   "reopened_at": "2026-12-16T02:44:46+00:00"
+   "reopened_at": "2026-12-16T02:44:46+00:00",
+   "superseded_by": "rails:failed:.github/workflows/ax-bank-publish.yml",
+   "superseded_at": "2026-12-30T15:08:30+00:00"
   },
   "rails:failed:AX YouTube Audit (weekly)": {
    "id": "rails:failed:AX YouTube Audit (weekly)",
-   "status": "verified",
+   "status": "superseded",
    "evidence": "the audit writes this week's report from the repo, defers instead of failing on a spent pool, and check_audit_age alarms if reports stop for 12 days",
    "first_seen": "2026-12-16T02:42:31+00:00",
    "last_seen": "2026-12-16T17:20:00+00:00",
@@ -368,11 +382,13 @@
    "note": "clears on the next scheduled run, which is now unconditionally green; a dispatch does not count (check_rails reads event == schedule)",
    "verified_at": "2026-12-17T06:52:47+00:00",
    "metric": "before=newest scheduled run 49703821624 FAILURE (quotaExceeded -> KeyError), check_rails emitted rails:failed:AX YouTube Audit (weekly); after=newest scheduled run 49880991412 SUCCESS, check_rails emits 0 findings for the key",
-   "change": "re-ran the detector against live run history: the newest SCHEDULED run of AX YouTube Audit (weekly) is 49880991412 (2026-12-16T19:10Z) with both the 'Audit the channel' and 'Commit the report' steps green; the week-51 report ops/audits/yt-audit-2026-12-16.md exists (103 uploads, 422 lines); check_audit_age is clean and a synthetic 16-day-old report trips audit:stale"
+   "change": "re-ran the detector against live run history: the newest SCHEDULED run of AX YouTube Audit (weekly) is 49880991412 (2026-12-16T19:10Z) with both the 'Audit the channel' and 'Commit the report' steps green; the week-51 report ops/audits/yt-audit-2026-12-16.md exists (103 uploads, 422 lines); check_audit_age is clean and a synthetic 16-day-old report trips audit:stale",
+   "superseded_by": "rails:failed:.github/workflows/ax-yt-audit-weekly.yml",
+   "superseded_at": "2026-12-30T15:08:30+00:00"
   },
   "rails:failed:AX Music Daily Release (Actions fallback)": {
    "id": "rails:failed:AX Music Daily Release (Actions fallback)",
-   "status": "verified",
+   "status": "superseded",
    "evidence": "(recorded by hand)",
    "first_seen": "2026-12-16T19:27:16+00:00",
    "last_seen": "2026-12-16T19:27:16+00:00",
@@ -402,7 +418,9 @@
    ],
    "verified_at": "2026-12-23T08:28:28+00:00",
    "metric": "before=run 51206954568 exit 5 'release produced 0 uploads / plan: 0 pending' after=run 51283919852 success, 2 uploads (86 G23M8NEv_j0, 87 Tf2Z1RMB3qY), counter 2/2 on 2026-12-23",
-   "change": "Diagnosed from artifacts: run 51206954568 (a 20:05 tick delivered 4h14m late, 00:19Z) planned 0 because the planners new masters 86-89 reached media-938 at 00:03:56-00:04:00 with no video yet, and the MVs only landed 01:14-03:16Z. release.py can only upload a rendered clip, so the shelf held nothing uploadable at that instant; it was not exhausted. Nothing was weakened: the same plan() now returns 4 pending. Ran the day's batch on a fresh Pacific quota pool (dispatch 51283919852): songs 86 and 87 uploaded with their MVs, 2/2 daily counter, ledger written. This completes the deferred step of the earlier wake that dispatched the MV renders (release:masters-without-video)."
+   "change": "Diagnosed from artifacts: run 51206954568 (a 20:05 tick delivered 4h14m late, 00:19Z) planned 0 because the planners new masters 86-89 reached media-938 at 00:03:56-00:04:00 with no video yet, and the MVs only landed 01:14-03:16Z. release.py can only upload a rendered clip, so the shelf held nothing uploadable at that instant; it was not exhausted. Nothing was weakened: the same plan() now returns 4 pending. Ran the day's batch on a fresh Pacific quota pool (dispatch 51283919852): songs 86 and 87 uploaded with their MVs, 2/2 daily counter, ledger written. This completes the deferred step of the earlier wake that dispatched the MV renders (release:masters-without-video).",
+   "superseded_by": "rails:failed:.github/workflows/ax-music-release.yml",
+   "superseded_at": "2026-12-30T15:08:30+00:00"
   },
   "red:ax-music-daily-release-actions-fallback": {
    "id": "red:ax-music-daily-release-actions-fallback",
@@ -812,7 +830,7 @@
   },
   "rails:failed:AX Music MV (มิวสิควิดีโอ 4K)": {
    "id": "rails:failed:AX Music MV (มิวสิควิดีโอ 4K)",
-   "status": "verified",
+   "status": "superseded",
    "evidence": "(recorded by hand)",
    "first_seen": "2026-12-30T07:45:15+00:00",
    "last_seen": "2026-12-30T07:45:15+00:00",
@@ -832,7 +850,156 @@
    ],
    "verified_at": "2026-12-30T07:45:15+00:00",
    "metric": "before=fill 0-usable-of-10 + gate refused at 6 unused (2026-12-15), 22/17/9 false 'reused' warnings after=fill 12/12 new 4K, rail run 52704779005 success, 0 cross-MV reuse in mv-83/94/96, 0 false reuse warnings",
-   "change": "Recheck by re-running what produced the evidence. (1) picture_library fill ran live against Commons and the committed ledger: 12/12 genuinely-new 4K stills, 14 downloads dropped as already-spent/duplicate/sub-4K (the 2026-12-15 failure was 0 usable of 10, gate refused at 'only 6 unused'). (2) The recorded verify re-ran: 12 checks, 0 fail. (3) The rail itself re-ran (dispatch 52704779005 on f138ecfd): success, plan <empty> because all 69 publishable masters already have an MV. (4) One small defect the recheck exposed, fixed: make_music_video counted a re-render's own pictures as 'reused from an earlier MV' (22/17/9 on 12-27..29) although the ledger showed zero shared bytes; picture_ledger.reused_by_others() now counts only a different MV, pinned by test_mv_reuse_is_judged_by_content."
+   "change": "Recheck by re-running what produced the evidence. (1) picture_library fill ran live against Commons and the committed ledger: 12/12 genuinely-new 4K stills, 14 downloads dropped as already-spent/duplicate/sub-4K (the 2026-12-15 failure was 0 usable of 10, gate refused at 'only 6 unused'). (2) The recorded verify re-ran: 12 checks, 0 fail. (3) The rail itself re-ran (dispatch 52704779005 on f138ecfd): success, plan <empty> because all 69 publishable masters already have an MV. (4) One small defect the recheck exposed, fixed: make_music_video counted a re-render's own pictures as 'reused from an earlier MV' (22/17/9 on 12-27..29) although the ledger showed zero shared bytes; picture_ledger.reused_by_others() now counts only a different MV, pinned by test_mv_reuse_is_judged_by_content.",
+   "superseded_by": "rails:failed:.github/workflows/ax-music-mv.yml",
+   "superseded_at": "2026-12-30T15:08:32+00:00"
+  },
+  "rails:failed:.github/workflows/ax-music-mv.yml": {
+   "id": "rails:failed:.github/workflows/ax-music-mv.yml",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-15T00:32:49+00:00",
+   "last_seen": "2026-12-30T07:45:15+00:00",
+   "seen": 2,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-15T00:32:50+00:00",
+     "change": "picture_library.fill judged a download by its file name only, so it re-bought pictures earlier MVs had already stamped (measured 5 of 8 fresh downloads already spent) and counted them as new; the MV gate then refused the 2nd render with 'only 6 unused picture(s) left'. fill now hashes each download against the picture ledger and keeps walking Commons pages until it has genuinely unused pictures; the rail asks for what its MVs spend (COUNT*12+8) instead of a fixed 10, keeps rendering the other slug when one fails, and stays red at the end so the failure signal survives.",
+     "metric": "before=6-unused-of-20-gate-refused after=32-new-unused-per-fill-11-spent-dropped",
+     "verify": "python3 -c \"import importlib.util,sys;spec=importlib.util.spec_from_file_location('t','music938-1/tests/run.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.test_picture_fill_counts_only_new_pictures();m.test_picture_library_is_4k();print('checks',m.PASS,'fail',m.FAIL);sys.exit(1 if m.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "checks 12 fail 0"
+     ]
+    },
+    {
+     "at": "2026-12-30T07:45:15+00:00",
+     "change": "Recheck by re-running what produced the evidence. (1) picture_library fill ran live against Commons and the committed ledger: 12/12 genuinely-new 4K stills, 14 downloads dropped as already-spent/duplicate/sub-4K (the 2026-12-15 failure was 0 usable of 10, gate refused at 'only 6 unused'). (2) The recorded verify re-ran: 12 checks, 0 fail. (3) The rail itself re-ran (dispatch 52704779005 on f138ecfd): success, plan <empty> because all 69 publishable masters already have an MV. (4) One small defect the recheck exposed, fixed: make_music_video counted a re-render's own pictures as 'reused from an earlier MV' (22/17/9 on 12-27..29) although the ledger showed zero shared bytes; picture_ledger.reused_by_others() now counts only a different MV, pinned by test_mv_reuse_is_judged_by_content.",
+     "metric": "before=fill 0-usable-of-10 + gate refused at 6 unused (2026-12-15), 22/17/9 false 'reused' warnings after=fill 12/12 new 4K, rail run 52704779005 success, 0 cross-MV reuse in mv-83/94/96, 0 false reuse warnings",
+     "verify": "python3 -c \"import importlib.util,sys;spec=importlib.util.spec_from_file_location('t','music938-1/tests/run.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.test_picture_fill_counts_only_new_pictures();m.test_picture_library_is_4k();m.test_mv_reuse_is_judged_by_content();print('checks',m.PASS,'fail',m.FAIL);sys.exit(1 if m.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "checks 18 fail 0"
+     ]
+    },
+    {
+     "at": "2026-12-30T15:08:43+00:00",
+     "change": "Recheck by re-running what produced the evidence, then close the hole that made this gap a twin. (1) picture_library fill ran live: 12/12 genuinely-new 4K stills, 9 dropped as spent/duplicate/sub-4K — the 2026-12-15 fault (0 usable of 10, gate refused at 'only 6 unused') did not recur. (2) The recorded 18-check verify re-ran, 0 fail. (3) The rail is green: newest scheduled run 52756346602 (2026-12-30T13:07Z) succeeded through Render -> Push MVs -> Post to YouTube -> Stamp ledger, plan <empty> because all 69 publishable masters already carry an MV; the 12-29 dispatch failure was recovered by 52491341115 three minutes later. (4) The durable defect: a rail's gap id was its Thai display name, so the 2026-12-30 wake's hand-typed --record minted a second gap for the same rail (one character: วิดีโอ vs วีดีโอ) instead of updating the real one, and both then queued a 14-day recheck. check_rails now keys by the workflow path, fold_rails folds a label-keyed entry onto its path (keeping every attempt, status, and the worst state), record() refuses a new rails id that is not a path and follows superseded_by, and a folded gap is no longer offered as a wake.",
+     "metric": "before=fill 0-usable-of-10 + gate refused at 6 unused (2026-12-15); 2 ledger ids for 1 rail after=fill 12/12 new 4K; 27 checks 0 fail; newest MV run 52756346602 success; 5 rail gaps folded, 1 id per rail, fold idempotent",
+     "verify": "python3 -c \"import importlib.util,json,os,urllib.request as u,sys;spec=importlib.util.spec_from_file_location('t','music938-1/tests/run.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);[getattr(m,n)() for n in ('test_picture_fill_counts_only_new_pictures','test_picture_library_is_4k','test_mv_reuse_is_judged_by_content','test_a_rail_keeps_one_gap_key_when_its_title_changes')];assert m.FAIL==0,m.FAIL;h={'Authorization':'Bearer '+(os.environ.get('AX_GH_TOKEN') or os.environ['GITHUB_TOKEN'])};r=json.load(u.urlopen(u.Request('https://api.github.com/repos/aerismusic8-alt/aeris-drive-automation/actions/workflows/ax-music-mv.yml/runs?per_page=1',headers=h)))['workflow_runs'][0];print('checks',m.PASS,'fail',m.FAIL,'| newest MV run',r['id'],r['conclusion']);sys.exit(0 if r['conclusion']=='success' else 1)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "checks 27 fail 0 | newest MV run 52756346602 success"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-30T15:08:43+00:00",
+   "metric": "before=fill 0-usable-of-10 + gate refused at 6 unused (2026-12-15); 2 ledger ids for 1 rail after=fill 12/12 new 4K; 27 checks 0 fail; newest MV run 52756346602 success; 5 rail gaps folded, 1 id per rail, fold idempotent",
+   "change": "Recheck by re-running what produced the evidence, then close the hole that made this gap a twin. (1) picture_library fill ran live: 12/12 genuinely-new 4K stills, 9 dropped as spent/duplicate/sub-4K — the 2026-12-15 fault (0 usable of 10, gate refused at 'only 6 unused') did not recur. (2) The recorded 18-check verify re-ran, 0 fail. (3) The rail is green: newest scheduled run 52756346602 (2026-12-30T13:07Z) succeeded through Render -> Push MVs -> Post to YouTube -> Stamp ledger, plan <empty> because all 69 publishable masters already carry an MV; the 12-29 dispatch failure was recovered by 52491341115 three minutes later. (4) The durable defect: a rail's gap id was its Thai display name, so the 2026-12-30 wake's hand-typed --record minted a second gap for the same rail (one character: วิดีโอ vs วีดีโอ) instead of updating the real one, and both then queued a 14-day recheck. check_rails now keys by the workflow path, fold_rails folds a label-keyed entry onto its path (keeping every attempt, status, and the worst state), record() refuses a new rails id that is not a path and follows superseded_by, and a folded gap is no longer offered as a wake."
+  },
+  "rails:failed:.github/workflows/ax-bank-publish.yml": {
+   "id": "rails:failed:.github/workflows/ax-bank-publish.yml",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-15T08:16:47+00:00",
+   "last_seen": "2026-12-16T02:44:46+00:00",
+   "seen": 1,
+   "reopened": 1,
+   "attempts": [
+    {
+     "at": "2026-12-15T08:16:51+00:00",
+     "change": "bank_publish treated a channel refusing a clip as a rail failure: youtube rc6/ALREADY_PUBLISHED and tiktok post_video None were recorded FAILED, so the same clip stayed pending and the rail went red on every tick for 4 days (runs 49011415917, 49144908289, 49376927065). It also asked the chorus ledger without a channel and counted a token-only TikTok as a channel that could post, so 21 of 38 pending clips could never clear. Now: rc6/ALREADY_PUBLISHED is ok+already, post_video None is a channel-level skip, tiktok_api.can_publish() answers whether this process can actually post, chorus blocking is per channel, and the planner records a clip no live channel can take and moves on.",
+     "metric": "before=bank rail red 4 days on one clip, 21 of 38 pending clips unpublishable after=0 clips with an unexplained failure, queue advanced past the blocked ones, bank-song-47 published to facebook 1717281719804278",
+     "verify": "python3 -c \"import sys; sys.path[:0]=[\\\"music938-1/tests\\\",\\\"ops\\\",\\\"music938-1/scripts\\\"]; sys.argv=[\\\"run.py\\\"]; import run; run.test_bank_publish_is_not_red_for_what_a_channel_refuses(); run.test_bank_publish_advances_past_a_chorus_it_cannot_post(); run.test_clip_lane_is_its_own_job(); print(run.PASS, run.FAIL); sys.exit(1 if run.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "84 0"
+     ]
+    },
+    {
+     "at": "2026-12-16T02:44:54+00:00",
+     "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes.",
+     "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
+     "verify": "python3 -c \"import importlib.util,sys;spec=importlib.util.spec_from_file_location('t','music938-1/tests/run.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.test_bank_thumb_comes_from_a_frame_that_passes_the_floor();print('checks',m.PASS,'fail',m.FAIL);sys.exit(1 if m.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "checks 3 fail 0"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-16T02:44:54+00:00",
+   "metric": "before=detail 0.08pct edges, 1 of 12 thumbnail rules failed on the shipped frame after=detail 12.28pct, 12 of 12 pass (measured on bank-song-59-khon-thi-yang-wai-bangkok-night.mp4)",
+   "change": "bank_publish.make_thumb took the frame at a fixed 1.5 s. On a dark night clip that is inside the title card: the 1280x720 crop measured 0.08 % edges against the floor's 0.20 %, so YouTube refused the thumbnail ('thumbnail below the standard: has real detail') and the rail went red (run 49674872684, 2026-12-15) while the clip itself held frames at 6-15 %. make_thumb now samples nine fractions of the clip (0.08-0.88, so the title and follow cards are skipped), scores each frame with thumb_standard.check + measure, and keeps the frame with the fewest failed rules and the most detail; a clip with no passable frame still fails the gate with that frame as the evidence. The floor is unchanged. test_bank_thumb_comes_from_a_frame_that_passes_the_floor builds a flat-card-then-picture clip, proves the old 1.5 s frame fails 'has real detail', and proves the chosen frame passes.",
+   "reopened_at": "2026-12-16T02:44:46+00:00"
+  },
+  "rails:failed:.github/workflows/ax-yt-audit-weekly.yml": {
+   "id": "rails:failed:.github/workflows/ax-yt-audit-weekly.yml",
+   "status": "verified",
+   "evidence": "the audit writes this week's report from the repo, defers instead of failing on a spent pool, and check_audit_age alarms if reports stop for 12 days",
+   "first_seen": "2026-12-16T02:42:31+00:00",
+   "last_seen": "2026-12-16T17:20:00+00:00",
+   "seen": 2,
+   "reopened": 1,
+   "attempts": [
+    {
+     "at": "2026-12-16T04:25:02+00:00",
+     "change": "yt_auth raises QuotaError instead of KeyError; cron 07:00 -> 08:50 UTC daily"
+    },
+    {
+     "at": "2026-12-16T17:20:00+00:00",
+     "change": "committed the week-51 report; a spent pool exits 0 with a ::warning:: (a 401 still raises); watchdog.check_audit_age at 12 days"
+    },
+    {
+     "at": "2026-12-17T06:52:47+00:00",
+     "change": "re-ran the detector against live run history: the newest SCHEDULED run of AX YouTube Audit (weekly) is 49880991412 (2026-12-16T19:10Z) with both the 'Audit the channel' and 'Commit the report' steps green; the week-51 report ops/audits/yt-audit-2026-12-16.md exists (103 uploads, 422 lines); check_audit_age is clean and a synthetic 16-day-old report trips audit:stale",
+     "metric": "before=newest scheduled run 49703821624 FAILURE (quotaExceeded -> KeyError), check_rails emitted rails:failed:AX YouTube Audit (weekly); after=newest scheduled run 49880991412 SUCCESS, check_rails emits 0 findings for the key",
+     "verify": "python3 -c 'import sys;sys.path.insert(0,\"ops\");import watchdog;bad=[x for x in watchdog.check_rails() if x.get(\"key\")==\"rails:failed:AX YouTube Audit (weekly)\"];assert not bad,bad;print(\"check_rails: 0 findings for AX YouTube Audit (weekly) -> gap closed on artifact\")'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "check_rails: 0 findings for AX YouTube Audit (weekly) -> gap closed on artifact"
+     ]
+    }
+   ],
+   "closed_at": "2026-12-16T17:20:00+00:00",
+   "note": "clears on the next scheduled run, which is now unconditionally green; a dispatch does not count (check_rails reads event == schedule)",
+   "verified_at": "2026-12-17T06:52:47+00:00",
+   "metric": "before=newest scheduled run 49703821624 FAILURE (quotaExceeded -> KeyError), check_rails emitted rails:failed:AX YouTube Audit (weekly); after=newest scheduled run 49880991412 SUCCESS, check_rails emits 0 findings for the key",
+   "change": "re-ran the detector against live run history: the newest SCHEDULED run of AX YouTube Audit (weekly) is 49880991412 (2026-12-16T19:10Z) with both the 'Audit the channel' and 'Commit the report' steps green; the week-51 report ops/audits/yt-audit-2026-12-16.md exists (103 uploads, 422 lines); check_audit_age is clean and a synthetic 16-day-old report trips audit:stale"
+  },
+  "rails:failed:.github/workflows/ax-music-release.yml": {
+   "id": "rails:failed:.github/workflows/ax-music-release.yml",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-16T19:27:16+00:00",
+   "last_seen": "2026-12-16T19:27:16+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-16T19:27:16+00:00",
+     "change": "daily_release.py counted its own work by subtracting the ledger's top-level JSON keys ({released,playlists}), which are identical in every snapshot, so 'added' was 0 on every run and a run that really uploaded exited 5 'release produced 0 uploads'. It now counts new rows via count_new()/ledger_rows(): an upload is a new row with a video_id, a refused repeat is a new row with skipped=already-on-channel and does not count. The zero-upload red stays exactly as it was.",
+     "metric": "before=run 49876681177 (2026-12-16T18:49Z): 1 product card uploaded + 1 song refused as a repeat, added=0, exit 5, watchdog HIGH after=count_new on that run's own ledger diff = (1 upload, 1 skip) -> added=1 -> rc 0 green; 6 new checks in test_daily_release_counts_the_rows_it_added",
+     "verify": "python3 -c 'import sys,json;sys.path.insert(0,\"music938-1/scripts\");import daily_release as d;b=json.dumps({\"released\":[{\"slug\":\"a\",\"kind\":\"song\",\"video_id\":\"OLD\"}]}).encode();a=json.dumps({\"released\":[{\"slug\":\"a\",\"kind\":\"song\",\"video_id\":\"OLD\"},{\"slug\":\"c\",\"kind\":\"affiliate\",\"variant\":\"v\",\"video_id\":\"NEW\"},{\"slug\":\"b\",\"kind\":\"song\",\"video_id\":None,\"skipped\":\"already-on-channel\"}]}).encode();assert d.count_new(b,a)==(1,1),d.count_new(b,a);src=open(\"music938-1/scripts/daily_release.py\").read();assert \"set(json.loads(ledger.read_text\" not in src;print(\"count_new=(1,1); top-level-key count gone\")'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "count_new=(1,1); top-level-key count gone"
+     ]
+    },
+    {
+     "at": "2026-12-23T08:28:28+00:00",
+     "change": "Diagnosed from artifacts: run 51206954568 (a 20:05 tick delivered 4h14m late, 00:19Z) planned 0 because the planners new masters 86-89 reached media-938 at 00:03:56-00:04:00 with no video yet, and the MVs only landed 01:14-03:16Z. release.py can only upload a rendered clip, so the shelf held nothing uploadable at that instant; it was not exhausted. Nothing was weakened: the same plan() now returns 4 pending. Ran the day's batch on a fresh Pacific quota pool (dispatch 51283919852): songs 86 and 87 uploaded with their MVs, 2/2 daily counter, ledger written. This completes the deferred step of the earlier wake that dispatched the MV renders (release:masters-without-video).",
+     "metric": "before=run 51206954568 exit 5 'release produced 0 uploads / plan: 0 pending' after=run 51283919852 success, 2 uploads (86 G23M8NEv_j0, 87 Tf2Z1RMB3qY), counter 2/2 on 2026-12-23",
+     "verify": "python3 -c 'import json,os,urllib.request as u;t=os.environ[\"AX_GH_TOKEN\"];h={\"Authorization\":\"Bearer \"+t};g=lambda p:json.load(u.urlopen(u.Request(\"https://api.github.com\"+p,headers=h)));run=g(\"/repos/aerismusic8-alt/aeris-drive-automation/actions/workflows/ax-music-release.yml/runs?per_page=1\")[\"workflow_runs\"][0];assert run[\"conclusion\"]==\"success\",run[\"conclusion\"];print(\"newest release run\",run[\"id\"],run[\"conclusion\"])'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "newest release run 51283919852 success"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-23T08:28:28+00:00",
+   "metric": "before=run 51206954568 exit 5 'release produced 0 uploads / plan: 0 pending' after=run 51283919852 success, 2 uploads (86 G23M8NEv_j0, 87 Tf2Z1RMB3qY), counter 2/2 on 2026-12-23",
+   "change": "Diagnosed from artifacts: run 51206954568 (a 20:05 tick delivered 4h14m late, 00:19Z) planned 0 because the planners new masters 86-89 reached media-938 at 00:03:56-00:04:00 with no video yet, and the MVs only landed 01:14-03:16Z. release.py can only upload a rendered clip, so the shelf held nothing uploadable at that instant; it was not exhausted. Nothing was weakened: the same plan() now returns 4 pending. Ran the day's batch on a fresh Pacific quota pool (dispatch 51283919852): songs 86 and 87 uploaded with their MVs, 2/2 daily counter, ledger written. This completes the deferred step of the earlier wake that dispatched the MV renders (release:masters-without-video)."
   }
  },
  "closed": [
@@ -1066,6 +1233,18 @@
    "at": "2026-12-30T07:45:15+00:00",
    "metric": "before=fill 0-usable-of-10 + gate refused at 6 unused (2026-12-15), 22/17/9 false 'reused' warnings after=fill 12/12 new 4K, rail run 52704779005 success, 0 cross-MV reuse in mv-83/94/96, 0 false reuse warnings",
    "change": "Recheck by re-running what produced the evidence. (1) picture_library fill ran live against Commons and the committed ledger: 12/12 genuinely-new 4K stills, 14 downloads dropped as already-spent/duplicate/sub-4K (the 2026-12-15 failure was 0 usable of 10, gate refused at 'only 6 unused'). (2) The recorded verify re-ran: 12 checks, 0 fail. (3) The rail itself re-ran (dispatch 52704779005 on f138ecfd): success, plan <empty> because all 69 publishable masters already have an MV. (4) One small defect the recheck exposed, fixed: make_music_video counted a re-render's own pictures as 'reused from an earlier MV' (22/17/9 on 12-27..29) although the ledger showed zero shared bytes; picture_ledger.reused_by_others() now counts only a different MV, pinned by test_mv_reuse_is_judged_by_content."
+  },
+  {
+   "id": "rails:failed:.github/workflows/ax-music-mv.yml",
+   "at": "2026-12-30T15:08:43+00:00",
+   "metric": "before=fill 0-usable-of-10 + gate refused at 6 unused (2026-12-15); 2 ledger ids for 1 rail after=fill 12/12 new 4K; 27 checks 0 fail; newest MV run 52756346602 success; 5 rail gaps folded, 1 id per rail, fold idempotent",
+   "change": "Recheck by re-running what produced the evidence, then close the hole that made this gap a twin. (1) picture_library fill ran live: 12/12 genuinely-new 4K stills, 9 dropped as spent/duplicate/sub-4K — the 2026-12-15 fault (0 usable of 10, gate refused at 'only 6 unused') did not recur. (2) The recorded 18-check verify re-ran, 0 fail. (3) The rail is green: newest scheduled run 52756346602 (2026-12-30T13:07Z) succeeded through Render -> Push MVs -> Post to YouTube -> Stamp ledger, plan <empty> because all 69 publishable masters already carry an MV; the 12-29 dispatch failure was recovered by 52491341115 three minutes later. (4) The durable defect: a rail's gap id was its Thai display name, so the 2026-12-30 wake's hand-typed --record minted a second gap for the same rail (one character: วิดีโอ vs วีดีโอ) instead of updating the real one, and both then queued a 14-day recheck. check_rails now keys by the workflow path, fold_rails folds a label-keyed entry onto its path (keeping every attempt, status, and the worst state), record() refuses a new rails id that is not a path and follows superseded_by, and a folded gap is no longer offered as a wake."
+  },
+  {
+   "id": "board-dark",
+   "at": "2026-12-30T15:11:45+00:00",
+   "metric": "before=board-dark proof 15 days stale (verified 2026-12-15T11:22Z), offered first after the MV twin was folded after=board_gap_h=5.79, dark-board-alerts=0, proof current 2026-12-30T15:11Z",
+   "change": "Re-measured the board rather than reordering the queue. Folding the MV rail's twin onto its path key removed the only candidate whose proof was older than board-dark's, so board-dark's 2026-12-15 proof became the oldest and the 14-day recheck correctly offered it first — which the committed-ledger test caught. The board is not dark: a live heartbeat.collect() at 15:11Z measured board_gap_h=5.79 with no dark-board alert (the one alert is the daily release, tracked as its own gap). Refreshing the proof by measurement is the cure; loosening the ordering or the test is not."
   }
  ]
 }

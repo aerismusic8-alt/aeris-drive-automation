@@ -190,27 +190,35 @@ def check_rails() -> list[dict]:
                  "detail": "GitHub API did not answer — this is a blind spot, not a green"}]
 
     out: list[dict] = []
-    by_name: dict[str, list[dict]] = {}
+    by_rail: dict[str, list[dict]] = {}
     latest_any: dict[str, dict] = {}
+    labels: dict[str, str] = {}
     for r in runs.get("workflow_runs", []):
-        name = r.get("name") or r.get("path", "")
-        latest_any.setdefault(name, r)                 # runs arrive newest-first
+        # The workflow FILE is the rail's identity, not its display name. An id
+        # keyed on the name is prose, and prose can be retyped: the MV rail's
+        # 2026-12-30 wake recorded a hand-typed id one character off the one this
+        # emits, which minted a twin gap, and both ids then queued their own
+        # 14-day recheck.
+        rail = r.get("path") or r.get("name", "")
+        labels.setdefault(rail, r.get("name") or rail)
+        latest_any.setdefault(rail, r)                 # runs arrive newest-first
         if r.get("event") != "schedule":
             continue
-        by_name.setdefault(name, []).append(r)
+        by_rail.setdefault(rail, []).append(r)
 
-    for name, hist in by_name.items():
+    for rail, hist in by_rail.items():
+        label = labels.get(rail, rail)
         newest = hist[0]
         if newest.get("conclusion") == "failure":
             # A successful run created after the failed one — a manual re-run is
             # the normal way to recover a rail — proves the code is fixed. Do not
             # hold the red past a green that came after it.
-            after = latest_any.get(name) or {}
+            after = latest_any.get(rail) or {}
             recovered = (after.get("created_at", "") > newest.get("created_at", "")
                          and after.get("conclusion") == "success")
             if not recovered:
-                out.append({"key": f"rails:failed:{name}", "severity": HIGH,
-                            "what": f"{name} failed",
+                out.append({"key": f"rails:failed:{rail}", "severity": HIGH,
+                            "what": f"{label} failed",
                             "detail": f"{newest.get('html_url')} at {newest.get('updated_at')}"})
         age = hours_since(newest.get("created_at", ""))
         if len(hist) >= 3:
@@ -221,8 +229,8 @@ def check_rails() -> list[dict]:
             habit = 24.0
         limit = max(habit * 3, 6.0)
         if age > limit:
-            out.append({"key": f"rails:silent:{name}", "severity": HIGH,
-                        "what": f"{name} has not fired for {age:.0f}h",
+            out.append({"key": f"rails:silent:{rail}", "severity": HIGH,
+                        "what": f"{label} has not fired for {age:.0f}h",
                         "detail": f"its recent habit is every {habit:.0f}h — "
                                   f"last run {newest.get('created_at')}"})
     return out

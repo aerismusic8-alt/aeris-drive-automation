@@ -7,11 +7,12 @@ change made against it, and the measurement that says the change worked. Without
 that record AR re-derives the same fix every session, and a fix that quietly
 regressed looks exactly like one that held.
 
-Four verbs, each safe to re-run:
+Five verbs, each safe to re-run:
 
     python3 ops/self_dev.py --scan     # fold the evidence into the ledger
     python3 ops/self_dev.py --next     # the one gap to work on, with its action
     python3 ops/self_dev.py --status   # open / verified / reopened, and the rate
+    python3 ops/self_dev.py --fold-rails  # one rail, one id (path, not display name)
     python3 ops/self_dev.py --record <gap-id> --change "..." --metric before=1 after=0 \\
         --verify "python3 ops/heartbeat.py"
 
@@ -45,6 +46,10 @@ BOARD = ROOT / "data" / "heartbeat.json"
 CROSSPOST_STATE = WORK / "crosspost-state.json"
 
 STATUSES = ("open", "verified", "reopened", "abandoned")
+RAIL_PREFIXES = ("rails:failed:", "rails:silent:")
+# Which of two records of one rail is the truer state: an unfixed failure
+# outranks a fixed one, so folding must never hide a red behind a green.
+STATUS_ORDER = {"open": 0, "reopened": 1, "verified": 2}
 
 
 def now_iso() -> str:
@@ -204,7 +209,24 @@ def rank(d: dict) -> list[dict]:
 def record(d: dict, gap_id: str, change: str, metric: str,
            verify: str) -> int:
     """Close a gap with proof: the verify command must pass and `after=` exist."""
+    folded = d["gaps"].get(gap_id) or {}
+    if folded.get("status") == "superseded" and folded.get("superseded_by"):
+        # Writing to a folded-away id would file the proof where the brain never
+        # looks again, so follow the pointer to the rail's one record.
+        print(f"record: {gap_id} was folded into {folded['superseded_by']}")
+        gap_id = folded["superseded_by"]
     if gap_id not in d["gaps"]:
+        # A rail gap's id is a workflow path, never a display name: the name is
+        # Thai prose, and a hand-typed one that differs by a character used to
+        # mint a twin of the real gap (2026-12-30, the MV rail), so the rail's
+        # own record never received the fix and both ids queued a recheck.
+        rail = next((p for p in RAIL_PREFIXES if gap_id.startswith(p)), None)
+        if rail:
+            print(f"record: {gap_id!r} is not a rail id — a rail gap is keyed by "
+                  f"its workflow path. Known rails:\n  "
+                  + "\n  ".join(sorted(g for g in d["gaps"] if g.startswith(rail))),
+                  file=sys.stderr)
+            return 2
         d["gaps"][gap_id] = {
             "id": gap_id, "status": "open", "evidence": "(recorded by hand)",
             "first_seen": now_iso(), "last_seen": now_iso(), "seen": 1,
@@ -270,14 +292,68 @@ def abandon(d: dict, gap_id: str, reason: str) -> int:
     return 0
 
 
+def _absorb(into: dict, other: dict) -> None:
+    """Merge one rail's record into another without losing either history."""
+    into["first_seen"] = min(into.get("first_seen") or "", other.get("first_seen") or "")
+    into["last_seen"] = max(into.get("last_seen") or "", other.get("last_seen") or "")
+    into["seen"] = int(into.get("seen") or 0) + int(other.get("seen") or 0)
+    if STATUS_ORDER.get(other.get("status"), 3) < STATUS_ORDER.get(into.get("status"), 3):
+        into["status"] = other["status"]
+    if (other.get("verified_at") or "") > (into.get("verified_at") or ""):
+        for key in ("verified_at", "metric", "change", "evidence"):
+            if other.get(key):
+                into[key] = other[key]
+    known = {a.get("at") for a in into.get("attempts", [])}
+    into.setdefault("attempts", []).extend(
+        a for a in other.get("attempts", []) if a.get("at") not in known)
+    into["attempts"].sort(key=lambda a: a.get("at") or "")
+
+
+def fold_rails(d: dict, name_to_path: dict[str, str]) -> int:
+    """One rail, one id: move a display-name-keyed rail gap onto its workflow path.
+
+    A rail's gap id was its display name, so an id typed by hand could differ by
+    one character from the one the watchdog emits and mint a second gap for the
+    same rail — the MV rail carried `วิดีโอ` and `วีดีโอ` (2026-12-30), and the fix
+    went into the twin while the real record never saw it. A workflow path cannot
+    be mistyped into a different rail. The loser is kept as `superseded`, which
+    `candidates()` skips because it is not in RANK, so one rail costs one recheck
+    and its history stays readable.
+    """
+    moved = 0
+    for gid in list(d["gaps"]):
+        prefix = next((p for p in RAIL_PREFIXES if gid.startswith(p)), None)
+        if not prefix:
+            continue
+        path = name_to_path.get(gid[len(prefix):])
+        target = prefix + path if path else gid
+        if target == gid:
+            continue
+        old = d["gaps"][gid]
+        if old.get("status") == "superseded":
+            continue                      # already folded; folding twice doubles `seen`
+        cur = d["gaps"].get(target)
+        if cur is None:
+            cur = d["gaps"][target] = dict(old, id=target)
+        else:
+            _absorb(cur, old)
+        old["status"] = "superseded"
+        old["superseded_by"] = target
+        old["superseded_at"] = now_iso()
+        moved += 1
+    return moved
+
+
 def status(d: dict) -> int:
     gaps = d["gaps"]
     by = {s: [g for g in gaps.values() if g.get("status") == s] for s in STATUSES}
     cleared = sum(1 for g in gaps.values() if g.get("status") == "cleared")
+    superseded = sum(1 for g in gaps.values() if g.get("status") == "superseded")
     print(f"== self-dev ({len(gaps)} gaps tracked) ==")
     for s in ("reopened", "open", "verified", "abandoned"):
         print(f"  {s:<10} {len(by[s])}")
     print(f"  cleared    {cleared}")
+    print(f"  superseded {superseded}")
     week = [c for c in d["closed"]
             if (datetime.now(timezone.utc) - datetime.fromisoformat(c["at"])).days < 7]
     print(f"verified in the last 7 days: {len(week)}")
@@ -296,6 +372,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--status", action="store_true", help="print the ledger")
     ap.add_argument("--record", metavar="GAP_ID", help="close a gap with proof")
     ap.add_argument("--abandon", metavar="GAP_ID", help="mark a gap as not worked")
+    ap.add_argument("--fold-rails", action="store_true",
+                    help="key rail gaps by workflow path instead of display name")
+    ap.add_argument("--alias", action="append", default=[], metavar="NAME=PATH",
+                    help="a label a rail was recorded under by hand (repeatable)")
     ap.add_argument("--reason", default="", help="why it is abandoned")
     ap.add_argument("--change", default="", help="what was changed")
     ap.add_argument("--metric", default="", help="before=<n> after=<n>")
@@ -319,6 +399,36 @@ def main(argv: list[str] | None = None) -> int:
             print("abandon: --reason is required", file=sys.stderr)
             return 2
         return abandon(d, a.abandon, a.reason)
+    if a.fold_rails:
+        import watchdog  # local module, same directory
+
+        # The run history and the registry can disagree — a rail renamed a minute
+        # ago answers with its new name in runs and its old one in the registry —
+        # and the ledger keyed on the label, so union both.
+        name_to_path: dict[str, str] = {}
+        for source in (f"/repos/{watchdog.REPO}/actions/runs?per_page=100",
+                       f"/repos/{watchdog.REPO}/actions/workflows?per_page=100"):
+            doc = watchdog.gh(source)
+            if not isinstance(doc, dict):
+                continue
+            rows = doc.get("workflow_runs") or doc.get("workflows") or []
+            for row in rows:
+                if row.get("name") and row.get("path"):
+                    name_to_path.setdefault(row["name"], row["path"])
+        if not name_to_path:
+            print("fold-rails: no workflow names could be read", file=sys.stderr)
+            return 1
+        for pair in a.alias:
+            label, _, path = pair.partition("=")
+            if not label or not path:
+                print(f"fold-rails: --alias needs NAME=PATH, got {pair!r}",
+                      file=sys.stderr)
+                return 2
+            name_to_path[label] = path
+        moved = fold_rails(d, name_to_path)
+        save(d)
+        print(f"fold-rails: {moved} rail gap(s) keyed by workflow path")
+        return 0
     if a.next:
         rows = rank(d)
         if not rows:
