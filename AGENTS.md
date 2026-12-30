@@ -458,9 +458,10 @@ Two facts that decide whether a release can ship at all:
 - **The media release is at GitHub's ceiling.** `media-938` holds **1000** assets
   and a new upload answers `422 file_count limited to 1000 assets per release`.
   Replacing an existing name still works (`publish_media` deletes then re-adds),
-  so a corrected file can ship — a **new** song, Short or MV cannot until an
-  overflow release (e.g. `media-938-b`) is read and written by
-  `publish_media.py`, `pull_media.py` and `release.py` together.
+  so a corrected file can ship. A **new** song, Short or MV goes to the next
+  release in the chain instead: `music938-1/scripts/media_store.py` spills
+  `media-938` -> `-b` -> `-c`, `publish_media.py` writes to the first tag with
+  room, and `pull_media.py` + `release.py` read the whole chain (first tag wins).
 - **Thumbnails are tracked in git** (`music938-1/library/thumbs/*.jpg`, 57 files).
   A new Short's poster therefore reaches the runner by **committing** it, not by
   uploading it. On 2026-12-29 two Shorts went red because their thumbs were still
@@ -488,8 +489,9 @@ rail died with the identical 422 (run 52535455702) and could never record a work
 again. Art now writes its own release family — `art-938`, then `art-938-b`,
 `art-938-c` — chosen by `pick_release()`, which creates the next member when the
 last is full; a member that fills *during* an upload is stepped over, and each
-`shards[]` row records the `release` that holds it. The song lane's ceiling is
-still open and needs `media-938-b` wired into the three music tools below.
+`shards[]` row records the `release` that holds it. The song lane is closed the
+same way by `media_store.py` (see above): `publish_media.py` spills a new name
+into `media-938-b`, and both readers walk the chain.
 
 ## The daily release rail goes red when the catalogue is dry (2026-12-22)
 
