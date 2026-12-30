@@ -427,8 +427,8 @@
    "status": "cleared",
    "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-30T01:16:37Z)",
    "first_seen": "2026-12-17T00:10:03+00:00",
-   "last_seen": "2026-12-30T14:57:00+00:00",
-   "seen": 54,
+   "last_seen": "2026-12-30T17:42:00+00:00",
+   "seen": 55,
    "reopened": 1,
    "attempts": [
     {
@@ -995,11 +995,21 @@
      "verify_tail": [
       "newest release run 51283919852 success"
      ]
+    },
+    {
+     "at": "2026-12-30T17:42:10+00:00",
+     "change": "Catalogue was dry, not the planner: plan(0,ch3) offered 0 with 6 items already live on ch3. Produced a new sung master (song 97 via flow_song on the restored Flow Music desktop, remastered to -13.4 LUFS / -1.3 dBTP), published it to media-938-b, rendered its 4K MV (run 52795391126) and dispatched the release rail off the dry path (run 52803254873: 'plan: 1 pending', 'release 1/1 song 97-saeng-raek-khong-wan'). brain.ACCEPTANCE now names this cure on the rail's gap, pinned by test_a_dry_catalogue_wake_names_the_cure.",
+     "metric": "before=1 after=0",
+     "verify": "python3 ops/watchdog.py",
+     "verify_rc": 0,
+     "verify_tail": [
+      "2026-12-30T17:42:10+00:00  green — nothing dead, nothing silent (silence read: newest publish 2026-12-30T17:39:01+00:00 via live (rss))"
+     ]
     }
    ],
-   "verified_at": "2026-12-23T08:28:28+00:00",
-   "metric": "before=run 51206954568 exit 5 'release produced 0 uploads / plan: 0 pending' after=run 51283919852 success, 2 uploads (86 G23M8NEv_j0, 87 Tf2Z1RMB3qY), counter 2/2 on 2026-12-23",
-   "change": "Diagnosed from artifacts: run 51206954568 (a 20:05 tick delivered 4h14m late, 00:19Z) planned 0 because the planners new masters 86-89 reached media-938 at 00:03:56-00:04:00 with no video yet, and the MVs only landed 01:14-03:16Z. release.py can only upload a rendered clip, so the shelf held nothing uploadable at that instant; it was not exhausted. Nothing was weakened: the same plan() now returns 4 pending. Ran the day's batch on a fresh Pacific quota pool (dispatch 51283919852): songs 86 and 87 uploaded with their MVs, 2/2 daily counter, ledger written. This completes the deferred step of the earlier wake that dispatched the MV renders (release:masters-without-video)."
+   "verified_at": "2026-12-30T17:42:10+00:00",
+   "metric": "before=1 after=0",
+   "change": "Catalogue was dry, not the planner: plan(0,ch3) offered 0 with 6 items already live on ch3. Produced a new sung master (song 97 via flow_song on the restored Flow Music desktop, remastered to -13.4 LUFS / -1.3 dBTP), published it to media-938-b, rendered its 4K MV (run 52795391126) and dispatched the release rail off the dry path (run 52803254873: 'plan: 1 pending', 'release 1/1 song 97-saeng-raek-khong-wan'). brain.ACCEPTANCE now names this cure on the rail's gap, pinned by test_a_dry_catalogue_wake_names_the_cure."
   }
  },
  "closed": [
@@ -1245,6 +1255,12 @@
    "at": "2026-12-30T15:11:45+00:00",
    "metric": "before=board-dark proof 15 days stale (verified 2026-12-15T11:22Z), offered first after the MV twin was folded after=board_gap_h=5.79, dark-board-alerts=0, proof current 2026-12-30T15:11Z",
    "change": "Re-measured the board rather than reordering the queue. Folding the MV rail's twin onto its path key removed the only candidate whose proof was older than board-dark's, so board-dark's 2026-12-15 proof became the oldest and the 14-day recheck correctly offered it first — which the committed-ledger test caught. The board is not dark: a live heartbeat.collect() at 15:11Z measured board_gap_h=5.79 with no dark-board alert (the one alert is the daily release, tracked as its own gap). Refreshing the proof by measurement is the cure; loosening the ordering or the test is not."
+  },
+  {
+   "id": "rails:failed:.github/workflows/ax-music-release.yml",
+   "at": "2026-12-30T17:42:10+00:00",
+   "metric": "before=1 after=0",
+   "change": "Catalogue was dry, not the planner: plan(0,ch3) offered 0 with 6 items already live on ch3. Produced a new sung master (song 97 via flow_song on the restored Flow Music desktop, remastered to -13.4 LUFS / -1.3 dBTP), published it to media-938-b, rendered its 4K MV (run 52795391126) and dispatched the release rail off the dry path (run 52803254873: 'plan: 1 pending', 'release 1/1 song 97-saeng-raek-khong-wan'). brain.ACCEPTANCE now names this cure on the rail's gap, pinned by test_a_dry_catalogue_wake_names_the_cure."
   }
  ]
 }
