@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T08:52:50+00:00",
+ "at": "2026-12-30T09:24:26+00:00",
  "findings": [
   {
    "key": "rails:failed:AX Music Daily Release (Actions fallback)",
@@ -12,6 +12,6 @@
  "silence": {
   "newest": "2026-12-29T18:25:42+00:00",
   "source": "live (rss)",
-  "age_hours": 14.5
+  "age_hours": 15.0
  }
 }
