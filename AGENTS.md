@@ -534,6 +534,26 @@ then produce.
 python3 -c "import json;print(json.load(open('music938-1/work/release-daily.json')))"
 ```
 
+**A dry catalogue is the rail's normal red, and only a wake can cure it** (2026-12-30).
+Three reds in two days — 2026-12-29T02:52, 2026-12-30T01:16 and 2026-12-30T15:57 — were
+all the same exit 5 with `plan: 0 pending` and `6 item(s) are already on ch3`; none was
+a planner bug. Reproduced locally in seconds:
+
+```bash
+python3 music938-1/scripts/release.py --next --count 1   # prints "plan: 0 pending"
+```
+
+Nothing on a runner can refill that. `ax-music-produce.yml` passes `--no-flow` by
+design, so its output is labelled `synth-bed` and refused by provenance; a *sung*
+master needs the logged-in desktop, which lives in the sandbox. So the red is an
+agent task: `flow_song.py <slug>` (~4 min, first try), `remaster_songs.py --only
+<slug>`, `publish_media.py --only songs`, and the song must also have an MV
+(`ax-music-mv.yml`) or a karaoke mp4, because `release.plan` only offers a song that
+has a video to upload. `yt_post_rail` deliberately leaves a video that is on
+`media-938` to the release rail, so the MV render is safe to dispatch — it feeds the
+release rather than racing it. `brain.ACCEPTANCE` now names this cure on the release
+rail's gap, pinned by `test_a_dry_catalogue_wake_names_the_cure`.
+
 ### A dead Google session is revivable — do not call it a K-only blocker (2026-12-27)
 
 Two wakes in a row treated a dry catalogue as "wait for K to sign in". It is not:

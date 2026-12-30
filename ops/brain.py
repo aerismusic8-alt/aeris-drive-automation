@@ -72,6 +72,18 @@ ACCEPTANCE = {
     "never-ran:": "run the rail once and paste the command, the exit code and the "
                   "artifact it wrote",
     "repair-pending": "re-run the repair and show the release no longer lists it",
+    # The release rail's red is almost always the catalogue, not the rail: since
+    # 2026-12-29 it exits 5 when `release.plan()` offers nothing, and nothing on a
+    # runner can refill that (ax-music-produce passes --no-flow, so its beds are
+    # refused by provenance). Measured three times in two days (2026-12-29T02:52,
+    # 2026-12-30T01:16 and 15:57): every one was a dry catalogue and the cure was
+    # one sung master. Naming it here is what stops the next wake re-deriving it.
+    "rails:failed:.github/workflows/ax-music-release.yml":
+        "run the planner — python3 music938-1/scripts/release.py --next --count 1 "
+        "prints `plan: 0 pending` when the catalogue is dry; if it is, produce a "
+        "sung master (flow_song.py <slug> on the logged-in desktop, then "
+        "remaster_songs.py --only <slug>, publish_media.py --only songs) and show "
+        "the plan is non-empty — do not debug the planner",
 }
 
 

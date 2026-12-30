@@ -8645,6 +8645,38 @@ def test_brain_clears_a_stale_auth_alert() -> None:
         brain.ORDER = real
 
 
+def test_a_dry_catalogue_wake_names_the_cure() -> None:
+    """The release rail's red is a dry catalogue, and the wake must know that.
+
+    2026-12-29T02:52, 2026-12-30T01:16 and 2026-12-30T15:57 are the same red:
+    `daily_release` exits 5 with "release produced 0 uploads" because
+    `release.plan()` offers nothing that is not already on the channel. Its own
+    error line says the cure — "produce a new master" — but a wake that only
+    sees the run URL re-derives the planner first. The acceptance text is what a
+    cold session reads before it reads the log, so it names the planner, the
+    produce commands, and the fact that the planner is not the fault.
+    """
+    section("brain: a dry catalogue rail tells the wake to produce")
+    import brain  # noqa: PLC0415
+
+    rail = "rails:failed:.github/workflows/ax-music-release.yml"
+    text = brain.acceptance_for(rail)
+    check("the release rail has its own acceptance",
+          text != brain.acceptance_for("some-other-gap"), text[:60])
+    check("it names the planner command", "release.py --next" in text)
+    check("it names the produce route", "flow_song.py" in text)
+    check("it names publishing the master", "publish_media.py" in text)
+    check("it says the planner is not the fault", "do not debug the planner" in text)
+    # The red really is the exit-5 dry path, not a crash: keep the two in step.
+    src = (ROOT / "scripts" / "daily_release.py").read_text()
+    check("the rail exits 5 when the catalogue is dry",
+          "return 5" in src and "release produced" in src)
+    # And nothing on a runner can refill it: the produce rail is beds only.
+    produce = (ROOT.parent / ".github" / "workflows" / "ax-music-produce.yml").read_text()
+    check("the produce rail is --no-flow, so it can never satisfy the release",
+          "--no-flow" in produce)
+
+
 def test_fb_relogin() -> None:
     """A dead Facebook browser session must be revivable in one command.
 
@@ -14749,6 +14781,7 @@ def main() -> int:
     test_self_dev_does_not_forget_a_hand_recorded_gap()
     test_self_dev_status_survives_a_gap_with_no_id()
     test_brain_clears_a_stale_auth_alert()
+    test_a_dry_catalogue_wake_names_the_cure()
     test_fb_relogin()
     test_session_guard()
     test_api_only_surface_is_never_browser_driven()
