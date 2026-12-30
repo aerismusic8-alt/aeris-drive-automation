@@ -809,6 +809,30 @@
    "verified_at": "2026-12-29T14:07:24+00:00",
    "metric": "before=422 file_count on every shard upload (run 52535455702), after=genart-0039.tar uploaded to art-938 (60.7 MB, 328 works / 39 shards recorded)",
    "change": "art shard tars moved off media-938 (at GitHub's 1000-asset ceiling) into a dedicated release family art-938/art-938-b/...; pick_release() walks it and creates the next member, shard() steps to the next member on a 422 file_count, and each shard row records its release"
+  },
+  "rails:failed:AX Music MV (มิวสิควิดีโอ 4K)": {
+   "id": "rails:failed:AX Music MV (มิวสิควิดีโอ 4K)",
+   "status": "verified",
+   "evidence": "(recorded by hand)",
+   "first_seen": "2026-12-30T07:45:15+00:00",
+   "last_seen": "2026-12-30T07:45:15+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-30T07:45:15+00:00",
+     "change": "Recheck by re-running what produced the evidence. (1) picture_library fill ran live against Commons and the committed ledger: 12/12 genuinely-new 4K stills, 14 downloads dropped as already-spent/duplicate/sub-4K (the 2026-12-15 failure was 0 usable of 10, gate refused at 'only 6 unused'). (2) The recorded verify re-ran: 12 checks, 0 fail. (3) The rail itself re-ran (dispatch 52704779005 on f138ecfd): success, plan <empty> because all 69 publishable masters already have an MV. (4) One small defect the recheck exposed, fixed: make_music_video counted a re-render's own pictures as 'reused from an earlier MV' (22/17/9 on 12-27..29) although the ledger showed zero shared bytes; picture_ledger.reused_by_others() now counts only a different MV, pinned by test_mv_reuse_is_judged_by_content.",
+     "metric": "before=fill 0-usable-of-10 + gate refused at 6 unused (2026-12-15), 22/17/9 false 'reused' warnings after=fill 12/12 new 4K, rail run 52704779005 success, 0 cross-MV reuse in mv-83/94/96, 0 false reuse warnings",
+     "verify": "python3 -c \"import importlib.util,sys;spec=importlib.util.spec_from_file_location('t','music938-1/tests/run.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.test_picture_fill_counts_only_new_pictures();m.test_picture_library_is_4k();m.test_mv_reuse_is_judged_by_content();print('checks',m.PASS,'fail',m.FAIL);sys.exit(1 if m.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "checks 18 fail 0"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-30T07:45:15+00:00",
+   "metric": "before=fill 0-usable-of-10 + gate refused at 6 unused (2026-12-15), 22/17/9 false 'reused' warnings after=fill 12/12 new 4K, rail run 52704779005 success, 0 cross-MV reuse in mv-83/94/96, 0 false reuse warnings",
+   "change": "Recheck by re-running what produced the evidence. (1) picture_library fill ran live against Commons and the committed ledger: 12/12 genuinely-new 4K stills, 14 downloads dropped as already-spent/duplicate/sub-4K (the 2026-12-15 failure was 0 usable of 10, gate refused at 'only 6 unused'). (2) The recorded verify re-ran: 12 checks, 0 fail. (3) The rail itself re-ran (dispatch 52704779005 on f138ecfd): success, plan <empty> because all 69 publishable masters already have an MV. (4) One small defect the recheck exposed, fixed: make_music_video counted a re-render's own pictures as 'reused from an earlier MV' (22/17/9 on 12-27..29) although the ledger showed zero shared bytes; picture_ledger.reused_by_others() now counts only a different MV, pinned by test_mv_reuse_is_judged_by_content."
   }
  },
  "closed": [
@@ -1036,6 +1060,12 @@
    "change": "RISK-DEPS flagged webull imported by ops/webull_th/market_monitor.py. The exemption (OPTIONAL_IMPORTS) was already in place from 99d76839, but it rested on a comment. ops/risk_audit.py now verifies it: _unguarded_optional() refuses an exempt package that is imported at module level (function-local or try-guarded is allowed), so the exemption cannot cover the fresh-pod ModuleNotFoundError RISK-DEPS exists to catch. Pinned by five checks in test_risk_audit; proven by a probe file that turned the audit red and was removed.",
    "verified": "python3 ops/risk_audit.py --strict -> exit 0; probe ops/_scratch_probe.py ('import webull') -> RISK-DEPS OPEN exit 1, removed -> green. Adapter imports and --self-test passes with the SDK absent, so the exemption is factually sound.",
    "verify": "dispatched run 52611820712 at 6e2c44dc (2026-12-29T20:54:52Z) -> success; log line '[PASS] medium RISK-DEPS all third-party imports declared' and '12 risks; 0 unproven; 0 high unproven'; python3 ops/watchdog.py -> 'green — nothing dead, nothing silent'"
+  },
+  {
+   "id": "rails:failed:AX Music MV (มิวสิควิดีโอ 4K)",
+   "at": "2026-12-30T07:45:15+00:00",
+   "metric": "before=fill 0-usable-of-10 + gate refused at 6 unused (2026-12-15), 22/17/9 false 'reused' warnings after=fill 12/12 new 4K, rail run 52704779005 success, 0 cross-MV reuse in mv-83/94/96, 0 false reuse warnings",
+   "change": "Recheck by re-running what produced the evidence. (1) picture_library fill ran live against Commons and the committed ledger: 12/12 genuinely-new 4K stills, 14 downloads dropped as already-spent/duplicate/sub-4K (the 2026-12-15 failure was 0 usable of 10, gate refused at 'only 6 unused'). (2) The recorded verify re-ran: 12 checks, 0 fail. (3) The rail itself re-ran (dispatch 52704779005 on f138ecfd): success, plan <empty> because all 69 publishable masters already have an MV. (4) One small defect the recheck exposed, fixed: make_music_video counted a re-render's own pictures as 'reused from an earlier MV' (22/17/9 on 12-27..29) although the ledger showed zero shared bytes; picture_ledger.reused_by_others() now counts only a different MV, pinned by test_mv_reuse_is_judged_by_content."
   }
  ]
 }

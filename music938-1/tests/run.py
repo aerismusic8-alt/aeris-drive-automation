@@ -12965,6 +12965,17 @@ def test_mv_reuse_is_judged_by_content() -> None:
     check("mv-83 shares no picture content with any other MV",
           mv83 and not shared, f"{len(shared)} shared of {len(mv83)}")
 
+    own = {"mvs": {"mv-a": {"pictures": [{"sha1": "ddd"}]}}}
+    check("a re-render reusing its own pictures is not a repeat",
+          picture_ledger.reused_by_others([{"sha1": "ddd"}], "mv-a", own) == [])
+    check("a picture another MV used is reported",
+          [p["sha1"] for p in
+           picture_ledger.reused_by_others([{"sha1": "ddd"}], "mv-b", own)] == ["ddd"])
+    mv96 = live["mvs"].get("mv-96-khop-khun-thi-yang-yu", {}).get("pictures", [])
+    check("the newest 4K MV reports no cross-MV reuse",
+          mv96 and picture_ledger.reused_by_others(
+              mv96, "mv-96-khop-khun-thi-yang-yu", live) == [])
+
 
 def test_media_store_chain() -> None:
     """`media-938` is full, so the store spills — and every reader must see it.

@@ -595,9 +595,8 @@ def build(slug: str, *, seconds: float | None = None, full: bool = False,
 
     dest = shelve(str(out), meta.get("title", slug), "mv")
     # Stamp after the floor gate: a rejected MV used nothing.
-    used_before = picture_ledger.uses_sha1()
     stamped = picture_ledger.stamp(f"mv-{slug}", sources[:n_shots])
-    reused = [p for p in stamped["pictures"] if p.get("sha1") in used_before]
+    reused = picture_ledger.reused_by_others(stamped["pictures"], f"mv-{slug}")
     if reused:
         print(f"  [mv] {len(reused)} picture(s) reused from an earlier MV — "
               f"add pictures to the library to stop that", file=sys.stderr)

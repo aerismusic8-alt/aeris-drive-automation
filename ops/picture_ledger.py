@@ -99,6 +99,19 @@ def uses_sha1(doc: dict | None = None) -> dict[str, list[str]]:
     return out
 
 
+def reused_by_others(pictures: list[dict], key: str, doc: dict | None = None) -> list[dict]:
+    """The stamped pictures that a *different* MV already used.
+
+    `no_repeat.fresh_pictures` lets a re-render reuse its own pictures, so
+    counting every hash in the ledger reported 22, 17 and 9 "reused from an
+    earlier MV" on the 2026-12-27..29 re-renders while the ledger showed zero
+    shared bytes. A real cross-MV reuse must stand out of that noise.
+    """
+    used = uses_sha1(doc)
+    return [p for p in pictures
+            if set(used.get(p.get("sha1"), [])) - {key}]
+
+
 def rank(paths: list[Path], doc: dict | None = None) -> list[Path]:
     """Unused pictures first, then least-used; original order breaks ties."""
     doc = doc or load()
