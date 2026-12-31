@@ -2825,11 +2825,15 @@ def test_compass_is_the_one_direction() -> None:
     # refuses it for that reason alone, which is not a disagreement about genre.
     _probe = next((s for s in cp.songs("short")
                    if (ROOT / "library" / "songs" / f"song-{s}.mp3").exists()), None)
-    check("the single-slug form has a song on disk to judge", _probe is not None)
-    check("the single-slug form agrees with the list form",
-          _probe is not None
-          and cp.is_publishable(_probe)[0] is genres.publishable(_probe)[0],
-          f"{_probe}: {cp.is_publishable(_probe)[1] if _probe else '-'}")
+    if _probe is None:
+        # Same state as the branch above: this pod has no masters, so the
+        # disagreement cannot be measured. Failing here reds a bare pod for a
+        # missing fixture, which reads as a regression that does not exist.
+        note("no master on disk to judge — the single-slug check needs one")
+    else:
+        check("the single-slug form agrees with the list form",
+              cp.is_publishable(_probe)[0] is genres.publishable(_probe)[0],
+              f"{_probe}: {cp.is_publishable(_probe)[1]}")
     # ... and a synthesised bed, which is not a song at any genre. On 2026-11-21
     # five beds sat in library/songs/ inside active genres (pop, rock, edm).
     if any((ROOT / "library" / "songs" / f"song-{s}.mp3").exists()

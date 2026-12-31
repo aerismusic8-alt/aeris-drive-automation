@@ -11,15 +11,15 @@
     ],
     "cadence": "silent, with a digest on a milestone or an expiring credential"
   },
-  "version": "4486318",
-  "at": "2026-12-30T15:20:49Z",
+  "version": "6cced9f",
+  "at": "2026-12-31T00:03:53Z",
   "kpis": {
-    "pc1_worker_age_min": 9.8,
-    "pc1_admin_age_min": 1.7,
+    "pc1_worker_age_min": 6.3,
+    "pc1_admin_age_min": 0.8,
     "release_today": 0,
-    "release_date": "2026-12-29",
+    "release_date": "2026-12-30",
     "release_target": 2,
-    "lyrics": 96,
+    "lyrics": 97,
     "publish_hold": "lifted"
   },
   "floors": {
