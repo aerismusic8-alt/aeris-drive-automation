@@ -380,3 +380,6 @@
 {"at": "2026-12-31T07:37:55+00:00", "event": "ordered", "gap": "rails:failed:.github/workflows/ax-yt-audit-weekly.yml"}
 {"at": "2026-12-31T07:37:55+00:00", "event": "ordered", "gap": "rails:failed:.github/workflows/ax-yt-audit-weekly.yml"}
 {"at": "2026-12-31T07:38:33+00:00", "event": "started", "gap": "rails:failed:.github/workflows/ax-yt-audit-weekly.yml", "start_task": "4328db0c97a44352a803ad5c48427c60", "conversation": "5f8a49d198144ae5a974114044c0fcb9"}
+{"at": "2026-12-31T15:10:08+00:00", "event": "ordered", "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa"}
+{"at": "2026-12-31T15:10:08+00:00", "event": "ordered", "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa"}
+{"at": "2026-12-31T15:10:53+00:00", "event": "started", "gap": "refused:facebook-page-short-song-h2-29-takorn-kong-fa", "start_task": "469ecff79d1e47138dd0cc12a9213885", "conversation": "190bafcc13c048809c63fafebe576827"}
