@@ -1,7 +1,7 @@
 {
   "worker": "PC1-ADMIN",
-  "at": "2026-12-31T19:23:04Z",
-  "status": "STARTING",
-  "uptime_s": 0,
+  "at": "2026-12-31T19:23:08Z",
+  "status": "NO_JOB",
+  "uptime_s": 3,
   "branch": "ax-pc1-admin"
 }
