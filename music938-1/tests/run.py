@@ -13493,6 +13493,54 @@ def test_watchdog_silence_survives_a_spent_quota() -> None:
               for f in wd.check_rails()))
 
 
+def test_a_blind_rail_read_is_not_a_green() -> None:
+    """A rail's proof must say what it read, not only what it failed to find.
+
+    2026-12-31: the wake handed the YouTube-audit gap re-ran its own recorded
+    verify and the first call answered `rails:unreadable` — the GitHub API did
+    not reply — while the verify (a filter on `rails:failed:<path>`) printed
+    "gap closed on artifact". An empty list from a read that never happened is
+    indistinguishable from a healthy rail, which is the same blind-green the
+    silence check was cured of. So the read records its own provenance and the
+    record carries it next to the findings.
+    """
+    section("a blind rail read is not a green")
+    import importlib.util
+    from datetime import datetime, timedelta, timezone
+
+    spec = importlib.util.spec_from_file_location(
+        "ax_watchdog_blind", ROOT.parent / "ops" / "watchdog.py")
+    wd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wd)
+
+    def at(hours_ago: float) -> str:
+        return (datetime.now(timezone.utc)
+                - timedelta(hours=hours_ago)).isoformat(timespec="seconds")
+
+    wd.gh = lambda path: None
+    keys = [f["key"] for f in wd.check_rails()]
+    blind = wd.rails_reading()
+    check("an unreadable history is a finding of its own",
+          keys == ["rails:unreadable"], keys)
+    check("the blind read says so", blind.get("read") == "unreadable", blind)
+
+    path = ".github/workflows/ax-yt-audit-weekly.yml"
+
+    def run(hours_ago: float) -> dict:
+        return {"name": "AX YouTube Audit (weekly)", "path": path,
+                "event": "schedule", "conclusion": "success",
+                "created_at": at(hours_ago), "updated_at": at(hours_ago),
+                "html_url": "http://x"}
+
+    wd.gh = lambda p: {"workflow_runs": [run(9), run(33), run(57)]}
+    check("a healthy rail has no finding", wd.check_rails() == [], wd.check_rails())
+    rd = wd.rails_reading()
+    check("the read is recorded as ok with what it saw",
+          rd.get("read") == "ok" and rd.get("runs") == 3 and rd.get("rails") == 1, rd)
+    check("a proof can tell the blind read from the healthy one", blind != rd,
+          (blind, rd))
+
+
 def test_a_rail_keeps_one_gap_key_when_its_title_changes() -> None:
     """One rail must own one gap id, whatever its display name is spelled.
 
@@ -14927,6 +14975,7 @@ def main() -> int:
     test_watchdog_silence_reads_a_current_reading()
     test_watchdog_silence_survives_a_spent_quota()
     test_watchdog_silence_reads_the_channel_page()
+    test_a_blind_rail_read_is_not_a_green()
     test_a_rail_keeps_one_gap_key_when_its_title_changes()
     test_fill_playlists()
     test_playlist_patch_is_idempotent()

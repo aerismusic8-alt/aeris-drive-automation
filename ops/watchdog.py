@@ -174,6 +174,36 @@ def scheduled_workflows() -> dict[str, float]:
     return out
 
 
+RAILS_READ: dict = {}
+
+
+def rails_reading() -> dict:
+    """What the rail check last read, so a green cannot hide a blind read.
+
+    `check_rails` reports a failed or a silent rail, and reports nothing at all
+    when it could not see the run history — the unreadable case is a MED finding
+    of its own. A caller that filters findings by one rail's key (`rails:failed:
+    <path>`) then gets an empty list from a read that never happened, which is
+    how the 2026-12-31 wake found its own gap's recorded verify passing blind on
+    the first call of the session. `silence` already carries its provenance in
+    the record; this is the same property for the rails.
+    """
+    return dict(RAILS_READ)
+
+
+def _rails_runs() -> dict | None:
+    """The run history, with what was read recorded in RAILS_READ."""
+    runs = gh(f"/repos/{REPO}/actions/runs?per_page=100")
+    RAILS_READ.clear()
+    rows = (runs or {}).get("workflow_runs") if isinstance(runs, dict) else None
+    if not isinstance(rows, list):
+        RAILS_READ.update({"read": "unreadable", "runs": 0, "rails": 0})
+        return None
+    RAILS_READ.update({"read": "ok", "runs": len(rows),
+                       "rails": len({r.get("path") or r.get("name") for r in rows})})
+    return runs
+
+
 def check_rails() -> list[dict]:
     """A rail that failed, or one that has gone quiet for longer than its own habit.
 
@@ -183,7 +213,7 @@ def check_rails() -> list[dict]:
     quiet for 3x its own median gap — not the number in the YAML. A weekly job
     and an hourly job then fail at their own pace.
     """
-    runs = gh(f"/repos/{REPO}/actions/runs?per_page=100")
+    runs = _rails_runs()
     if not isinstance(runs, dict):
         return [{"key": "rails:unreadable", "severity": MED,
                  "what": "the run history could not be read",
@@ -624,7 +654,7 @@ def check() -> dict:
         findings.append(_check_failed(check_silence, exc))
     findings.sort(key=lambda f: f["severity"])
     doc = {"at": now().isoformat(timespec="seconds"), "findings": findings,
-           "green": not findings, "silence": reading}
+           "green": not findings, "silence": reading, "rails": rails_reading()}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     return doc
@@ -645,7 +675,12 @@ def main() -> int:
             how = (f"silence read: newest publish {r['newest']} via {r.get('source')}"
                    if r.get("newest") else
                    f"silence read unavailable: {r.get('source')}")
-            print(f"{doc['at']}  green — nothing dead, nothing silent ({how})")
+            rd = doc.get("rails") or {}
+            rails_how = (f"rails read: {rd.get('runs')} runs / {rd.get('rails')} rails"
+                         if rd.get("read") == "ok" else
+                         "rails read unavailable: the run history did not answer")
+            print(f"{doc['at']}  green — nothing dead, nothing silent "
+                  f"({how}; {rails_how})")
         else:
             for f in doc["findings"]:
                 tag = ("HIGH", "MED", "LOW")[min(f["severity"], 2)]
