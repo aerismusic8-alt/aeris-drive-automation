@@ -5874,6 +5874,102 @@ def test_themed_compilations() -> None:
     check("themed title fits 100 chars", len(title) <= 100, f"{len(title)}")
 
 
+def test_album_still_survives_a_missing_cover() -> None:
+    """An album must not go red because one song's cover never shipped.
+
+    Run 53011251217 (2026-12-31) failed the whole compilation rail in ffmpeg:
+    `--only` (the ten-new-songs album) skips the cover filter `available_songs()`
+    applies, so it handed the render the first song's cover path and songs 86-99
+    had masters on the release with no covers beside them. The still is one
+    background image under all the tracks, so the render now falls through the
+    album's own songs and draws the deterministic poster if none is on disk —
+    a missing cover costs a picture, not the run.
+    """
+    section("album still (a missing cover is not a failed render)")
+    import tempfile
+    import compile_album
+    import covers
+
+    saved = compile_album.COVERS
+    saved_lib = covers.LIBRARY
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        compile_album.COVERS = tmp
+        try:
+            (tmp / "cover-02-b.jpg").write_bytes(b"x")
+            got = compile_album.cover_for(["01-a", "02-b"])
+            check("a later song's cover stands in for a missing first one",
+                  got.name == "cover-02-b.jpg", got.name)
+
+            (tmp / "cover-01-a.jpg").write_bytes(b"x")
+            got = compile_album.cover_for(["01-a", "02-b"])
+            check("the first song's cover is preferred when it exists",
+                  got.name == "cover-01-a.jpg", got.name)
+
+            # Nothing on disk: the render must still get a real picture.
+            compile_album.COVERS = tmp / "empty"
+            (tmp / "empty").mkdir()
+            drawn_lib = tmp / "library"
+            covers.LIBRARY = drawn_lib
+            try:
+                got = compile_album.cover_for(["86-ni-mueang-pai-thale"])
+                check("no cover at all draws one instead of failing",
+                      got.exists() and got.parent == drawn_lib / "covers", str(got))
+                if got.exists():
+                    from PIL import Image
+                    check("the drawn still is a 16:9 1080p frame",
+                          Image.open(got).size == (1920, 1080),
+                          str(Image.open(got).size))
+            except (ImportError, FileNotFoundError) as exc:
+                note(f"cannot draw a cover on this pod: {exc}")
+            finally:
+                covers.LIBRARY = saved_lib
+        finally:
+            compile_album.COVERS = saved
+    ca_src = (ROOT / "scripts" / "compile_album.py").read_text(encoding="utf-8")
+    check("render() resolves its still through cover_for",
+          "cover = cover_for(slugs)" in ca_src and
+          'COVERS / f"cover-{slugs[0]}.jpg"' not in ca_src)
+
+
+def test_a_song_upload_carries_its_cover() -> None:
+    """`--only songs` must not leave the covers behind.
+
+    The documented cure for a dry catalogue is `publish_media.py --only songs`,
+    and it shipped masters 86-99 to the store while their covers stayed on the
+    pod — which is what made the album rail's ffmpeg call name a file that did
+    not exist. A master and the cover it needs travel together.
+    """
+    section("a song upload carries its cover")
+    import tempfile
+    import publish_media as PB
+
+    saved = PB.LIB
+    with tempfile.TemporaryDirectory() as td:
+        lib = Path(td)
+        (lib / "songs").mkdir()
+        (lib / "covers").mkdir()
+        for n in ("song-01-a.mp3", "song-02-b.mp3"):
+            (lib / "songs" / n).write_bytes(b"m")
+        for n in ("cover-01-a.jpg", "cover-99-z.jpg"):
+            (lib / "covers" / n).write_bytes(b"c")
+        PB.LIB = lib
+        try:
+            got = {p.name for p in PB.wanted({"songs"})}
+            check("--only songs adds the song's own cover",
+                  "cover-01-a.jpg" in got, str(sorted(got)))
+            check("--only songs leaves an unrelated cover alone",
+                  "cover-99-z.jpg" not in got, str(sorted(got)))
+            got = {p.name for p in PB.wanted({"covers"})}
+            check("--only covers adds no master",
+                  got == {"cover-01-a.jpg", "cover-99-z.jpg"}, str(sorted(got)))
+            got = [p.name for p in PB.wanted()]
+            check("a full run lists each file once",
+                  len(got) == len(set(got)), str(sorted(got)))
+        finally:
+            PB.LIB = saved
+
+
 def test_volume_series() -> None:
     """The long-form Volume Series is the 2026-11-15 competitor-scan lever.
 
@@ -8751,6 +8847,18 @@ def test_a_dry_catalogue_wake_names_the_cure() -> None:
     produce = (ROOT.parent / ".github" / "workflows" / "ax-music-produce.yml").read_text()
     check("the produce rail is --no-flow, so it can never satisfy the release",
           "--no-flow" in produce)
+
+    # The compilation rail's own red (2026-12-31, run 53011251217) died in ffmpeg
+    # on a missing cover, after the setup and before any upload. A wake that only
+    # sees the URL re-derives the renderer; the acceptance must name the cover.
+    comp = "rails:failed:.github/workflows/ax-music-compilation.yml"
+    text = brain.acceptance_for(comp)
+    check("the compilation rail has its own acceptance",
+          text != brain.acceptance_for("some-other-gap"), text[:60])
+    check("it says to read the ffmpeg error", "ffmpeg error" in text)
+    check("it names the missing cover as the cause", "cover-" in text)
+    check("it names regenerating the cover", "covers.py --only" in text)
+    check("it names publishing it", "publish_media.py --only covers" in text)
 
 
 def test_fb_relogin() -> None:
@@ -14860,6 +14968,8 @@ def main() -> int:
     test_compilation()
     test_compilation_cta_repair()
     test_themed_compilations()
+    test_album_still_survives_a_missing_cover()
+    test_a_song_upload_carries_its_cover()
     test_volume_series()
     test_album_gate_counts_new_songs()
     test_song_title_search_intent()

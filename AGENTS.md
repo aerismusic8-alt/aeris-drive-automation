@@ -508,6 +508,27 @@ So the order is: render the Short, **commit its thumb**, push, then dispatch. A
 poster is settled and measured at the writer — never at the channel, and never by
 loosening the floor.
 
+**A master and its cover travel together (2026-12-31).** The compilation rail went
+red in ffmpeg (run 53011251217): the ten-new-songs album was due, and
+`compile_album.render()` held `cover-86-…jpg` under all ten tracks — but songs
+86–99 had reached the store through `publish_media.py --only songs`, the
+documented cure for a dry catalogue, so their covers stayed on the pod. The album
+lane was the only consumer that noticed.
+
+- `publish_media.py --only songs` now adds the covers named after the songs it is
+  sending. `--only covers` still adds no master.
+- `compile_album.cover_for()` prefers the first song's cover, falls through the
+  album's own songs, then draws the deterministic poster every song gets. The
+  still is one background image, so a missing cover costs a picture, not the run.
+- `--only` skips the cover filter `available_songs()` applies; that filter is why
+  themed albums never hit this. Pinned by
+  `test_album_still_survives_a_missing_cover` and
+  `test_a_song_upload_carries_its_cover` (both registered in `main()`).
+- The 14 missing covers were regenerated with `covers.write_cover` (deterministic
+  from the lyric header, each passing `thumb_standard` 12/12) and published to
+  `media-938-b`; `pull_media.fetch` restores them through the chain, verified.
+
+
 **The art lane moved its pixels out (2026-12-29).** `ops/genart.py shard` used to
 upload its shard tars to that same `media-938` release, so at the ceiling the art
 rail died with the identical 422 (run 52535455702) and could never record a work

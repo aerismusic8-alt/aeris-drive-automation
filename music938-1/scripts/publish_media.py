@@ -155,6 +155,15 @@ def wanted(only: set[str] | None = None) -> list[Path]:
         if only and sub not in only:
             continue
         files.extend(sorted((LIB / sub).glob(pat)))
+    # A master uploaded without its cover leaves a fresh pod unable to paint the
+    # song. `--only songs` is the documented cure for a dry catalogue, and it
+    # shipped songs 86-99 while their covers stayed behind, so the album rail
+    # fed ffmpeg a cover path that did not exist and went red (2026-12-31). The
+    # cover a song needs travels with it.
+    if only and "songs" in only and "covers" not in only:
+        slugs = {p.stem[len("song-"):] for p in (LIB / "songs").glob("song-*.mp3")}
+        files.extend(p for p in sorted((LIB / "covers").glob("cover-*.jpg"))
+                     if p.stem[len("cover-"):] in slugs)
     return files
 
 

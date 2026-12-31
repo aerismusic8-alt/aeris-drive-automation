@@ -1046,6 +1046,30 @@
    "verified_at": "2026-12-30T17:42:10+00:00",
    "metric": "before=1 after=0",
    "change": "Catalogue was dry, not the planner: plan(0,ch3) offered 0 with 6 items already live on ch3. Produced a new sung master (song 97 via flow_song on the restored Flow Music desktop, remastered to -13.4 LUFS / -1.3 dBTP), published it to media-938-b, rendered its 4K MV (run 52795391126) and dispatched the release rail off the dry path (run 52803254873: 'plan: 1 pending', 'release 1/1 song 97-saeng-raek-khong-wan'). brain.ACCEPTANCE now names this cure on the rail's gap, pinned by test_a_dry_catalogue_wake_names_the_cure."
+  },
+  "rails:failed:.github/workflows/ax-music-compilation.yml": {
+   "id": "rails:failed:.github/workflows/ax-music-compilation.yml",
+   "status": "verified",
+   "evidence": "AX Music Compilation Release failed (run 53011251217, 2026-12-31T17:50Z): ffmpeg 'Error opening input file .../covers/cover-86-ni-mueang-pai-thale.jpg'",
+   "first_seen": "2026-12-31T19:38:09+00:00",
+   "last_seen": "2026-12-31T19:38:09+00:00",
+   "seen": 1,
+   "reopened": 0,
+   "attempts": [
+    {
+     "at": "2026-12-31T19:38:22+00:00",
+     "change": "The album render held cover-<first song>.jpg under all ten tracks; songs 86-99 reached media-938-b as masters via 'publish_media --only songs' with no covers, so ffmpeg got a path that did not exist. Published the 14 regenerated covers (covers.write_cover, each thumb_standard 12/12) to media-938-b; compile_album.cover_for() now falls through the album's songs and draws the deterministic poster on a total miss; publish_media --only songs now carries the songs' own covers.",
+     "metric": "before=1 (rail red: ffmpeg could not open cover-86) after=0 (album renders from a 2-song --only list with cover-86 removed and clip_standard PASS 14/14; 14 covers restored through the chain)",
+     "verify": "python3 -c \"import sys;sys.path.insert(0,'music938-1/tests');import run;run.test_album_still_survives_a_missing_cover();run.test_a_song_upload_carries_its_cover();run.test_a_dry_catalogue_wake_names_the_cure();sys.exit(1 if run.FAIL else 0)\"",
+     "verify_rc": 0,
+     "verify_tail": [
+      "  ok   it names publishing it"
+     ]
+    }
+   ],
+   "verified_at": "2026-12-31T19:38:22+00:00",
+   "metric": "before=1 (rail red: ffmpeg could not open cover-86) after=0 (album renders from a 2-song --only list with cover-86 removed and clip_standard PASS 14/14; 14 covers restored through the chain)",
+   "change": "The album render held cover-<first song>.jpg under all ten tracks; songs 86-99 reached media-938-b as masters via 'publish_media --only songs' with no covers, so ffmpeg got a path that did not exist. Published the 14 regenerated covers (covers.write_cover, each thumb_standard 12/12) to media-938-b; compile_album.cover_for() now falls through the album's songs and draws the deterministic poster on a total miss; publish_media --only songs now carries the songs' own covers."
   }
  },
  "closed": [
@@ -1321,6 +1345,12 @@
    "at": "2026-12-31T15:22:28+00:00",
    "metric": "before=refused one-still frozen render, +1.5 dBTP, motion median 0.0 after=PASS 17/17 (motion median 1.26, -2.5 dBTP, -12.9 LUFS, 433 caption px, 0.0% black bars)",
    "change": "Re-rendered the refused h2 hook with the current make_short (--hooks; 12 clip_art stills, MIN_SHOTS=4, loudnorm+alimiter at the mux). The fresh render reproduces the media-938 asset byte-for-byte (52891177 B) and passes the current short profile. The acceptance text says 15/15; the profile now has 17 rules (frame rate is constant + audio band measured were added after 2026-12-03), so PASS is 17/17 - every rule green, which is the real criterion."
+  },
+  {
+   "id": "rails:failed:.github/workflows/ax-music-compilation.yml",
+   "at": "2026-12-31T19:38:22+00:00",
+   "metric": "before=1 (rail red: ffmpeg could not open cover-86) after=0 (album renders from a 2-song --only list with cover-86 removed and clip_standard PASS 14/14; 14 covers restored through the chain)",
+   "change": "The album render held cover-<first song>.jpg under all ten tracks; songs 86-99 reached media-938-b as masters via 'publish_media --only songs' with no covers, so ffmpeg got a path that did not exist. Published the 14 regenerated covers (covers.write_cover, each thumb_standard 12/12) to media-938-b; compile_album.cover_for() now falls through the album's songs and draws the deterministic poster on a total miss; publish_media --only songs now carries the songs' own covers."
   }
  ]
 }

@@ -202,6 +202,29 @@ def compilation_description(name: str, slugs: list[str],
     )
 
 
+def cover_for(slugs: list[str]) -> Path:
+    """The one still held under the whole album.
+
+    The first song's cover is a preference, not a requirement. `--only` (the
+    ten-new-songs album) skips the cover filter `available_songs()` applies, so a
+    song whose cover never reached the media store used to hand ffmpeg a path
+    that does not exist and the rail went red for the whole album (run
+    53011251217, 2026-12-31: songs 86-99 had masters and no covers). Fall through
+    the album's own songs, then draw the same deterministic poster every song
+    gets, so a missing cover costs a picture rather than the run.
+    """
+    for slug in slugs:
+        art = COVERS / f"cover-{slug}.jpg"
+        if art.exists():
+            if slug != slugs[0]:
+                print(f"no cover for {slugs[0]} — using {art.name}", file=sys.stderr)
+            return art
+    import covers  # noqa: PLC0415 - only on the miss path (needs Pillow)
+    print(f"no cover on disk for any of {len(slugs)} song(s) — drawing one for "
+          f"{slugs[0]}", file=sys.stderr)
+    return covers.write_cover(slugs[0])
+
+
 def render(name: str, slugs: list[str], *, out_name: str | None = None,
            use_case: str = "") -> Path:
     if not slugs:
@@ -237,7 +260,7 @@ def render(name: str, slugs: list[str], *, out_name: str | None = None,
 
     # The still is the last input, after all the audio.
     still_idx = len(slugs)
-    cover = COVERS / f"cover-{slugs[0]}.jpg"
+    cover = cover_for(slugs)
     inputs += ["-loop", "1", "-i", str(cover)]
     fc = ";".join(parts + [
         f"[{still_idx}:v]scale={W}:{H},"

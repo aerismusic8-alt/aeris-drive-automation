@@ -84,6 +84,18 @@ ACCEPTANCE = {
         "sung master (flow_song.py <slug> on the logged-in desktop, then "
         "remaster_songs.py --only <slug>, publish_media.py --only songs) and show "
         "the plan is non-empty — do not debug the planner",
+    # The compilation rail's red was ffmpeg, not YouTube: the ten-new-songs album
+    # held `cover-<first song>.jpg` under all ten tracks, and songs 86-99 reached
+    # the store through `--only songs` without their covers (2026-12-31, run
+    # 53011251217). Read the ffmpeg error line before touching the uploader: the
+    # run had uploaded nothing yet.
+    "rails:failed:.github/workflows/ax-music-compilation.yml":
+        "read the step's ffmpeg error first — `Error opening input file …/covers/"
+        "cover-<slug>.jpg` means the media store is missing that cover, not that "
+        "the render or the uploader is broken; regenerate it with "
+        "`python3 music938-1/scripts/covers.py --only <slug>` and publish it with "
+        "`publish_media.py --only covers`, then show `pull_media.fetch('cover-"
+        "<slug>.jpg')` returns a path",
 }
 
 
