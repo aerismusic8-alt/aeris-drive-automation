@@ -818,50 +818,55 @@ def generate(slug: str, *, timeout: float = 480.0, force: bool = False,
             junk = []
             master = base
             extended = False
-            if has_lyrics:
-                # Create is clamped near 3:00 and one Extend adds a fixed ~60s
-                # step, so a single extend lands under the floor. Extend again,
-                # each time on the newest clip, until the running take clears
-                # the brief.
-                for attempt in range(MAX_EXTENDS):
-                    if current >= MIN_SECONDS:
-                        break
-                    if attempt == 0:
-                        # Step out of the create's own rate bucket before asking
-                        # for an extend; see EXTEND_REST_S.
-                        print(f"[info] {slug}: resting {EXTEND_REST_S}s before extend",
-                              file=sys.stderr)
-                        time.sleep(EXTEND_REST_S)
-                    since2 = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-                    flags["rate_limited"] = False
-                    try:
+            # Create is clamped near 3:00 and one Extend adds a fixed ~60s
+            # step, so a single extend lands under the floor. Extend again,
+            # each time on the newest clip, until the running take clears
+            # the brief. Both composers need this: the chat one (the 2026-12
+            # UI) creates ~153 s and its single extend returns ~194 s, so
+            # gating the loop on `has_lyrics` threw away every chat take and
+            # production stopped (2026-12-31, song 98: TOO_SHORT 194.3 s).
+            for attempt in range(MAX_EXTENDS):
+                if current >= MIN_SECONDS:
+                    break
+                if attempt == 0:
+                    # Step out of the create's own rate bucket before asking
+                    # for an extend; see EXTEND_REST_S.
+                    print(f"[info] {slug}: resting {EXTEND_REST_S}s before extend",
+                          file=sys.stderr)
+                    time.sleep(EXTEND_REST_S)
+                since2 = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                flags["rate_limited"] = False
+                try:
+                    if has_lyrics:
                         ext = _extend(page, master["id"], clips, since2,
                                       {master["id"]}, flags=flags)
-                    except Exception as exc:  # the panel is flaky; keep what we have
-                        print(f"[warn] {slug}: extend {attempt + 1} failed: {exc}",
-                              file=sys.stderr)
-                        ext = None
-                    if not ext:
-                        if flags.get("rate_limited"):
-                            raise B.RateLimited(slug)
-                        page.screenshot(path=str(ROOT / "work" / f"extfail-{slug}.png"))
-                        break
-                    part = raw.with_name(f"{slug}-ext{attempt + 1}.m4a")
-                    _download(page, ext, part)
-                    _cover(page, ext, COVER_DIR / f"cover-{slug}.jpg")
-                    junk.append(part)
-                    pd = _seconds(part)
-                    if pd > current + 5:
-                        # A full re-render, already longer: use it whole.
-                        source, current = part, pd
                     else:
-                        # Only the appended tail came back: splice it on.
-                        merged = part.with_name(part.stem + "-merged.m4a")
-                        _join(source, part, merged)
-                        junk.append(merged)
-                        source, current = merged, _seconds(merged)
-                    master = ext
-                    extended = True
+                        ext = _chat_extend(page, master, clips, timeout, flags)
+                except Exception as exc:  # the panel is flaky; keep what we have
+                    print(f"[warn] {slug}: extend {attempt + 1} failed: {exc}",
+                          file=sys.stderr)
+                    ext = None
+                if not ext:
+                    if flags.get("rate_limited"):
+                        raise B.RateLimited(slug)
+                    page.screenshot(path=str(ROOT / "work" / f"extfail-{slug}.png"))
+                    break
+                part = raw.with_name(f"{slug}-ext{attempt + 1}.m4a")
+                _download(page, ext, part)
+                _cover(page, ext, COVER_DIR / f"cover-{slug}.jpg")
+                junk.append(part)
+                pd = _seconds(part)
+                if pd > current + 5:
+                    # A full re-render, already longer: use it whole.
+                    source, current = part, pd
+                else:
+                    # Only the appended tail came back: splice it on.
+                    merged = part.with_name(part.stem + "-merged.m4a")
+                    _join(source, part, merged)
+                    junk.append(merged)
+                    source, current = merged, _seconds(merged)
+                master = ext
+                extended = True
         finally:
             # A failed run must not leave its tab behind: a dozen orphaned tabs
             # makes the next run's CDP calls time out.

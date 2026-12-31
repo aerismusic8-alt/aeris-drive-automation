@@ -6123,6 +6123,30 @@ def test_flow_extend_kinds() -> None:
     check("extend waits for audio__render_edit", "audio__render_edit" in body)
 
 
+def test_flow_chat_take_is_extended() -> None:
+    """The extend loop must run for the chat composer too, not only the form.
+
+    Flow's 2026-12 composer is the Producer chat, whose create lands ~153 s and
+    whose single extend returns ~194 s — both under `MIN_SECONDS` (210). Gating
+    the retry loop on `has_lyrics` therefore discarded every chat take and no
+    song could be produced at all (2026-12-31, song 98: TOO_SHORT 194.3 s), which
+    dried the catalogue and turned the daily release rail red. A source check,
+    because driving the real composer needs the signed-in desktop.
+    """
+    section("Flow chat take is extended (WIRING: production stopped 2026-12-31)")
+    src = (ROOT / "scripts" / "flow_song.py").read_text()
+    before, _, after = src.partition("for attempt in range(MAX_EXTENDS):")
+    check("the extend loop exists", bool(after))
+    gate = before.rsplit("extended = False", 1)[-1]
+    check("the extend loop is not gated on the lyrics composer",
+          "if has_lyrics:" not in gate, gate.strip()[:120])
+    loop = after.split("\ndef ", 1)[0]
+    check("the chat composer gets another extend",
+          "_chat_extend(page, master" in loop)
+    check("the form composer keeps its own extend",
+          "_extend(page, master" in loop)
+
+
 def test_market_report() -> None:
     """The marketing brief must diff two readings and stay Thai.
 
@@ -14743,6 +14767,7 @@ def main() -> int:
     test_lyric_in_description()
     test_competitor_scanner_parsers()
     test_flow_extend_kinds()
+    test_flow_chat_take_is_extended()
     test_market_report()
     test_market_tracks_compilations()
     test_market_plugin_wiring()
