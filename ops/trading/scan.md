@@ -1,6 +1,6 @@
-# Growth scan — 2026-12-28
+# Growth scan — 2026-12-29
 
-Universe: 895 names (S&P 500 + S&P 400)
+Universe: 896 names (S&P 500 + S&P 400)
 
 ## A+ setups: 0
 None. Cash is a position.
@@ -12,7 +12,7 @@ None on the latest bar.
 None. Raw green dots are watch-only until the trend filter agrees.
 
 ## WaveTrend raw red dots: 2
-- CASY (Consumer Staples): px 775.77, wt1 65.2, wt2 65.35
-- APP (Communication Services): px 499.06, wt1 63.85, wt2 64.25
+- HWM (Industrials): px 248.17, wt1 60.99, wt2 61.23
+- THC (Health Care): px 308.05, wt1 60.66, wt2 61.62
 
 ## Watchlist: 0
