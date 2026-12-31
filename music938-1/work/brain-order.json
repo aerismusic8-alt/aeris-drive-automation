@@ -1,16 +1,25 @@
 {
- "wake": "2026-12-30T20:37:48+00:00",
- "gap": "rails:failed:.github/workflows/ax-bank-publish.yml",
- "status": "verified",
- "evidence": "(recorded by hand)",
+ "wake": "2026-12-31T03:18:56+00:00",
+ "gap": "rails:failed:.github/workflows/ax-music-release.yml",
+ "status": "watch",
+ "evidence": "AX Music Daily Release (Actions fallback) failed",
  "seen": 1,
- "attempts": 2,
- "acceptance": "re-run whatever produced the evidence and show the new output; a gap does not close on an opinion",
+ "attempts": 0,
+ "findings": [
+  {
+   "key": "rails:failed:.github/workflows/ax-music-release.yml",
+   "severity": 0,
+   "what": "AX Music Daily Release (Actions fallback) failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/52874784489 at 2026-12-31T00:59:09Z"
+  }
+ ],
+ "acceptance": "the finding disappears from `python3 ops/watchdog.py` on the next run — fixed at the cause, not silenced",
  "rules": [
   "free only — no paid API, no credits",
   "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
   "never ask K for a Google login; recover the session from the vault",
-  "one gap per wake; if it cannot be finished, write down why in self_dev so the next wake does not re-derive it",
-  "measure before claiming done; a gap closes on a command's output"
- ]
+  "fix the cause; never disable, rename or weaken the check that found it",
+  "one finding per wake — take the highest severity and leave the rest for the next one"
+ ],
+ "prompt_kind": "watch"
 }
