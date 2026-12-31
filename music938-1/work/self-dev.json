@@ -424,7 +424,7 @@
   },
   "red:ax-music-daily-release-actions-fallback": {
    "id": "red:ax-music-daily-release-actions-fallback",
-   "status": "cleared",
+   "status": "verified",
    "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2026-12-30T01:16:37Z)",
    "first_seen": "2026-12-17T00:10:03+00:00",
    "last_seen": "2026-12-30T17:42:00+00:00",
@@ -444,12 +444,20 @@
      "verify_tail": [
       "2026-12-27T22:56:27+00:00  green — nothing dead, nothing silent (silence read: newest publish 2026-12-27T17:43:09+00:00 via live (rss))"
      ]
+    },
+    {
+     "at": "2026-12-31T05:56:38+00:00",
+     "change": "The rail's red was production, not the planner: release.plan(ch='ch3') offered 0 because only a sung master refills it, and the sung route was dead — Flow's 2026-12 composer is the Producer chat, and the extend-until-long-enough loop was gated on the removed form composer, so every take was deleted as TOO_SHORT (song 98 returned 194.3 s vs the 210 s floor). The loop now runs for either composer (flow_song.py, pinned by test_flow_chat_take_is_extended), songs 98/99 were produced through Flow + remaster_songs (224.3 s / -13.5 LUFS, 218.9 s / -13.9 LUFS), uploaded to media-938-b and given 4K MVs, so release.plan went 0 -> 2. Then the publish was blocked by a second defect the green hid: yt_no_repeat.song_key took the text before the first '|', which after K's 2026-12-29 emotion-first MV title is the *intent*, so every hopeful song shared one key and 98 was refused as a repeat of 97. song_key now skips the intent/tagline parts read from release.py; nine no-repeat tests that were defined but never called are registered in main() (the suite has no discovery, which is why the wrong assumption shipped); and the description funnel the 2026-12-29 de-duplication left broken is repaired — the one affiliate link is above the fold again (char 291, was 702 below the lyric block), refresh_description re-adds the Page it was stripping, and the stale cta() assertions now test block(), which is where the links moved.",
+     "metric": "before=HIGH finding 'AX Music Daily Release (Actions fallback) failed' (run 52874784489); release.plan=0; song 98 refused as a repeat of 97; suite aborted at test_monetize_footer after=run 52905976382 conclusion=success (step 7 'Release the day's batch' rc 0); release.plan=2 (98,99); song_key(98)!=song_key(97) while every wrapper still collapses; 5262 passed 17 failed with 0 failures in the touched families",
+     "verify": "python3 ops/watchdog.py | grep -q green",
+     "verify_rc": 0,
+     "verify_tail": []
     }
    ],
    "cleared_at": "2026-12-29T12:38:42+00:00",
-   "verified_at": "2026-12-27T22:56:27+00:00",
-   "metric": "before=run 52128559680 exit 5 'release produced 0 uploads', day counter 1/2 after=run 52183420003 success, 1 upload, day counter 2/2",
-   "change": "Cause read from the run log, not memory: run 52128559680 planned 0 at 14:05Z because the day counter was 1/2 (song 92 shipped 08:10Z) and nothing else was rendered, so daily_release.py returned 5 — K's 2026-12-01 cadence of two new songs a day, unsatisfied by production, not a planner bug. Produced the missing supply through the free Flow route: song 93 (ยิ้มให้ตัวเองก่อน, pop) 240.9s and song 94 (ใจบอกให้ไปต่อ, alternative) 261.3s, plus song 95 (ปล่อยให้ใจได้ร้อง, rock) 210.2s for the next day; each lint-passed by ai_lyrics, provenance=flow, vocal_gate has_voice=True, remastered into the -16..-12 LUFS / <=-1.0 dBTP band and published (master+karaoke+clipmeta) to media-938. Rendered mv-93 (run 52179497144 success) and dispatched ax-music-mv for 94+95 (52183519296). Release run 52183420003 shipped it: plan 1 pending -> release 1/1 song 93 -> https://youtu.be/rA-vXBXNZXY, clip floor 16/16, daily counter 2/2.",
+   "verified_at": "2026-12-31T05:56:38+00:00",
+   "metric": "before=HIGH finding 'AX Music Daily Release (Actions fallback) failed' (run 52874784489); release.plan=0; song 98 refused as a repeat of 97; suite aborted at test_monetize_footer after=run 52905976382 conclusion=success (step 7 'Release the day's batch' rc 0); release.plan=2 (98,99); song_key(98)!=song_key(97) while every wrapper still collapses; 5262 passed 17 failed with 0 failures in the touched families",
+   "change": "The rail's red was production, not the planner: release.plan(ch='ch3') offered 0 because only a sung master refills it, and the sung route was dead — Flow's 2026-12 composer is the Producer chat, and the extend-until-long-enough loop was gated on the removed form composer, so every take was deleted as TOO_SHORT (song 98 returned 194.3 s vs the 210 s floor). The loop now runs for either composer (flow_song.py, pinned by test_flow_chat_take_is_extended), songs 98/99 were produced through Flow + remaster_songs (224.3 s / -13.5 LUFS, 218.9 s / -13.9 LUFS), uploaded to media-938-b and given 4K MVs, so release.plan went 0 -> 2. Then the publish was blocked by a second defect the green hid: yt_no_repeat.song_key took the text before the first '|', which after K's 2026-12-29 emotion-first MV title is the *intent*, so every hopeful song shared one key and 98 was refused as a repeat of 97. song_key now skips the intent/tagline parts read from release.py; nine no-repeat tests that were defined but never called are registered in main() (the suite has no discovery, which is why the wrong assumption shipped); and the description funnel the 2026-12-29 de-duplication left broken is repaired — the one affiliate link is above the fold again (char 291, was 702 below the lyric block), refresh_description re-adds the Page it was stripping, and the stale cta() assertions now test block(), which is where the links moved.",
    "reopened_at": "2026-12-29T03:43:30+00:00"
   },
   "thumb:short-song-h2-29-takorn-kong-fa-over-2mb": {
@@ -1277,6 +1285,12 @@
    "at": "2026-12-30T20:59:41+00:00",
    "metric": "before=rails:failed:.github/workflows/ax-bank-publish.yml raised by watchdog (run 51035528855 exit 1, 8 of 68 clips blocked, 'nothing publishable') after=watchdog.py --json alerts 0 (no bank rail gap); 8 consecutive scheduled runs green 2026-12-23..2026-12-30; latest run 52735965439 success with 'nothing pending: all 67 bank clips are published'; reproduction exits 0 with checks 8 fail 0",
    "change": "A bank whose only pending clips are gate-refused by ops/vocal_gate.py ('no voice measured') exited 1 every tick: 2026-12-22 run 51035528855 blocked 8 of 68 clips and the rail went red with 'nothing publishable', a condition only a re-cut can cure. bank_publish now splits the refusal with _permanently_dead(): an instrumental or synthesised bed is permanent (the file itself carries it) so a bank of only those exits 0 and names the re-cut as the cure, while a parked genre or a missing master stays temporary and still exits 1. test_a_dead_clip_does_not_pin_the_bank_rail_red pins both halves."
+  },
+  {
+   "id": "red:ax-music-daily-release-actions-fallback",
+   "at": "2026-12-31T05:56:38+00:00",
+   "metric": "before=HIGH finding 'AX Music Daily Release (Actions fallback) failed' (run 52874784489); release.plan=0; song 98 refused as a repeat of 97; suite aborted at test_monetize_footer after=run 52905976382 conclusion=success (step 7 'Release the day's batch' rc 0); release.plan=2 (98,99); song_key(98)!=song_key(97) while every wrapper still collapses; 5262 passed 17 failed with 0 failures in the touched families",
+   "change": "The rail's red was production, not the planner: release.plan(ch='ch3') offered 0 because only a sung master refills it, and the sung route was dead — Flow's 2026-12 composer is the Producer chat, and the extend-until-long-enough loop was gated on the removed form composer, so every take was deleted as TOO_SHORT (song 98 returned 194.3 s vs the 210 s floor). The loop now runs for either composer (flow_song.py, pinned by test_flow_chat_take_is_extended), songs 98/99 were produced through Flow + remaster_songs (224.3 s / -13.5 LUFS, 218.9 s / -13.9 LUFS), uploaded to media-938-b and given 4K MVs, so release.plan went 0 -> 2. Then the publish was blocked by a second defect the green hid: yt_no_repeat.song_key took the text before the first '|', which after K's 2026-12-29 emotion-first MV title is the *intent*, so every hopeful song shared one key and 98 was refused as a repeat of 97. song_key now skips the intent/tagline parts read from release.py; nine no-repeat tests that were defined but never called are registered in main() (the suite has no discovery, which is why the wrong assumption shipped); and the description funnel the 2026-12-29 de-duplication left broken is repaired — the one affiliate link is above the fold again (char 291, was 702 below the lyric block), refresh_description re-adds the Page it was stripping, and the stale cta() assertions now test block(), which is where the links moved."
   }
  ]
 }

@@ -224,11 +224,27 @@ Run the tests before every push:
 cd roblox && ../tools/luau/luau tests/run.luau
 ```
 
-The Python suite is `python3 music938-1/tests/run.py` (a few minutes, no pytest).
-It has **no test discovery**: `main()` calls every test by name, so adding or
-renaming one means editing that list too. A rename alone fails at the very end
-with `NameError: name 'test_x' is not defined` — after the whole run has looked
-green.
+`music938-1/tests/run.py` is `python3 music938-1/tests/run.py` (a few minutes, no
+pytest). It has **no test discovery**: `main()` calls every test by name, so
+adding or renaming one means editing that list too. A rename alone fails at the
+very end with `NameError: name 'test_x' is not defined` — after the whole run has
+looked green.
+
+**A test that is defined but not listed never runs, and nothing says so.** On
+2026-12-31 nine tests in the no-repeat family were in exactly that state — the
+gate's own spec had not executed since K changed the MV title shape, so
+`yt_no_repeat.song_key` kept reading the *intent* as the song name and refused
+song 98 as a repeat of song 97. Audit it with:
+
+```bash
+python3 - <<'PY'
+import re
+src = open('music938-1/tests/run.py', encoding='utf-8').read()
+defs = set(re.findall(r'^def (test_\w+)\(', src, re.M))
+called = set(re.findall(r'^\s{4}(test_\w+)\(\)', src, re.M))
+print(sorted(defs - called))
+PY
+```
 
 Publishing does not need Roblox Studio: `AX_PC_CONTROL/pc1-roblox-build.ps1` builds the
 place with Rojo and `pc1-roblox-publish.ps1` uploads it through the Open Cloud API. What
@@ -302,6 +318,15 @@ recycling one is not an option, filling the library is
 (`ops/picture_library.py fill --theme <t> --want N`). A rename defeats nothing:
 the checks read the bytes. When the mood's shelf runs dry the picker falls back
 to the other themes rather than repeating a picture.
+
+**The song a title names is not its first part.** `ops/yt_no_repeat.py` refuses an
+upload the channel already has, and it keys off the *song*. `song_title` is
+`<song> — <intent>` but `mv_title` is `<intent> | <song>` (K, 2026-12-29, emotion
+first), so reading the text before the first `|` made every song of one mood the
+same song and refused the second one. `song_key` now splits the title, drops the
+intent and tagline phrases (read from `release.TITLE_INTENT` / `TAGLINE`, never
+copied) and keys the first part left. A new title shape means checking that rule,
+and `test_two_songs_of_one_mood_are_two_songs` pins it.
 
 **2. One colour per MV.** `ops/eq_overlay.py` carries eight palettes; the rail
 assigns one per song through `work/palette-ledger.json` and walks the whole set
@@ -571,7 +596,7 @@ So the order is: `session_guard.py --check` → `session_guard.py --no-push` →
 `input[type=email]` once Google is already signed in — harmless, and it runs
 *after* the Flow revive, so a traceback there does not mean the revive failed.
 
-The Flow UI changes under us, and both changes below cost a real song:
+The Flow UI changes under us, and the three changes below each cost a real song:
 
 - **Google's consent bar blocks every click.** A fresh Chrome profile has no
   consent cookie, so `button[aria-label="Send message"]` is reported as
@@ -582,6 +607,15 @@ The Flow UI changes under us, and both changes below cost a real song:
   back to asking the Producer chat to extend, which renders the same
   `Extended <from> to <to>` take. The editor's Send is also disabled until the
   extend carries an instruction.
+- **The composer is the Producer chat, and it needs the same extend loop as the
+  form** (2026-12-31). `_wait_composer` answers `chat` on the 2026-12 redesign, so
+  the form branch — and the retry loop that was written for it — never ran. A chat
+  create lands ~153–190 s and one extend ~194 s, both under `MIN_SECONDS` (210),
+  so every take was deleted as `TOO_SHORT` and no song could be produced at all.
+  The loop is no longer gated on `has_lyrics`; the chat path asks `_chat_extend`
+  for another step. Pinned by
+  `music938-1/tests/run.py::test_flow_chat_take_is_extended`. A composer change
+  must cost a fallback, never the whole production lane.
 
 ## Clip quality — one floor, every format (K, 2026-11-17)
 

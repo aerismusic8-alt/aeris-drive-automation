@@ -182,6 +182,41 @@ def test_yt_no_repeat_reads_ledger_id_from_key() -> None:
         yt_no_repeat.LEDGER, yt_no_repeat.uploads = old_led, old_uploads
 
 
+def test_two_songs_of_one_mood_are_two_songs() -> None:
+    """K 2026-12-29 put the emotion first in an MV title: "<intent> | <song>".
+
+    `song_key` took the text before the first `|`, which is now the *intent*, so
+    every hopeful song shared one key. Song 98 was refused as a repeat of song
+    97 in release run 52905976382 ("the channel already has this — song already
+    on ch3: Gr-1lWXFjDA … แสงแรกของวัน") and a produced master was lost. The
+    intent names a mood, never a song, so it must not be the key.
+    """
+    import yt_no_repeat
+
+    intent = "เพลงให้กำลังใจ เริ่มวันใหม่"
+    a = yt_no_repeat.song_key(f"{intent} | แสงแรกของวัน")
+    b = yt_no_repeat.song_key(f"{intent} | ยังยืนได้ด้วยตัวเอง")
+    assert a and b and a != b, (a, b)
+    # the same song in either shape is one song
+    assert yt_no_repeat.song_key(f"{intent} | แสงแรกของวัน") == \
+        yt_no_repeat.song_key("แสงแรกของวัน — เพลงให้กำลังใจ เริ่มวันใหม่")
+    assert yt_no_repeat.song_key(f"{intent} | แสงแรกของวัน") == \
+        yt_no_repeat.song_key("แสงแรกของวัน")
+
+    # and the channel list must agree: a second mood-mate is not a collision
+    rows = [{"id": "v97", "title": f"{intent} | แสงแรกของวัน",
+             "published": "2026-12-30T17:37:51Z", "privacy": "public"}]
+    old_uploads = yt_no_repeat.uploads
+    try:
+        yt_no_repeat.uploads = lambda *a, **k: rows
+        check("a second song of the same mood is not a repeat",
+              yt_no_repeat.collisions("ch3", f"{intent} | ยังยืนได้ด้วยตัวเอง") == [])
+        check("the same song under the same wrapper is still refused",
+              bool(yt_no_repeat.collisions("ch3", f"{intent} | แสงแรกของวัน")))
+    finally:
+        yt_no_repeat.uploads = old_uploads
+
+
 def test_every_upload_route_checks_for_repeats() -> None:
     """The gate has to sit at the chokepoint, or a rail will bypass it."""
     src = (Path(__file__).resolve().parents[2] / "ops" / "yt_publish.py").read_text(
@@ -8149,7 +8184,12 @@ def test_monetize_footer() -> None:
     offer = monetize.commission_block()
     check("a paid commission offer is configured", bool(offer.strip()))
     check("the offer names a price", "990" in offer)
-    check("the offer gives a way to contact", "facebook.com" in offer)
+    # The offer's own copy no longer repeats the Page URL (K, 2026-12-29
+    # "ลบลิงก์ซ้ำซ้อน"): `commission_block` keeps the words and `block` carries
+    # the one link, so "a way to contact" is the pair, not the offer alone.
+    check("the offer gives a way to contact",
+          "facebook.com" in monetize.block("song") and "ทักแชทเพจ" in offer,
+          "the Page link belongs in the footer, once")
     import release as _rel
     _, song_desc, _ = _rel.describe("01-khon-di-thi-chak-pai", "song")
     _, short_desc, _ = _rel.describe("01-khon-di-thi-chak-pai", "short")
@@ -8196,17 +8236,25 @@ def test_monetize_footer() -> None:
     # literal position.
     import release
     monetize.CACHE = None
+    cfg = json.loads((ROOT / "channel" / "monetization.json").read_text(encoding="utf-8"))
+    page = cfg.get("facebook", "")
+    channel = cfg.get("youtube", "")
     cta = monetize.cta("youtube")
-    check("cta carries the youtube surface link",
-          per.get("youtube", "") and per["youtube"] in cta)
+    footer = monetize.block("song")
     check("cta asks for a follow", "กดติดตาม" in cta)
-    page = json.loads((ROOT / "channel" / "monetization.json").read_text(encoding="utf-8")).get("facebook", "")
-    channel = json.loads((ROOT / "channel" / "monetization.json").read_text(encoding="utf-8")).get("youtube", "")
-    check("cta leads with the YouTube subscribe, not the Page",
-          channel and channel in cta and (not page or cta.index(channel) < cta.index(page)),
-          "subscribe must come first")
-    check("cta keeps the Page after the subscribe",
-          page and page in cta)
+    check("cta leads with the YouTube subscribe link",
+          channel and channel in cta, "subscribe must come first")
+    # K, 2026-12-29 ("ลบลิงก์ซ้ำซ้อน"): one URL, one place. The CTA is the
+    # subscribe ask; the Page and the product link live in the footer. The old
+    # shape repeated all three in the CTA, which is what K flagged, so this
+    # asserts the split rather than the order inside one string.
+    check("cta does not repeat the footer's links",
+          (not page or page not in cta)
+          and (not per.get("youtube") or per["youtube"] not in cta),
+          "a URL twice reads as spam")
+    check("the footer carries the Page and the product link",
+          bool(page) and page in footer and per.get("youtube", "") in footer)
+    check("the footer asks for the Page follow", "กดถูกใจเพจ" in footer)
     _t, desc, _tg = release.describe("01-khon-di-thi-chak-pai", "song", "")
     check("the subscribe ask survives the description fold (within the first 200 chars)",
           channel and channel in desc and desc.index(channel) < 200,
@@ -11442,8 +11490,11 @@ def test_commission_offer_names_the_live_page() -> None:
     offer = monetize.commission_block()
     check("the offer names the current Page", NAME in offer)
     check("the offer carries no stale brand", "AERIS Music" not in offer)
+    # `commission_block` keeps the words and `block` carries the one Page link
+    # (K, 2026-12-29 "ลบลิงก์ซ้ำซ้อน"), so the profile URL is asserted where it
+    # now lives rather than on the offer text alone.
     check("the offer links a Page profile",
-          "facebook.com/profile.php?id=" in offer)
+          "facebook.com/profile.php?id=" in monetize.block("song"))
 
     cfg = (ROOT / "channel" / "monetization.json").read_text(encoding="utf-8")
     check("the config holds a placeholder, not a copied name",
@@ -14926,6 +14977,18 @@ def main() -> int:
     test_a_volume_refuses_to_repeat_the_previous_one()
     test_crosslink_appends_once_and_keeps_the_snippet()
     test_yt_audit_reads_the_features_it_can_change()
+    # The no-repeat family was defined but never called, so the gate's own
+    # tests never ran and a wrong `song_key` assumption shipped for two days.
+    # `main()` has no discovery: every name below has to be spelled out.
+    test_yt_no_repeat_sees_the_song_not_the_wrapper()
+    test_two_songs_of_one_mood_are_two_songs()
+    test_every_upload_route_checks_for_repeats()
+    test_a_duplicate_upload_is_a_skip_not_a_failure()
+    test_a_song_is_posted_once_per_surface()
+    test_a_video_is_counted_once()
+    test_an_already_live_compilation_is_recorded_not_retried()
+    test_the_album_is_normalised_before_it_is_encoded()
+    test_the_theme_pool_never_reuses_a_song()
     test_yt_no_repeat_reads_ledger_id_from_key()
     test_clip_lane_resolves_song_prefixed_master()
     test_clip_lane_counts_local_bank_clip_as_used()

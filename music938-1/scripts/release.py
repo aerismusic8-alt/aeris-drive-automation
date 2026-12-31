@@ -696,6 +696,15 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
     # The affiliate line sits near the top of the description, before YouTube's
     # "Show more" fold, so it is actually seen. See monetize.cta().
     CTA = monetize.cta("youtube")
+    # The affiliate line belongs above the fold, and only once. It used to sit
+    # in the footer, below the lyric block (char 702 of a song description), so
+    # a viewer had to press "Show more" to find it — the 2026-11-03 zero-click
+    # shape. K's 2026-12-29 "ลบลิงก์ซ้ำซ้อน" removed the duplicate from the CTA,
+    # which left the deep copy alone; this keeps the one copy high, and `block`
+    # is told not to repeat it.
+    shopee_link = monetize.link("youtube")
+    SHOPEE = (f"🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร) 👉 {shopee_link}"
+              if shopee_link and kind in ("song", "karaoke", "compilation") else "")
 
     if kind == "short":
         # The 2026-11-05 advisor panel (3/3) on the growth stall: the old
@@ -750,7 +759,8 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
             f"{tagline}\n"
             f"{mv_line}"
             f"{LABEL}\n"
-            f"{CTA}\n\n"
+            f"{CTA}\n"
+            f"{SHOPEE}\n\n"
             f"เพลงที่ {int(n)} ในชุดเพลงไทยของ ห้องเพลงของเรา — เนื้อร้องและทำนองใหม่\n\n"
             f"🎧 ฟังเพลิน ฟังได้ทุกวัน\n\n"
             f"{desc_hashtags(slug)}"
@@ -768,7 +778,7 @@ def describe(slug: str, kind: str, variant: str = "") -> tuple[str, str, list[st
             "thai music", "thai song"]
     tags += [t for t in extra_tags if t not in tags]
     # Every description carries the outbound links from channel/monetization.json.
-    desc = desc.rstrip() + "\n" + monetize.block(kind)
+    desc = desc.rstrip() + "\n" + monetize.block(kind, shopee=not SHOPEE)
     # The paid offer sits above the socials footer, on songs and compilations
     # only — a Short is too small to sell a commission in and it would push the
     # product link below the fold.

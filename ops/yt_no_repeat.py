@@ -59,20 +59,64 @@ def song_key(title: str, loose: bool = False) -> str:
     "คนดีที่จากไป (ท่อนที่ 2) #เพลงไทย #Shorts" are one song, so all three
     collapse to "คนดีที่จากไป".
 
+    A title is built from parts, and which part is the song changed on
+    2026-12-29: `song_title` is "<song> — <intent>" but `mv_title` is
+    "<intent> | <song>", emotion first (K). Taking the text before the first `|`
+    therefore read the *intent* as the song, so every song of one mood shared a
+    key and the gate refused the second one as a repeat of the first — song 98
+    against song 97 in run 52905976382, both titled
+    "เพลงให้กำลังใจ เริ่มวันใหม่ | …". A part that only names a mood is skipped;
+    the first part left is the song.
+
     `loose` also drops every parenthetical, which is what catches the disguise:
     "คนดีที่จากไป (Official MV 2026)" is the same song with a new wrapper, and
     K forbade exactly that ("สลับเพื่อหลอก ก็ไม่ควรทำ"). The loose form is only
     ever used to refuse, never to allow.
     """
-    t = title.split("💔")[0]
-    t = t.split("|")[0]
-    t = re.split(r"\s[—–]\s", t)[0]   # "ยืนหยัดไม่ยอม — เพลงปลุกใจ" is one song
+    parts = [_part(p, loose) for p in re.split(r"[|💔]|\s[—–]\s", title)]
+    parts = [p for p in parts if p]
+    if not parts:
+        return ""
+    generic = _generic_parts()
+    for p in parts:
+        if p not in generic:
+            return p
+    return parts[0]
+
+
+def _part(text: str, loose: bool = False) -> str:
+    """One title part, normalised the way `song_key` compares them."""
     if loose:
-        t = re.sub(r"[\(\[].*?[\)\]]", " ", t)
-    t = NOISE.sub(" ", t)
-    t = t.replace("💔", " ")
-    t = re.sub(r"[^\wก-๙]+", " ", t)
-    return " ".join(t.lower().split())
+        text = re.sub(r"[\(\[].*?[\)\]]", " ", text)
+    text = NOISE.sub(" ", text)
+    text = text.replace("💔", " ")
+    text = re.sub(r"[^\wก-๙]+", " ", text)
+    return " ".join(text.lower().split())
+
+
+_GENERIC: set[str] | None = None
+
+
+def _generic_parts() -> set[str]:
+    """The search-intent and tagline phrases `release.py` glues onto a title.
+
+    Read from `release` rather than copied, so a new mood cannot drift out of
+    agreement with the gate. An unreadable vocabulary leaves the set empty,
+    which is the previous behaviour — the gate stays fail-closed, never crashes.
+    """
+    global _GENERIC
+    if _GENERIC is None:
+        phrases: set[str] = set()
+        try:
+            sys.path.insert(0, str(ROOT / "music938-1" / "scripts"))
+            import release  # noqa: PLC0415
+
+            phrases.update(release.TITLE_INTENT.values())
+            phrases.update(release.TAGLINE.values())
+        except Exception:  # noqa: BLE001 — a missing vocabulary is not a crash
+            pass
+        _GENERIC = {p for p in (_part(x) for x in phrases) if p}
+    return _GENERIC
 
 
 def sha256(path: str | Path) -> str:

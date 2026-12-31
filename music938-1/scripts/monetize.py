@@ -158,6 +158,14 @@ def refresh_description(desc: str, surface: str = "youtube",
     if sub_line and sub_line not in desc:
         desc = _OLD_PAGE_CTA.sub("", desc)
     desc = re.sub(r"\n{3,}", "\n\n", desc)
+    # The stripped Page-first block was the only place an old description
+    # linked the Page, and the new CTA is the subscribe ask alone. Refreshing
+    # the 20 live videos would then quietly drop the surface the commission
+    # offer lives on: K's 2026-12-29 de-duplication kept one copy, it did not
+    # delete the link. Re-add it once, after the subscribe ask.
+    page = (config().get("facebook") or "").strip()
+    if page and page not in desc:
+        desc = desc.rstrip() + f"\n\n\U0001F44D กดติดตามเพจ Facebook \U0001F449 {page}"
     if with_offer:
         offer = commission_block().strip()
         if offer and offer.splitlines()[0] not in desc:
@@ -206,19 +214,23 @@ def commission_block() -> str:
     return "\n\n" + text.replace("{brand}", NAME)
 
 
-def block(kind: str = "song") -> str:
+def block(kind: str = "song", shopee: bool = True) -> str:
     """The monetization footer appended to a video description.
 
-    `kind` lets a Short keep a tighter footer than a full song.
+    `kind` lets a Short keep a tighter footer than a full song. `shopee=False`
+    is for a caller that already put the one affiliate link above the fold —
+    `release.describe` does, because a copy below the lyric block is past
+    YouTube's "Show more" and earns nothing (2026-11-03), and two copies of one
+    URL is what K flagged on 2026-12-29.
     """
     c = config()
     lines: list[str] = []
 
-    shopee = link("youtube")
-    if shopee:
+    shopee_link = link("youtube") if shopee else ""
+    if shopee_link:
         lines.append("")
         lines.append("🛒 สนับสนุนช่องผ่าน Shopee (ลิงก์พันธมิตร):")
-        lines.append(shopee)
+        lines.append(shopee_link)
 
     # Facebook is left out of this line: the "กดถูกใจเพจ" CTA below carries the
     # same URL, and a description with one URL twice is what K flagged.
