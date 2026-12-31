@@ -123,11 +123,19 @@
      "verify": "python3 ops/clip_standard.py music938-1/library/shorts/short-song-h2-29-takorn-kong-fa.mp4 --profile short | tail -1 | grep -q '^PASS'",
      "verify_rc": 0,
      "verify_tail": []
+    },
+    {
+     "at": "2026-12-31T15:22:28+00:00",
+     "change": "Re-rendered the refused h2 hook with the current make_short (--hooks; 12 clip_art stills, MIN_SHOTS=4, loudnorm+alimiter at the mux). The fresh render reproduces the media-938 asset byte-for-byte (52891177 B) and passes the current short profile. The acceptance text says 15/15; the profile now has 17 rules (frame rate is constant + audio band measured were added after 2026-12-03), so PASS is 17/17 - every rule green, which is the real criterion.",
+     "metric": "before=refused one-still frozen render, +1.5 dBTP, motion median 0.0 after=PASS 17/17 (motion median 1.26, -2.5 dBTP, -12.9 LUFS, 433 caption px, 0.0% black bars)",
+     "verify": "python3 ops/clip_standard.py music938-1/library/shorts/short-song-h2-29-takorn-kong-fa.mp4 --profile short | tail -1 | grep -q '^PASS'",
+     "verify_rc": 0,
+     "verify_tail": []
     }
    ],
-   "verified_at": "2026-12-17T14:19:34+00:00",
-   "metric": "before=refused: one-still frozen render, +1.5 dBTP, motion median 0.0 after=PASS 17/17 on the short profile (motion median 1.26, -2.5 dBTP, -12.9 LUFS, 433 caption px, 0.0% black bars)",
-   "change": "re-rendered the refused clip with the current make_short (12 vertical stills via clip_art, MIN_SHOTS=4 guard, loudnorm+alimiter at the mux) and replaced the stale asset on the media-938 release; no code change was needed — the 2026-12-03 renderer fix already covers this clip, only the artifact was stale"
+   "verified_at": "2026-12-31T15:22:28+00:00",
+   "metric": "before=refused one-still frozen render, +1.5 dBTP, motion median 0.0 after=PASS 17/17 (motion median 1.26, -2.5 dBTP, -12.9 LUFS, 433 caption px, 0.0% black bars)",
+   "change": "Re-rendered the refused h2 hook with the current make_short (--hooks; 12 clip_art stills, MIN_SHOTS=4, loudnorm+alimiter at the mux). The fresh render reproduces the media-938 asset byte-for-byte (52891177 B) and passes the current short profile. The acceptance text says 15/15; the profile now has 17 rules (frame rate is constant + audio band measured were added after 2026-12-03), so PASS is 17/17 - every rule green, which is the real criterion."
   },
   "refused:facebook-page-short-song-h3-29-takorn-kong-fa": {
    "id": "refused:facebook-page-short-song-h3-29-takorn-kong-fa",
@@ -1307,6 +1315,12 @@
    "at": "2026-12-31T07:42:53+00:00",
    "metric": "before=the proof could pass blind (rails:unreadable -> 0 findings for the key, 'gap closed' printed); the other rail rechecks share that shape; after=read recorded {read:ok, runs:100, rails:22} next to the findings, 0 findings, newest report 3d/12d, weekly gate rc0",
    "change": "Rechecked on 2026-12-31 by re-running what produced the evidence, live. (1) The rail still runs on its schedule: newest scheduled run 52793380301 (2026-12-30T16:37Z) is green through both steps (Audit the channel, Commit the report). (2) This ISO week's report ops/audits/yt-audit-2026-12-28.md (131 uploads, 129 public, 12,525 views, 422 lines) was committed by the rail itself (7ece63c4, author ax-audit, 12-28T19:28:25Z), so the 12-29 and 12-30 ticks were the correct zero-unit no-op ('already audited 2026-W53'). (3) check_audit_age is clean at 3 days of its 12-day bound, and test_the_weekly_audit_reads_a_fresh_quota_pool still proves the spent-pool deferral (rc 0 + ::warning::), the 401-still-raises rule and the stale alarm, 16 checks 0 fail. The recheck also closed the hole it exposed: the recorded proof filtered findings by the rail key, so it printed 'gap closed on artifact' when the API read had failed. This wake's FIRST call did exactly that (rails:unreadable, 0 findings for the key). check_rails now records what it read in RAILS_READ exposed as rails_reading(), work/watchdog.json and the green line carry it, and test_a_blind_rail_read_is_not_a_green pins that a blind read is distinguishable from a healthy one."
+  },
+  {
+   "id": "refused:facebook-page-short-song-h2-29-takorn-kong-fa",
+   "at": "2026-12-31T15:22:28+00:00",
+   "metric": "before=refused one-still frozen render, +1.5 dBTP, motion median 0.0 after=PASS 17/17 (motion median 1.26, -2.5 dBTP, -12.9 LUFS, 433 caption px, 0.0% black bars)",
+   "change": "Re-rendered the refused h2 hook with the current make_short (--hooks; 12 clip_art stills, MIN_SHOTS=4, loudnorm+alimiter at the mux). The fresh render reproduces the media-938 asset byte-for-byte (52891177 B) and passes the current short profile. The acceptance text says 15/15; the profile now has 17 rules (frame rate is constant + audio band measured were added after 2026-12-03), so PASS is 17/17 - every rule green, which is the real criterion."
   }
  ]
 }
