@@ -1,18 +1,11 @@
 {
- "at": "2026-12-31T19:21:01+00:00",
- "findings": [
-  {
-   "key": "rails:failed:.github/workflows/ax-music-compilation.yml",
-   "severity": 0,
-   "what": "AX Music Compilation Release failed",
-   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/53011251217 at 2026-12-31T17:50:36Z"
-  }
- ],
- "green": false,
+ "at": "2026-12-31T20:43:52+00:00",
+ "findings": [],
+ "green": true,
  "silence": {
-  "newest": "2026-12-31T16:22:21+00:00",
+  "newest": "2026-12-31T20:38:06+00:00",
   "source": "live (rss)",
-  "age_hours": 3.0
+  "age_hours": 0.1
  },
  "rails": {
   "read": "ok",
