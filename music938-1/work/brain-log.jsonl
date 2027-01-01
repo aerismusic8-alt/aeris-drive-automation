@@ -401,3 +401,5 @@
 {"at": "2027-01-01T15:41:16+00:00", "event": "ordered", "gap": "silence:no-publish"}
 {"at": "2027-01-01T15:41:55+00:00", "event": "started", "gap": "silence:no-publish", "start_task": "c390a3752b034b888f2d1da540f35d04", "conversation": "0f51ec55fc844778a2a5bc89c8642e6b"}
 {"at": "2027-01-01T15:45:31+00:00", "event": "idle", "gap": ""}
+{"at": "2027-01-01T21:13:27+00:00", "event": "idle", "gap": ""}
+{"at": "2027-01-01T21:13:27+00:00", "event": "idle", "gap": ""}
