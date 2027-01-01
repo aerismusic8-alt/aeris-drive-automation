@@ -1,16 +1,6 @@
 {
- "wake": "2026-12-31T20:50:14+00:00",
- "gap": "refused:facebook-page-short-song-h3-29-takorn-kong-fa",
- "status": "verified",
- "evidence": "facebook-page:short-song-h3-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
- "seen": 6,
- "attempts": 2,
- "acceptance": "render the refused clip again with the current code and run `python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
- "rules": [
-  "free only — no paid API, no credits",
-  "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
-  "never ask K for a Google login; recover the session from the vault",
-  "one gap per wake; if it cannot be finished, write down why in self_dev so the next wake does not re-derive it",
-  "measure before claiming done; a gap closes on a command's output"
- ]
+ "wake": "2027-01-01T00:06:52+00:00",
+ "gap": "",
+ "status": "idle",
+ "evidence": "no open or verified gap was due for a wake"
 }

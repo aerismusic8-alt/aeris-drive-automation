@@ -65,8 +65,17 @@ RECHECK_DAYS = 14.0
 ACCEPTANCE = {
     "board:": "re-run the board command that produced the evidence line and show "
               "the count changed, or say plainly that it cannot change and why",
-    "refused:": "render the refused clip again with the current code and run "
-                "`python3 ops/clip_standard.py <file>`; it must print PASS 15/15",
+    # A refusal is cured by a *passing artifact*, not by a render. The clip in
+    # the store may already be the re-render that fixed it (2027-01-01:
+    # short-song-h3-29-takorn-kong-fa measured PASS 16/16 straight from
+    # media-938), and re-rendering it costs a content slot for no new evidence.
+    # The rule count is not named on purpose: it moves when a profile gains a
+    # check, and a criterion that says "must print PASS 15/15" then never passes.
+    "refused:": "measure before you render — a clip already in the media store is "
+                "evidence: `pull_media.fetch('<name>.mp4')`, then "
+                "`python3 ops/clip_standard.py <file>`; when every rule passes the "
+                "recheck is done. Render again only if the store's copy is the one "
+                "the gate refused; then the gate must print PASS on every rule",
     "cron-never:": "trigger the workflow once by hand and show the run URL, then "
                    "check the schedule block is on the default branch",
     "never-ran:": "run the rail once and paste the command, the exit code and the "
@@ -207,7 +216,7 @@ closes a gap on a guess.
 """
 
 
-def write_order(order: dict) -> None:
+def write_order(order: dict, event: str = "ordered") -> None:
     try:
         alert = json.loads(ORDER.read_text()).get("auth_alert")
     except BaseException:
@@ -217,8 +226,21 @@ def write_order(order: dict) -> None:
     ORDER.write_text(json.dumps(order, ensure_ascii=False, indent=1) + "\n")
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"at": order["wake"], "event": "ordered",
+        fh.write(json.dumps({"at": order["wake"], "event": event,
                              "gap": order["gap"]}, ensure_ascii=False) + "\n")
+
+
+def write_idle() -> None:
+    """Record a wake that found nothing, in the order file as well as the log.
+
+    `brain-order.json` is the artifact a cold session reads first, so leaving the
+    previous gap in it hands the next reader work the ledger no longer ranks: on
+    2027-01-01 it still named `refused:facebook-page-short-song-h3-29-takorn-
+    kong-fa` after that gap had been cleared by measurement.
+    """
+    write_order({"wake": now(), "gap": "", "status": "idle",
+                 "evidence": "no open or verified gap was due for a wake"},
+                event="idle")
 
 
 def _escalate_auth(detail: str) -> None:
@@ -600,12 +622,10 @@ def main() -> int:
         picks = candidates(doc)
         if not picks:
             print("no open or verified gaps — the brain has nothing to do")
-            # Record the decision, or "the brain ran and found nothing" is
-            # indistinguishable from "the brain never ran" in the log.
-            LOG.parent.mkdir(parents=True, exist_ok=True)
-            with LOG.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps({"at": now(), "event": "idle",
-                                     "gap": ""}, ensure_ascii=False) + "\n")
+            # Record the decision in both artifacts, or "the brain ran and found
+            # nothing" is indistinguishable from "the brain never ran" and the
+            # order file keeps naming a gap the ledger no longer ranks.
+            write_idle()
             return 0
         gap = picks[0]
 

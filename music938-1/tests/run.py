@@ -8861,6 +8861,69 @@ def test_a_dry_catalogue_wake_names_the_cure() -> None:
     check("it names publishing it", "publish_media.py --only covers" in text)
 
 
+def test_refused_acceptance_measures_before_it_renders() -> None:
+    """A refused clip is cured by a passing artifact, and the store may hold it.
+
+    2027-01-01: `refused:facebook-page-short-song-h3-29-takorn-kong-fa` was
+    re-ordered as a due recheck. The refusal was a one-still frozen render fixed
+    on 2026-12-17, and the re-render on `media-938` measured **PASS 16/16** with
+    no render at all. The old acceptance told every wake to "render the refused
+    clip again ... PASS 15/15" — an expensive step that would have produced the
+    same file, and a rule count the gate had already outgrown (16 rules), so the
+    criterion could never be met as written. Both are pinned here.
+    """
+    section("brain: a refused clip is rechecked by measuring it")
+    import brain  # noqa: PLC0415
+
+    text = brain.acceptance_for("refused:facebook-page-short-song-h3-29-takorn-kong-fa")
+    check("the refused gap has its own acceptance",
+          text != brain.acceptance_for("some-other-gap"), text[:60])
+    check("it measures with the floor", "ops/clip_standard.py" in text)
+    check("it names fetching the stored clip", "pull_media.fetch" in text)
+    check("it says to measure before rendering", "measure before you render" in text)
+    check("it does not pin a rule count that can go stale", "15/15" not in text)
+    check("it still requires a pass on every rule", "PASS on every rule" in text)
+
+
+def test_an_idle_brain_leaves_no_stale_order() -> None:
+    """A wake that finds nothing must not leave the old gap in the order file.
+
+    `music938-1/work/brain-order.json` is the artifact a cold session reads
+    first. On 2027-01-01 the ledger was idle after a gap had been cleared by
+    measurement, yet the order file still named that gap — so the next reader
+    would have worked a gap the ledger no longer ranks. `write_idle()` writes
+    both artifacts, keeps the auth-alert marker, and logs `idle`, not `ordered`.
+    """
+    section("brain: an idle wake clears the order it was handed")
+    import tempfile  # noqa: PLC0415
+    import brain  # noqa: PLC0415
+
+    real_o, real_l = brain.ORDER, brain.LOG
+    tmp = Path(tempfile.mkdtemp())
+    brain.ORDER, brain.LOG = tmp / "brain-order.json", tmp / "brain-log.jsonl"
+    try:
+        brain.ORDER.write_text(json.dumps({
+            "wake": "2027-01-01T00:03:22+00:00",
+            "gap": "refused:facebook-page-short-song-h3-29-takorn-kong-fa",
+            "status": "verified", "auth_alert": {"number": 80}}), encoding="utf-8")
+        brain.write_idle()
+        order = json.loads(brain.ORDER.read_text(encoding="utf-8"))
+        check("the idle order names no gap", order["gap"] == "", repr(order["gap"]))
+        check("its status says idle", order.get("status") == "idle")
+        check("it keeps the auth-alert marker",
+              (order.get("auth_alert") or {}).get("number") == 80)
+        lines = [json.loads(x) for x in
+                 brain.LOG.read_text(encoding="utf-8").splitlines() if x.strip()]
+        check("the log records an idle event, not an order",
+              lines and lines[-1]["event"] == "idle", str(lines[-1:]))
+    finally:
+        brain.ORDER, brain.LOG = real_o, real_l
+
+    src = (ROOT.parent / "ops" / "brain.py").read_text()
+    check("the idle path writes the order file too",
+          "write_idle()\n            return 0" in src)
+
+
 def test_fb_relogin() -> None:
     """A dead Facebook browser session must be revivable in one command.
 
@@ -15020,6 +15083,8 @@ def main() -> int:
     test_self_dev_status_survives_a_gap_with_no_id()
     test_brain_clears_a_stale_auth_alert()
     test_a_dry_catalogue_wake_names_the_cure()
+    test_refused_acceptance_measures_before_it_renders()
+    test_an_idle_brain_leaves_no_stale_order()
     test_fb_relogin()
     test_session_guard()
     test_api_only_surface_is_never_browser_driven()

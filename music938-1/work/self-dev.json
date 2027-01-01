@@ -139,8 +139,8 @@
   },
   "refused:facebook-page-short-song-h3-29-takorn-kong-fa": {
    "id": "refused:facebook-page-short-song-h3-29-takorn-kong-fa",
-   "status": "verified",
-   "evidence": "facebook-page:short-song-h3-29-takorn-kong-fa: clip below the standard: loudness normalised; no clipping; picture is not frozen",
+   "status": "cleared",
+   "evidence": "measured the artifact that was refused: the 2026-12-17 re-render on media-938 (short-song-h3-29-takorn-kong-fa.mp4, 38,973,429 B, uploaded 2026-12-17T14:17Z) passes the current floor: PASS 16/16, -14.2 LUFS, -2.5 dBTP, motion median 1.6, black band 0.0%, 1080x1920/30. The refusal was a one-still frozen render; that renderer no longer exists (MIN_SHOTS>=4). Nothing left to fix — the item stays in the crosspost queue as an ordinary pending post.",
    "first_seen": "2026-12-03T04:19:03+00:00",
    "last_seen": "2026-12-03T04:22:51+00:00",
    "seen": 6,
@@ -163,11 +163,22 @@
      "verify_tail": [
       "PASS — 16/16 rules"
      ]
+    },
+    {
+     "at": "2027-01-01T00:05:08+00:00",
+     "change": "recheck only, no render: pulled the refused clip from media-938 and measured it with the current gate",
+     "metric": "before=refused (frozen 1-still, +1.5 dBTP) after=PASS 16/16 (-14.2 LUFS, -2.5 dBTP, motion median 1.6)",
+     "verify": "python3 ops/clip_standard.py music938-1/library/shorts/short-song-h3-29-takorn-kong-fa.mp4",
+     "verify_rc": 0,
+     "verify_tail": [
+      "PASS — 16/16 rules"
+     ]
     }
    ],
    "verified_at": "2026-12-17T19:03:48+00:00",
    "metric": "before=frozen 1-still render, +1.5 dBTP, picture below floor after=PASS 16/16 (-14.2 LUFS, -2.5 dBTP, motion median 1.6, 12 stills)",
-   "change": "re-rendered short-song-h3-29-takorn-kong-fa with current make_short: 12 procedural clip_art stills (MIN_SHOTS>=4 guard), loudnorm -14/TP-2 + limiter, air shelf — the one-still frozen render that failed is no longer produced"
+   "change": "re-rendered short-song-h3-29-takorn-kong-fa with current make_short: 12 procedural clip_art stills (MIN_SHOTS>=4 guard), loudnorm -14/TP-2 + limiter, air shelf — the one-still frozen render that failed is no longer produced",
+   "cleared_at": "2027-01-01T00:05:08+00:00"
   },
   "refused:tiktok-short-song-h2-01-khon-di-thi-chak-pai": {
    "id": "refused:tiktok-short-song-h2-01-khon-di-thi-chak-pai",
@@ -1351,6 +1362,12 @@
    "at": "2026-12-31T19:38:22+00:00",
    "metric": "before=1 (rail red: ffmpeg could not open cover-86) after=0 (album renders from a 2-song --only list with cover-86 removed and clip_standard PASS 14/14; 14 covers restored through the chain)",
    "change": "The album render held cover-<first song>.jpg under all ten tracks; songs 86-99 reached media-938-b as masters via 'publish_media --only songs' with no covers, so ffmpeg got a path that did not exist. Published the 14 regenerated covers (covers.write_cover, each thumb_standard 12/12) to media-938-b; compile_album.cover_for() now falls through the album's songs and draws the deterministic poster on a total miss; publish_media --only songs now carries the songs' own covers."
+  },
+  {
+   "id": "refused:facebook-page-short-song-h3-29-takorn-kong-fa",
+   "at": "2027-01-01T00:05:08+00:00",
+   "metric": "before=refused clip, 0 evidence of a passing artifact after=PASS 16/16 measured on the released file",
+   "change": "recheck: the re-rendered clip passes the current clip floor; gap was already cured on 2026-12-17 and only the recheck was outstanding"
   }
  ]
 }
