@@ -516,6 +516,26 @@ def _seconds(path: Path) -> float:
         capture_output=True, text=True, check=True).stdout.strip())
 
 
+SEAM_CROSSFADE = 0.25
+SEAM_SILENCE_DB = -45
+
+
+def _seam_filter(seconds: float = SEAM_CROSSFADE) -> str:
+    """Trim each part's own silence at the join, then crossfade the two.
+
+    A base take ends with its own fade to near-silence, so a plain `concat`
+    puts a hole in the middle of the song instead of continuing it: song 100
+    measured 2.06 s below -40 dB at 137.6 s of 280.5 s (2027-01-01), which is
+    audible on the channel and inside every MV rendered from the master.
+    """
+    return (
+        f"[0:a]areverse,silenceremove=start_periods=1:start_silence=0.05:"
+        f"start_threshold={SEAM_SILENCE_DB}dB,areverse[h];"
+        f"[1:a]silenceremove=start_periods=1:start_silence=0.05:"
+        f"start_threshold={SEAM_SILENCE_DB}dB[t];"
+        f"[h][t]acrossfade=d={seconds}:c1=tri:c2=tri[out]")
+
+
 def _join(head: Path, tail: Path, dest: Path):
     """Append the extended segment to the base take.
 
@@ -525,7 +545,7 @@ def _join(head: Path, tail: Path, dest: Path):
     """
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-i", str(head), "-i", str(tail),
-         "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1[out]",
+         "-filter_complex", _seam_filter(),
          "-map", "[out]", "-c:a", "aac", "-b:a", "192k", str(dest)],
         check=True,
     )

@@ -167,6 +167,19 @@ def wanted(only: set[str] | None = None) -> list[Path]:
     return files
 
 
+def plan_upload(existing: tuple[int, int, int] | None, size: int) -> str:
+    """What to do with a file whose name may already be on the release chain.
+
+    `existing` is (asset id, size, release id). The skip must be keyed on the
+    **bytes**, not on the name: keying it on the name made the delete-and-replace
+    path unreachable, so a corrected master uploaded nothing and a fresh pod kept
+    the old one (measured 2027-01-01 on song 100).
+    """
+    if existing and existing[1] == size:
+        return "skip"
+    return "replace" if existing else "new"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--release", default="media-938")
@@ -192,14 +205,13 @@ def main() -> int:
     have = existing_assets(rid, tok)
     print(f"release {args.release} id={rid}, {len(have)} assets already there")
 
-    # name -> asset id, so a re-render can replace the asset in place. GitHub
-    # answers 422 `already_exists` on a second upload of the same name, so the
-    # old asset has to be deleted first or the fix never reaches a fresh pod.
-    # The whole chain, not just the target release: a name that already lives in
-    # `media-938` must be skipped, not copied into the spill (57 posters were
-    # duplicated on 2026-12-29 before this check). The id is kept so a re-render
-    # replaces the asset where it actually is.
-    ids: dict[str, int] = {}
+    # name -> (asset id, size, release id), so a corrected file can replace the
+    # asset in place. GitHub answers 422 `already_exists` on a second upload of
+    # the same name, so the old asset has to be deleted first or the fix never
+    # reaches a fresh pod. The whole chain, not just the target release: a name
+    # that already lives in `media-938` must be replaced there, not copied into
+    # the spill (57 posters were duplicated on 2026-12-29 before this check).
+    where: dict[str, tuple[int, int, int]] = {}
     for tag in media_store.discover([r["tag_name"] for r in
                                      (api(f"/repos/{REPO}/releases?per_page=100", tok)[1] or [])]):
         st, rel = api(f"/repos/{REPO}/releases/tags/{tag}", tok)
@@ -211,7 +223,7 @@ def main() -> int:
             if st != 200 or not assets:
                 break
             for a in assets:
-                ids.setdefault(a["name"], a["id"])
+                where.setdefault(a["name"], (a["id"], a["size"], rel["id"]))
             if len(assets) < 100:
                 break
             page += 1
@@ -219,16 +231,20 @@ def main() -> int:
     up = skip = 0
     for f in files:
         size = f.stat().st_size
-        if have.get(f.name) == size or f.name in ids:
+        old = where.get(f.name)
+        action = plan_upload(old, size)
+        if action == "skip":
             skip += 1
             continue
-        if f.name in ids:
-            st, _ = api(f"/repos/{REPO}/releases/assets/{ids[f.name]}", tok, "DELETE")
+        target = rid
+        if action == "replace":
+            st, _ = api(f"/repos/{REPO}/releases/assets/{old[0]}", tok, "DELETE")
             if st not in (204, 200):
                 print(f"  cannot drop old {f.name}: {st}", file=sys.stderr)
                 continue
+            target = old[2]
         st, res = api(
-            f"https://uploads.github.com/repos/{REPO}/releases/{rid}/assets?name={f.name}",
+            f"https://uploads.github.com/repos/{REPO}/releases/{target}/assets?name={f.name}",
             tok, "POST", raw=f.read_bytes(), ctype="application/octet-stream")
         if st in (200, 201):
             up += 1

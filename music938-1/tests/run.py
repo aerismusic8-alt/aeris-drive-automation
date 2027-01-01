@@ -6278,6 +6278,93 @@ def test_flow_chat_take_is_extended() -> None:
           "_extend(page, master" in loop)
 
 
+def test_flow_extend_seam_is_continuous() -> None:
+    """A spliced extend must not leave a hole in the middle of the song.
+
+    Flow's base take ends with its own fade to near-silence and the extend's
+    tail begins at full level, so a plain `concat` drops the song to -40 dB for
+    the length of that fade and then restarts it. Song 100 measured **2.06 s of
+    near-silence at 137.6 s of 280.5 s** (2027-01-01) — inside the master the
+    MV render and the daily release both carry. Measured on real audio, because
+    the ffmpeg filter is the fix.
+    """
+    section("Flow extend seam is continuous (WIRING: hole measured 2027-01-01)")
+    import shutil
+    import tempfile
+    import flow_song
+    import clip_standard as cs
+
+    src = (ROOT / "scripts" / "flow_song.py").read_text()
+    join = src.split("def _join(", 1)[-1].split("\ndef ", 1)[0]
+    check("the join is not a plain concat", "concat=n=2" not in join)
+    check("the join trims the seam and crossfades",
+          "silenceremove" in flow_song._seam_filter()
+          and "acrossfade" in flow_song._seam_filter())
+
+    work = Path(tempfile.mkdtemp(prefix="seam-"))
+    head, tail, dest = work / "head.m4a", work / "tail.m4a", work / "joined.m4a"
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        check("ffmpeg available to measure the seam", False)
+        return
+    # The shape the composer returns: a tone that ends in a quiet plateau, then
+    # the extend's tail starting at full level. The plateau is what `concat`
+    # leaves in the middle of the song (the real take measured -42 dB for 2.06 s).
+    subprocess.run([ff, "-y", "-v", "error", "-f", "lavfi", "-i",
+                    "sine=frequency=440:duration=3",
+                    "-af", "afade=out:st=1.2:d=0.3,"
+                           "volume=enable='between(t,1.5,3)':volume=0",
+                    "-c:a", "aac", str(head)], check=True)
+    subprocess.run([ff, "-y", "-v", "error", "-f", "lavfi", "-i",
+                    "sine=frequency=660:duration=2", "-c:a", "aac", str(tail)],
+                   check=True)
+    plain = work / "plain-concat.m4a"
+    subprocess.run([ff, "-y", "-v", "error", "-i", str(head), "-i", str(tail),
+                    "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1[out]",
+                    "-map", "[out]", "-c:a", "aac", str(plain)], check=True)
+    check("a plain concat leaves the hole the test is about",
+          cs.silence_max(str(plain)) >= 1.0,
+          f"longest silence {cs.silence_max(str(plain)):.2f}s")
+
+    flow_song._join(head, tail, dest)
+
+    dur = float(subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "csv=p=0", str(dest)], capture_output=True, text=True).stdout)
+    hole = cs.silence_max(str(dest))
+    check("no hole at the seam", hole < 0.5, f"longest silence {hole:.2f}s")
+    # 1.5 s of tone survives the trim, then the 2 s tail, minus the 0.25 s
+    # crossfade overlap. Both parts must still be present.
+    check("both parts are in the joined take", abs(dur - 3.25) < 0.35,
+          f"joined {dur:.2f}s of 3.25s expected")
+    shutil.rmtree(work, ignore_errors=True)
+
+
+def test_a_corrected_master_replaces_the_release_asset() -> None:
+    """A re-rendered file must replace the asset, not be skipped by its name.
+
+    `publish_media` skipped any name already on the chain, which made its own
+    delete-then-upload branch unreachable: the repaired song 100 master
+    uploaded nothing and a fresh pod kept the holed bytes (measured
+    2027-01-01, `uploaded 0, skipped 4 already present`).
+    """
+    section("a corrected master replaces the release asset (2027-01-01)")
+    import publish_media
+
+    check("identical bytes are skipped",
+          publish_media.plan_upload((11, 500, 7), 500) == "skip")
+    check("a changed file replaces the asset it is named after",
+          publish_media.plan_upload((11, 500, 7), 512) == "replace")
+    check("a new name is a plain upload",
+          publish_media.plan_upload(None, 500) == "new")
+
+    body = (ROOT / "scripts" / "publish_media.py").read_text().split(
+        "def main(", 1)[-1]
+    check("the upload loop asks plan_upload", "plan_upload(old, size)" in body)
+    check("a replacement uploads to the release that holds the asset",
+          "target = old[2]" in body)
+
+
 def test_market_report() -> None:
     """The marketing brief must diff two readings and stay Thai.
 
@@ -15040,6 +15127,8 @@ def main() -> int:
     test_competitor_scanner_parsers()
     test_flow_extend_kinds()
     test_flow_chat_take_is_extended()
+    test_flow_extend_seam_is_continuous()
+    test_a_corrected_master_replaces_the_release_asset()
     test_market_report()
     test_market_tracks_compilations()
     test_market_plugin_wiring()
