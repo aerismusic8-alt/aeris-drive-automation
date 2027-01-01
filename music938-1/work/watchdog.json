@@ -1,11 +1,11 @@
 {
- "at": "2027-01-01T03:47:09+00:00",
+ "at": "2027-01-01T04:08:47+00:00",
  "findings": [],
  "green": true,
  "silence": {
-  "newest": "2026-12-31T23:59:59+00:00",
+  "newest": "2027-01-01T03:01:22+00:00",
   "source": "live (page)",
-  "age_hours": 3.8
+  "age_hours": 1.1
  },
  "rails": {
   "read": "ok",
