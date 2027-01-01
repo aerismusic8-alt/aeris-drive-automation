@@ -230,6 +230,24 @@ lever the competitor scan measured (actives ship 3.89/week; ours was 1.01).
 Ordered. Update it each session; it is the answer to "what next". Scope is the
 four jobs above — nothing else appears here.
 
+**⏰ TIME-BOXED 2027-01-04 — AiPASS 3.0 API Key (Developer Route). K lifted the
+Google HALT for this on 2027-01-01.** Registration opens 4 Jan 2570 (2027-01-04);
+50,000 slots; free 3 months, 70M tokens/week, DeepSeek Flash + NVIDIA Nemotron.
+The claim = be signed in + complete a course tagged **"Developer Route"** on the
+AiPASS LMS + accept the key at `aipass.go.th/api-key`. On/after 07:00 BKK 4 Jan:
+
+```bash
+pip install -q playwright && sudo apt-get install -y xvfb   # chromium already present
+OPENHANDS_API_KEY=… python3 ops/aipass_claim.py --apply --revive --json
+```
+
+`aipass_claim.py` self-logs-in (headful Xvfb + vaulted Google password + the
+`farmmer.938@gmail.com` SSO), detects the real claim control (not the login link),
+and clicks it; if the Developer Route course gates the key, finish it first in the
+LMS. Session was live and vault-saved on 2027-01-01 (commits `7aa3050`, `3b61c0d`).
+Keep the session warm until then: `login_vault.py restore` on a fresh pod.
+
+
 **State 2026-12-28 04:35Z (measured, not remembered).** Publish hold lifted;
 compass 77/77; catalogue 77 masters (64 on-direction, 17 off-direction that must
 never publish). The planner returns 6 items for ch3 (short 90, songs 94/95/88/89),
