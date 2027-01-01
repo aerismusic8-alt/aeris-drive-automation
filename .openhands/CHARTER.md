@@ -250,6 +250,14 @@ If `/api-key` still reads `NOT_OPEN`, poll every ~20 min through the Thai mornin
 (the opening time is unknown — likely 09:00 BKK) until the control appears, then
 claim; do not stop at the first `NOT_OPEN`.
 
+**The moment the key is shown (K, 2027-01-01: "ถ้ารับได้แล้ว arทำการใช้งานเลยนะ"):**
+store it and use it the same cycle — never hard-code it:
+`AIPASS_API_KEY=… python3 ops/aipass_api.py store` then `… models` and a smoke
+`… chat "ping" --model deepseek-flash`. Then route per the Gemini-Enterprise
+preflight advice: **DeepSeek Flash** for Thai NLP/subtitles + AERIS Music metadata
+(bulk, cheap); **NVIDIA Nemotron** for heavy logic (physics/electrical work).
+Keep human-in-the-loop on anything that publishes; no 100% auto-publish.
+
 
 **State 2026-12-28 04:35Z (measured, not remembered).** Publish hold lifted;
 compass 77/77; catalogue 77 masters (64 on-direction, 17 off-direction that must
