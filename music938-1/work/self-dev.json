@@ -444,10 +444,10 @@
   "red:ax-music-daily-release-actions-fallback": {
    "id": "red:ax-music-daily-release-actions-fallback",
    "status": "cleared",
-   "evidence": "AX Music Daily Release (Actions fallback) run 53068279960 failed 2027-01-01T01:20:35Z on the dry-catalogue exit 5; successor runs 53078569623 and 53085480043 are success (https://youtu.be/KIO8-1PZNDo); watchdog green twice (03:03Z, 04:08Z), 100 runs / 22 rails",
+   "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2027-01-01T01:19:48Z)",
    "first_seen": "2026-12-17T00:10:03+00:00",
-   "last_seen": "2027-01-01T04:08:47+00:00",
-   "seen": 57,
+   "last_seen": "2027-01-01T07:49:20+00:00",
+   "seen": 58,
    "reopened": 2,
    "attempts": [
     {
