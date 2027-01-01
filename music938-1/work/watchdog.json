@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T02:46:16+00:00",
+ "at": "2027-01-01T02:51:38+00:00",
  "findings": [
   {
    "key": "rails:failed:.github/workflows/ax-music-release.yml",
@@ -12,7 +12,7 @@
  "silence": {
   "newest": "2026-12-31T20:38:06+00:00",
   "source": "live (rss)",
-  "age_hours": 6.1
+  "age_hours": 6.2
  },
  "rails": {
   "read": "ok",
