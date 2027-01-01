@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -37,16 +38,35 @@ CLAIM_WORDS = ("api", "สิทธิ์", "developer route", "เริ่ม�
 HELP_WORDS = ("วิธี", "คู่มือ", "อ่าน", "รายละเอียด", "เพิ่มเติม", "faq",
               "learn more", "download")
 WALL_MARKERS = ("เข้าสู่ระบบหรือสมัครสมาชิก", "การยืนยันตัวตนล้มเหลว")
+AIPASS_ACCOUNT = os.environ.get("AIPASS_ACCOUNT", "farmmer.938@gmail.com")
 
 
 def _launch():
     PROFILE.mkdir(parents=True, exist_ok=True)
-    subprocess.Popen([
-        "chromium", "--headless=new", "--remote-debugging-port=9222",
-        "--remote-allow-origins=*", f"--user-data-dir={PROFILE}", "--no-sandbox",
-        "--disable-gpu", "--disable-dev-shm-usage", "--no-first-run",
-        "--no-default-browser-check", "about:blank",
-    ], stdout=open("/tmp/chromium-claim.log", "ab"), stderr=subprocess.STDOUT)
+    display = os.environ.get("DISPLAY", ":99")
+    env = dict(os.environ, DISPLAY=display)
+    sock = Path(f"/tmp/.X11-unix/X{display.lstrip(':')}")
+    headful = True
+    if not sock.exists():
+        if shutil.which("Xvfb"):
+            subprocess.Popen(["Xvfb", display, "-screen", "0", "1600x900x24"],
+                             stdout=open("/tmp/xvfb-claim.log", "ab"),
+                             stderr=subprocess.STDOUT)
+            for _ in range(15):
+                time.sleep(0.4)
+                if sock.exists():
+                    break
+        else:
+            headful = False  # Google blocks headless sign-in; detection still works
+    args = ["chromium", "--remote-debugging-port=9222",
+            "--remote-allow-origins=*", f"--user-data-dir={PROFILE}",
+            "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
+            "--no-first-run", "--no-default-browser-check",
+            "--window-size=1400,900", "about:blank"]
+    if not headful:
+        args.insert(1, "--headless=new")
+    subprocess.Popen(args, env=env, stdout=open("/tmp/chromium-claim.log", "ab"),
+                     stderr=subprocess.STDOUT)
     for _ in range(20):
         time.sleep(0.6)
         try:
@@ -64,6 +84,62 @@ def _restore():
                        capture_output=True, text=True, timeout=300)
     hit = [l.strip() for l in r.stdout.splitlines() if "aipass" in l.lower()]
     return hit[0] if hit else (r.stdout.strip().splitlines() or [""])[-1]
+
+
+def _vault_pw():
+    try:
+        import ax_vault
+        return ax_vault.kv_get(ax_vault.ensure_anchor(), "axsecrets:google-password")
+    except Exception:
+        return None
+
+
+def _sign_in(pg):
+    """Revive Google from the vault, then SSO into AiPASS as the passport account.
+
+    Headful only — Google blocks headless logins. Returns True when the LMS
+    accepts the session.
+    """
+    try:
+        import session_guard
+        session_guard._revive_google()
+    except Exception:
+        pass
+    pw = _vault_pw()
+    pg.goto(LMS, wait_until="domcontentloaded", timeout=60000)
+    pg.wait_for_timeout(2500)
+    for txt in ("ดำเนินการต่อด้วย Google", "Continue with Google"):
+        try:
+            pg.get_by_text(txt, exact=False).first.click(timeout=6000)
+            break
+        except Exception:
+            continue
+    pg.wait_for_timeout(5000)
+    try:
+        pg.get_by_text(AIPASS_ACCOUNT, exact=False).first.click(timeout=6000)
+    except Exception:
+        pass
+    pg.wait_for_timeout(5000)
+    try:
+        if pw and pg.locator("input[type=password]").count():
+            pg.locator("input[type=password]").first.fill(pw, timeout=6000)
+            for lbl in ("ถัดไป", "Next"):
+                try:
+                    pg.get_by_role("button", name=lbl).first.click(timeout=4000)
+                    break
+                except Exception:
+                    continue
+    except Exception:
+        pass
+    pg.wait_for_timeout(6000)
+    for lbl in ("ดำเนินการต่อ", "Continue", "ยอมรับ", "Allow", "อนุญาต"):
+        try:
+            pg.get_by_role("button", name=lbl).first.click(timeout=2500)
+            break
+        except Exception:
+            continue
+    pg.wait_for_timeout(4000)
+    return "/sign-in" not in pg.url
 
 
 def _wall(pg, body):
@@ -97,6 +173,8 @@ def _claim_controls(pg):
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true", help="click the claim control")
+    ap.add_argument("--revive", action="store_true",
+                    help="sign Google+AiPASS back in from the vault if logged out")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     a = ap.parse_args(argv)
 
@@ -117,13 +195,20 @@ def main(argv):
 
         restore_txt = _restore()
         result["restore"] = restore_txt
-        aipass_ok = "de.aipass.net" in restore_txt and "SIGNED IN" in restore_txt
+        aipass_ok = "de.aipass.net" in restore_txt and (
+            "SIGNED IN" in restore_txt or "already live" in restore_txt)
         ctx = b.contexts[0]
         pg = ctx.pages[0] if ctx.pages else ctx.new_page()
 
         pg.goto(APP, wait_until="domcontentloaded", timeout=60000)
         pg.wait_for_timeout(2500)
         result["logged_in"] = bool(aipass_ok and not _wall(pg, pg.inner_text("body")))
+        if not result["logged_in"] and a.revive:
+            result["revive"] = _sign_in(pg)
+            if result["revive"]:
+                pg.goto(APP, wait_until="domcontentloaded", timeout=60000)
+                pg.wait_for_timeout(2500)
+                result["logged_in"] = not _wall(pg, pg.inner_text("body"))
 
         pg.goto(API_PAGE, wait_until="domcontentloaded", timeout=60000)
         pg.wait_for_timeout(4000)
