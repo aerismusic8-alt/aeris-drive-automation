@@ -1,22 +1,22 @@
 {
-  "checked_at": "2027-01-01T02:45:57.138527+00:00",
-  "board_gap_h": 4.88,
+  "checked_at": "2027-01-01T07:53:23.307507+00:00",
+  "board_gap_h": 0.04,
   "rails": {
     "AX Rail Watchdog": {
       "last_at": "2027-01-01T02:45:49Z",
-      "last_conclusion": null,
+      "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
       "last_scheduled_at": "2027-01-01T02:45:49Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2026-12-31T22:23:52Z",
+      "last_at": "2027-01-01T03:23:28Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2026-12-31T22:23:52Z"
+      "last_scheduled_at": "2027-01-01T03:23:28Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,8 +26,8 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2027-01-01T01:19:48Z",
-      "last_conclusion": "failure",
+      "last_at": "2027-01-01T03:59:28Z",
+      "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
@@ -47,11 +47,10 @@
     }
   },
   "red_last_24h": [
+    "AX Music MV (มิวสิควีดีโอ 4K) @ 2027-01-01T03:08:47Z",
     "AX Music Daily Release (Actions fallback) @ 2027-01-01T01:19:48Z",
     "AX Music Compilation Release @ 2026-12-31T17:47:41Z"
   ],
-  "alerts": [
-    "AX Music Daily Release (Actions fallback): latest run failed (2027-01-01T01:19:48Z)"
-  ],
-  "ok": false
+  "alerts": [],
+  "ok": true
 }

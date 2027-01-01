@@ -328,6 +328,24 @@ intent and tagline phrases (read from `release.TITLE_INTENT` / `TAGLINE`, never
 copied) and keys the first part left. A new title shape means checking that rule,
 and `test_two_songs_of_one_mood_are_two_songs` pins it.
 
+**A `skipped` ledger row is a claim, and the board trusts it (2027-01-01).** The
+board counts a publish as unconfirmed only when a row has neither `skipped` nor
+`retired_at`, so an empty id with a marker reads as resolved. On 2026-12-31 the
+song_key bug above made `yt_publish` answer `ALREADY_PUBLISHED` for song 98 as a
+repeat of song 97, and `release.py` recorded that refusal as a plain
+`already-on-channel` — the song was never uploaded, `plan()` treated it as done,
+and the board said 0. Measured on 2027-01-01 against the 139 live ch3 uploads: 24
+of the 25 skip claims were true, song 98 was not on the channel at all.
+
+```bash
+python3 ops/ledger_skip_audit.py --ch ch3 --strict   # exit 1 on a false skip
+```
+
+Run it after anything that writes skip rows, and read a skip's `skip_reason`
+(the field `release.py` now stores) before believing it. An empty channel read is
+not a finding either: `YT_CH3_REFRESH_TOKEN` is injected only when its name
+appears in the command, and a missing token looks exactly like "nothing is live".
+
 **2. One colour per MV.** `ops/eq_overlay.py` carries eight palettes; the rail
 assigns one per song through `work/palette-ledger.json` and walks the whole set
 before it comes back round, so two MVs in a row never share one. The palette is

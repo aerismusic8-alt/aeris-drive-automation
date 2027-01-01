@@ -12716,6 +12716,43 @@ def test_every_no_id_ledger_row_says_why() -> None:
           str(heartbeat._unconfirmed_rows(rows)[:3]))
 
 
+def test_a_skip_claim_is_checked_against_the_channel() -> None:
+    """`skipped: already-on-channel` is a claim, and a false one hides a hole.
+
+    On 2026-12-31 `yt_no_repeat.song_key` read the intent half of
+    `<intent> | <song>` as the song, so it refused song 98 as a repeat of song 97.
+    `release.py` recorded that refusal as `already-on-channel`, the planner never
+    offered the song again, and the board counted zero unconfirmed publishes
+    because the row carried a marker. replaying the ledger on 2027-01-01 found
+    exactly that row: 24 of 25 skips were real, song 98 was not on ch3 at all.
+
+    The reader that found it is `ops/ledger_skip_audit.py`; this pins its pure
+    half, so a marker the channel cannot back is reported instead of trusted.
+    """
+    import ledger_skip_audit as audit  # noqa: PLC0415
+    import yt_no_repeat  # noqa: PLC0415
+
+    live = {yt_no_repeat.song_key(t) for t in
+            ("คนดีที่จากไป 💔 #shorts", "ยังยืนได้ด้วยตัวเอง — เพลงให้กำลังใจ")}
+    rows = [
+        {"slug": "a-present", "kind": "song", "skipped": "already-on-channel"},
+        {"slug": "b-absent", "kind": "song", "skipped": "already-on-channel"},
+        {"slug": "c-retired", "kind": "short", "retired_at": "t"},
+        {"slug": "d-published", "kind": "song", "video_id": "x"},
+    ]
+    titles = {"a-present": "คนดีที่จากไป", "b-absent": "เจ็บจนพอแล้ว"}
+    bad = audit.false_skips(rows, live, titles)
+    check("a skip the channel backs is not reported", len(bad) == 1, str(bad))
+    check("a skip with no live song is reported by slug",
+          [b["slug"] for b in bad] == ["b-absent"], str(bad))
+    check("the report names why", bad and bad[0]["why"] == "not on the channel",
+          str(bad))
+    check("a skip whose lyric is gone is unconfirmable, so it is reported",
+          [b["slug"] for b in audit.false_skips(
+              [{"slug": "e-nolyric", "kind": "song",
+                "skipped": "already-on-channel"}], live, {})] == ["e-nolyric"])
+
+
 def test_brief_refuses_a_dark_board() -> None:
     """A board that stopped writing must not read as healthy.
 
@@ -15214,6 +15251,7 @@ def main() -> int:
     test_self_dev_ledger_needs_evidence_to_reopen()
     test_heartbeat_separates_unrepairable_rows()
     test_every_no_id_ledger_row_says_why()
+    test_a_skip_claim_is_checked_against_the_channel()
     test_brief_refuses_a_dark_board()
     test_fb_page_spends_its_slots_on_video()
     test_paused_lanes_never_ask_k()

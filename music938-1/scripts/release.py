@@ -1304,6 +1304,13 @@ def release_one(item: dict, args) -> int:
         # The channel already has this song. Record it as done — otherwise the
         # plan offers it again every day — and let the caller move on to the
         # next item instead of ending the batch.
+        # The reason is kept: `skipped` alone is trusted by the planner and by
+        # the board, and on 2026-12-31 a no-repeat false positive ("song already
+        # on ch3: <id> ... song 97") was recorded as a plain skip for song 98,
+        # which was then never uploaded and never counted as missing. Naming the
+        # reason makes that one grep instead of a channel read.
+        reason = next((ln.strip() for ln in (proc.stderr or "").splitlines()
+                       if ln.strip()), "")
         state = load_state()
         state["released"].append({
             "slug": slug, "kind": kind, "variant": item.get("variant", ""),
@@ -1311,6 +1318,7 @@ def release_one(item: dict, args) -> int:
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "public": False, "thumb_ok": None, "playlist_ok": None,
             "skipped": "already-on-channel",
+            "skip_reason": reason[:200],
         })
         save_state(state)
         return 6
