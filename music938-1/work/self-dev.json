@@ -443,10 +443,10 @@
   },
   "red:ax-music-daily-release-actions-fallback": {
    "id": "red:ax-music-daily-release-actions-fallback",
-   "status": "reopened",
-   "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2027-01-01T01:19:48Z)",
+   "status": "cleared",
+   "evidence": "AX Music Daily Release (Actions fallback) run 53068279960 failed 2027-01-01T01:20:35Z on the dry-catalogue exit 5; the cure produced song 100 and the successor run 53078569623 is success (https://youtu.be/KIO8-1PZNDo)",
    "first_seen": "2026-12-17T00:10:03+00:00",
-   "last_seen": "2027-01-01T02:46:01+00:00",
+   "last_seen": "2027-01-01T03:02:59+00:00",
    "seen": 56,
    "reopened": 2,
    "attempts": [
@@ -471,9 +471,14 @@
      "verify": "python3 ops/watchdog.py | grep -q green",
      "verify_rc": 0,
      "verify_tail": []
+    },
+    {
+     "at": "2027-01-01T03:02:59+00:00",
+     "metric": "before=plan 0 pending, exit 5 after=plan 1 pending, 'release 1/1 song 100-pi-mai-thi-yang-mai-dai-khian' -> https://youtu.be/KIO8-1PZNDo; watchdog: red -> green (nothing dead, nothing silent)",
+     "change": "Dry catalogue, as documented: 6 items all already on ch3 as Shorts and the song-level no-repeat rule bars their MVs, day counter 1/2 for 2026-12-31. Produced song 100 (lyric 172a1b5, Flow Music create+extend 280.5s, remaster -14.2 LUFS / -1.1 dBTP, cover 12/12), then found and fixed two defects the production exposed: (1) flow_song._join was a plain concat, so the extend seam left 2.06s below -40 dB at 137.6s inside the master - it now trims and crossfades (re-cut 278.2s, no internal silence); (2) publish_media skipped any existing name, which made its delete-and-replace branch unreachable, so the corrected master uploaded nothing - the skip is now keyed on the bytes (plan_upload) and a replacement uploads to the release that holds the asset. Both pinned by new tests registered in main(): test_flow_extend_seam_is_continuous (real audio, plain concat leaves >=1s, _join leaves <0.5s) and test_a_corrected_master_replaces_the_release_asset. MV rendered on the fixed master (mv-100-...-full.mp4, 21 shots, 278.2s, QC ok) and published by the release rail, the single publish chokepoint."
     }
    ],
-   "cleared_at": "2026-12-29T12:38:42+00:00",
+   "cleared_at": "2027-01-01T03:02:59+00:00",
    "verified_at": "2026-12-31T05:56:38+00:00",
    "metric": "before=HIGH finding 'AX Music Daily Release (Actions fallback) failed' (run 52874784489); release.plan=0; song 98 refused as a repeat of 97; suite aborted at test_monetize_footer after=run 52905976382 conclusion=success (step 7 'Release the day's batch' rc 0); release.plan=2 (98,99); song_key(98)!=song_key(97) while every wrapper still collapses; 5262 passed 17 failed with 0 failures in the touched families",
    "change": "The rail's red was production, not the planner: release.plan(ch='ch3') offered 0 because only a sung master refills it, and the sung route was dead — Flow's 2026-12 composer is the Producer chat, and the extend-until-long-enough loop was gated on the removed form composer, so every take was deleted as TOO_SHORT (song 98 returned 194.3 s vs the 210 s floor). The loop now runs for either composer (flow_song.py, pinned by test_flow_chat_take_is_extended), songs 98/99 were produced through Flow + remaster_songs (224.3 s / -13.5 LUFS, 218.9 s / -13.9 LUFS), uploaded to media-938-b and given 4K MVs, so release.plan went 0 -> 2. Then the publish was blocked by a second defect the green hid: yt_no_repeat.song_key took the text before the first '|', which after K's 2026-12-29 emotion-first MV title is the *intent*, so every hopeful song shared one key and 98 was refused as a repeat of 97. song_key now skips the intent/tagline parts read from release.py; nine no-repeat tests that were defined but never called are registered in main() (the suite has no discovery, which is why the wrong assumption shipped); and the description funnel the 2026-12-29 de-duplication left broken is repaired — the one affiliate link is above the fold again (char 291, was 702 below the lyric block), refresh_description re-adds the Page it was stripping, and the stale cta() assertions now test block(), which is where the links moved.",
@@ -1368,6 +1373,12 @@
    "at": "2027-01-01T00:05:08+00:00",
    "metric": "before=refused clip, 0 evidence of a passing artifact after=PASS 16/16 measured on the released file",
    "change": "recheck: the re-rendered clip passes the current clip floor; gap was already cured on 2026-12-17 and only the recheck was outstanding"
+  },
+  {
+   "id": "red:ax-music-daily-release-actions-fallback",
+   "at": "2027-01-01T03:02:59+00:00",
+   "metric": "before=rail red (run 53068279960, plan 0) after=rail green (run 53078569623, plan 1, 1 upload) and watchdog green",
+   "change": "Cured by supply, not by weakening the check: song 100 produced through the free Flow route, its extend seam repaired, the corrected master replaced on the release (publish_media could not replace before), MV rendered and published. ops/watchdog.py answers green - nothing dead, nothing silent (100 runs / 22 rails)."
   }
  ]
 }

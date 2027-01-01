@@ -1,1 +1,30 @@
-{"version": "v_prev-test", "kpis": {}, "mission": {"goal": "publish song MVs and shorts that earn, on the four channels, at $0 marginal cost", "north_star": "verified published assets per day, then views and revenue", "enabling_kpi": "PC1 alive (worker heartbeat fresh, admin channel answering)", "tools": ["GitHub Actions on a public repo (free minutes)", "PC1 self-hosted runner + SYSTEM task channel", "Python stdlib, ffmpeg, edge-tts", "free tiers only; no paid API is permitted"], "cadence": "silent, with a digest on a milestone or an expiring credential"}, "floors": {"pc1_worker_age_min": 15, "pc1_admin_age_min": 8}, "breaches": [], "at": "2000-01-01T00:00:00Z"}
+{
+  "mission": {
+    "goal": "publish song MVs and shorts that earn, on the four channels, at $0 marginal cost",
+    "north_star": "verified published assets per day, then views and revenue",
+    "enabling_kpi": "PC1 alive (worker heartbeat fresh, admin channel answering)",
+    "tools": [
+      "GitHub Actions on a public repo (free minutes)",
+      "PC1 self-hosted runner + SYSTEM task channel",
+      "Python stdlib, ffmpeg, edge-tts",
+      "free tiers only; no paid API is permitted"
+    ],
+    "cadence": "silent, with a digest on a milestone or an expiring credential"
+  },
+  "version": "c899615",
+  "at": "2026-12-31T05:50:15Z",
+  "kpis": {
+    "pc1_worker_age_min": 8.8,
+    "pc1_admin_age_min": 1.1,
+    "release_today": 0,
+    "release_date": "2026-12-30",
+    "release_target": 2,
+    "lyrics": 99,
+    "publish_hold": "lifted"
+  },
+  "floors": {
+    "pc1_worker_age_min": 15,
+    "pc1_admin_age_min": 8
+  },
+  "breaches": []
+}
