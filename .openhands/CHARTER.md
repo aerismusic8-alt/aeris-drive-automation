@@ -246,6 +246,9 @@ OPENHANDS_API_KEY=… python3 ops/aipass_claim.py --apply --revive --json
 and clicks it; if the Developer Route course gates the key, finish it first in the
 LMS. Session was live and vault-saved on 2027-01-01 (commits `7aa3050`, `3b61c0d`).
 Keep the session warm until then: `login_vault.py restore` on a fresh pod.
+If `/api-key` still reads `NOT_OPEN`, poll every ~20 min through the Thai morning
+(the opening time is unknown — likely 09:00 BKK) until the control appears, then
+claim; do not stop at the first `NOT_OPEN`.
 
 
 **State 2026-12-28 04:35Z (measured, not remembered).** Publish hold lifted;
