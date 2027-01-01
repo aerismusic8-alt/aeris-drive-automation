@@ -1,16 +1,6 @@
 {
- "wake": "2027-01-01T15:41:16+00:00",
- "gap": "silence:no-publish",
- "status": "verified",
- "evidence": "(recorded by hand)",
- "seen": 1,
- "attempts": 2,
- "acceptance": "re-run whatever produced the evidence and show the new output; a gap does not close on an opinion",
- "rules": [
-  "free only — no paid API, no credits",
-  "read ops/HOLD.md and ops/PUBLISH-HOLD first; if a hold is active, do not publish, render or enable anything",
-  "never ask K for a Google login; recover the session from the vault",
-  "one gap per wake; if it cannot be finished, write down why in self_dev so the next wake does not re-derive it",
-  "measure before claiming done; a gap closes on a command's output"
- ]
+ "wake": "2027-01-01T15:45:31+00:00",
+ "gap": "",
+ "status": "idle",
+ "evidence": "no open or verified gap was due for a wake"
 }
