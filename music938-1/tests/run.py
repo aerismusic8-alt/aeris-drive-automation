@@ -13689,8 +13689,31 @@ def test_watchdog_silence_reads_a_current_reading() -> None:
     check("the reading's own age is not channel silence",
           not any(f["key"] == "silence:no-publish" for f in wd.check_silence()))
 
-    snap(taken_hours_ago=2, newest_hours_before_taken=28)
+    snap(taken_hours_ago=2, newest_hours_before_taken=32)
     check("the fallback still catches a real silence",
+          any(f["key"] == "silence:no-publish" and f["severity"] == wd.HIGH
+              for f in wd.check_silence()))
+
+    # A reading that is hours old proves silence at its own instant, not now. With
+    # newest 27 h before a 14 h-old reading the channel could have published 13 h
+    # ago, so a HIGH would be a false alarm — the band the dashboard's own cadence
+    # puts readings in (measured: 14.2 h old on 2027-01-01). It must still be
+    # reported, with the unseen window named, or a real silence would go quiet.
+    snap(taken_hours_ago=14, newest_hours_before_taken=27)
+    got = wd.check_silence()
+    check("a partly-blind silence is not a HIGH",
+          not any(f["key"] == "silence:no-publish" and f["severity"] == wd.HIGH
+                  for f in got))
+    check("a partly-blind silence is still reported",
+          any(f["key"] == "silence:no-publish" and f["severity"] == wd.MED
+              for f in got))
+    check("the report names the unseen window",
+          any("13h of it unseen" in f["what"] or "14h ago" in f["what"] for f in got))
+
+    # Silence that holds even if the channel published right after the reading is
+    # proven, and proven silence pages even when the reading itself is stale.
+    snap(taken_hours_ago=30, newest_hours_before_taken=60)
+    check("a proven silence still pages from a stale reading",
           any(f["key"] == "silence:no-publish" and f["severity"] == wd.HIGH
               for f in wd.check_silence()))
 

@@ -485,9 +485,11 @@ def _silence_from_snapshot(why: str) -> list[dict]:
     """Judge silence from the last market reading, measured from its own time.
 
     A reading taken at `at` says what the channel looked like at `at`; how long
-    ago `at` was is the reading's age, not the channel's silence. When the
-    reading is too old to see a newer publish, that is reported as a blind spot
-    rather than turned into a claim of fact.
+    ago `at` was is the reading's age, not the channel's silence. A publish after
+    `at` is invisible, so the silence it can prove is `age - doubt` (doubt being
+    how old the reading is); only that is charted against SILENCE_HOURS. A
+    possible silence the reading cannot prove is still reported, at MED, with
+    its unseen window named — never dropped and never upgraded into a claim.
     """
     if not SNAPSHOT.exists():
         return [{"key": "silence:no-snapshot", "severity": MED,
@@ -510,18 +512,32 @@ def _silence_from_snapshot(why: str) -> list[dict]:
                  "detail": "the channel has nothing to be silent about — it has no output"}]
     taken = doc.get("at")
     age = hours_between(taken, newest) if taken else hours_since(newest)
-    stale = bool(taken) and hours_since(taken) > STALE_READING_HOURS
+    doubt = hours_since(taken) if taken else 0.0
+    stale = bool(taken) and doubt > STALE_READING_HOURS
     out: list[dict] = []
     if stale:
         out.append({"key": "silence:stale-reading", "severity": MED,
-                    "what": f"the silence check is reading a {hours_since(taken):.0f}h-old snapshot",
+                    "what": f"the silence check is reading a {doubt:.0f}h-old snapshot",
                     "detail": f"a publish after {taken} is invisible here; "
                               f"live read unavailable ({why})"})
-    if age > SILENCE_HOURS and not stale:
-        out.append({"key": "silence:no-publish", "severity": HIGH,
-                    "what": f"nothing published for {age:.0f}h",
-                    "detail": f"newest video {newest} as of {taken or 'now'}; "
-                              f"live read unavailable ({why})"})
+    if age > SILENCE_HOURS:
+        # A reading proves silence at `taken`, never since. It may page at HIGH
+        # only when even a publish immediately after the reading would leave the
+        # channel over the limit; otherwise the unseen window is named at MED
+        # rather than dropped, because a quiet check is the other way to be wrong.
+        if age - doubt > SILENCE_HOURS:
+            out.append({"key": "silence:no-publish", "severity": HIGH,
+                        "what": f"nothing published for at least {age - doubt:.0f}h",
+                        "detail": f"newest video {newest} as of {taken or 'now'}, with "
+                                  f"{doubt:.0f}h after that reading unseen; "
+                                  f"live read unavailable ({why})"})
+        elif not stale:
+            out.append({"key": "silence:no-publish", "severity": MED,
+                        "what": f"the channel looked silent {age:.0f}h at the last "
+                                f"reading ({doubt:.0f}h ago) — not proven now",
+                        "detail": f"newest video {newest} as of {taken}; a publish after "
+                                  f"that reading is invisible, so current silence is "
+                                  f"{doubt:.0f}-{age:.0f}h; live read unavailable ({why})"})
     return out
 
 

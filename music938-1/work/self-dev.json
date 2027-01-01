@@ -310,11 +310,21 @@
      "verify_tail": [
       "stale reading: no claim; fresh reading: real silence still pages"
      ]
+    },
+    {
+     "at": "2027-01-01T15:44:49+00:00",
+     "change": "Re-verified the gap live, then closed the last false-alarm band in the snapshot fallback. The fallback measured silence at the reading's instant but charted it against now: with a reading 14h old (its normal age — the dashboard writes 3x/day and the committed snapshot was 14.2h old today) and newest 27h before that reading, it paged HIGH 'nothing published for 27h' while a publish 13h ago would be invisible. _silence_from_snapshot now charts only the silence it can prove, age - doubt (doubt = the reading's own age) against SILENCE_HOURS: provable silence pages HIGH (now also when the reading is stale-but-proof, which used to be suppressed), an unprovable silence is still reported at MED with the unseen window named so a real silence never goes quiet, and the docstring states the rule. The pinned test gained the false-alarm band and the stale-but-proven case.",
+     "metric": "before=1-false-HIGH-from-a-14h-reading(13h-unseen) after=0-false-claims, alarm-kept-MED, proven-silence-HIGH, stamped-stale-proven-HIGH, fixtures-12/12+13/13, live-read-green-newest=2027-01-01T13:53:51Z",
+     "verify": "python3 -c 'import importlib.util,json,tempfile; from pathlib import Path; from datetime import datetime,timedelta,timezone; s=importlib.util.spec_from_file_location(\"w\",\"ops/watchdog.py\"); w=importlib.util.module_from_spec(s); s.loader.exec_module(w); t=Path(tempfile.mkdtemp()); w.HOLD=t/\"H\"; w.SNAPSHOT=t/\"s.json\"; f=lambda h:(datetime.now(timezone.utc)-timedelta(hours=h)).isoformat(); w.newest_live_upload=lambda:(None,\"no creds\"); snap=lambda a,b: w.SNAPSHOT.write_text(json.dumps({\"at\":f(a),\"videos\":{\"v\":{\"published\":f(a+b)}}})); snap(14,27); g=w.check_silence(); assert not any(x[\"severity\"]==w.HIGH for x in g), g; assert any(x[\"key\"]==\"silence:no-publish\" for x in g), g; snap(2,32); assert any(x[\"key\"]==\"silence:no-publish\" and x[\"severity\"]==w.HIGH for x in w.check_silence()); snap(30,60); assert any(x[\"key\"]==\"silence:no-publish\" and x[\"severity\"]==w.HIGH for x in w.check_silence()); print(\"a 14h-old reading no longer claims silence now; proven silence still pages\")'",
+     "verify_rc": 0,
+     "verify_tail": [
+      "a 14h-old reading no longer claims silence now; proven silence still pages"
+     ]
     }
    ],
-   "verified_at": "2026-12-18T13:46:00+00:00",
-   "metric": "before=1-false-HIGH-from-a-30h-old-reading after=0-silence-claims-from-stale-readings, real-silence-HIGH-still-raised, live-read-20.6h",
-   "change": "re-ran the gap's proof on 2026-12-18 and it held (live ch3 newest 2026-12-17T17:08:07Z, 20.6h < 26h, watchdog green), then found the fallback could still raise a false HIGH: with the live read unavailable, a reading older than STALE_READING_HOURS whose newest publish was already >26h before that reading produced silence:no-publish as well as silence:stale-reading, so a publish after the reading was invisible and the alert claimed current silence. _silence_from_snapshot now treats a stale reading as a blind spot only; the fresh-reading path still raises the HIGH. The regression test gained the fixture that exercises the guard (its old fixture was silent-free by arithmetic and proved nothing); 8/8 checks, and the new check fails on the pre-fix code"
+   "verified_at": "2027-01-01T15:44:49+00:00",
+   "metric": "before=1-false-HIGH-from-a-14h-reading(13h-unseen) after=0-false-claims, alarm-kept-MED, proven-silence-HIGH, stamped-stale-proven-HIGH, fixtures-12/12+13/13, live-read-green-newest=2027-01-01T13:53:51Z",
+   "change": "Re-verified the gap live, then closed the last false-alarm band in the snapshot fallback. The fallback measured silence at the reading's instant but charted it against now: with a reading 14h old (its normal age — the dashboard writes 3x/day and the committed snapshot was 14.2h old today) and newest 27h before that reading, it paged HIGH 'nothing published for 27h' while a publish 13h ago would be invisible. _silence_from_snapshot now charts only the silence it can prove, age - doubt (doubt = the reading's own age) against SILENCE_HOURS: provable silence pages HIGH (now also when the reading is stale-but-proof, which used to be suppressed), an unprovable silence is still reported at MED with the unseen window named so a real silence never goes quiet, and the docstring states the rule. The pinned test gained the false-alarm band and the stale-but-proven case."
   },
   "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)": {
    "id": "rails:failed:AX Music MV (มิวสิควีดีโอ 4K)",
@@ -1395,6 +1405,12 @@
    "at": "2027-01-01T07:53:45+00:00",
    "metric": "ledger rows with no video_id before=44 after=0; false skips before=1 after=0; plan(ch3) items before=1 after=2",
    "change": "re-ran the board (unconfirmed 0) and then checked the 25 already-on-channel markers against the live ch3: 24 real, song 98 false (yt_no_repeat read the intent half of <intent>|<song> and refused 98 as a repeat of 97 on 2026-12-31, release.py recorded the refusal as a plain skip). Removed that false row so the planner offers the song again, added ops/ledger_skip_audit.py to re-read skip claims against the channel, and release.py now keeps skip_reason on every skip it writes"
+  },
+  {
+   "id": "silence:no-publish",
+   "at": "2027-01-01T15:44:49+00:00",
+   "metric": "before=1-false-HIGH-from-a-14h-reading(13h-unseen) after=0-false-claims, alarm-kept-MED, proven-silence-HIGH, stamped-stale-proven-HIGH, fixtures-12/12+13/13, live-read-green-newest=2027-01-01T13:53:51Z",
+   "change": "Re-verified the gap live, then closed the last false-alarm band in the snapshot fallback. The fallback measured silence at the reading's instant but charted it against now: with a reading 14h old (its normal age — the dashboard writes 3x/day and the committed snapshot was 14.2h old today) and newest 27h before that reading, it paged HIGH 'nothing published for 27h' while a publish 13h ago would be invisible. _silence_from_snapshot now charts only the silence it can prove, age - doubt (doubt = the reading's own age) against SILENCE_HOURS: provable silence pages HIGH (now also when the reading is stale-but-proof, which used to be suppressed), an unprovable silence is still reported at MED with the unseen window named so a real silence never goes quiet, and the docstring states the rule. The pinned test gained the false-alarm band and the stale-but-proven case."
   }
  ]
 }
