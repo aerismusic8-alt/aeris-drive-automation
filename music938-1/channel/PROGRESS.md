@@ -1,10 +1,10 @@
 # ห้องเพลงของเรา — ความคืบหน้า (อัตโนมัติ)
 
-อัพเดท: 2027-01-02 01:26 UTC
+อัพเดท: 2027-01-02 15:37 UTC
 
 ## เป้าหมาย monetize
 - ผู้ติดตาม: 34 / 1,000   [.................... 3%]
-- ยอดดูรวม: 13359
+- ยอดดูรวม: 13586
 - วิดีโอทั้งหมด: 139
 
 ## ระบบที่รันอัตโนมัติ (GitHub Actions, ไม่ใช้ sandbox)
@@ -17,7 +17,7 @@
 - เพลย์ลิสต์: karaoke=PLYqvExU9-SLE, song=PLeA2Vf8N8O5c, short=PLKlARHtRpKkI, compilation=PLQyOtKueeTgs, naviya=PLA2A_jek56jw, mood-sad=PLEAzEDjP3vgk, mood-warm=PLUQemmr8-kPw, mood-hopeful=PLeLdgn9BjlEY, affiliate=PLJGMe_36qsS8
 
 ## ครอสโพสต์
-- โพสต์แล้ว: facebook=60, facebook-page=54, tiktok=64
+- โพสต์แล้ว: facebook=60, facebook-page=54, tiktok=65
 - คิวคงเหลือ: facebook=84, tiktok=84
 
 ## หมายเหตุ
