@@ -1,22 +1,22 @@
 {
-  "checked_at": "2027-01-02T07:46:34.923331+00:00",
-  "board_gap_h": 7.03,
+  "checked_at": "2027-01-02T15:23:25.986858+00:00",
+  "board_gap_h": 7.61,
   "rails": {
     "AX Rail Watchdog": {
-      "last_at": "2027-01-02T07:46:26Z",
+      "last_at": "2027-01-02T15:23:17Z",
       "last_conclusion": null,
       "fresh": true,
       "max_age_h": 24,
       "paused": false,
-      "last_scheduled_at": "2027-01-02T07:46:26Z"
+      "last_scheduled_at": "2027-01-02T15:23:17Z"
     },
     "AX Music Crosspost (FB Reels + TikTok)": {
-      "last_at": "2027-01-02T07:29:06Z",
+      "last_at": "2027-01-02T14:55:42Z",
       "last_conclusion": "success",
       "fresh": true,
       "max_age_h": 16,
       "paused": false,
-      "last_scheduled_at": "2027-01-02T07:29:06Z"
+      "last_scheduled_at": "2027-01-02T14:55:42Z"
     },
     "AX Roblox Live State": {
       "last_at": null,
@@ -26,12 +26,12 @@
       "paused": true
     },
     "AX Music Daily Release (Actions fallback)": {
-      "last_at": "2027-01-02T01:09:16Z",
-      "last_conclusion": "success",
+      "last_at": "2027-01-02T15:14:59Z",
+      "last_conclusion": "failure",
       "fresh": true,
       "max_age_h": 40,
       "paused": false,
-      "last_scheduled_at": "2027-01-02T01:09:16Z"
+      "last_scheduled_at": "2027-01-02T15:14:59Z"
     },
     "AX Music Daily Dashboard": {
       "last_at": "2027-01-02T01:25:08Z",
@@ -46,7 +46,11 @@
       "unconfirmed": 0
     }
   },
-  "red_last_24h": [],
-  "alerts": [],
-  "ok": true
+  "red_last_24h": [
+    "AX Music Daily Release (Actions fallback) @ 2027-01-02T15:14:59Z"
+  ],
+  "alerts": [
+    "AX Music Daily Release (Actions fallback): latest run failed (2027-01-02T15:14:59Z)"
+  ],
+  "ok": false
 }
