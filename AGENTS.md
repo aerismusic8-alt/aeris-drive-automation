@@ -49,6 +49,30 @@ from artifacts rather than memory, because a cold session has no memory and the
 injected card is capped at 6 KB. Report numbers from a command that read the
 artifact, never from recollection; `ops/brief.py` is that command.
 
+## Every task runs a Gemini cycle, and the decision is on disk (K, 2027-01-02)
+
+> "ต่อไปให้ ge ช่วยวางแผน แก้ไข และพัฒนา ให้ทุกงานด้วยนะ"
+
+Gemini Enterprise is asked before the work, and the answer is answered for:
+`ops/ge_cycle.py` writes `work/ge/<date>-<slug>.md` (brief, Gemini's answer, AR's
+decision) and appends metadata to `ops/analysis/ge-cycles.jsonl`.
+
+```bash
+python3 ops/ge_cycle.py --slug <slug> --task-type system --task-file work/task.md
+python3 ops/ge_cycle.py --slug <slug> --decide "what I did and skipped" --verdict narrowed
+python3 ops/ge_cycle.py --slug <slug> --show
+```
+
+`--verdict` is `followed | narrowed | overrode | failed | pending`. A month of
+`overrode` means the prompts, not Gemini, are the problem — that count is the
+reason the verdict is recorded at all. Gemini stays an **input**, not a gate: QC
+(`clip_standard`, `genre_gate`, `thumb_standard`) still decides what ships, and a
+preflight that fails is a recorded `failed` cycle, not a reason to skip work.
+
+`music938-1/tests/run.py::test_ge_cycle_records_a_decision` pins the contract:
+a cycle goes through the preflight, and the decision and verdict reach the file
+and the ledger.
+
 ## AR's team (file-based sub-agents)
 
 `.agents/agents/` holds the curated sub-agents — five, each bound to a tool that

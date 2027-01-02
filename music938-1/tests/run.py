@@ -123,6 +123,37 @@ def test_yt_no_repeat_sees_the_song_not_the_wrapper() -> None:
     assert yt_no_repeat.song_key("ดอกไม้ริมทาง") != base
 
 
+def test_ge_cycle_records_a_decision() -> None:
+    """K 2027-01-02: Gemini plans, fixes and develops every task.
+
+    A preflight with no record of what AR then did is a chat, not a cycle. The
+    wrapper must answer through the preflight, and it must leave the answer and
+    the decision on disk so a later session can see both and count how often the
+    advice was followed.
+    """
+    import tempfile
+
+    sys.path.insert(0, str(ROOT.parent / "ops"))
+    import ge_cycle
+
+    tmp = Path(tempfile.mkdtemp())
+    ge_cycle.GE = tmp / "ge"
+    ge_cycle.LEDGER = tmp / "ge-cycles.jsonl"
+    ge_cycle.GE.mkdir()
+    p = ge_cycle._path("demo")
+    p.write_text("# demo\n\n## Gemini\n\nadvice\n\n## AR decision\n\n_pending_\n\n"
+                 "## Outcome\n\n_pending_\n")
+    ge_cycle.decide("demo", "did the thing, skipped the other", "narrowed")
+    text = p.read_text()
+    assert "did the thing, skipped the other" in text, text
+    assert "verdict: **narrowed**" in text, text
+    rows = [json.loads(line) for line in ge_cycle.LEDGER.read_text().splitlines()]
+    assert rows[-1]["verdict"] == "narrowed", rows
+    assert rows[-1]["slug"] == "demo", rows
+    src = (ROOT.parent / "ops" / "ge_cycle.py").read_text()
+    assert "gemini_preflight" in src, "a cycle must go through the preflight"
+
+
 def test_clip_lane_resolves_song_prefixed_master() -> None:
     """A bare slug must find the `song-<slug>.mp3` master on disk."""
     import tempfile
@@ -15374,6 +15405,7 @@ def main() -> int:
     # tests never ran and a wrong `song_key` assumption shipped for two days.
     # `main()` has no discovery: every name below has to be spelled out.
     test_yt_no_repeat_sees_the_song_not_the_wrapper()
+    test_ge_cycle_records_a_decision()
     test_two_songs_of_one_mood_are_two_songs()
     test_every_upload_route_checks_for_repeats()
     test_a_duplicate_upload_is_a_skip_not_a_failure()
