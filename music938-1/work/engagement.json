@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T14:56:37Z",
+  "at": "2027-01-02T20:03:06Z",
   "winner": null,
   "trailing": null,
   "stats": {
@@ -12,7 +12,7 @@
       "median_per_day": 0.0
     },
     "karaoke": {
-      "n": 5,
+      "n": 6,
       "median_per_day": 0.0
     }
   }
