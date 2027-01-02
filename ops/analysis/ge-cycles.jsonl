@@ -1,2 +1,18 @@
 {"ts": "2027-01-02T18:09:32+00:00", "slug": "growth-7d", "model": null, "verdict": "pending", "answer_chars": 3810}
 {"ts": "2027-01-02T18:09:58+00:00", "slug": "growth-7d", "model": null, "verdict": "narrowed", "answer_chars": null, "decision": "ทำตามข้อ 3.2 ทันที: สร้างเพลย์ลิสต์ 'ฟังยาวต่อเนื่อง — เพลงเพราะๆ ทั้งวัน' (PLXzbOX9MFmMA) ผูก 8 มิกซ์ที่วิวสูงสุดเรียงต่อกัน เพื่อดึง session/auto-play; ลดอัตราที่ GE เสนอ (5 คลิปยาว/วัน) เพราะคลิป 3"}
+{"ts": "2027-01-02T18:19:26+00:00", "slug": "smoke-ge-run", "model": null, "verdict": "pending", "answer_chars": 1719}
+{"ts": "2027-01-02T18:19:26+00:00", "slug": "smoke-ge-run", "model": null, "verdict": "followed", "answer_chars": null, "cmd": "echo hello-ge", "rc": 0}
+{"ts": "2027-01-02T18:19:28+00:00", "slug": "smoke-ge-run", "model": null, "verdict": "followed", "answer_chars": null, "cmd": "echo second-reused", "rc": 0}
+{"ts": "2027-01-02T18:20:09+00:00", "slug": "smoke-ge-run", "model": null, "verdict": "pending", "answer_chars": 1398}
+{"ts": "2027-01-02T18:20:09+00:00", "slug": "smoke-ge-run", "model": null, "verdict": "followed", "answer_chars": null, "cmd": "echo hello-ge", "rc": 0}
+{"ts": "2027-01-02T18:20:09+00:00", "slug": "smoke-ge-run", "model": null, "verdict": "followed", "answer_chars": null, "cmd": "echo again-reused", "rc": 0}
+{"ts": "2027-01-02T18:21:03+00:00", "slug": "flow-session-check", "model": null, "verdict": "pending", "answer_chars": 2404}
+{"ts": "2027-01-02T18:21:14+00:00", "slug": "flow-session-check", "model": null, "verdict": "failed", "answer_chars": null, "cmd": "python3 .agents/skills/ax-cloud-desktop/scripts/check_login.py", "rc": 1}
+{"ts": "2027-01-02T18:22:09+00:00", "slug": "flow-session-revive", "model": null, "verdict": "pending", "answer_chars": 2569}
+{"ts": "2027-01-02T18:23:45+00:00", "slug": "flow-session-revive", "model": null, "verdict": "followed", "answer_chars": null, "cmd": "python3 ops/login_vault.py restore", "rc": 0}
+{"ts": "2027-01-02T18:25:07+00:00", "slug": "flow-session-guard", "model": null, "verdict": "pending", "answer_chars": 2558}
+{"ts": "2027-01-02T18:26:54+00:00", "slug": "flow-session-guard", "model": null, "verdict": "failed", "answer_chars": null, "cmd": "python3 ops/session_guard.py --no-push", "rc": 1}
+{"ts": "2027-01-02T18:27:02+00:00", "slug": "flow-session-check", "model": null, "verdict": "followed", "answer_chars": null, "cmd": "python3 .agents/skills/ax-cloud-desktop/scripts/check_login.py", "rc": 0}
+{"ts": "2027-01-02T18:27:58+00:00", "slug": "flow-session-save", "model": null, "verdict": "pending", "answer_chars": 2582}
+{"ts": "2027-01-02T18:28:38+00:00", "slug": "flow-session-save", "model": null, "verdict": "followed", "answer_chars": null, "cmd": "python3 ops/login_vault.py save", "rc": 0}
+{"ts": "2027-01-02T18:29:19+00:00", "slug": "flow-session-save", "model": null, "verdict": "followed", "answer_chars": null, "cmd": "python3 ops/login_vault.py save", "rc": 0}

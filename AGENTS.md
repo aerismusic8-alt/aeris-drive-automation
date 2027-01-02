@@ -69,9 +69,23 @@ reason the verdict is recorded at all. Gemini stays an **input**, not a gate: QC
 (`clip_standard`, `genre_gate`, `thumb_standard`) still decides what ships, and a
 preflight that fails is a recorded `failed` cycle, not a reason to skip work.
 
-`music938-1/tests/run.py::test_ge_cycle_records_a_decision` pins the contract:
-a cycle goes through the preflight, and the decision and verdict reach the file
-and the ledger.
+K then widened it: "เอาทุกงานเลย" — every task, no size threshold. So the default
+way to run a step is the wrapper, not a bare command:
+
+```bash
+python3 ops/ge_run.py --slug <task> -- python3 ops/channel_kpi.py
+python3 ops/ge_run.py --slug <task> --reuse-minutes 20 -- make test
+```
+
+It asks Gemini once per *task* (a burst of commands reuses the fresh cycle), runs
+the command, and appends the exit code, the tail of the output and the verdict —
+`followed` on rc 0, `failed` otherwise, so a red step never reads as advice
+taken. A preflight outage is recorded as `failed` and the command still runs.
+
+`music938-1/tests/run.py` pins both halves: `test_ge_cycle_records_a_decision`
+(a cycle goes through the preflight and lands in the file and the ledger) and
+`test_ge_run_wraps_a_command_in_a_cycle` (a fresh cycle is reused, and the exit
+code reaches the record).
 
 ## AR's team (file-based sub-agents)
 

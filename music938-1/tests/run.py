@@ -153,6 +153,41 @@ def test_ge_cycle_records_a_decision() -> None:
     src = (ROOT.parent / "ops" / "ge_cycle.py").read_text()
     assert "gemini_preflight" in src, "a cycle must go through the preflight"
 
+def test_ge_run_wraps_a_command_in_a_cycle() -> None:
+    """Every task, including a one-line command, leaves a cycle behind.
+
+    K 2027-01-02 ("เอาทุกงานเลย"). The wrapper must reuse a fresh cycle instead of
+    asking Gemini again for every command in a burst, and it must record the exit
+    code with the verdict so a red step cannot read as advice followed.
+    """
+    import tempfile
+
+    sys.path.insert(0, str(ROOT.parent / "ops"))
+    import ge_cycle
+    import ge_run
+
+    tmp = Path(tempfile.mkdtemp())
+    ge_cycle.GE = tmp / "ge"
+    ge_cycle.LEDGER = tmp / "cycles.jsonl"
+    ge_cycle.GE.mkdir()
+    p = ge_cycle._path("demo")
+    p.write_text("# demo\n\n## Task\n\nx\n\n## Gemini\n\nadvice\n\n"
+                 "## AR decision\n\n_pending_\n\n## Outcome\n\n_pending_\n")
+
+    def no_call(*_a, **_k):
+        raise AssertionError("a fresh cycle must be reused, not re-asked")
+
+    ge_cycle.ask = no_call
+    rc = ge_run.main(["--slug", "demo", "--reuse-minutes", "60", "--",
+                      sys.executable, "-c", "print('ok-from-command')"])
+    assert rc == 0, rc
+    text = p.read_text()
+    assert "## Outcomes" in text and text.count("## Outcomes") == 1, text
+    assert "ok-from-command" in text, text
+    assert "verdict: **followed**" in text, text
+    rows = [json.loads(line) for line in ge_cycle.LEDGER.read_text().splitlines()]
+    assert rows[-1]["verdict"] == "followed" and rows[-1]["rc"] == 0, rows
+
 
 def test_clip_lane_resolves_song_prefixed_master() -> None:
     """A bare slug must find the `song-<slug>.mp3` master on disk."""
@@ -15406,6 +15441,7 @@ def main() -> int:
     # `main()` has no discovery: every name below has to be spelled out.
     test_yt_no_repeat_sees_the_song_not_the_wrapper()
     test_ge_cycle_records_a_decision()
+    test_ge_run_wraps_a_command_in_a_cycle()
     test_two_songs_of_one_mood_are_two_songs()
     test_every_upload_route_checks_for_repeats()
     test_a_duplicate_upload_is_a_skip_not_a_failure()
