@@ -14,7 +14,7 @@ names every skip whose song is not there.
 
     python3 ops/ledger_skip_audit.py                 # ch3, human readable
     python3 ops/ledger_skip_audit.py --ch ch3 --json
-    python3 ops/ledger_skip_audit.py --ch ch3 --strict   # exit 1 on a false skip
+    python3 ops/ledger_skip_audit.py --ch ch3 --strict   # exit 1 unless every claim is backed
 """
 from __future__ import annotations
 
@@ -85,6 +85,21 @@ def audit(ch: str, refresh: bool = False) -> dict:
             "false_skips": bad}
 
 
+def strict_rc(out: dict) -> int:
+    """The exit code `--strict` earns for one audit result.
+
+    Fail closed. A channel this could not read backs no claim, so an unread
+    channel with claims to check is not a pass: `--strict` exists to catch a
+    marker the channel cannot back, and silence is the same answer as absence.
+    A ledger with no claim at all has nothing to verify, so it stays 0.
+    """
+    if out["false_skips"]:
+        return 1
+    if out["skips"] and not out["live_readable"]:
+        return 1
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ch", default="ch3")
@@ -92,7 +107,8 @@ def main() -> int:
                     help="ignore the 6h upload cache and re-read the channel")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--strict", action="store_true",
-                    help="exit 1 when a skip claim is not backed by the channel")
+                    help="exit 1 unless the channel backs every skip claim "
+                         "(an unreadable channel backs none)")
     a = ap.parse_args()
     out = audit(a.ch, refresh=a.refresh)
     if a.json:
@@ -107,8 +123,8 @@ def main() -> int:
         for row in out["false_skips"]:
             print(f"  FALSE SKIP  {row['at'][:10]}  {row['slug']}  "
                   f"'{row['title']}'  ({row['why']})")
-    if a.strict and out["false_skips"]:
-        return 1
+    if a.strict:
+        return strict_rc(out)
     return 0
 
 

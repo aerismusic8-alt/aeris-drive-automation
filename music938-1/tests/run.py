@@ -12752,6 +12752,19 @@ def test_a_skip_claim_is_checked_against_the_channel() -> None:
               [{"slug": "e-nolyric", "kind": "song",
                 "skipped": "already-on-channel"}], live, {})] == ["e-nolyric"])
 
+    backed = {"live_readable": True, "skips": 2, "false_skips": []}
+    unread = {"live_readable": False, "skips": 2, "false_skips": []}
+    check("--strict passes only when the channel backs every claim",
+          audit.strict_rc(backed) == 0, str(backed))
+    check("--strict fails a claim the channel cannot back",
+          audit.strict_rc(dict(backed, false_skips=bad)) == 1)
+    check("--strict fails an unreadable channel that had claims to check, "
+          "because silence is not a pass",
+          audit.strict_rc(unread) == 1, str(unread))
+    check("an empty ledger has nothing to verify, so it still passes",
+          audit.strict_rc({"live_readable": False, "skips": 0,
+                           "false_skips": []}) == 0)
+
 
 def test_brief_refuses_a_dark_board() -> None:
     """A board that stopped writing must not read as healthy.
