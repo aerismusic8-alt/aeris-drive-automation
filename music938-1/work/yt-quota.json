@@ -974,16 +974,21 @@
    ]
   },
   "2027-01-01": {
-   "units": 50,
+   "units": 100,
    "calls": {
-    "channels.update": 1
+    "channels.update": 2
    },
-   "updated": "2027-01-01T16:33:01+00:00",
+   "updated": "2027-01-02T01:10:03+00:00",
    "reserves": [
     {
      "purpose": "release 1 item(s)",
      "units": 100,
      "at": "2027-01-01T16:33:01+00:00"
+    },
+    {
+     "purpose": "release 1 item(s)",
+     "units": 100,
+     "at": "2027-01-02T01:10:03+00:00"
     }
    ]
   }
