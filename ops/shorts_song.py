@@ -45,9 +45,10 @@ def duration(path: Path) -> float:
 
 def art_for(slug: str) -> Path | None:
     d = GE / slug
-    for name in ("img2.png", "img1.png"):
-        if (d / name).exists():
-            return d / name
+    for pat in ("img2.png", "img1.png", "cover*.jpg", "cover*.png"):
+        hit = sorted(d.glob(pat)) if any(c in pat for c in "*?") else ([d / pat] if (d / pat).exists() else [])
+        if hit:
+            return hit[0]
     return None
 
 
@@ -67,7 +68,7 @@ def render(slug: str, start: float | None, seconds: float, out: Path) -> dict:
     start = max(0.0, min(start, max(0.0, total - seconds - 1)))
     txt = info["title"].replace("'", "")
     vf = (
-        "scale=1920:3440,zoompan=z='1+0.0004*on':x='iw/2-(iw/zoom/2)':"
+        "scale=1920:3440:force_original_aspect_ratio=increase,crop=1920:3440,zoompan=z='1+0.0004*on':x='iw/2-(iw/zoom/2)':"
         "y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,"
         f"drawtext=fontfile={FONT_B}:text='{txt}':fontsize=68:fontcolor=white:"
         "shadowcolor=black@0.7:shadowx=3:shadowy=4:x=(w-text_w)/2:y=h*0.70:text_shaping=1,"
