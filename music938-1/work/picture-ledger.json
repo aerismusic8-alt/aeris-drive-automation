@@ -6537,7 +6537,118 @@
      "sha1": "2f0367b547cca685ead10fc30a968ff4af830a60"
     }
    ]
+  },
+  "mv-102-ban-thi-yang-poet-fai-wai": {
+   "built": "2027-01-02T16:20:12Z",
+   "count": 21,
+   "pictures": [
+    {
+     "shot": 0,
+     "key": "music938-1/library/covers/cover-102-ban-thi-yang-poet-fai-wai.jpg",
+     "sha1": "9a5dd5e3e68c8562b4882dccc90db7e979aefca3"
+    },
+    {
+     "shot": 1,
+     "key": "music938-1/library/pictures/city/s011.jpg",
+     "sha1": "38fe7c722d25477851b9c2e6f16b435fc990b1fb"
+    },
+    {
+     "shot": 2,
+     "key": "music938-1/library/pictures/city/s013.jpg",
+     "sha1": "32eb985ca97151517f8f7429ea6815ebacbb9942"
+    },
+    {
+     "shot": 3,
+     "key": "music938-1/library/pictures/city/s012.jpg",
+     "sha1": "d143507c31037018fb9b9e12df1a8d7333df9a15"
+    },
+    {
+     "shot": 4,
+     "key": "music938-1/library/pictures/city/s014.jpg",
+     "sha1": "a3d4253122c19b040a6f6e427b968ea0b8934373"
+    },
+    {
+     "shot": 5,
+     "key": "music938-1/library/pictures/city/s016.jpg",
+     "sha1": "8fb45ec196a542cd8ae9de474329c39402ce6af3"
+    },
+    {
+     "shot": 6,
+     "key": "music938-1/library/pictures/city/s017.jpg",
+     "sha1": "52e31da31fce1c4e8232f68afb80544a13d1e3ff"
+    },
+    {
+     "shot": 7,
+     "key": "music938-1/library/pictures/city/s018.jpg",
+     "sha1": "b09351d18d4fa05ce06a14f2bcb59ee34cce3e2a"
+    },
+    {
+     "shot": 8,
+     "key": "music938-1/library/pictures/city/s019.jpg",
+     "sha1": "b634f800c527d2775651c40a9dd41aa05ad91311"
+    },
+    {
+     "shot": 9,
+     "key": "music938-1/library/pictures/city/s020.jpg",
+     "sha1": "976503db0ff85b210e74d422c34a6a5b62380a1a"
+    },
+    {
+     "shot": 10,
+     "key": "music938-1/library/pictures/city/s015.jpg",
+     "sha1": "982dfeabceb87e70fbe36158dc7b0ed72eae6b42"
+    },
+    {
+     "shot": 11,
+     "key": "music938-1/library/pictures/city/s001.jpg",
+     "sha1": "3262980584ba41d2d34bd520c9d5afec662c9c6e"
+    },
+    {
+     "shot": 12,
+     "key": "music938-1/library/pictures/city/s004.jpg",
+     "sha1": "ad94e138dd67981e96078063727240154abdf2ab"
+    },
+    {
+     "shot": 13,
+     "key": "music938-1/library/pictures/city/s005.jpg",
+     "sha1": "44862f7ccf975b3dd7a095547d5cb43501ba7093"
+    },
+    {
+     "shot": 14,
+     "key": "music938-1/library/pictures/city/s006.jpg",
+     "sha1": "a80a77dcd45877657454d3c75e913a54f3946be4"
+    },
+    {
+     "shot": 15,
+     "key": "music938-1/library/pictures/city/s007.jpg",
+     "sha1": "226f2700c85d2d36a4e199c79853aeef0b3118f6"
+    },
+    {
+     "shot": 16,
+     "key": "music938-1/library/pictures/city/s008.jpg",
+     "sha1": "b45884c00c59d48b1e576930d722ac4cfca67e86"
+    },
+    {
+     "shot": 17,
+     "key": "music938-1/library/pictures/city/s000.jpg",
+     "sha1": "d69cc89b0195d209eefa2685b1a3dd611aebdc50"
+    },
+    {
+     "shot": 18,
+     "key": "music938-1/library/pictures/city/s002.jpg",
+     "sha1": "940cdcc0efdc7f52750f7ecd152c12544b0dcec4"
+    },
+    {
+     "shot": 19,
+     "key": "music938-1/library/pictures/city/s003.jpg",
+     "sha1": "f18c7c4a1301b43a30a7b77945b95117f8e0b5ee"
+    },
+    {
+     "shot": 20,
+     "key": "music938-1/library/pictures/city/s009.jpg",
+     "sha1": "847d283b8bb0acad84f3b8173129556f8d797130"
+    }
+   ]
   }
  },
- "updated": "2027-01-01T03:45:46Z"
+ "updated": "2027-01-02T16:20:12Z"
 }
