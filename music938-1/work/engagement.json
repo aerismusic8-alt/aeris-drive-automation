@@ -1,10 +1,10 @@
 {
-  "at": "2027-01-02T07:30:02Z",
+  "at": "2027-01-02T14:56:37Z",
   "winner": null,
   "trailing": null,
   "stats": {
     "song": {
-      "n": 6,
+      "n": 5,
       "median_per_day": 0.0
     },
     "lyric": {
