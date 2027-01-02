@@ -466,8 +466,8 @@
    "status": "cleared",
    "evidence": "AX Music Daily Release (Actions fallback): latest run failed (2027-01-02T15:14:59Z)",
    "first_seen": "2026-12-17T00:10:03+00:00",
-   "last_seen": "2027-01-02T15:23:28+00:00",
-   "seen": 59,
+   "last_seen": "2027-01-02T16:34:02+00:00",
+   "seen": 60,
    "reopened": 2,
    "attempts": [
     {
@@ -719,11 +719,21 @@
      "verify_tail": [
       "pending 1"
      ]
+    },
+    {
+     "at": "2027-01-02T16:34:23+00:00",
+     "change": "Reproduced the red from the artifact: run 53316005588 exited 5 with 'plan: 6 item(s) are already on ch3' + 'plan: 0 pending'. Not a planner bug and not a false ledger row (ops/ledger_skip_audit.py: 26/26 skip claims confirmed, 0 false) — all 82 masters (65 in-direction) were live on ch3. Cured by producing a song: wrote lyric 102-ban-thi-yang-poet-fai-wai (lints PASS, 30 lines, 0.137 max similarity), Flow Music rendered 223.7s, remastered to -13.9 LUFS / -1.4 dBTP, published master+cover to media-938, dispatched ax-music-mv.yml (run 53319725905 success, 574.6 MB MV), then ax-music-release.yml (run 53324051866 success) uploaded it: video_id WIl_YTR0OWE, 147 uploads on ch3.",
+     "metric": "before=0 after=1",
+     "verify": "python3 ops/watchdog.py",
+     "verify_rc": 0,
+     "verify_tail": [
+      "2027-01-02T16:34:23+00:00  green — nothing dead, nothing silent (silence read: newest publish 2027-01-02T16:33:33+00:00 via live (rss); rails read: 100 runs / 22 rails)"
+     ]
     }
    ],
-   "verified_at": "2026-12-22T03:08:50+00:00",
-   "metric": "before=0 pending (run 50861997448 exit 5) after=1 pending with a 4K MV on the release, and 84 already live on ch3 as -Swny76_nB0 by scheduled run 50950201250",
-   "change": "Produced two real sung masters through the free Flow Music route (cloud desktop bootstrapped, vault session restored, flow_song.py 84 + new lyric 85), remastered both into the clip floor, published master+karaoke+clipmeta to media-938 and rendered a 4K MV for each (dispatched ax-music-mv). The rail was not broken: release.py correctly refused ten offline beds and reported 0 pending, and daily_release.py returns 5 by design. No gate was weakened."
+   "verified_at": "2027-01-02T16:34:23+00:00",
+   "metric": "before=0 after=1",
+   "change": "Reproduced the red from the artifact: run 53316005588 exited 5 with 'plan: 6 item(s) are already on ch3' + 'plan: 0 pending'. Not a planner bug and not a false ledger row (ops/ledger_skip_audit.py: 26/26 skip claims confirmed, 0 false) — all 82 masters (65 in-direction) were live on ch3. Cured by producing a song: wrote lyric 102-ban-thi-yang-poet-fai-wai (lints PASS, 30 lines, 0.137 max similarity), Flow Music rendered 223.7s, remastered to -13.9 LUFS / -1.4 dBTP, published master+cover to media-938, dispatched ax-music-mv.yml (run 53319725905 success, 574.6 MB MV), then ax-music-release.yml (run 53324051866 success) uploaded it: video_id WIl_YTR0OWE, 147 uploads on ch3."
   },
   "release:masters-without-video": {
    "id": "release:masters-without-video",
@@ -1411,6 +1421,12 @@
    "at": "2027-01-01T15:44:49+00:00",
    "metric": "before=1-false-HIGH-from-a-14h-reading(13h-unseen) after=0-false-claims, alarm-kept-MED, proven-silence-HIGH, stamped-stale-proven-HIGH, fixtures-12/12+13/13, live-read-green-newest=2027-01-01T13:53:51Z",
    "change": "Re-verified the gap live, then closed the last false-alarm band in the snapshot fallback. The fallback measured silence at the reading's instant but charted it against now: with a reading 14h old (its normal age — the dashboard writes 3x/day and the committed snapshot was 14.2h old today) and newest 27h before that reading, it paged HIGH 'nothing published for 27h' while a publish 13h ago would be invisible. _silence_from_snapshot now charts only the silence it can prove, age - doubt (doubt = the reading's own age) against SILENCE_HOURS: provable silence pages HIGH (now also when the reading is stale-but-proof, which used to be suppressed), an unprovable silence is still reported at MED with the unseen window named so a real silence never goes quiet, and the docstring states the rule. The pinned test gained the false-alarm band and the stale-but-proven case."
+  },
+  {
+   "id": "release:dry-sung-catalogue",
+   "at": "2027-01-02T16:34:23+00:00",
+   "metric": "before=0 after=1",
+   "change": "Reproduced the red from the artifact: run 53316005588 exited 5 with 'plan: 6 item(s) are already on ch3' + 'plan: 0 pending'. Not a planner bug and not a false ledger row (ops/ledger_skip_audit.py: 26/26 skip claims confirmed, 0 false) — all 82 masters (65 in-direction) were live on ch3. Cured by producing a song: wrote lyric 102-ban-thi-yang-poet-fai-wai (lints PASS, 30 lines, 0.137 max similarity), Flow Music rendered 223.7s, remastered to -13.9 LUFS / -1.4 dBTP, published master+cover to media-938, dispatched ax-music-mv.yml (run 53319725905 success, 574.6 MB MV), then ax-music-release.yml (run 53324051866 success) uploaded it: video_id WIl_YTR0OWE, 147 uploads on ch3."
   }
  ]
 }
