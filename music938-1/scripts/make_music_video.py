@@ -410,6 +410,17 @@ def palette_for(slug: str) -> str:
     return pick
 
 
+def ge_scenes(slug: str) -> list[Path]:
+    """Pictures generated for this song by `ops/ge_song_visuals.py`.
+
+    K (2027-01-02): the songs take their pictures from Gemini Enterprise, not
+    from the shared library. The folder is per song, so one song's pictures are
+    never another song's.
+    """
+    d = ROOT.parent / "work" / "ge-songs" / slug
+    return sorted(d.glob("img*.png")) if d.is_dir() else []
+
+
 def build(slug: str, *, seconds: float | None = None, full: bool = False,
           ffmpeg: str = "ffmpeg", force_scenes: bool = False,
           equalizer: bool = False, palette: str | None = None,
@@ -462,7 +473,9 @@ def build(slug: str, *, seconds: float | None = None, full: bool = False,
     # a 1024 px scene next to a 3840 px one reads as a soft shot.
     # Ask for several times what the MV needs: the no-repeat gate below drops
     # every picture another MV already used, and a theme has a finite shelf.
-    sources: list[Path] = list(library_scenes(slug, want=max(n_shots * 4, 24)))
+    sources: list[Path] = list(ge_scenes(slug))
+    if not sources:
+        sources = list(library_scenes(slug, want=max(n_shots * 4, 24)))
     if len(sources) < 4:
         for name, _ in SCENE_PROMPTS:
             try:
