@@ -1,10 +1,11 @@
 {
- "at": "2027-01-01T16:51:34Z",
+ "at": "2027-01-02T01:25:57Z",
  "failing": [
   "4EyToYHT8Lk:losing_title_shape",
   "8eEWEan4ezw:losing_title_shape",
   "W2Ic36V57G4:revenue_ask_missing",
   "ZstjqiKnyic:revenue_ask_missing",
+  "buaIaPp2cjw:losing_title_shape",
   "um33KUWcHU8:losing_title_shape"
  ]
 }
