@@ -73,7 +73,12 @@ def song_key(title: str, loose: bool = False) -> str:
     K forbade exactly that ("สลับเพื่อหลอก ก็ไม่ควรทำ"). The loose form is only
     ever used to refuse, never to allow.
     """
-    parts = [_part(p, loose) for p in re.split(r"[|💔]|\s[—–]\s", title)]
+    # An emoji is a separator too. A Short titled "เดินคนเดียว 🎤 ร้องต่อไหม?"
+    # has no `|` in it, so the gate read the whole string as the song and let a
+    # second cut of "เดินคนเดียว" through on 2027-01-02 (six of them, one song
+    # each). Any pictograph ends a part.
+    parts = [_part(p, loose) for p in
+             re.split(r"[|💔]|\s[—–]\s|[\U0001F000-\U0001FAFF\u2190-\u27BF\uFE0F]", title)]
     parts = [p for p in parts if p]
     if not parts:
         return ""

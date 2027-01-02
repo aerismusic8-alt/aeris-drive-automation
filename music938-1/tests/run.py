@@ -105,7 +105,13 @@ def test_yt_no_repeat_sees_the_song_not_the_wrapper() -> None:
                     "คนดีที่จากไป (ท่อนที่ 2) #เพลงไทย #Shorts",
                     "คนดีที่จากไป | ร้องต่อไหม? #Shorts",
                     "คนดีที่จากไป 2026 remaster",
-                    "คนดีที่จากไป official MV 4K"):
+                    "คนดีที่จากไป official MV 4K",
+                    # an emoji ended the song name on the live channel and the
+                    # key swallowed the rest, so six Shorts of six songs already
+                    # on ch3 shipped on 2027-01-02
+                    "คนดีที่จากไป 🎤 ร้องต่อไหม? #Shorts",
+                    "คนดีที่จากไป 🎶 ฟัง 30 วิ แล้วร้องต่อได้ไหม #Shorts",
+                    "คนดีที่จากไป 💔 ท่อนนี้ใครเคยร้องไห้ #Shorts"):
         assert yt_no_repeat.song_key(wrapper) == base, wrapper
 
     # a bracketed disguise collapses in both forms
