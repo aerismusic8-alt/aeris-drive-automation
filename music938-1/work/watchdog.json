@@ -1,11 +1,18 @@
 {
- "at": "2027-01-02T12:38:51+00:00",
- "findings": [],
- "green": true,
+ "at": "2027-01-02T15:24:04+00:00",
+ "findings": [
+  {
+   "key": "rails:failed:.github/workflows/ax-music-release.yml",
+   "severity": 0,
+   "what": "AX Music Daily Release (Actions fallback) failed",
+   "detail": "https://github.com/aerismusic8-alt/aeris-drive-automation/actions/runs/53316005588 at 2027-01-02T15:15:41Z"
+  }
+ ],
+ "green": false,
  "silence": {
   "newest": "2027-01-02T01:16:09+00:00",
   "source": "live (rss)",
-  "age_hours": 11.4
+  "age_hours": 14.1
  },
  "rails": {
   "read": "ok",
